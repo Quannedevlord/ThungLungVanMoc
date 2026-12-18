@@ -122,6 +122,9 @@ namespace ThungLungVanMoc.EditorTools
                 EditorUtility.DisplayProgressBar("Build Map 1C (Temple Gate)", "Wiring 07_Interactables_And_Spawns & sealed bounds...", 0.97f);
                 BuildInteractablesAndSpawns(grp07.transform);
 
+                MapShadowController shadowCtrl = grp05.GetComponentInChildren<MapShadowController>();
+                MapShadowBuilderHelper.AttachCastShadowsToSceneProps(shadowCtrl, MapShadowPreset.Map1C);
+
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);
                 bool saved = EditorSceneManager.SaveScene(scene, ScenePath);
@@ -160,7 +163,7 @@ namespace ThungLungVanMoc.EditorTools
 
             Camera cam = camObj.AddComponent<Camera>();
             cam.orthographic = true;
-            cam.orthographicSize = 8.5f;
+            cam.orthographicSize = 5.625f;
             cam.backgroundColor = new Color(0.14f, 0.12f, 0.18f, 1f);
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.nearClipPlane = 0.1f;
@@ -169,6 +172,8 @@ namespace ThungLungVanMoc.EditorTools
             camObj.AddComponent<AudioListener>();
             UniversalAdditionalCameraData camData = camObj.AddComponent<UniversalAdditionalCameraData>();
             camData.renderPostProcessing = false;
+            CameraFollow2D camFollow = camObj.AddComponent<CameraFollow2D>();
+            camFollow.ConfigureBounds(new Vector2(-18.0f, -13.0f), new Vector2(18.0f, 13.0f));
 
             // Global Light 2D: tong tim-xam lanh de nhin, ro net (#D6CEE6, Intensity = 0.90)
             GameObject lightObj = new GameObject("Global Light 2D");
@@ -185,14 +190,17 @@ namespace ThungLungVanMoc.EditorTools
             GameObject gridObj = new GameObject("Grid");
             gridObj.transform.SetParent(parent, false);
             Grid grid = gridObj.AddComponent<Grid>();
-            grid.cellSize = new Vector3(1f, 1f, 0f);
+            grid.cellSize = new Vector3(1f, 1f, 1f);
             grid.cellLayout = GridLayout.CellLayout.Rectangle;
 
             Tilemap tmGround = CreateTilemap(gridObj.transform, "Tilemap_Ground", "Ground", 0, false);
             Tilemap tmMudAndPath = CreateTilemap(gridObj.transform, "Tilemap_GroundDetail", "GroundDetail", 1, false);
             Tilemap tmCourtyardFloor = CreateTilemap(gridObj.transform, "Tilemap_CourtyardFloor", "GroundDetail", 2, false);
             Tilemap tmCourtyardWalls = CreateTilemap(gridObj.transform, "Tilemap_CourtyardWalls", "Props_Low", 1, false);
+            Tilemap tmCliffsFill = CreateTilemap(gridObj.transform, "Tilemap_Cliffs_SeamlessFill", "Props_Low", 1, false);
             Tilemap tmCliffs = CreateTilemap(gridObj.transform, "Tilemap_Cliffs", "Props_Low", 2, true);
+            Tilemap tmCliffLedges = CreateTilemap(gridObj.transform, "Tilemap_CliffLedges", "Props_Low", 3, true);
+            tmCliffLedges.transform.localPosition = new Vector3(0f, 3f / 64f, 0f);
 
             // =========================================================================
             // 1. NEN DAT THA HOA (blight_soil_r0c0..r1c2 - ngau nhien tranh lap luoi)
@@ -217,19 +225,12 @@ namespace ThungLungVanMoc.EditorTools
             }
 
             // =========================================================================
-            // 2. CAC CUM DAT BUN NHO TU NHIEN (blight_mud_patch_* - tranh hinh chu nhat lon cung)
-            //    Bo them lop chuyen tiep bun am quanh va duoi 2 ao nuoc de pha bo khung vuong
+            // 2. CAC CUM DAT BUN 3x3 TU NHIEN (blight_mud_patch_* - KHONG ve khung vuong quanh 2 ao nuoc!)
             // =========================================================================
-            PaintOrganicMudCluster(tmMudAndPath, -6, -9, -4, -8); // Canh trai duong Nam
-            PaintOrganicMudCluster(tmMudAndPath,  7, -9,  9, -8); // Canh phai duong Nam
-            PaintOrganicMudCluster(tmMudAndPath, -11, 2, -10, 3); // Tay-Bac gan ao trai
-            PaintOrganicMudCluster(tmMudAndPath,  10, -4, 11, -3); // Dong-Nam gan ao phai
-
-            // Lop dat bun chuyen tiep bo mem bo ao Tay (-13.2, -1.8) & ao Dong (13.8, -1.8)
-            PaintOrganicMudCluster(tmMudAndPath, -15, -4, -12, -1);
-            PaintOrganicMudCluster(tmMudAndPath, -13, -3, -11, -2);
-            PaintOrganicMudCluster(tmMudAndPath,  12, -4,  15, -1);
-            PaintOrganicMudCluster(tmMudAndPath,  11, -3,  13, -2);
+            PaintOrganicMudCluster(tmMudAndPath, -6, -9, -4, -7); // Canh trai duong Nam (3x3)
+            PaintOrganicMudCluster(tmMudAndPath,  7, -9,  9, -7); // Canh phai duong Nam (3x3)
+            PaintOrganicMudCluster(tmMudAndPath, -12, 2, -10, 4); // Tay-Bac phia tren ao Tay (3x3)
+            PaintOrganicMudCluster(tmMudAndPath,  11, -7, 13, -5); // Dong-Nam phia duoi ao Dong (3x3 tron ven, 0 cham ao)
 
             // =========================================================================
             // 3. DUONG LAT DA CUOI (cobble_path_*) TRUC NAM -> SAN BAT GIAC -> CONG BAC
@@ -239,29 +240,25 @@ namespace ThungLungVanMoc.EditorTools
             {
                 string centerTile = (Mathf.Abs(y) % 2 == 0) ? "cobble_path_r0c0" : "cobble_path_r0c2";
                 SetTile(tmMudAndPath, 0, y, centerTile);
-                if (y == -10 || y == -7)
-                {
-                    SetTile(tmMudAndPath, -1, y, "cobble_path_r1c2");
-                    SetTile(tmMudAndPath,  1, y, "cobble_path_r1c2");
-                }
             }
+            SetTile(tmMudAndPath, -1, -11, "cobble_path_r1c2");
+            SetTile(tmMudAndPath,  1, -10, "cobble_path_r1c2");
+            SetTile(tmMudAndPath, -1,  -7, "cobble_path_r1c2");
+            SetTile(tmMudAndPath,  1,  -6, "cobble_path_r1c2");
 
             // Doan Bac: tu cua Bac san bat giac (Y = 4) thang toi cong Chapter 2 (Y = 7)
             for (int y = 4; y <= 7; y++)
             {
                 string centerTile = (y == 7) ? "cobble_path_r1c0" : ((y % 2 == 0) ? "cobble_path_r0c2" : "cobble_path_r0c0");
                 SetTile(tmMudAndPath, 0, y, centerTile);
-                if (y == 5 || y == 6)
-                {
-                    SetTile(tmMudAndPath, -1, y, "cobble_path_r1c2");
-                    SetTile(tmMudAndPath,  1, y, "cobble_path_r1c2");
-                }
             }
+            SetTile(tmMudAndPath, -1, 5, "cobble_path_r1c2");
+            SetTile(tmMudAndPath,  1, 6, "cobble_path_r1c2");
 
             // =========================================================================
             // 4. SAN DAI BAT GIAC (X = -6..6, Y = -5..3, tam (0.5, -0.5))
             //    courtyard_wall_* + courtyard_gate_T (0, 3) & courtyard_gate_B (0, -5)
-            //    Lat trong tu nhien bang floor_clean / floor_mossy / floor_void_cracked / floor_heavily_broken
+            //    Lat trong sach se voi cac cum reu/nut theo mang tu nhien (tranh nhieu caro)
             // =========================================================================
             const int cyMinX = -6;
             const int cyMaxX = 6;
@@ -275,20 +272,26 @@ namespace ThungLungVanMoc.EditorTools
                 {
                     int hash = Mathf.Abs((x * 48611) ^ (y * 97213) ^ ((x - y) * 15485863));
                     int roll = hash % 100;
-                    // Giua san gan be dich chuyen uu tien da sach/nut nhe cho gon mat
                     bool nearCenter = (Mathf.Abs(x) <= 2 && Mathf.Abs(y + 1) <= 1);
+                    bool miraBrokenSpot = (x >= -3 && x <= -1 && y >= -4 && y <= -2) || (x >= 2 && x <= 4 && y >= -4 && y <= -2);
+                    bool northMossSpot = (x <= -3 && y >= 1) || (x >= 3 && y >= 1);
                     string floorTile;
 
                     if (nearCenter)
                     {
-                        floorTile = (roll < 72) ? "floor_clean" : (roll < 88 ? "floor_void_cracked" : "floor_mossy");
+                        floorTile = (roll < 82) ? "floor_clean" : "floor_void_cracked";
+                    }
+                    else if (miraBrokenSpot)
+                    {
+                        floorTile = (roll < 40) ? "floor_clean" : (roll < 72 ? "floor_void_cracked" : "floor_heavily_broken");
+                    }
+                    else if (northMossSpot)
+                    {
+                        floorTile = (roll < 45) ? "floor_clean" : (roll < 80 ? "floor_mossy" : "floor_void_cracked");
                     }
                     else
                     {
-                        if (roll < 48) floorTile = "floor_clean";
-                        else if (roll < 70) floorTile = "floor_mossy";
-                        else if (roll < 86) floorTile = "floor_void_cracked";
-                        else floorTile = "floor_heavily_broken";
+                        floorTile = (roll < 72) ? "floor_clean" : (roll < 88 ? "floor_void_cracked" : "floor_mossy");
                     }
 
                     SetTile(tmCourtyardFloor, x, y, floorTile);
@@ -318,17 +321,34 @@ namespace ThungLungVanMoc.EditorTools
 
             // =========================================================================
             // 5. VACH DA THA HOA BAC GIAT CAP (cliff_corrupted_tall_* & cliff_corrupted_low_*)
-            //    Chua khoang X = -1..2 (4 o) de dat khit gate_chapter2_sealed_64 (256x192)
+            //    Chua dung khoang doi xung X = -1..1 (o X=-2..-1 va X=2..3 noi khit vao 2 canh gate_chapter2_sealed_64, 0 LO HONG!)
             // =========================================================================
             // Vach cao 3 tang Bac (Y = 7..9)
-            PaintTallCorruptedCliff(tmCliffs, MinX, -2, 7, capLeft: false, capRight: true);
-            PaintTallCorruptedCliff(tmCliffs, 3, MaxX, 7, capLeft: true, capRight: false);
+            PaintTallCorruptedCliff(tmCliffs, MinX, -2, 7, capLeft: false, capRight: false);
+            PaintTallCorruptedCliff(tmCliffs, 2, MaxX, 7, capLeft: false, capRight: false);
+            // Lop da lot sau lung phan cua cong Bac de bit kin hoan toan khe ho 2 ben canh cong
+            PaintTallCorruptedCliff(tmCliffsFill, -1, 1, 7, capLeft: false, capRight: false);
 
-            // 4 mui bac vach thap (Y = 6) giong bo cuc giat cap trong map1C.png
-            PaintLowCorruptedCliff(tmCliffs, MinX, -14, 6, capLeft: false, capRight: true);
-            PaintLowCorruptedCliff(tmCliffs, -9, -4, 6, capLeft: true, capRight: true);
-            PaintLowCorruptedCliff(tmCliffs, 5, 10, 6, capLeft: true, capRight: true);
-            PaintLowCorruptedCliff(tmCliffs, 14, MaxX, 6, capLeft: true, capRight: false);
+            // 4 mui bac vach thap (Y = 6) nang +3px khit chan vach cao (0 khe ngang/doc)
+            PaintLowCorruptedCliff(tmCliffLedges, MinX, -14, 6, capLeft: false, capRight: true);
+            PaintLowCorruptedCliff(tmCliffLedges, -9, -4, 6, capLeft: true, capRight: true);
+            PaintLowCorruptedCliff(tmCliffLedges, 5, 10, 6, capLeft: true, capRight: true);
+            PaintLowCorruptedCliff(tmCliffLedges, 14, MaxX, 6, capLeft: true, capRight: false);
+
+            SyncCompositeColliders(gridObj.transform);
+        }
+
+        private static void SyncCompositeColliders(Transform gridTransform)
+        {
+            foreach (TilemapCollider2D tc in gridTransform.GetComponentsInChildren<TilemapCollider2D>(true))
+            {
+                tc.enabled = false;
+                tc.enabled = true;
+                tc.ProcessTilemapChanges();
+                CompositeCollider2D comp = tc.GetComponent<CompositeCollider2D>();
+                if (comp != null) comp.GenerateGeometry();
+            }
+            Physics2D.SyncTransforms();
         }
 
         private static void PaintOrganicMudCluster(Tilemap tm, int minX, int minY, int maxX, int maxY)
@@ -650,15 +670,24 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(crystalsAndThorns, "Thorn_SE_CornerH",      "thorn_bramble_H",       new Vector3( 6.35f, -5.25f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(crystalsAndThorns, "Rubble_SE_Corner",      "rubble_temple_blocks",  new Vector3( 7.35f, -4.55f, 0f), "Y_Sorted", 0, false);
 
-            // Hang gai den bao ngoai cac canh thang cua san (giu thong hoan toan 2 loi di Bac & Nam!)
-            PlaceSprite(crystalsAndThorns, "Thorn_North_L",  "thorn_bramble_arch", new Vector3(-3.85f,  4.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.75f, 0.45f), new Vector2(0f, 0.25f));
-            PlaceSprite(crystalsAndThorns, "Thorn_North_R",  "thorn_bramble_arch", new Vector3( 4.85f,  4.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.75f, 0.45f), new Vector2(0f, 0.25f));
-            PlaceSprite(crystalsAndThorns, "Thorn_West_Top", "thorn_bramble_V",    new Vector3(-6.75f,  0.45f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.75f), new Vector2(0f, 0.85f));
-            PlaceSprite(crystalsAndThorns, "Thorn_West_Bot", "thorn_bramble_V",    new Vector3(-6.75f, -2.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.75f), new Vector2(0f, 0.85f));
-            PlaceSprite(crystalsAndThorns, "Thorn_East_Top", "thorn_bramble_V",    new Vector3( 7.75f,  0.45f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.75f), new Vector2(0f, 0.85f));
-            PlaceSprite(crystalsAndThorns, "Thorn_East_Bot", "thorn_bramble_V",    new Vector3( 7.75f, -2.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.75f), new Vector2(0f, 0.85f));
-            PlaceSprite(crystalsAndThorns, "Thorn_South_L",  "thorn_bramble_H",    new Vector3(-3.55f, -5.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.75f, 0.45f), new Vector2(0f, 0.25f));
-            PlaceSprite(crystalsAndThorns, "Thorn_South_R",  "thorn_bramble_H",    new Vector3( 4.55f, -5.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.75f, 0.45f), new Vector2(0f, 0.25f));
+            // Hang gai den bao lien mach khong ke ho ngoai 4 canh san (giu thong hoan toan 2 loi di Bac & Nam!)
+            PlaceSprite(crystalsAndThorns, "Thorn_North_L",  "thorn_bramble_arch", new Vector3(-3.85f,  3.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_North_L2", "thorn_bramble_H",    new Vector3(-1.95f,  3.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_North_R2", "thorn_bramble_H",    new Vector3( 2.95f,  3.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_North_R",  "thorn_bramble_arch", new Vector3( 4.85f,  3.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+
+            // 3 doan thorn_bramble_V lien tiep moi ben (buoc nhay = 2.0u -> kin khit tu Y=-3.5 den Y=+2.5, 0 lo hong 1u!)
+            PlaceSprite(crystalsAndThorns, "Thorn_West_Top", "thorn_bramble_V",    new Vector3(-6.70f,  0.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+            PlaceSprite(crystalsAndThorns, "Thorn_West_Mid", "thorn_bramble_V",    new Vector3(-6.70f, -1.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+            PlaceSprite(crystalsAndThorns, "Thorn_West_Bot", "thorn_bramble_V",    new Vector3(-6.70f, -3.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+            PlaceSprite(crystalsAndThorns, "Thorn_East_Top", "thorn_bramble_V",    new Vector3( 7.70f,  0.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+            PlaceSprite(crystalsAndThorns, "Thorn_East_Mid", "thorn_bramble_V",    new Vector3( 7.70f, -1.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+            PlaceSprite(crystalsAndThorns, "Thorn_East_Bot", "thorn_bramble_V",    new Vector3( 7.70f, -3.50f, 0f), "Y_Sorted", 0, true, new Vector2(0.5f, 1.95f), new Vector2(0f, 0.95f));
+
+            PlaceSprite(crystalsAndThorns, "Thorn_South_L1", "thorn_bramble_H",    new Vector3(-4.15f, -5.50f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_South_L2", "thorn_bramble_H",    new Vector3(-2.15f, -5.50f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_South_R1", "thorn_bramble_H",    new Vector3( 3.15f, -5.50f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
+            PlaceSprite(crystalsAndThorns, "Thorn_South_R2", "thorn_bramble_H",    new Vector3( 5.15f, -5.50f, 0f), "Y_Sorted", 0, true, new Vector2(1.85f, 0.45f), new Vector2(0f, 0.25f));
 
             // =========================================================================
             // 3. RE CAY THA HOA (void_roots_large_2x2 / void_roots_med_2x2)
@@ -671,11 +700,11 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(voidRoots, "VoidRoots_SE1", "void_roots_med_2x2",  new Vector3( 8.6f, -7.2f, 0f), "GroundDetail", 3, false);
             PlaceSprite(voidRoots, "VoidRoots_SE2", "void_roots_med_2x2",  new Vector3(12.2f, -5.5f, 0f), "GroundDetail", 3, false);
 
-            // Re cay bo len mep goc ngoai 2 ao nuoc (Props_Low Order 3 -> nam de nhe len vien vuong cua ao)
-            PlaceSprite(voidRoots, "VoidRoots_WestPond_NW", "void_roots_med_2x2", new Vector3(-14.65f, -0.45f, 0f), "Props_Low", 3, false);
-            PlaceSprite(voidRoots, "VoidRoots_WestPond_SE", "void_roots_med_2x2", new Vector3(-11.75f, -3.20f, 0f), "Props_Low", 3, false);
-            PlaceSprite(voidRoots, "VoidRoots_EastPond_NE", "void_roots_med_2x2", new Vector3( 15.25f, -0.45f, 0f), "Props_Low", 3, false);
-            PlaceSprite(voidRoots, "VoidRoots_EastPond_SW", "void_roots_med_2x2", new Vector3( 12.35f, -3.20f, 0f), "Props_Low", 3, false);
+            // Re cay bo mem quanh 2 ao nuoc (GroundDetail Order 3 -> nam em duoi da/bo ao, khong tao mang vuong tho)
+            PlaceSprite(voidRoots, "VoidRoots_WestPond_NW", "void_roots_med_2x2", new Vector3(-14.5f, -0.45f, 0f), "GroundDetail", 3, false);
+            PlaceSprite(voidRoots, "VoidRoots_WestPond_SE", "void_roots_med_2x2", new Vector3(-11.8f, -3.10f, 0f), "GroundDetail", 3, false);
+            PlaceSprite(voidRoots, "VoidRoots_EastPond_NE", "void_roots_med_2x2", new Vector3( 15.1f, -0.45f, 0f), "GroundDetail", 3, false);
+            PlaceSprite(voidRoots, "VoidRoots_EastPond_SW", "void_roots_med_2x2", new Vector3( 12.4f, -3.10f, 0f), "GroundDetail", 3, false);
 
             // =========================================================================
             // 4. RUNG KHO THA HOA & BACH DUONG HONG PHIA DONG (KHOP MAP 1C)
@@ -822,81 +851,71 @@ namespace ThungLungVanMoc.EditorTools
         private static void BuildCanopyAndShadows(Transform parent)
         {
             // =========================================================================
-            // 1. KHUNG TAN CAY RUNG DEN LIEN MACH 4 CANH (KHONG CO DAI ROI RAC)
+            // 1. KHUNG TAN CAY RUNG DEN LIEN MACH OM SAT VIEN BAN DO (X=-18..18, Y=-13..13)
+            //    Khong dat dai cat ngang dau cay cao nguyen Bac hay de ho mep tren/phai!
             // =========================================================================
             Transform canopy = CreateGroup(parent, "Continuous_Void_Canopy_Frame");
 
-            // 4 goc lon khoa chat 4 goc ban do (ha goc Bac xuong ~0.6 don vi de bit kin dai dat tren vach)
-            PlaceOverlay(canopy, "Canopy_Void_NW", "canopy_void_NW", new Vector3(-17.0f,  10.95f, 0f), "Canopy", 12, Color.white, new Vector3(1.70f, 1.70f, 1f));
-            PlaceOverlay(canopy, "Canopy_Void_NE", "canopy_void_NE", new Vector3( 16.0f,  10.95f, 0f), "Canopy", 12, Color.white, new Vector3(1.70f, 1.70f, 1f));
-            PlaceOverlay(canopy, "Canopy_Void_SW", "canopy_void_SW", new Vector3(-17.0f, -12.0f, 0f), "Canopy", 12, Color.white, new Vector3(1.65f, 1.65f, 1f));
-            PlaceOverlay(canopy, "Canopy_Void_SE", "canopy_void_SE", new Vector3( 16.0f, -12.0f, 0f), "Canopy", 12, Color.white, new Vector3(1.65f, 1.65f, 1f));
+            // 4 goc lon khoa chat khit 4 goc ban do doi xung (mep ngoai khit dung X = +-18, Y = +-13)
+            PlaceOverlay(canopy, "Canopy_Void_NW", "canopy_void_NW", new Vector3(-16.40f,  11.40f, 0f), "Canopy", 12, Color.white, new Vector3(1.60f, 1.60f, 1f));
+            PlaceOverlay(canopy, "Canopy_Void_NE", "canopy_void_NE", new Vector3( 16.40f,  11.40f, 0f), "Canopy", 12, Color.white, new Vector3(1.60f, 1.60f, 1f));
+            PlaceOverlay(canopy, "Canopy_Void_SW", "canopy_void_SW", new Vector3(-16.40f, -11.40f, 0f), "Canopy", 12, Color.white, new Vector3(1.60f, 1.60f, 1f));
+            PlaceOverlay(canopy, "Canopy_Void_SE", "canopy_void_SE", new Vector3( 16.40f, -11.40f, 0f), "Canopy", 12, Color.white, new Vector3(1.60f, 1.60f, 1f));
 
-            // Canh Bac ngoai (ha xuong Y = 11.55) + lop tan trong phu kin mep dinh vach trai/phai (Y = 10.45)
-            // Giu cong trung tam gate_chapter2_sealed_64 (X = -1.5..2.5, Y = 7.0..10.0) thong thoang 100%
-            for (float x = -14.6f; x <= 14.0f; x += 2.4f)
+            // Canh Bac rai deu khit tu -14.8 -> +14.8 (noi chong 0.9u vao goc NW & NE, 0 ho!)
+            for (int i = 0; i <= 13; i++)
             {
-                PlaceOverlay(canopy, $"Canopy_North_{Mathf.RoundToInt(x * 10)}", "canopy_void_edge_N",
-                    new Vector3(x, 11.55f, 0f), "Canopy", 10, Color.white, new Vector3(1.50f, 1.45f, 1f));
-            }
-            for (float x = -15.0f; x <= -3.4f; x += 2.3f)
-            {
-                PlaceOverlay(canopy, $"Canopy_NorthInnerL_{Mathf.RoundToInt(x * 10)}", "canopy_void_edge_N",
-                    new Vector3(x, 10.45f, 0f), "Canopy", 9, Color.white, new Vector3(1.50f, 1.50f, 1f));
-            }
-            for (float x = 4.4f; x <= 14.8f; x += 2.3f)
-            {
-                PlaceOverlay(canopy, $"Canopy_NorthInnerR_{Mathf.RoundToInt(x * 10)}", "canopy_void_edge_N",
-                    new Vector3(x, 10.45f, 0f), "Canopy", 9, Color.white, new Vector3(1.50f, 1.50f, 1f));
+                float x = Mathf.Lerp(-14.8f, 14.8f, i / 13f);
+                PlaceOverlay(canopy, $"Canopy_North_{i}", "canopy_void_edge_N",
+                    new Vector3(x, 12.60f, 0f), "Canopy", 10, Color.white, new Vector3(1.50f, 1.45f, 1f));
             }
 
-            // Canh Nam lien mach (chua cua mo o giua X = -2.0..3.0 cho cong Nam & duong vao)
-            for (float x = -14.6f; x <= -3.4f; x += 2.4f)
+            // Canh Nam rai deu doi xung quanh truc duong X=0.5f va noi chong kin goc SW & SE (0 ho goc SE!)
+            for (int i = 0; i <= 5; i++)
             {
-                PlaceOverlay(canopy, $"Canopy_SouthL_{Mathf.RoundToInt(x * 10)}", "canopy_void_edge_S",
-                    new Vector3(x, -12.65f, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
-            }
-            for (float x = 4.2f; x <= 14.2f; x += 2.4f)
-            {
-                PlaceOverlay(canopy, $"Canopy_SouthR_{Mathf.RoundToInt(x * 10)}", "canopy_void_edge_S",
-                    new Vector3(x, -12.65f, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
+                float xL = Mathf.Lerp(-14.8f, -2.8f, i / 5f);
+                PlaceOverlay(canopy, $"Canopy_SouthL_{i}", "canopy_void_edge_S",
+                    new Vector3(xL, -12.40f, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.45f, 1f));
+
+                float xR = Mathf.Lerp(3.8f, 14.8f, i / 5f);
+                PlaceOverlay(canopy, $"Canopy_SouthR_{i}", "canopy_void_edge_S",
+                    new Vector3(xR, -12.40f, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.45f, 1f));
             }
 
-            // Canh Tay & Dong lien mach (xoay canopy_void_edge_N +-90 do, xep chong khit moi 2.3 don vi)
-            for (float y = -9.6f; y <= 9.6f; y += 2.3f)
+            // Canh Tay (X = -17.85) & Dong (X = 17.85) dung sach duoi chan vach da Bac (y <= 4.8)
+            for (int i = 0; i <= 7; i++)
             {
-                GameObject westStrip = PlaceOverlay(canopy, $"Canopy_West_{Mathf.RoundToInt(y * 10)}", "canopy_void_edge_N",
-                    new Vector3(-17.75f, y, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
+                float y = Mathf.Lerp(-10.0f, 4.8f, i / 7f);
+                GameObject westStrip = PlaceOverlay(canopy, $"Canopy_West_{i}", "canopy_void_edge_N",
+                    new Vector3(-17.85f, y, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
                 if (westStrip != null) westStrip.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
 
-                GameObject eastStrip = PlaceOverlay(canopy, $"Canopy_East_{Mathf.RoundToInt(y * 10)}", "canopy_void_edge_N",
-                    new Vector3(16.75f, y, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
+                GameObject eastStrip = PlaceOverlay(canopy, $"Canopy_East_{i}", "canopy_void_edge_N",
+                    new Vector3(17.85f, y, 0f), "Canopy", 10, Color.white, new Vector3(1.45f, 1.35f, 1f));
                 if (eastStrip != null) eastStrip.transform.localRotation = Quaternion.Euler(0f, 0f, -90f);
             }
 
             // =========================================================================
-            // 2. BONG TIEP DAT TINH TE (EnvironmentFX, alpha 0.20-0.24)
+            // 2. DAI CONTACT SHADOW SOFT MULTIPLY LIEN MACH CHAN VACH, SAN DA VA CONG TRINH
             // =========================================================================
+            MapShadowController shadowCtrl = MapShadowBuilderHelper.CreateSceneShadowController(parent, MapShadowPreset.Map1C);
+            _sprites.TryGetValue("shadow_cliff_edge_h", out Sprite cliffShadowSp);
+
             Transform shadows = CreateGroup(parent, "Subtle_Grounding_Shadows");
-            Color shadowTint = new Color(0.10f, 0.08f, 0.16f, 0.22f);
 
-            // Bong chan vach Bac
-            float[] cliffXs = { -16.0f, -11.5f, -6.5f, 7.5f, 12.0f, 15.8f };
-            float[] cliffYs = {   6.05f,   7.05f,  6.05f, 6.05f,  7.05f,  6.05f };
-            for (int i = 0; i < cliffXs.Length; i++)
-            {
-                PlaceOverlay(shadows, $"CliffShadow_{i}", "shadow_cliff_edge_h",
-                    new Vector3(cliffXs[i], cliffYs[i], 0f), "GroundDetail", 3, shadowTint, new Vector3(1.3f, 0.55f, 1f));
-            }
+            // Chan vach da giat cap Bac (Y = 6 & Y = 7, chừa khoảng giữa trước Cổng Chapter 2 X = 0)
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Ledge_FarW", cliffShadowSp, shadowCtrl.contactShadowMaterial, -18f, -14f, 6.0f, 0.60f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Tall_W", cliffShadowSp, shadowCtrl.contactShadowMaterial, -13f, -10f, 7.0f, 0.76f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Ledge_MidW", cliffShadowSp, shadowCtrl.contactShadowMaterial, -9f, -4f, 6.0f, 0.60f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Tall_GateL", cliffShadowSp, shadowCtrl.contactShadowMaterial, -3f, -1f, 7.0f, 0.76f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Tall_GateR", cliffShadowSp, shadowCtrl.contactShadowMaterial, 2f, 4f, 7.0f, 0.76f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Ledge_MidE", cliffShadowSp, shadowCtrl.contactShadowMaterial, 5f, 10f, 6.0f, 0.60f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Tall_E", cliffShadowSp, shadowCtrl.contactShadowMaterial, 11f, 13f, 7.0f, 0.76f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CliffContact_Ledge_FarE", cliffShadowSp, shadowCtrl.contactShadowMaterial, 14f, 17f, 6.0f, 0.60f);
 
-            // Bong mem duoi chan tuong Thu Ve, 4 tru da & ba lo Mira
-            PlaceOverlay(shadows, "Shadow_GuardianStatue", "shadow_prop_soft_32",
-                new Vector3(GuardianStatueFootPos.x, GuardianStatueFootPos.y + 0.05f, 0f), "GroundDetail", 3, shadowTint, new Vector3(1.85f, 0.85f, 1f));
-            PlaceOverlay(shadows, "Shadow_Pillar_NW", "shadow_prop_soft_32", new Vector3(-4.95f,  1.15f, 0f), "GroundDetail", 3, shadowTint, new Vector3(0.95f, 0.5f, 1f));
-            PlaceOverlay(shadows, "Shadow_Pillar_NE", "shadow_prop_soft_32", new Vector3( 5.95f,  1.15f, 0f), "GroundDetail", 3, shadowTint, new Vector3(0.95f, 0.5f, 1f));
-            PlaceOverlay(shadows, "Shadow_Pillar_SW", "shadow_prop_soft_32", new Vector3(-4.95f, -3.35f, 0f), "GroundDetail", 3, shadowTint, new Vector3(0.95f, 0.5f, 1f));
-            PlaceOverlay(shadows, "Shadow_Pillar_SE", "shadow_prop_soft_32", new Vector3( 5.95f, -3.35f, 0f), "GroundDetail", 3, shadowTint, new Vector3(0.95f, 0.5f, 1f));
-            PlaceOverlay(shadows, "Shadow_MiraBackpack", "shadow_prop_soft_32", new Vector3(-2.35f, -2.55f, 0f), "GroundDetail", 3, shadowTint, new Vector3(0.75f, 0.45f, 1f));
+            // Contact AO doc mep trong tuong Bac san bat giac (khong dat bong bau duc duoi tuong/tru)
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CourtyardWallContact_NL", cliffShadowSp, shadowCtrl.contactShadowMaterial, -5f, -1f, 3.0f, 0.48f);
+            MapShadowBuilderHelper.PlaceContactStrip(shadows, "CourtyardWallContact_NR", cliffShadowSp, shadowCtrl.contactShadowMaterial, 1f, 5f, 3.0f, 0.48f);
         }
 
         #endregion
@@ -956,14 +975,18 @@ namespace ThungLungVanMoc.EditorTools
             CreateTriggerZone(interactables, "Interact_TeleportDais", TeleportDaisCenterPos, new Vector2(2.8f, 2.8f));
 
             Transform portals = CreateGroup(parent, "Scene_Portals");
-            CreateTriggerZone(portals, "Portal_To_South",    new Vector3(0.5f, -12.4f, 0f), new Vector2(2.8f, 1.2f));
-            CreateTriggerZone(portals, "Portal_To_Chapter2", new Vector3(0.5f,   8.8f, 0f), new Vector2(2.8f, 1.4f));
-            CreateTriggerZone(portals, "Portal_To_Map1D",    new Vector3(0.5f,   8.2f, 0f), new Vector2(2.8f, 1.2f));
+            GameObject portalSouth = CreateTriggerZone(portals, "Portal_To_South", new Vector3(0.5f, -12.4f, 0f), new Vector2(2.8f, 1.2f));
+            portalSouth.AddComponent<ScenePortalTrigger>().Configure("Map1A_MocKhe", "Spawn_FromMap1C");
+
+            CreateTriggerZone(portals, "Portal_To_Chapter2", new Vector3(0.5f, 8.8f, 0f), new Vector2(2.8f, 1.4f));
+
+            GameObject portal1D = CreateTriggerZone(portals, "Portal_To_Map1D", new Vector3(0.5f, 8.2f, 0f), new Vector2(2.8f, 1.2f));
+            portal1D.AddComponent<ScenePortalTrigger>().Configure("Map1D_BossArena", "Spawn_FromMap1C");
 
             Transform bounds = CreateGroup(parent, "WorldBounds_Colliders");
             // Khoa kin Tay, Dong & Bac (chua cong Bac cho Chapter 2 sau khi mo khoa)
             CreateSolidBoundary(bounds, "Bound_West_Sealed",  new Vector3(-17.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
-            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3( 16.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
+            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3( 17.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
             CreateSolidBoundary(bounds, "Bound_North_Left",   new Vector3( -9.5f, 12.8f, 0f), new Vector2(17.0f, 1.0f));
             CreateSolidBoundary(bounds, "Bound_North_Right",  new Vector3( 10.5f, 12.8f, 0f), new Vector2(16.0f, 1.0f));
 

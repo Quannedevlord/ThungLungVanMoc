@@ -121,177 +121,177 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_0
+      name: wp_ancient_sword
       rect:
         serializedVersion: 2
-        x: 10
-        y: 65
-        width: 12
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 32e8d95616c3cedf0800000000000000
-      internalID: -149678298595750365
+      spriteID: b661564010ef232478798bd1e3ca478c
+      internalID: -1851656733
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_1
+      name: wp_resonant_sword
       rect:
         serializedVersion: 2
-        x: 41
-        y: 65
-        width: 14
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 32
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d45d4f6f0d5548840800000000000000
-      internalID: 5225395823641417037
+      spriteID: 7014f9b038ca9b84f9baaceeee1050ac
+      internalID: -1469619243
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_2
+      name: wp_iron_broadsword
       rect:
         serializedVersion: 2
-        x: 73
-        y: 65
-        width: 14
-        height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ee0803ae560df89f0800000000000000
-      internalID: -463923100456550162
+      spriteID: 5567debc52aed024395ef4679c81bb7f
+      internalID: -124353598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_3
+      name: wp_wooden_practice
       rect:
         serializedVersion: 2
-        x: 106
-        y: 65
-        width: 12
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: aa94066363c477020800000000000000
-      internalID: 2339422327166486954
+      spriteID: 3bbc6567959e39e4c8979243b62f49ad
+      internalID: 492114649
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_4
+      name: wp_wind_scimitar
       rect:
         serializedVersion: 2
-        x: 138
-        y: 65
-        width: 14
-        height: 29
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 128
+        y: 64
+        width: 32
+        height: 32
+      alignment: 9
+      pivot: {x: 0.5, y: 0.25}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd11557ec7ffea960800000000000000
-      internalID: 7615304931852227036
+      spriteID: e75aa812b3fa76e49b8e19e4826ff28e
+      internalID: -282089560
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_5
+      name: fx_slash_silver
       rect:
         serializedVersion: 2
-        x: 35
-        y: 9
-        width: 16
-        height: 46
+        x: 0
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 6a6cf68e1837e3480800000000000000
-      internalID: -8917563210359388506
+      spriteID: f136c3fbad2d6dd47ab77047518efda2
+      internalID: -1509160193
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_6
+      name: fx_slash_holy
       rect:
         serializedVersion: 2
-        x: 99
-        y: 9
-        width: 16
-        height: 46
+        x: 64
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b6b8f274696c81cf0800000000000000
-      internalID: -281256627968963733
+      spriteID: 5e6454e827981a747b3deff493ec04df
+      internalID: 1964736825
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: hybrid_weapons_single_32px_7
+      name: fx_parry_spark
       rect:
         serializedVersion: 2
-        x: 153
-        y: 24
-        width: 15
-        height: 15
+        x: 128
+        y: 0
+        width: 64
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cec58504631badaa0800000000000000
-      internalID: -6135396695772996372
+      spriteID: b45efbaeea7e41947903a0a7bbd9f270
+      internalID: 899630729
       vertices: []
       indices: 
       edges: []
@@ -300,7 +300,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 57d35f8acdafb3d4ab44b0710afc5bea
     internalID: 0
     vertices: []
     indices: 
@@ -310,14 +310,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      hybrid_weapons_single_32px_0: -149678298595750365
-      hybrid_weapons_single_32px_1: 5225395823641417037
-      hybrid_weapons_single_32px_2: -463923100456550162
-      hybrid_weapons_single_32px_3: 2339422327166486954
-      hybrid_weapons_single_32px_4: 7615304931852227036
-      hybrid_weapons_single_32px_5: -8917563210359388506
-      hybrid_weapons_single_32px_6: -281256627968963733
-      hybrid_weapons_single_32px_7: -6135396695772996372
+      fx_parry_spark: 899630729
+      fx_slash_holy: 1964736825
+      fx_slash_silver: -1509160193
+      wp_ancient_sword: -1851656733
+      wp_iron_broadsword: -124353598
+      wp_resonant_sword: -1469619243
+      wp_wind_scimitar: -282089560
+      wp_wooden_practice: 492114649
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

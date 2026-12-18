@@ -349,12 +349,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_0
       rect:
         serializedVersion: 2
-        x: 37
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -371,12 +371,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_1
       rect:
         serializedVersion: 2
-        x: 48
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 96
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -393,12 +393,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_2
       rect:
         serializedVersion: 2
-        x: 133
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -415,12 +415,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_3
       rect:
         serializedVersion: 2
-        x: 144
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 288
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -437,12 +437,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_4
       rect:
         serializedVersion: 2
-        x: 229
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 384
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -459,12 +459,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_5
       rect:
         serializedVersion: 2
-        x: 240
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -481,12 +481,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_6
       rect:
         serializedVersion: 2
-        x: 325
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 576
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -503,12 +503,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_7
       rect:
         serializedVersion: 2
-        x: 336
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 672
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -525,12 +525,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_8
       rect:
         serializedVersion: 2
-        x: 425
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 768
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -547,12 +547,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_9
       rect:
         serializedVersion: 2
-        x: 521
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 864
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -569,12 +569,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_10
       rect:
         serializedVersion: 2
-        x: 617
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 960
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -591,12 +591,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_11
       rect:
         serializedVersion: 2
-        x: 713
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1056
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -613,12 +613,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_12
       rect:
         serializedVersion: 2
-        x: 806
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1152
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -635,12 +635,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_13
       rect:
         serializedVersion: 2
-        x: 816
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1248
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -657,12 +657,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_14
       rect:
         serializedVersion: 2
-        x: 902
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1344
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -679,12 +679,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_15
       rect:
         serializedVersion: 2
-        x: 912
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1440
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -701,12 +701,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_16
       rect:
         serializedVersion: 2
-        x: 998
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1536
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -723,12 +723,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_17
       rect:
         serializedVersion: 2
-        x: 1008
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1632
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -745,12 +745,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_18
       rect:
         serializedVersion: 2
-        x: 1094
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1728
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -767,12 +767,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_19
       rect:
         serializedVersion: 2
-        x: 1104
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1824
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -789,12 +789,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_20
       rect:
         serializedVersion: 2
-        x: 1189
-        y: 19
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1920
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -811,12 +811,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_21
       rect:
         serializedVersion: 2
-        x: 1200
-        y: 16
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2016
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -833,12 +833,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_22
       rect:
         serializedVersion: 2
-        x: 1285
-        y: 18
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2112
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -855,12 +855,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_23
       rect:
         serializedVersion: 2
-        x: 1296
-        y: 18
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2208
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -877,12 +877,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_24
       rect:
         serializedVersion: 2
-        x: 1381
-        y: 16
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2304
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -899,12 +899,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_25
       rect:
         serializedVersion: 2
-        x: 1392
-        y: 19
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2400
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -921,12 +921,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_26
       rect:
         serializedVersion: 2
-        x: 1477
-        y: 18
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2496
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -943,12 +943,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_27
       rect:
         serializedVersion: 2
-        x: 1488
-        y: 18
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2592
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -965,12 +965,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_28
       rect:
         serializedVersion: 2
-        x: 1575
-        y: 17
-        width: 20
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2688
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -987,12 +987,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_29
       rect:
         serializedVersion: 2
-        x: 1674
-        y: 18
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2784
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1009,12 +1009,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_30
       rect:
         serializedVersion: 2
-        x: 1770
-        y: 17
-        width: 14
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2880
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1031,12 +1031,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_31
       rect:
         serializedVersion: 2
-        x: 1866
-        y: 18
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2976
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1053,12 +1053,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_32
       rect:
         serializedVersion: 2
-        x: 1958
-        y: 19
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3072
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1075,12 +1075,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_33
       rect:
         serializedVersion: 2
-        x: 1968
-        y: 16
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3168
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1097,12 +1097,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_34
       rect:
         serializedVersion: 2
-        x: 2054
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3264
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1119,12 +1119,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_35
       rect:
         serializedVersion: 2
-        x: 2064
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3360
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1141,12 +1141,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_36
       rect:
         serializedVersion: 2
-        x: 2150
-        y: 16
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3456
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1163,12 +1163,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_37
       rect:
         serializedVersion: 2
-        x: 2160
-        y: 19
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3552
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1185,12 +1185,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_38
       rect:
         serializedVersion: 2
-        x: 2246
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3648
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1207,12 +1207,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_39
       rect:
         serializedVersion: 2
-        x: 2256
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3744
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1229,12 +1229,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_40
       rect:
         serializedVersion: 2
-        x: 2341
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3840
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1251,12 +1251,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_41
       rect:
         serializedVersion: 2
-        x: 2352
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 3936
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1273,12 +1273,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_42
       rect:
         serializedVersion: 2
-        x: 2436
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4032
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1295,12 +1295,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_43
       rect:
         serializedVersion: 2
-        x: 2447
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4128
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1317,12 +1317,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_44
       rect:
         serializedVersion: 2
-        x: 2532
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4224
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1339,12 +1339,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_45
       rect:
         serializedVersion: 2
-        x: 2543
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4320
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1361,12 +1361,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_46
       rect:
         serializedVersion: 2
-        x: 2629
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4416
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1383,12 +1383,12 @@ TextureImporter:
       name: equip_boots_sandals_96x96_47
       rect:
         serializedVersion: 2
-        x: 2640
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4512
+        y: 0
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.19791667}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1401,781 +1401,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_48
-      rect:
-        serializedVersion: 2
-        x: 2727
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e7badf263f25f3890800000000000000
-      internalID: -7476165651120411778
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_49
-      rect:
-        serializedVersion: 2
-        x: 2826
-        y: 17
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f8b6b58826ee9dc00800000000000000
-      internalID: 926033305363245967
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_50
-      rect:
-        serializedVersion: 2
-        x: 2836
-        y: 17
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b7060d2b9a92f5600800000000000000
-      internalID: 459131495841292411
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_51
-      rect:
-        serializedVersion: 2
-        x: 2922
-        y: 17
-        width: 19
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8a8e096b2d5822660800000000000000
-      internalID: 7359591881129388200
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_52
-      rect:
-        serializedVersion: 2
-        x: 3018
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2e0c794ded977d550800000000000000
-      internalID: 6185546611173081314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_53
-      rect:
-        serializedVersion: 2
-        x: 3110
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9af27dd3ccb68f2b0800000000000000
-      internalID: -5550568015779123287
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_54
-      rect:
-        serializedVersion: 2
-        x: 3120
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6d36fcbcf558b64e0800000000000000
-      internalID: -1987348164066188330
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_55
-      rect:
-        serializedVersion: 2
-        x: 3206
-        y: 19
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2e287d150f4df7d0800000000000000
-      internalID: -2883061303059403221
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_56
-      rect:
-        serializedVersion: 2
-        x: 3216
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c6c6a0643dd115260800000000000000
-      internalID: 7084476482080894060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_57
-      rect:
-        serializedVersion: 2
-        x: 3302
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cba06d76ea3871670800000000000000
-      internalID: 8509414806029470396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_58
-      rect:
-        serializedVersion: 2
-        x: 3312
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d22200648511526b0800000000000000
-      internalID: -5321828313839164883
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_59
-      rect:
-        serializedVersion: 2
-        x: 3398
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8863837bb161c4150800000000000000
-      internalID: 5858081523596015240
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_60
-      rect:
-        serializedVersion: 2
-        x: 3408
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c510af069f9a89210800000000000000
-      internalID: 1340007777681670492
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_61
-      rect:
-        serializedVersion: 2
-        x: 3493
-        y: 19
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 74fe62272caf3cfe0800000000000000
-      internalID: -1169815765140443321
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_62
-      rect:
-        serializedVersion: 2
-        x: 3504
-        y: 16
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2dbf4a305a64ee850800000000000000
-      internalID: 6408136994339486674
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_63
-      rect:
-        serializedVersion: 2
-        x: 3589
-        y: 16
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b8190cd6a3531eeb0800000000000000
-      internalID: -4692410811677634165
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_64
-      rect:
-        serializedVersion: 2
-        x: 3600
-        y: 18
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0323b66469b10db30800000000000000
-      internalID: 4309975175634039344
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_65
-      rect:
-        serializedVersion: 2
-        x: 3688
-        y: 18
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f06b04c3bfa86ec20800000000000000
-      internalID: 3235426193964578319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_66
-      rect:
-        serializedVersion: 2
-        x: 3700
-        y: 18
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 436517326607ec6e0800000000000000
-      internalID: -1815390015800125900
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_67
-      rect:
-        serializedVersion: 2
-        x: 3784
-        y: 17
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 98daad14af78726a0800000000000000
-      internalID: -6474056430405374583
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_68
-      rect:
-        serializedVersion: 2
-        x: 3798
-        y: 18
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c5ad4085e03d8ed90800000000000000
-      internalID: -7068167556598277540
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_69
-      rect:
-        serializedVersion: 2
-        x: 3878
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d48751ac1dda46970800000000000000
-      internalID: 8747307492810520653
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_70
-      rect:
-        serializedVersion: 2
-        x: 3888
-        y: 20
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3d125208b99a2a8b0800000000000000
-      internalID: -5142361339168742957
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_71
-      rect:
-        serializedVersion: 2
-        x: 3974
-        y: 21
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 74a3894c02b054990800000000000000
-      internalID: -7402498177148372409
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_72
-      rect:
-        serializedVersion: 2
-        x: 3984
-        y: 18
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d4f6dc60285e98530800000000000000
-      internalID: 3857866902442176333
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_73
-      rect:
-        serializedVersion: 2
-        x: 4069
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 23f94884074bdded0800000000000000
-      internalID: -2387553833090506958
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_74
-      rect:
-        serializedVersion: 2
-        x: 4080
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: feefd79e64774c520800000000000000
-      internalID: 2721431221287386863
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_75
-      rect:
-        serializedVersion: 2
-        x: 4165
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ee72cd39a35c85130800000000000000
-      internalID: 3555808761188460526
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_76
-      rect:
-        serializedVersion: 2
-        x: 4176
-        y: 17
-        width: 11
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 141c5404067d91630800000000000000
-      internalID: 3898383760861020481
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_77
-      rect:
-        serializedVersion: 2
-        x: 4266
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bbf843375a13bb630800000000000000
-      internalID: 3943800485365190587
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_78
-      rect:
-        serializedVersion: 2
-        x: 4362
-        y: 17
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2d8caf7d9630b4670800000000000000
-      internalID: 8523910472858781906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_79
-      rect:
-        serializedVersion: 2
-        x: 4454
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 495940d42b5180df0800000000000000
-      internalID: -213897126759590508
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_80
-      rect:
-        serializedVersion: 2
-        x: 4464
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f156e25862b5378c0800000000000000
-      internalID: -4002755422800943841
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_81
-      rect:
-        serializedVersion: 2
-        x: 4550
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 16ce71c5434c26330800000000000000
-      internalID: 3702737572814384225
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: equip_boots_sandals_96x96_82
-      rect:
-        serializedVersion: 2
-        x: 4560
-        y: 17
-        width: 10
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 95d7d74c2a7990eb0800000000000000
-      internalID: -4753101206375793319
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: c950d21862b8eb2469617bafffaadac8
     internalID: 0
     vertices: []
     indices: 
@@ -2228,45 +1458,10 @@ TextureImporter:
       equip_boots_sandals_96x96_45: 7660285038146006722
       equip_boots_sandals_96x96_46: -5831513673038865387
       equip_boots_sandals_96x96_47: -958758037126667617
-      equip_boots_sandals_96x96_48: -7476165651120411778
-      equip_boots_sandals_96x96_49: 926033305363245967
       equip_boots_sandals_96x96_5: 1187522966958598440
-      equip_boots_sandals_96x96_50: 459131495841292411
-      equip_boots_sandals_96x96_51: 7359591881129388200
-      equip_boots_sandals_96x96_52: 6185546611173081314
-      equip_boots_sandals_96x96_53: -5550568015779123287
-      equip_boots_sandals_96x96_54: -1987348164066188330
-      equip_boots_sandals_96x96_55: -2883061303059403221
-      equip_boots_sandals_96x96_56: 7084476482080894060
-      equip_boots_sandals_96x96_57: 8509414806029470396
-      equip_boots_sandals_96x96_58: -5321828313839164883
-      equip_boots_sandals_96x96_59: 5858081523596015240
       equip_boots_sandals_96x96_6: 9101469018949400476
-      equip_boots_sandals_96x96_60: 1340007777681670492
-      equip_boots_sandals_96x96_61: -1169815765140443321
-      equip_boots_sandals_96x96_62: 6408136994339486674
-      equip_boots_sandals_96x96_63: -4692410811677634165
-      equip_boots_sandals_96x96_64: 4309975175634039344
-      equip_boots_sandals_96x96_65: 3235426193964578319
-      equip_boots_sandals_96x96_66: -1815390015800125900
-      equip_boots_sandals_96x96_67: -6474056430405374583
-      equip_boots_sandals_96x96_68: -7068167556598277540
-      equip_boots_sandals_96x96_69: 8747307492810520653
       equip_boots_sandals_96x96_7: -9021813903156220840
-      equip_boots_sandals_96x96_70: -5142361339168742957
-      equip_boots_sandals_96x96_71: -7402498177148372409
-      equip_boots_sandals_96x96_72: 3857866902442176333
-      equip_boots_sandals_96x96_73: -2387553833090506958
-      equip_boots_sandals_96x96_74: 2721431221287386863
-      equip_boots_sandals_96x96_75: 3555808761188460526
-      equip_boots_sandals_96x96_76: 3898383760861020481
-      equip_boots_sandals_96x96_77: 3943800485365190587
-      equip_boots_sandals_96x96_78: 8523910472858781906
-      equip_boots_sandals_96x96_79: -213897126759590508
       equip_boots_sandals_96x96_8: 3248793808255749056
-      equip_boots_sandals_96x96_80: -4002755422800943841
-      equip_boots_sandals_96x96_81: 3702737572814384225
-      equip_boots_sandals_96x96_82: -4753101206375793319
       equip_boots_sandals_96x96_9: 6194177210393941560
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0

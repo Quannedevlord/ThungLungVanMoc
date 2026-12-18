@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: 2589386722b4cdb4eb260d7feceaee23
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1792848691192400825
+    second: equip_hat_bandana_96x96_0
+  - first:
+      213: 73305193396464763
+    second: equip_hat_bandana_96x96_1
+  - first:
+      213: -7246721654716353237
+    second: equip_hat_bandana_96x96_2
+  - first:
+      213: 4572287430855098824
+    second: equip_hat_bandana_96x96_3
+  - first:
+      213: 1249976857139858457
+    second: equip_hat_bandana_96x96_4
+  - first:
+      213: 6993452822070387337
+    second: equip_hat_bandana_96x96_5
+  - first:
+      213: 7714998779700034220
+    second: equip_hat_bandana_96x96_6
+  - first:
+      213: -8079537319355788579
+    second: equip_hat_bandana_96x96_7
+  - first:
+      213: 1248534640702214587
+    second: equip_hat_bandana_96x96_8
+  - first:
+      213: -247386258180986477
+    second: equip_hat_bandana_96x96_9
+  - first:
+      213: 2611143733216141794
+    second: equip_hat_bandana_96x96_10
+  - first:
+      213: -7808797271399114426
+    second: equip_hat_bandana_96x96_11
+  - first:
+      213: -5623284366511658916
+    second: equip_hat_bandana_96x96_12
+  - first:
+      213: 9196518703036884172
+    second: equip_hat_bandana_96x96_13
+  - first:
+      213: 3646515554388953408
+    second: equip_hat_bandana_96x96_14
+  - first:
+      213: 3202033234435676645
+    second: equip_hat_bandana_96x96_15
+  - first:
+      213: -5283391275877861252
+    second: equip_hat_bandana_96x96_16
+  - first:
+      213: 6356026323069493453
+    second: equip_hat_bandana_96x96_17
+  - first:
+      213: -1132526191727784213
+    second: equip_hat_bandana_96x96_18
+  - first:
+      213: -1368702626730950653
+    second: equip_hat_bandana_96x96_19
+  - first:
+      213: -3878205104716686072
+    second: equip_hat_bandana_96x96_20
+  - first:
+      213: 5001337820662133251
+    second: equip_hat_bandana_96x96_21
+  - first:
+      213: 2385868952626131993
+    second: equip_hat_bandana_96x96_22
+  - first:
+      213: -6654722995520111749
+    second: equip_hat_bandana_96x96_23
+  - first:
+      213: -1133039564058236410
+    second: equip_hat_bandana_96x96_24
+  - first:
+      213: -1941995417716308899
+    second: equip_hat_bandana_96x96_25
+  - first:
+      213: -1373557063962992699
+    second: equip_hat_bandana_96x96_26
+  - first:
+      213: -3335600384963044668
+    second: equip_hat_bandana_96x96_27
+  - first:
+      213: 3884322278704361400
+    second: equip_hat_bandana_96x96_28
+  - first:
+      213: -8225294171093728263
+    second: equip_hat_bandana_96x96_29
+  - first:
+      213: -1001755657803453082
+    second: equip_hat_bandana_96x96_30
+  - first:
+      213: -7318010861489857409
+    second: equip_hat_bandana_96x96_31
+  - first:
+      213: -2514279132462400915
+    second: equip_hat_bandana_96x96_32
+  - first:
+      213: -47377129045299309
+    second: equip_hat_bandana_96x96_33
+  - first:
+      213: -783324875614662304
+    second: equip_hat_bandana_96x96_34
+  - first:
+      213: -6589393272418601783
+    second: equip_hat_bandana_96x96_35
+  - first:
+      213: 2803347124636467742
+    second: equip_hat_bandana_96x96_36
+  - first:
+      213: -3817515502863516803
+    second: equip_hat_bandana_96x96_37
+  - first:
+      213: 1314527130570331010
+    second: equip_hat_bandana_96x96_38
+  - first:
+      213: 7530917238386221048
+    second: equip_hat_bandana_96x96_39
+  - first:
+      213: 4720685384019962873
+    second: equip_hat_bandana_96x96_40
+  - first:
+      213: 3610676568419655441
+    second: equip_hat_bandana_96x96_41
+  - first:
+      213: 4289929851194830067
+    second: equip_hat_bandana_96x96_42
+  - first:
+      213: -257995245964579355
+    second: equip_hat_bandana_96x96_43
+  - first:
+      213: -5054095951754177578
+    second: equip_hat_bandana_96x96_44
+  - first:
+      213: -5723292509050226405
+    second: equip_hat_bandana_96x96_45
+  - first:
+      213: 1426000196532290068
+    second: equip_hat_bandana_96x96_46
+  - first:
+      213: 5394332456347966148
+    second: equip_hat_bandana_96x96_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 744f3714d958e17e0800000000000000
+      internalID: -1792848691192400825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 63
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c669c5fae640100800000000000000
+      internalID: 73305193396464763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 61
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b253080cc097e6b90800000000000000
+      internalID: -7246721654716353237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c10a1f7137047f30800000000000000
+      internalID: 4572287430855098824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91cc743345fc85110800000000000000
+      internalID: 1249976857139858457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 62
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98265fce94cbd0160800000000000000
+      internalID: 6993452822070387337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caab79aa38e211b60800000000000000
+      internalID: 7714998779700034220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd259428d97bfdf80800000000000000
+      internalID: -8079537319355788579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb153d404afa35110800000000000000
+      internalID: 1248534640702214587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 58
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3992fc6428b119cf0800000000000000
+      internalID: -247386258180986477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 56
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1e5d31465ac3420800000000000000
+      internalID: 2611143733216141794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6495733214491a390800000000000000
+      internalID: -7808797271399114426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c58a01f79a416f1b0800000000000000
+      internalID: -5623284366511658916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 63
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4efb0090990af70800000000000000
+      internalID: 9196518703036884172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0494a4f93960b9230800000000000000
+      internalID: 3646515554388953408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 63
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e99889f248ef6c20800000000000000
+      internalID: 3202033234435676645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78f6ef80af9da6b0800000000000000
+      internalID: -5283391275877861252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 62
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0e691e344253850800000000000000
+      internalID: 6356026323069493453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee4d33dd657840f0800000000000000
+      internalID: -1132526191727784213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 62
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300ce827634610de0800000000000000
+      internalID: -1368702626730950653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d514f3109dd2ac0800000000000000
+      internalID: -3878205104716686072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2050
+        y: 58
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302fa4aef32586540800000000000000
+      internalID: 5001337820662133251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914f9e9eb2f4c1120800000000000000
+      internalID: 2385868952626131993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 58
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b766d91bca5a3a0800000000000000
+      internalID: -6654722995520111749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2338
+        y: 63
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a68d30582a640f0800000000000000
+      internalID: -1133039564058236410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2433
+        y: 61
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54459be475ac05e0800000000000000
+      internalID: -1941995417716308899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2529
+        y: 61
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfd1c3b02520fce0800000000000000
+      internalID: -1373557063962992699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2626
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca1f956f1195b1d0800000000000000
+      internalID: -3335600384963044668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2717
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf2f4f4882e7e530800000000000000
+      internalID: 3884322278704361400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2819
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f30ed6e782e9dd80800000000000000
+      internalID: -8225294171093728263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2914
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d23e8698c0912f0800000000000000
+      internalID: -1001755657803453082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3008
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c527ad4e3317a90800000000000000
+      internalID: -7318010861489857409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3106
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ab663437c7b1dd0800000000000000
+      internalID: -2514279132462400915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3202
+        y: 58
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fe6cc80cea75ff0800000000000000
+      internalID: -47377129045299309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3298
+        y: 58
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061d2450d221125f0800000000000000
+      internalID: -783324875614662304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3394
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4f3281bb5cd84a0800000000000000
+      internalID: -6589393272418601783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3490
+        y: 61
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e12c11a6b5d77e620800000000000000
+      internalID: 2803347124636467742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3586
+        y: 60
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bf54f40e5750bc0800000000000000
+      internalID: -3817515502863516803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3683
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2831249e5732e3210800000000000000
+      internalID: 1314527130570331010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3780
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff50eae351338860800000000000000
+      internalID: 7530917238386221048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3874
+        y: 59
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb63e2785e338140800000000000000
+      internalID: 4720685384019962873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3970
+        y: 60
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11fda737533bb1230800000000000000
+      internalID: 3610676568419655441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4066
+        y: 61
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcefcb7874e88b30800000000000000
+      internalID: 4289929851194830067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4162
+        y: 62
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5edaa82d0ba6b6cf0800000000000000
+      internalID: -257995245964579355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4256
+        y: 60
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3d3f6728e3cd9b0800000000000000
+      internalID: -5054095951754177578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4352
+        y: 61
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19386c49c7c290b0800000000000000
+      internalID: -5723292509050226405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4450
+        y: 56
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412c1fb9f9b2ac310800000000000000
+      internalID: 1426000196532290068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_bandana_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4546
+        y: 57
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca1bf4e9c48cda40800000000000000
+      internalID: 5394332456347966148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_hat_bandana_96x96_0: -1792848691192400825
+      equip_hat_bandana_96x96_1: 73305193396464763
+      equip_hat_bandana_96x96_10: 2611143733216141794
+      equip_hat_bandana_96x96_11: -7808797271399114426
+      equip_hat_bandana_96x96_12: -5623284366511658916
+      equip_hat_bandana_96x96_13: 9196518703036884172
+      equip_hat_bandana_96x96_14: 3646515554388953408
+      equip_hat_bandana_96x96_15: 3202033234435676645
+      equip_hat_bandana_96x96_16: -5283391275877861252
+      equip_hat_bandana_96x96_17: 6356026323069493453
+      equip_hat_bandana_96x96_18: -1132526191727784213
+      equip_hat_bandana_96x96_19: -1368702626730950653
+      equip_hat_bandana_96x96_2: -7246721654716353237
+      equip_hat_bandana_96x96_20: -3878205104716686072
+      equip_hat_bandana_96x96_21: 5001337820662133251
+      equip_hat_bandana_96x96_22: 2385868952626131993
+      equip_hat_bandana_96x96_23: -6654722995520111749
+      equip_hat_bandana_96x96_24: -1133039564058236410
+      equip_hat_bandana_96x96_25: -1941995417716308899
+      equip_hat_bandana_96x96_26: -1373557063962992699
+      equip_hat_bandana_96x96_27: -3335600384963044668
+      equip_hat_bandana_96x96_28: 3884322278704361400
+      equip_hat_bandana_96x96_29: -8225294171093728263
+      equip_hat_bandana_96x96_3: 4572287430855098824
+      equip_hat_bandana_96x96_30: -1001755657803453082
+      equip_hat_bandana_96x96_31: -7318010861489857409
+      equip_hat_bandana_96x96_32: -2514279132462400915
+      equip_hat_bandana_96x96_33: -47377129045299309
+      equip_hat_bandana_96x96_34: -783324875614662304
+      equip_hat_bandana_96x96_35: -6589393272418601783
+      equip_hat_bandana_96x96_36: 2803347124636467742
+      equip_hat_bandana_96x96_37: -3817515502863516803
+      equip_hat_bandana_96x96_38: 1314527130570331010
+      equip_hat_bandana_96x96_39: 7530917238386221048
+      equip_hat_bandana_96x96_4: 1249976857139858457
+      equip_hat_bandana_96x96_40: 4720685384019962873
+      equip_hat_bandana_96x96_41: 3610676568419655441
+      equip_hat_bandana_96x96_42: 4289929851194830067
+      equip_hat_bandana_96x96_43: -257995245964579355
+      equip_hat_bandana_96x96_44: -5054095951754177578
+      equip_hat_bandana_96x96_45: -5723292509050226405
+      equip_hat_bandana_96x96_46: 1426000196532290068
+      equip_hat_bandana_96x96_47: 5394332456347966148
+      equip_hat_bandana_96x96_5: 6993452822070387337
+      equip_hat_bandana_96x96_6: 7714998779700034220
+      equip_hat_bandana_96x96_7: -8079537319355788579
+      equip_hat_bandana_96x96_8: 1248534640702214587
+      equip_hat_bandana_96x96_9: -247386258180986477
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

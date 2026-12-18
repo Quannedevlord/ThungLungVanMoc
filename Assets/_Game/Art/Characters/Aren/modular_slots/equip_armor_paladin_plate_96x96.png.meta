@@ -1,0 +1,1417 @@
+fileFormatVersion: 2
+guid: 2b688eb17eba1054ab167fd16187d4ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7208205990741265629
+    second: equip_armor_paladin_plate_96x96_0
+  - first:
+      213: 6087310028636917925
+    second: equip_armor_paladin_plate_96x96_1
+  - first:
+      213: -8800740571347173486
+    second: equip_armor_paladin_plate_96x96_2
+  - first:
+      213: 2119779376381812923
+    second: equip_armor_paladin_plate_96x96_3
+  - first:
+      213: 7172431279594414276
+    second: equip_armor_paladin_plate_96x96_4
+  - first:
+      213: 5186408217824672752
+    second: equip_armor_paladin_plate_96x96_5
+  - first:
+      213: -4694220191327364163
+    second: equip_armor_paladin_plate_96x96_6
+  - first:
+      213: 1160268230081821610
+    second: equip_armor_paladin_plate_96x96_7
+  - first:
+      213: -8535080512595020971
+    second: equip_armor_paladin_plate_96x96_8
+  - first:
+      213: 2583191057979672107
+    second: equip_armor_paladin_plate_96x96_9
+  - first:
+      213: -3519022689283699929
+    second: equip_armor_paladin_plate_96x96_10
+  - first:
+      213: 6621154026623836735
+    second: equip_armor_paladin_plate_96x96_11
+  - first:
+      213: -889560776515430335
+    second: equip_armor_paladin_plate_96x96_12
+  - first:
+      213: -5565985601818085434
+    second: equip_armor_paladin_plate_96x96_13
+  - first:
+      213: -6518006056827862552
+    second: equip_armor_paladin_plate_96x96_14
+  - first:
+      213: 583310240594681796
+    second: equip_armor_paladin_plate_96x96_15
+  - first:
+      213: 8276079850808461117
+    second: equip_armor_paladin_plate_96x96_16
+  - first:
+      213: 8045509993271410185
+    second: equip_armor_paladin_plate_96x96_17
+  - first:
+      213: 1751158025187548188
+    second: equip_armor_paladin_plate_96x96_18
+  - first:
+      213: -8336490266376056908
+    second: equip_armor_paladin_plate_96x96_19
+  - first:
+      213: 8864261262908802759
+    second: equip_armor_paladin_plate_96x96_20
+  - first:
+      213: -5403907204556869927
+    second: equip_armor_paladin_plate_96x96_21
+  - first:
+      213: -4843915188528643266
+    second: equip_armor_paladin_plate_96x96_22
+  - first:
+      213: -7004147211562388787
+    second: equip_armor_paladin_plate_96x96_23
+  - first:
+      213: -637328510244759717
+    second: equip_armor_paladin_plate_96x96_24
+  - first:
+      213: -1093560633235883543
+    second: equip_armor_paladin_plate_96x96_25
+  - first:
+      213: -3418125052276055891
+    second: equip_armor_paladin_plate_96x96_26
+  - first:
+      213: 3108498872183167121
+    second: equip_armor_paladin_plate_96x96_27
+  - first:
+      213: -384042700876113290
+    second: equip_armor_paladin_plate_96x96_28
+  - first:
+      213: -8529881845470198310
+    second: equip_armor_paladin_plate_96x96_29
+  - first:
+      213: -3695193646199116615
+    second: equip_armor_paladin_plate_96x96_30
+  - first:
+      213: -2694366120973996651
+    second: equip_armor_paladin_plate_96x96_31
+  - first:
+      213: 6080424821643047859
+    second: equip_armor_paladin_plate_96x96_32
+  - first:
+      213: -45078315659282225
+    second: equip_armor_paladin_plate_96x96_33
+  - first:
+      213: 3357252923579005409
+    second: equip_armor_paladin_plate_96x96_34
+  - first:
+      213: 9155383135241536499
+    second: equip_armor_paladin_plate_96x96_35
+  - first:
+      213: 3660942038798727743
+    second: equip_armor_paladin_plate_96x96_36
+  - first:
+      213: -8998412894796923554
+    second: equip_armor_paladin_plate_96x96_37
+  - first:
+      213: 421526851130021052
+    second: equip_armor_paladin_plate_96x96_38
+  - first:
+      213: -7510852747944429233
+    second: equip_armor_paladin_plate_96x96_39
+  - first:
+      213: -1445109820149045503
+    second: equip_armor_paladin_plate_96x96_40
+  - first:
+      213: -5552138950002227039
+    second: equip_armor_paladin_plate_96x96_41
+  - first:
+      213: -5646427369302428035
+    second: equip_armor_paladin_plate_96x96_42
+  - first:
+      213: 9153603391086097271
+    second: equip_armor_paladin_plate_96x96_43
+  - first:
+      213: 800159481461842478
+    second: equip_armor_paladin_plate_96x96_44
+  - first:
+      213: -8248531952690265441
+    second: equip_armor_paladin_plate_96x96_45
+  - first:
+      213: -1331930367617486571
+    second: equip_armor_paladin_plate_96x96_46
+  - first:
+      213: 6908537241958131624
+    second: equip_armor_paladin_plate_96x96_47
+  - first:
+      213: 2219899367994529367
+    second: equip_armor_paladin_plate_96x96_48
+  - first:
+      213: 1141202586157583558
+    second: equip_armor_paladin_plate_96x96_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddcc9f96821b80460800000000000000
+      internalID: 7208205990741265629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0939618387a7450800000000000000
+      internalID: 6087310028636917925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29fbb74241d7dd580800000000000000
+      internalID: -8800740571347173486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb0ef6b9c18fa6d10800000000000000
+      internalID: 2119779376381812923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 23
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c020246f38998360800000000000000
+      internalID: 7172431279594414276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 23
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb3b9b9bc2d9f740800000000000000
+      internalID: 5186408217824672752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 22
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb57766b97cadeb0800000000000000
+      internalID: -4694220191327364163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 23
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabb232dec91a1010800000000000000
+      internalID: 1160268230081821610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5533a6d9e7d4d8980800000000000000
+      internalID: -8535080512595020971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2608d5b49659d320800000000000000
+      internalID: 2583191057979672107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b84b8328be92fc0800000000000000
+      internalID: -3519022689283699929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32af00c18013eb50800000000000000
+      internalID: 6621154026623836735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1485da5df25a7a3f0800000000000000
+      internalID: -889560776515430335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7b1b2c595a1c2b0800000000000000
+      internalID: -5565985601818085434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e14ee276046b85a0800000000000000
+      internalID: -6518006056827862552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf5e74c295581800800000000000000
+      internalID: 583310240594681796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 23
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37c43896ca8ad270800000000000000
+      internalID: 8276079850808461117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 24
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e3cc146b467af60800000000000000
+      internalID: 8045509993271410185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1769
+        y: 23
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1cd0e422fc5d4810800000000000000
+      internalID: 1751158025187548188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 24
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf47277546de4c80800000000000000
+      internalID: -8336490266376056908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c64feb57ae240b70800000000000000
+      internalID: 8864261262908802759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dea63157077105b0800000000000000
+      internalID: -5403907204556869927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3381a9dcc4f6ccb0800000000000000
+      internalID: -4843915188528643266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2f74c78354cce90800000000000000
+      internalID: -7004147211562388787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 24
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57d1adb811c727f0800000000000000
+      internalID: -637328510244759717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9bf93e564e2d0f0800000000000000
+      internalID: -1093560633235883543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2527
+        y: 24
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0e83dff516090d0800000000000000
+      internalID: -3418125052276055891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2625
+        y: 24
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1981e25314b932b20800000000000000
+      internalID: 3108498872183167121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2725
+        y: 23
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a92b3c23b9baaf0800000000000000
+      internalID: -384042700876113290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2826
+        y: 22
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad502b0a7a5cf9980800000000000000
+      internalID: -8529881845470198310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc650ee4f808bcc0800000000000000
+      internalID: -3695193646199116615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3017
+        y: 23
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d6f70d940bb9ad0800000000000000
+      internalID: -2694366120973996651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b37089e822026450800000000000000
+      internalID: 6080424821643047859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3201
+        y: 25
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc83e00c289df5ff0800000000000000
+      internalID: -45078315659282225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3297
+        y: 25
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9711b1fbb579e20800000000000000
+      internalID: 3357252923579005409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3393
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f38ca644747e0f70800000000000000
+      internalID: 9155383135241536499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3488
+        y: 23
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a74e543674ec230800000000000000
+      internalID: 3660942038798727743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 23
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5db557d5273f1380800000000000000
+      internalID: -8998412894796923554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3688
+        y: 23
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4d4e0107099d500800000000000000
+      internalID: 421526851130021052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 23
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49718e483714c790800000000000000
+      internalID: -7510852747944429233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3872
+        y: 24
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 107669c6640f1fbe0800000000000000
+      internalID: -1445109820149045503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3968
+        y: 25
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8c18d9a07d2f2b0800000000000000
+      internalID: -5552138950002227039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4066
+        y: 24
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d767fa2493cd3a1b0800000000000000
+      internalID: -5646427369302428035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4162
+        y: 24
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7737f7c49c1280f70800000000000000
+      internalID: 9153603391086097271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4265
+        y: 22
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22a1381fccba1b00800000000000000
+      internalID: 800159481461842478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4361
+        y: 23
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92007144e3578d80800000000000000
+      internalID: -8248531952690265441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4448
+        y: 24
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511ba943368048de0800000000000000
+      internalID: -1331930367617486571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4476
+        y: 34
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7a870c40e00ef50800000000000000
+      internalID: 6908537241958131624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 4544
+        y: 24
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7569d62b6baaece10800000000000000
+      internalID: 2219899367994529367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_paladin_plate_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 4572
+        y: 36
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc0eaca4bd56df00800000000000000
+      internalID: 1141202586157583558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_armor_paladin_plate_96x96_0: 7208205990741265629
+      equip_armor_paladin_plate_96x96_1: 6087310028636917925
+      equip_armor_paladin_plate_96x96_10: -3519022689283699929
+      equip_armor_paladin_plate_96x96_11: 6621154026623836735
+      equip_armor_paladin_plate_96x96_12: -889560776515430335
+      equip_armor_paladin_plate_96x96_13: -5565985601818085434
+      equip_armor_paladin_plate_96x96_14: -6518006056827862552
+      equip_armor_paladin_plate_96x96_15: 583310240594681796
+      equip_armor_paladin_plate_96x96_16: 8276079850808461117
+      equip_armor_paladin_plate_96x96_17: 8045509993271410185
+      equip_armor_paladin_plate_96x96_18: 1751158025187548188
+      equip_armor_paladin_plate_96x96_19: -8336490266376056908
+      equip_armor_paladin_plate_96x96_2: -8800740571347173486
+      equip_armor_paladin_plate_96x96_20: 8864261262908802759
+      equip_armor_paladin_plate_96x96_21: -5403907204556869927
+      equip_armor_paladin_plate_96x96_22: -4843915188528643266
+      equip_armor_paladin_plate_96x96_23: -7004147211562388787
+      equip_armor_paladin_plate_96x96_24: -637328510244759717
+      equip_armor_paladin_plate_96x96_25: -1093560633235883543
+      equip_armor_paladin_plate_96x96_26: -3418125052276055891
+      equip_armor_paladin_plate_96x96_27: 3108498872183167121
+      equip_armor_paladin_plate_96x96_28: -384042700876113290
+      equip_armor_paladin_plate_96x96_29: -8529881845470198310
+      equip_armor_paladin_plate_96x96_3: 2119779376381812923
+      equip_armor_paladin_plate_96x96_30: -3695193646199116615
+      equip_armor_paladin_plate_96x96_31: -2694366120973996651
+      equip_armor_paladin_plate_96x96_32: 6080424821643047859
+      equip_armor_paladin_plate_96x96_33: -45078315659282225
+      equip_armor_paladin_plate_96x96_34: 3357252923579005409
+      equip_armor_paladin_plate_96x96_35: 9155383135241536499
+      equip_armor_paladin_plate_96x96_36: 3660942038798727743
+      equip_armor_paladin_plate_96x96_37: -8998412894796923554
+      equip_armor_paladin_plate_96x96_38: 421526851130021052
+      equip_armor_paladin_plate_96x96_39: -7510852747944429233
+      equip_armor_paladin_plate_96x96_4: 7172431279594414276
+      equip_armor_paladin_plate_96x96_40: -1445109820149045503
+      equip_armor_paladin_plate_96x96_41: -5552138950002227039
+      equip_armor_paladin_plate_96x96_42: -5646427369302428035
+      equip_armor_paladin_plate_96x96_43: 9153603391086097271
+      equip_armor_paladin_plate_96x96_44: 800159481461842478
+      equip_armor_paladin_plate_96x96_45: -8248531952690265441
+      equip_armor_paladin_plate_96x96_46: -1331930367617486571
+      equip_armor_paladin_plate_96x96_47: 6908537241958131624
+      equip_armor_paladin_plate_96x96_48: 2219899367994529367
+      equip_armor_paladin_plate_96x96_49: 1141202586157583558
+      equip_armor_paladin_plate_96x96_5: 5186408217824672752
+      equip_armor_paladin_plate_96x96_6: -4694220191327364163
+      equip_armor_paladin_plate_96x96_7: 1160268230081821610
+      equip_armor_paladin_plate_96x96_8: -8535080512595020971
+      equip_armor_paladin_plate_96x96_9: 2583191057979672107
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

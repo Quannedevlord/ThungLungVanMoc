@@ -1,0 +1,1417 @@
+fileFormatVersion: 2
+guid: 7164ad52cb2591f44b6dc4f5db1af5f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3712683671599069969
+    second: aren_modular_master_96x96_0
+  - first:
+      213: -5367588859612469030
+    second: aren_modular_master_96x96_1
+  - first:
+      213: 6632729809929107908
+    second: aren_modular_master_96x96_2
+  - first:
+      213: -7081242266964622072
+    second: aren_modular_master_96x96_3
+  - first:
+      213: -7455619939910737397
+    second: aren_modular_master_96x96_4
+  - first:
+      213: -6403739468681914574
+    second: aren_modular_master_96x96_5
+  - first:
+      213: -6110024622932131752
+    second: aren_modular_master_96x96_6
+  - first:
+      213: 1192445226367311135
+    second: aren_modular_master_96x96_7
+  - first:
+      213: -2418125442797347763
+    second: aren_modular_master_96x96_8
+  - first:
+      213: 3964935555535708179
+    second: aren_modular_master_96x96_9
+  - first:
+      213: -2994258247649991950
+    second: aren_modular_master_96x96_10
+  - first:
+      213: -265810039570872224
+    second: aren_modular_master_96x96_11
+  - first:
+      213: 9056311983082269581
+    second: aren_modular_master_96x96_12
+  - first:
+      213: 420343530349722354
+    second: aren_modular_master_96x96_13
+  - first:
+      213: -1869596102924890956
+    second: aren_modular_master_96x96_14
+  - first:
+      213: -1306230759770545849
+    second: aren_modular_master_96x96_15
+  - first:
+      213: 8443330128761884174
+    second: aren_modular_master_96x96_16
+  - first:
+      213: 8617318643938090688
+    second: aren_modular_master_96x96_17
+  - first:
+      213: -3590321771179899329
+    second: aren_modular_master_96x96_18
+  - first:
+      213: -4080874739394487801
+    second: aren_modular_master_96x96_19
+  - first:
+      213: 7259570158627739254
+    second: aren_modular_master_96x96_20
+  - first:
+      213: -8929161655121808543
+    second: aren_modular_master_96x96_21
+  - first:
+      213: -4613209065410728094
+    second: aren_modular_master_96x96_22
+  - first:
+      213: -849085734573058650
+    second: aren_modular_master_96x96_23
+  - first:
+      213: -690289830923380319
+    second: aren_modular_master_96x96_24
+  - first:
+      213: 285037089189477824
+    second: aren_modular_master_96x96_25
+  - first:
+      213: 3532740704015456694
+    second: aren_modular_master_96x96_26
+  - first:
+      213: -185715886719966538
+    second: aren_modular_master_96x96_27
+  - first:
+      213: -7940625246923113732
+    second: aren_modular_master_96x96_28
+  - first:
+      213: -6927106603820169334
+    second: aren_modular_master_96x96_29
+  - first:
+      213: -5906143404563749555
+    second: aren_modular_master_96x96_30
+  - first:
+      213: -5408151885086844781
+    second: aren_modular_master_96x96_31
+  - first:
+      213: 2973264279672563942
+    second: aren_modular_master_96x96_32
+  - first:
+      213: -7192928222519465430
+    second: aren_modular_master_96x96_33
+  - first:
+      213: -3706270494962652519
+    second: aren_modular_master_96x96_34
+  - first:
+      213: 296878211948758172
+    second: aren_modular_master_96x96_35
+  - first:
+      213: 2384058302117535822
+    second: aren_modular_master_96x96_36
+  - first:
+      213: 3722237441115958074
+    second: aren_modular_master_96x96_37
+  - first:
+      213: 4514734790289571399
+    second: aren_modular_master_96x96_38
+  - first:
+      213: -5784728973953197821
+    second: aren_modular_master_96x96_39
+  - first:
+      213: -1444721000656674109
+    second: aren_modular_master_96x96_40
+  - first:
+      213: 3316371440333982251
+    second: aren_modular_master_96x96_41
+  - first:
+      213: -988140689137050962
+    second: aren_modular_master_96x96_42
+  - first:
+      213: -1071127126962776845
+    second: aren_modular_master_96x96_43
+  - first:
+      213: -6369866642110528667
+    second: aren_modular_master_96x96_44
+  - first:
+      213: 1073013098915296332
+    second: aren_modular_master_96x96_45
+  - first:
+      213: -2694278349637468196
+    second: aren_modular_master_96x96_46
+  - first:
+      213: -6942151733343008722
+    second: aren_modular_master_96x96_47
+  - first:
+      213: -6730538592589600247
+    second: aren_modular_master_96x96_48
+  - first:
+      213: 6338909124949956541
+    second: aren_modular_master_96x96_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b3e01f02a168330800000000000000
+      internalID: 3712683671599069969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 14
+        width: 35
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad86472fe5e7285b0800000000000000
+      internalID: -5367588859612469030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 14
+        width: 35
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9f7f3de903c0c50800000000000000
+      internalID: 6632729809929107908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805871d1daf5abd90800000000000000
+      internalID: -7081242266964622072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 14
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b022d4d8a21588890800000000000000
+      internalID: -7455619939910737397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 14
+        width: 38
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237d017b1e85127a0800000000000000
+      internalID: -6403739468681914574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 14
+        width: 39
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8508d3d4af4d43ba0800000000000000
+      internalID: -6110024622932131752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 14
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ddbb39d9a6c8010800000000000000
+      internalID: 1192445226367311135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 14
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4cdab7b8b7117ed0800000000000000
+      internalID: -2418125442797347763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 14
+        width: 34
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310a50171e7460730800000000000000
+      internalID: 3964935555535708179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 14
+        width: 34
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2e90fecf14276d0800000000000000
+      internalID: -2994258247649991950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 14
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06845a56d27af4cf0800000000000000
+      internalID: -265810039570872224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b6bb624cb7ead70800000000000000
+      internalID: 9056311983082269581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 14
+        width: 35
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2faf02ab63c55d500800000000000000
+      internalID: 420343530349722354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc05bbff3cdd06e0800000000000000
+      internalID: -1869596102924890956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 14
+        width: 35
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74120317b065fdde0800000000000000
+      internalID: -1306230759770545849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 14
+        width: 33
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e8436740cbc2570800000000000000
+      internalID: 8443330128761884174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 14
+        width: 30
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ced74076add69770800000000000000
+      internalID: 8617318643938090688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 14
+        width: 29
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3688771f5d9c2ec0800000000000000
+      internalID: -3590321771179899329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 14
+        width: 30
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ad681cb02dd57c0800000000000000
+      internalID: -4080874739394487801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 14
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676580fa89c2fb460800000000000000
+      internalID: 7259570158627739254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2047
+        y: 14
+        width: 34
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163fc6c88ce351480800000000000000
+      internalID: -8929161655121808543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 14
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fe49dfbc69affb0800000000000000
+      internalID: -4613209065410728094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2239
+        y: 14
+        width: 34
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a5dbe6e5017734f0800000000000000
+      internalID: -849085734573058650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2334
+        y: 14
+        width: 43
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a95fbb5e099b66f0800000000000000
+      internalID: -690289830923380319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 13
+        width: 45
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd33f0f8b7a4f300800000000000000
+      internalID: 285037089189477824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2525
+        y: 14
+        width: 35
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9976af3f0d60130800000000000000
+      internalID: 3532740704015456694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b2e8ee82643c6df0800000000000000
+      internalID: -185715886719966538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2719
+        y: 14
+        width: 29
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfa36aeb86b3dc190800000000000000
+      internalID: -7940625246923113732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2821
+        y: 14
+        width: 45
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a874906ce39fddf90800000000000000
+      internalID: -6927106603820169334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2916
+        y: 14
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45267a9dd9290ea0800000000000000
+      internalID: -5906143404563749555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 14
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3981a0e938262f4b0800000000000000
+      internalID: -5408151885086844781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3103
+        y: 14
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8ad3dfb18234920800000000000000
+      internalID: 2973264279672563942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3194
+        y: 14
+        width: 45
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a68d134e59d2c90800000000000000
+      internalID: -7192928222519465430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3287
+        y: 68
+        width: 51
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a6d3a1f9ea09cc0800000000000000
+      internalID: -3706270494962652519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3295
+        y: 14
+        width: 34
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9442cc2929be1400800000000000000
+      internalID: 296878211948758172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3391
+        y: 14
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40698df460e51120800000000000000
+      internalID: 2384058302117535822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3486
+        y: 14
+        width: 38
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b206f3b3b08a330800000000000000
+      internalID: 3722237441115958074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3582
+        y: 14
+        width: 40
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ebe462f5f87ae30800000000000000
+      internalID: 4514734790289571399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3669
+        y: 14
+        width: 45
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3091c91a5a388bfa0800000000000000
+      internalID: -5784728973953197821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3769
+        y: 14
+        width: 42
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2ef4487e153fbe0800000000000000
+      internalID: -1444721000656674109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 9
+        width: 35
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a8b5c014e160e20800000000000000
+      internalID: 3316371440333982251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3967
+        y: 11
+        width: 35
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaa50e3574b6942f0800000000000000
+      internalID: -988140689137050962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4062
+        y: 14
+        width: 35
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f459189d879221f0800000000000000
+      internalID: -1071127126962776845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4158
+        y: 14
+        width: 35
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563446ab900b997a0800000000000000
+      internalID: -6369866642110528667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4258
+        y: 14
+        width: 31
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44ff287abb14ee00800000000000000
+      internalID: 1073013098915296332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4354
+        y: 14
+        width: 33
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf35dbad100c9ad0800000000000000
+      internalID: -2694278349637468196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4447
+        y: 14
+        width: 36
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e284a3597c588af90800000000000000
+      internalID: -6942151733343008722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 4543
+        y: 14
+        width: 36
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90aa3a95fc25892a0800000000000000
+      internalID: -6730538592589600247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_modular_master_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 2517
+        y: 10
+        width: 51
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7df10a34458f750800000000000000
+      internalID: 6338909124949956541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aren_modular_master_96x96_0: 3712683671599069969
+      aren_modular_master_96x96_1: -5367588859612469030
+      aren_modular_master_96x96_10: -2994258247649991950
+      aren_modular_master_96x96_11: -265810039570872224
+      aren_modular_master_96x96_12: 9056311983082269581
+      aren_modular_master_96x96_13: 420343530349722354
+      aren_modular_master_96x96_14: -1869596102924890956
+      aren_modular_master_96x96_15: -1306230759770545849
+      aren_modular_master_96x96_16: 8443330128761884174
+      aren_modular_master_96x96_17: 8617318643938090688
+      aren_modular_master_96x96_18: -3590321771179899329
+      aren_modular_master_96x96_19: -4080874739394487801
+      aren_modular_master_96x96_2: 6632729809929107908
+      aren_modular_master_96x96_20: 7259570158627739254
+      aren_modular_master_96x96_21: -8929161655121808543
+      aren_modular_master_96x96_22: -4613209065410728094
+      aren_modular_master_96x96_23: -849085734573058650
+      aren_modular_master_96x96_24: -690289830923380319
+      aren_modular_master_96x96_25: 285037089189477824
+      aren_modular_master_96x96_26: 3532740704015456694
+      aren_modular_master_96x96_27: -185715886719966538
+      aren_modular_master_96x96_28: -7940625246923113732
+      aren_modular_master_96x96_29: -6927106603820169334
+      aren_modular_master_96x96_3: -7081242266964622072
+      aren_modular_master_96x96_30: -5906143404563749555
+      aren_modular_master_96x96_31: -5408151885086844781
+      aren_modular_master_96x96_32: 2973264279672563942
+      aren_modular_master_96x96_33: -7192928222519465430
+      aren_modular_master_96x96_34: -3706270494962652519
+      aren_modular_master_96x96_35: 296878211948758172
+      aren_modular_master_96x96_36: 2384058302117535822
+      aren_modular_master_96x96_37: 3722237441115958074
+      aren_modular_master_96x96_38: 4514734790289571399
+      aren_modular_master_96x96_39: -5784728973953197821
+      aren_modular_master_96x96_4: -7455619939910737397
+      aren_modular_master_96x96_40: -1444721000656674109
+      aren_modular_master_96x96_41: 3316371440333982251
+      aren_modular_master_96x96_42: -988140689137050962
+      aren_modular_master_96x96_43: -1071127126962776845
+      aren_modular_master_96x96_44: -6369866642110528667
+      aren_modular_master_96x96_45: 1073013098915296332
+      aren_modular_master_96x96_46: -2694278349637468196
+      aren_modular_master_96x96_47: -6942151733343008722
+      aren_modular_master_96x96_48: -6730538592589600247
+      aren_modular_master_96x96_49: 6338909124949956541
+      aren_modular_master_96x96_5: -6403739468681914574
+      aren_modular_master_96x96_6: -6110024622932131752
+      aren_modular_master_96x96_7: 1192445226367311135
+      aren_modular_master_96x96_8: -2418125442797347763
+      aren_modular_master_96x96_9: 3964935555535708179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

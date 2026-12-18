@@ -1,0 +1,1417 @@
+fileFormatVersion: 2
+guid: caa00451a7efc98488cea5de92b0eb61
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -681631354599850678
+    second: equip_armor_knight_steel_96x96_0
+  - first:
+      213: -6765967401135242478
+    second: equip_armor_knight_steel_96x96_1
+  - first:
+      213: -7573095852543200154
+    second: equip_armor_knight_steel_96x96_2
+  - first:
+      213: -7123613197153859937
+    second: equip_armor_knight_steel_96x96_3
+  - first:
+      213: 6913047672826919069
+    second: equip_armor_knight_steel_96x96_4
+  - first:
+      213: 4898503072043591605
+    second: equip_armor_knight_steel_96x96_5
+  - first:
+      213: 6615640067596431755
+    second: equip_armor_knight_steel_96x96_6
+  - first:
+      213: 8792625038243577652
+    second: equip_armor_knight_steel_96x96_7
+  - first:
+      213: -6722578778286437486
+    second: equip_armor_knight_steel_96x96_8
+  - first:
+      213: 6449070854941137435
+    second: equip_armor_knight_steel_96x96_9
+  - first:
+      213: 4958610539970620882
+    second: equip_armor_knight_steel_96x96_10
+  - first:
+      213: -2927451484480968235
+    second: equip_armor_knight_steel_96x96_11
+  - first:
+      213: -6527074486849391079
+    second: equip_armor_knight_steel_96x96_12
+  - first:
+      213: 5155606082267438006
+    second: equip_armor_knight_steel_96x96_13
+  - first:
+      213: -3419832124190969559
+    second: equip_armor_knight_steel_96x96_14
+  - first:
+      213: 2465405334677894316
+    second: equip_armor_knight_steel_96x96_15
+  - first:
+      213: 2583507028954974712
+    second: equip_armor_knight_steel_96x96_16
+  - first:
+      213: 1289197036154457023
+    second: equip_armor_knight_steel_96x96_17
+  - first:
+      213: -4820946257778664997
+    second: equip_armor_knight_steel_96x96_18
+  - first:
+      213: -1774558726125052570
+    second: equip_armor_knight_steel_96x96_19
+  - first:
+      213: 4075862427088797662
+    second: equip_armor_knight_steel_96x96_20
+  - first:
+      213: 1698256412260963536
+    second: equip_armor_knight_steel_96x96_21
+  - first:
+      213: -7024970561868729137
+    second: equip_armor_knight_steel_96x96_22
+  - first:
+      213: 2516527533047002942
+    second: equip_armor_knight_steel_96x96_23
+  - first:
+      213: -3152771363224312929
+    second: equip_armor_knight_steel_96x96_24
+  - first:
+      213: -777627954914010114
+    second: equip_armor_knight_steel_96x96_25
+  - first:
+      213: -5948383915347181050
+    second: equip_armor_knight_steel_96x96_26
+  - first:
+      213: -2569575525112203007
+    second: equip_armor_knight_steel_96x96_27
+  - first:
+      213: -1314325188918770291
+    second: equip_armor_knight_steel_96x96_28
+  - first:
+      213: 6235163190683178754
+    second: equip_armor_knight_steel_96x96_29
+  - first:
+      213: 419592946534941407
+    second: equip_armor_knight_steel_96x96_30
+  - first:
+      213: -7986710151545330424
+    second: equip_armor_knight_steel_96x96_31
+  - first:
+      213: 3206143922977563257
+    second: equip_armor_knight_steel_96x96_32
+  - first:
+      213: -3165813838493394202
+    second: equip_armor_knight_steel_96x96_33
+  - first:
+      213: 2002246363893407418
+    second: equip_armor_knight_steel_96x96_34
+  - first:
+      213: 4188246203101363016
+    second: equip_armor_knight_steel_96x96_35
+  - first:
+      213: -141901296390204203
+    second: equip_armor_knight_steel_96x96_36
+  - first:
+      213: 7911509784936563140
+    second: equip_armor_knight_steel_96x96_37
+  - first:
+      213: -3827065411064941589
+    second: equip_armor_knight_steel_96x96_38
+  - first:
+      213: -7993000724145676476
+    second: equip_armor_knight_steel_96x96_39
+  - first:
+      213: 4546804124113786242
+    second: equip_armor_knight_steel_96x96_40
+  - first:
+      213: -338237696965836877
+    second: equip_armor_knight_steel_96x96_41
+  - first:
+      213: -5135583701029867247
+    second: equip_armor_knight_steel_96x96_42
+  - first:
+      213: 4977236927028286411
+    second: equip_armor_knight_steel_96x96_43
+  - first:
+      213: -1650862550094630820
+    second: equip_armor_knight_steel_96x96_44
+  - first:
+      213: 149269088827394170
+    second: equip_armor_knight_steel_96x96_45
+  - first:
+      213: 8506681727887700288
+    second: equip_armor_knight_steel_96x96_46
+  - first:
+      213: -7455225301598962873
+    second: equip_armor_knight_steel_96x96_47
+  - first:
+      213: -5164902768220906447
+    second: equip_armor_knight_steel_96x96_48
+  - first:
+      213: -5960853437174633141
+    second: equip_armor_knight_steel_96x96_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dbe49f4eb5a86f0800000000000000
+      internalID: -681631354599850678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 213067d0f747a12a0800000000000000
+      internalID: -6765967401135242478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664bd233275f6e690800000000000000
+      internalID: -7573095852543200154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f960c5a2a87d32d90800000000000000
+      internalID: -7123613197153859937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9870364b3410ff50800000000000000
+      internalID: 6913047672826919069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b76154379afaf340800000000000000
+      internalID: 4898503072043591605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b813dee17997fcb50800000000000000
+      internalID: 6615640067596431755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fb6bf03eda50a70800000000000000
+      internalID: 8792625038243577652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b48a9083a94b2a0800000000000000
+      internalID: -6722578778286437486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a571026c3bf7950800000000000000
+      internalID: 6449070854941137435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 993
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dde476a30680d440800000000000000
+      internalID: 4958610539970620882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9625a926a9f57d0800000000000000
+      internalID: -2927451484480968235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916b3dc065c2b65a0800000000000000
+      internalID: -6527074486849391079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bbd46f8a646c8740800000000000000
+      internalID: 5155606082267438006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1377
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921b0265dc05a80d0800000000000000
+      internalID: -3419832124190969559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca434d0f611e63220800000000000000
+      internalID: 2465405334677894316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 23
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f9069f64f57ad320800000000000000
+      internalID: 2583507028954974712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 24
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb0979bfd524e110800000000000000
+      internalID: 1289197036154457023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd99ad7cbee881db0800000000000000
+      internalID: -4820946257778664997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 24
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d1f389d308f57e0800000000000000
+      internalID: -1774558726125052570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf3df7584f509830800000000000000
+      internalID: 4075862427088797662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4185e853b619710800000000000000
+      internalID: 1698256412260963536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 23
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc4fc3e6e7a428e90800000000000000
+      internalID: -7024970561868729137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2241
+        y: 25
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37b1ca45708ce220800000000000000
+      internalID: 2516527533047002942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 24
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93adf4362b1f34d0800000000000000
+      internalID: -3152771363224312929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 24
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbdfebbe7f4535f0800000000000000
+      internalID: -777627954914010114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2527
+        y: 24
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602851a4858137da0800000000000000
+      internalID: -5948383915347181050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2625
+        y: 24
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10936229ca8075cd0800000000000000
+      internalID: -2569575525112203007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2725
+        y: 23
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85062b443492cde0800000000000000
+      internalID: -1314325188918770291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2826
+        y: 22
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2071349f2efb78650800000000000000
+      internalID: 6235163190683178754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd28970df81b2d500800000000000000
+      internalID: 419592946534941407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3016
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805622dbe61892190800000000000000
+      internalID: -7986710151545330424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3105
+        y: 24
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972eadb39e28e7c20800000000000000
+      internalID: 3206143922977563257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3201
+        y: 25
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ead59b4615c014d0800000000000000
+      internalID: -3165813838493394202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3297
+        y: 25
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abe1fa8a57869cb10800000000000000
+      internalID: 2002246363893407418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3393
+        y: 24
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b3cbf3bb3af1a30800000000000000
+      internalID: 4188246203101363016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3488
+        y: 23
+        width: 32
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d49e73d58dd70ef0800000000000000
+      internalID: -141901296390204203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 23
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1cb208b345bcd60800000000000000
+      internalID: 7911509784936563140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3688
+        y: 23
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be33a49094883eac0800000000000000
+      internalID: -3827065411064941589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 23
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f5bdba038231190800000000000000
+      internalID: -7993000724145676476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3872
+        y: 24
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2855519c24e791f30800000000000000
+      internalID: 4546804124113786242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3968
+        y: 25
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf74be4b965e4bf0800000000000000
+      internalID: -338237696965836877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4066
+        y: 24
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11134d955ddbab8b0800000000000000
+      internalID: -5135583701029867247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4162
+        y: 24
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc35a765d92b21540800000000000000
+      internalID: 4977236927028286411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4264
+        y: 22
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c503d90e145f619e0800000000000000
+      internalID: -1650862550094630820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4360
+        y: 23
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78c087027f421200800000000000000
+      internalID: 149269088827394170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4448
+        y: 24
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0417d0016fdcd0670800000000000000
+      internalID: 8506681727887700288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4475
+        y: 33
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b70b17618b98890800000000000000
+      internalID: -7455225301598962873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 4544
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13cd2c01c449258b0800000000000000
+      internalID: -5164902768220906447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_knight_steel_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 4571
+        y: 35
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d2a0f716bc64da0800000000000000
+      internalID: -5960853437174633141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_armor_knight_steel_96x96_0: -681631354599850678
+      equip_armor_knight_steel_96x96_1: -6765967401135242478
+      equip_armor_knight_steel_96x96_10: 4958610539970620882
+      equip_armor_knight_steel_96x96_11: -2927451484480968235
+      equip_armor_knight_steel_96x96_12: -6527074486849391079
+      equip_armor_knight_steel_96x96_13: 5155606082267438006
+      equip_armor_knight_steel_96x96_14: -3419832124190969559
+      equip_armor_knight_steel_96x96_15: 2465405334677894316
+      equip_armor_knight_steel_96x96_16: 2583507028954974712
+      equip_armor_knight_steel_96x96_17: 1289197036154457023
+      equip_armor_knight_steel_96x96_18: -4820946257778664997
+      equip_armor_knight_steel_96x96_19: -1774558726125052570
+      equip_armor_knight_steel_96x96_2: -7573095852543200154
+      equip_armor_knight_steel_96x96_20: 4075862427088797662
+      equip_armor_knight_steel_96x96_21: 1698256412260963536
+      equip_armor_knight_steel_96x96_22: -7024970561868729137
+      equip_armor_knight_steel_96x96_23: 2516527533047002942
+      equip_armor_knight_steel_96x96_24: -3152771363224312929
+      equip_armor_knight_steel_96x96_25: -777627954914010114
+      equip_armor_knight_steel_96x96_26: -5948383915347181050
+      equip_armor_knight_steel_96x96_27: -2569575525112203007
+      equip_armor_knight_steel_96x96_28: -1314325188918770291
+      equip_armor_knight_steel_96x96_29: 6235163190683178754
+      equip_armor_knight_steel_96x96_3: -7123613197153859937
+      equip_armor_knight_steel_96x96_30: 419592946534941407
+      equip_armor_knight_steel_96x96_31: -7986710151545330424
+      equip_armor_knight_steel_96x96_32: 3206143922977563257
+      equip_armor_knight_steel_96x96_33: -3165813838493394202
+      equip_armor_knight_steel_96x96_34: 2002246363893407418
+      equip_armor_knight_steel_96x96_35: 4188246203101363016
+      equip_armor_knight_steel_96x96_36: -141901296390204203
+      equip_armor_knight_steel_96x96_37: 7911509784936563140
+      equip_armor_knight_steel_96x96_38: -3827065411064941589
+      equip_armor_knight_steel_96x96_39: -7993000724145676476
+      equip_armor_knight_steel_96x96_4: 6913047672826919069
+      equip_armor_knight_steel_96x96_40: 4546804124113786242
+      equip_armor_knight_steel_96x96_41: -338237696965836877
+      equip_armor_knight_steel_96x96_42: -5135583701029867247
+      equip_armor_knight_steel_96x96_43: 4977236927028286411
+      equip_armor_knight_steel_96x96_44: -1650862550094630820
+      equip_armor_knight_steel_96x96_45: 149269088827394170
+      equip_armor_knight_steel_96x96_46: 8506681727887700288
+      equip_armor_knight_steel_96x96_47: -7455225301598962873
+      equip_armor_knight_steel_96x96_48: -5164902768220906447
+      equip_armor_knight_steel_96x96_49: -5960853437174633141
+      equip_armor_knight_steel_96x96_5: 4898503072043591605
+      equip_armor_knight_steel_96x96_6: 6615640067596431755
+      equip_armor_knight_steel_96x96_7: 8792625038243577652
+      equip_armor_knight_steel_96x96_8: -6722578778286437486
+      equip_armor_knight_steel_96x96_9: 6449070854941137435
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

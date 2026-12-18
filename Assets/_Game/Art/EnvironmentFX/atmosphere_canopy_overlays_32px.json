@@ -1,0 +1,45 @@
+{ "frames": {
+   "atmosphere_canopy_overlays_32px.ase": {
+    "frame": { "x": 0, "y": 0, "w": 512, "h": 512 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 512, "h": 512 },
+    "sourceSize": { "w": 512, "h": 512 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-dev",
+  "image": "atmosphere_canopy_overlays_32px.png",
+  "format": "RGBA8888",
+  "size": { "w": 512, "h": 512 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "01_soft_shadows", "opacity": 255, "blendMode": "normal" },
+   { "name": "02_layered_canopies", "opacity": 255, "blendMode": "normal" },
+   { "name": "03_light_sunbeams", "opacity": 255, "blendMode": "normal" },
+   { "name": "04_void_fog_overlays", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+   { "name": "void_fog_tendril_overlay", "keys": [{ "frame": 0, "bounds": {"x": 256, "y": 384, "w": 96, "h": 64 } }] },
+   { "name": "void_fog_vignette_corner", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 384, "w": 128, "h": 128 } }] },
+   { "name": "void_fog_cloud_large", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 384, "w": 128, "h": 96 } }] },
+   { "name": "light_glow_pure_orb", "keys": [{ "frame": 0, "bounds": {"x": 352, "y": 256, "w": 64, "h": 64 } }] },
+   { "name": "sunlight_patch_ground", "keys": [{ "frame": 0, "bounds": {"x": 256, "y": 256, "w": 96, "h": 64 } }] },
+   { "name": "sunbeam_diagonal_narrow", "keys": [{ "frame": 0, "bounds": {"x": 448, "y": 128, "w": 64, "h": 128 } }] },
+   { "name": "sunbeam_diagonal_large", "keys": [{ "frame": 0, "bounds": {"x": 320, "y": 128, "w": 128, "h": 128 } }] },
+   { "name": "canopy_foreground_dark_edge", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 256, "w": 256, "h": 96 } }] },
+   { "name": "canopy_withered_ch1_top", "keys": [{ "frame": 0, "bounds": {"x": 224, "y": 128, "w": 96, "h": 96 } }] },
+   { "name": "canopy_single_rich_top", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 128, "w": 96, "h": 96 } }] },
+   { "name": "canopy_lush_3tier_cluster", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 128, "w": 128, "h": 128 } }] },
+   { "name": "shadow_prop_soft_32", "keys": [{ "frame": 0, "bounds": {"x": 320, "y": 32, "w": 32, "h": 32 } }] },
+   { "name": "shadow_cliff_edge_h", "keys": [{ "frame": 0, "bounds": {"x": 320, "y": 0, "w": 96, "h": 32 } }] },
+   { "name": "shadow_canopy_cluster_med", "keys": [{ "frame": 0, "bounds": {"x": 256, "y": 0, "w": 64, "h": 64 } }] },
+   { "name": "shadow_canopy_cluster_large", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 0, "w": 128, "h": 96 } }] },
+   { "name": "shadow_canopy_tile_128", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 128, "h": 128 } }] }
+  ]
+ }
+}

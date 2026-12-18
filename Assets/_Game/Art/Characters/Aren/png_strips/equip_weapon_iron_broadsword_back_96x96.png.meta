@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: d5d40c3f52dd0374d9047aaded7d3102
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -762032820886656580
+    second: equip_weapon_iron_broadsword_back_96x96_0
+  - first:
+      213: 6717555621903171850
+    second: equip_weapon_iron_broadsword_back_96x96_1
+  - first:
+      213: 864887837631370632
+    second: equip_weapon_iron_broadsword_back_96x96_2
+  - first:
+      213: -3545515211511737476
+    second: equip_weapon_iron_broadsword_back_96x96_3
+  - first:
+      213: 2029589046622279563
+    second: equip_weapon_iron_broadsword_back_96x96_4
+  - first:
+      213: 7706598447450426303
+    second: equip_weapon_iron_broadsword_back_96x96_5
+  - first:
+      213: 5713070457272077035
+    second: equip_weapon_iron_broadsword_back_96x96_6
+  - first:
+      213: 7251624162750510537
+    second: equip_weapon_iron_broadsword_back_96x96_7
+  - first:
+      213: 6872260689123380409
+    second: equip_weapon_iron_broadsword_back_96x96_8
+  - first:
+      213: -4020376749115367941
+    second: equip_weapon_iron_broadsword_back_96x96_9
+  - first:
+      213: 1798138484724268282
+    second: equip_weapon_iron_broadsword_back_96x96_10
+  - first:
+      213: -922253004897598871
+    second: equip_weapon_iron_broadsword_back_96x96_11
+  - first:
+      213: 537602867922972562
+    second: equip_weapon_iron_broadsword_back_96x96_12
+  - first:
+      213: -3730179307843977114
+    second: equip_weapon_iron_broadsword_back_96x96_13
+  - first:
+      213: 9133530925299588520
+    second: equip_weapon_iron_broadsword_back_96x96_14
+  - first:
+      213: -1705697385706800928
+    second: equip_weapon_iron_broadsword_back_96x96_15
+  - first:
+      213: -2433015598859724884
+    second: equip_weapon_iron_broadsword_back_96x96_16
+  - first:
+      213: 5617538279225930978
+    second: equip_weapon_iron_broadsword_back_96x96_17
+  - first:
+      213: -5314666601876361160
+    second: equip_weapon_iron_broadsword_back_96x96_18
+  - first:
+      213: 5982203546725257940
+    second: equip_weapon_iron_broadsword_back_96x96_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 31
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb9acd3df27bc65f0800000000000000
+      internalID: -762032820886656580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 32
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01877a3f3d893d50800000000000000
+      internalID: 6717555621903171850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 1002
+        y: 30
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885d29ce7e2b00c00800000000000000
+      internalID: 864887837631370632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 31
+        width: 20
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73591833bccbcec0800000000000000
+      internalID: -3545515211511737476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 33
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87d1f31c7c8a2c10800000000000000
+      internalID: 2029589046622279563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 2059
+        y: 32
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb0cd6e47653fa60800000000000000
+      internalID: 7706598447450426303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 2155
+        y: 30
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea0b7ecf47e84f40800000000000000
+      internalID: 5713070457272077035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 2251
+        y: 32
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5326951c1f2a460800000000000000
+      internalID: 7251624162750510537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 2359
+        y: 34
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc841b9fac2f5f50800000000000000
+      internalID: 6872260689123380409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 2717
+        y: 35
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfd1db5c5a0c438c0800000000000000
+      internalID: -4020376749115367941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 3127
+        y: 21
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afcf2f6cc6544f810800000000000000
+      internalID: 1798138484724268282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 3222
+        y: 36
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962ca0247cf7333f0800000000000000
+      internalID: -922253004897598871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 3305
+        y: 35
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29fa7c4c5f2f57700800000000000000
+      internalID: 537602867922972562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 3408
+        y: 32
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660827fceadbb3cc0800000000000000
+      internalID: -3730179307843977114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 3510
+        y: 33
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8add68b2cf1d0ce70800000000000000
+      internalID: 9133530925299588520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 3607
+        y: 31
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e832aec3452458e0800000000000000
+      internalID: -1705697385706800928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 3879
+        y: 33
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca75bf814313c3ed0800000000000000
+      internalID: -2433015598859724884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 3974
+        y: 33
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e4bb6d4d4185fd40800000000000000
+      internalID: 5617538279225930978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 4463
+        y: 41
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830f68742e28e36b0800000000000000
+      internalID: -5314666601876361160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_iron_broadsword_back_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 4559
+        y: 42
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d214a04e6e050350800000000000000
+      internalID: 5982203546725257940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_weapon_iron_broadsword_back_96x96_0: -762032820886656580
+      equip_weapon_iron_broadsword_back_96x96_1: 6717555621903171850
+      equip_weapon_iron_broadsword_back_96x96_10: 1798138484724268282
+      equip_weapon_iron_broadsword_back_96x96_11: -922253004897598871
+      equip_weapon_iron_broadsword_back_96x96_12: 537602867922972562
+      equip_weapon_iron_broadsword_back_96x96_13: -3730179307843977114
+      equip_weapon_iron_broadsword_back_96x96_14: 9133530925299588520
+      equip_weapon_iron_broadsword_back_96x96_15: -1705697385706800928
+      equip_weapon_iron_broadsword_back_96x96_16: -2433015598859724884
+      equip_weapon_iron_broadsword_back_96x96_17: 5617538279225930978
+      equip_weapon_iron_broadsword_back_96x96_18: -5314666601876361160
+      equip_weapon_iron_broadsword_back_96x96_19: 5982203546725257940
+      equip_weapon_iron_broadsword_back_96x96_2: 864887837631370632
+      equip_weapon_iron_broadsword_back_96x96_3: -3545515211511737476
+      equip_weapon_iron_broadsword_back_96x96_4: 2029589046622279563
+      equip_weapon_iron_broadsword_back_96x96_5: 7706598447450426303
+      equip_weapon_iron_broadsword_back_96x96_6: 5713070457272077035
+      equip_weapon_iron_broadsword_back_96x96_7: 7251624162750510537
+      equip_weapon_iron_broadsword_back_96x96_8: 6872260689123380409
+      equip_weapon_iron_broadsword_back_96x96_9: -4020376749115367941
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

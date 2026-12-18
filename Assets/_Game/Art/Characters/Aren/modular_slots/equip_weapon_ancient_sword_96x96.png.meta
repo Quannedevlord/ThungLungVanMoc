@@ -1,0 +1,1443 @@
+fileFormatVersion: 2
+guid: 6d9e32c6b64f46147a16421baaae990a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8440927945630638070
+    second: equip_weapon_ancient_sword_96x96_0
+  - first:
+      213: 347735411720712378
+    second: equip_weapon_ancient_sword_96x96_1
+  - first:
+      213: 8228098482432924247
+    second: equip_weapon_ancient_sword_96x96_2
+  - first:
+      213: -4039094635903137146
+    second: equip_weapon_ancient_sword_96x96_3
+  - first:
+      213: 4149170235427905672
+    second: equip_weapon_ancient_sword_96x96_4
+  - first:
+      213: 4098258180257257359
+    second: equip_weapon_ancient_sword_96x96_5
+  - first:
+      213: 4125565765557328828
+    second: equip_weapon_ancient_sword_96x96_6
+  - first:
+      213: 1117534406169003615
+    second: equip_weapon_ancient_sword_96x96_7
+  - first:
+      213: 1435518362433534592
+    second: equip_weapon_ancient_sword_96x96_8
+  - first:
+      213: -3081575423428966981
+    second: equip_weapon_ancient_sword_96x96_9
+  - first:
+      213: 4703983252599615892
+    second: equip_weapon_ancient_sword_96x96_10
+  - first:
+      213: -2120694283821667009
+    second: equip_weapon_ancient_sword_96x96_11
+  - first:
+      213: -7582453773477092345
+    second: equip_weapon_ancient_sword_96x96_12
+  - first:
+      213: -2418002705460844576
+    second: equip_weapon_ancient_sword_96x96_13
+  - first:
+      213: 8237483129611816113
+    second: equip_weapon_ancient_sword_96x96_14
+  - first:
+      213: 2968770550412746386
+    second: equip_weapon_ancient_sword_96x96_15
+  - first:
+      213: -1980572230911588959
+    second: equip_weapon_ancient_sword_96x96_16
+  - first:
+      213: 6138028807782461084
+    second: equip_weapon_ancient_sword_96x96_17
+  - first:
+      213: 1762747937598008816
+    second: equip_weapon_ancient_sword_96x96_18
+  - first:
+      213: -7412807553087495966
+    second: equip_weapon_ancient_sword_96x96_19
+  - first:
+      213: -743892601198334161
+    second: equip_weapon_ancient_sword_96x96_20
+  - first:
+      213: 3021661563119938773
+    second: equip_weapon_ancient_sword_96x96_21
+  - first:
+      213: 5533637672868754235
+    second: equip_weapon_ancient_sword_96x96_22
+  - first:
+      213: 7182681706710978217
+    second: equip_weapon_ancient_sword_96x96_23
+  - first:
+      213: 6707668608239196078
+    second: equip_weapon_ancient_sword_96x96_24
+  - first:
+      213: -8250305586159010179
+    second: equip_weapon_ancient_sword_96x96_25
+  - first:
+      213: -1458617664243591934
+    second: equip_weapon_ancient_sword_96x96_26
+  - first:
+      213: 8189514846450597305
+    second: equip_weapon_ancient_sword_96x96_27
+  - first:
+      213: 1731057891886316657
+    second: equip_weapon_ancient_sword_96x96_28
+  - first:
+      213: -4162165745644040913
+    second: equip_weapon_ancient_sword_96x96_29
+  - first:
+      213: -8709375266250451079
+    second: equip_weapon_ancient_sword_96x96_30
+  - first:
+      213: -4931930175707814138
+    second: equip_weapon_ancient_sword_96x96_31
+  - first:
+      213: -2412580034897905294
+    second: equip_weapon_ancient_sword_96x96_32
+  - first:
+      213: -1051069655448065311
+    second: equip_weapon_ancient_sword_96x96_33
+  - first:
+      213: -5456155686757718163
+    second: equip_weapon_ancient_sword_96x96_34
+  - first:
+      213: -7328033262809893395
+    second: equip_weapon_ancient_sword_96x96_35
+  - first:
+      213: 8894507946126872825
+    second: equip_weapon_ancient_sword_96x96_36
+  - first:
+      213: -458407116878325894
+    second: equip_weapon_ancient_sword_96x96_37
+  - first:
+      213: 2895126874668706120
+    second: equip_weapon_ancient_sword_96x96_38
+  - first:
+      213: -2168166173548617784
+    second: equip_weapon_ancient_sword_96x96_39
+  - first:
+      213: 1954944196274788643
+    second: equip_weapon_ancient_sword_96x96_40
+  - first:
+      213: 1075843432189206555
+    second: equip_weapon_ancient_sword_96x96_41
+  - first:
+      213: 9154716804274643242
+    second: equip_weapon_ancient_sword_96x96_42
+  - first:
+      213: 8527268794705973105
+    second: equip_weapon_ancient_sword_96x96_43
+  - first:
+      213: -6975183382969857533
+    second: equip_weapon_ancient_sword_96x96_44
+  - first:
+      213: -4119025174190154700
+    second: equip_weapon_ancient_sword_96x96_45
+  - first:
+      213: 5601672658495171203
+    second: equip_weapon_ancient_sword_96x96_46
+  - first:
+      213: 6636301081783184577
+    second: equip_weapon_ancient_sword_96x96_47
+  - first:
+      213: 415270439950403926
+    second: equip_weapon_ancient_sword_96x96_48
+  - first:
+      213: -2297381807113895837
+    second: equip_weapon_ancient_sword_96x96_49
+  - first:
+      213: 4746537457057578650
+    second: equip_weapon_ancient_sword_96x96_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 3194
+        y: 68
+        width: 45
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00a40261cccbda80800000000000000
+      internalID: -8440927945630638070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 3287
+        y: 68
+        width: 51
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0ff6bb38763d400800000000000000
+      internalID: 347735411720712378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 3493
+        y: 33
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a5856b9f3103270800000000000000
+      internalID: 8228098482432924247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 3589
+        y: 31
+        width: 33
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68acec424d042f7c0800000000000000
+      internalID: -4039094635903137146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 4561
+        y: 42
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880ed4b8850d49930800000000000000
+      internalID: 4149170235427905672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 19
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f879218f910ffd830800000000000000
+      internalID: 4098258180257257359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 20
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbb9e81a434f04930800000000000000
+      internalID: 4125565765557328828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 19
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f560bf71f97428f00800000000000000
+      internalID: 1117534406169003615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 20
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ab66d485cfbe310800000000000000
+      internalID: 1435518362433534592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 33
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb541f1ba7b0c35d0800000000000000
+      internalID: -3081575423428966981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 34
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491369078d7e74140800000000000000
+      internalID: 4703983252599615892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 32
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dab97e8c7c192e0800000000000000
+      internalID: -2120694283821667009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 33
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704e3127776b5c690800000000000000
+      internalID: -7582453773477092345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 31
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7a21bb957817ed0800000000000000
+      internalID: -2418002705460844576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 32
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc09c7234b615270800000000000000
+      internalID: 8237483129611816113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 30
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e1efc1611333920800000000000000
+      internalID: 2968770550412746386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 31
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5038cac089384e0800000000000000
+      internalID: -1980572230911588959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 21
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9eecf41ea8ae2550800000000000000
+      internalID: 6138028807782461084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 20
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fde419e8e9867810800000000000000
+      internalID: 1762747937598008816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 19
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e023e12eca602990800000000000000
+      internalID: -7412807553087495966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 21
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f288ade992da5f0800000000000000
+      internalID: -743892601198334161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 27
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dc2735ae291fe920800000000000000
+      internalID: 3021661563119938773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 29
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b33bf0f152e6bcc40800000000000000
+      internalID: 5533637672868754235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 27
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae443fe4f20ea360800000000000000
+      internalID: 7182681706710978217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 29
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7d2297f0d661d50800000000000000
+      internalID: 6707668608239196078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 1965
+        y: 33
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e329808c6018d80800000000000000
+      internalID: -8250305586159010179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2061
+        y: 32
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20596a366f2f1cbe0800000000000000
+      internalID: -1458617664243591934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2157
+        y: 30
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bdb979ec5007a170800000000000000
+      internalID: 8189514846450597305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2253
+        y: 32
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c358b2bf3f50810800000000000000
+      internalID: 1731057891886316657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2359
+        y: 34
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d86927e440d36c0800000000000000
+      internalID: -4162165745644040913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 13
+        width: 45
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977919fe655122780800000000000000
+      internalID: -8709375266250451079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 21
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607e7ebb2a34e8bb0800000000000000
+      internalID: -4931930175707814138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 35
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279f5bb9d3bc48ed0800000000000000
+      internalID: -2412580034897905294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 2838
+        y: 20
+        width: 28
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea63d897b9d961f0800000000000000
+      internalID: -1051069655448065311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 2932
+        y: 18
+        width: 32
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6724939f47d744b0800000000000000
+      internalID: -5456155686757718163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 31
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de538f3b2989d4a90800000000000000
+      internalID: -7328033262809893395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3127
+        y: 24
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f018c41ad3af6b70800000000000000
+      internalID: 8894507946126872825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3222
+        y: 36
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77d4fbe72963a9f0800000000000000
+      internalID: -458407116878325894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3307
+        y: 35
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849a050bd8e8d2820800000000000000
+      internalID: 2895126874668706120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3409
+        y: 32
+        width: 14
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cfdd934a5029e1e0800000000000000
+      internalID: -2168166173548617784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3669
+        y: 28
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3299ba6836b512b10800000000000000
+      internalID: 1954944196274788643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3769
+        y: 28
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b102399c6e92eee00800000000000000
+      internalID: 1075843432189206555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3877
+        y: 9
+        width: 29
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a21e6120e661c0f70800000000000000
+      internalID: 9154716804274643242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 3973
+        y: 11
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f09b41ac1f65670800000000000000
+      internalID: 8527268794705973105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4071
+        y: 34
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30acfd65bab233f90800000000000000
+      internalID: -6975183382969857533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4167
+        y: 35
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c11877d6846d6c0800000000000000
+      internalID: -4119025174190154700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 33
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a6f9d9a932dbd40800000000000000
+      internalID: 5601672658495171203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4371
+        y: 34
+        width: 16
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cc2a3a5ca0e81c50800000000000000
+      internalID: 6636301081783184577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 4465
+        y: 41
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659c6f2d34653c500800000000000000
+      internalID: 415270439950403926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 2517
+        y: 10
+        width: 51
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36008812b6f0e10e0800000000000000
+      internalID: -2297381807113895837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_ancient_sword_96x96_50
+      rect:
+        serializedVersion: 2
+        x: 2533
+        y: 24
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9eb0014ba61fd140800000000000000
+      internalID: 4746537457057578650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_weapon_ancient_sword_96x96_0: -8440927945630638070
+      equip_weapon_ancient_sword_96x96_1: 347735411720712378
+      equip_weapon_ancient_sword_96x96_10: 4703983252599615892
+      equip_weapon_ancient_sword_96x96_11: -2120694283821667009
+      equip_weapon_ancient_sword_96x96_12: -7582453773477092345
+      equip_weapon_ancient_sword_96x96_13: -2418002705460844576
+      equip_weapon_ancient_sword_96x96_14: 8237483129611816113
+      equip_weapon_ancient_sword_96x96_15: 2968770550412746386
+      equip_weapon_ancient_sword_96x96_16: -1980572230911588959
+      equip_weapon_ancient_sword_96x96_17: 6138028807782461084
+      equip_weapon_ancient_sword_96x96_18: 1762747937598008816
+      equip_weapon_ancient_sword_96x96_19: -7412807553087495966
+      equip_weapon_ancient_sword_96x96_2: 8228098482432924247
+      equip_weapon_ancient_sword_96x96_20: -743892601198334161
+      equip_weapon_ancient_sword_96x96_21: 3021661563119938773
+      equip_weapon_ancient_sword_96x96_22: 5533637672868754235
+      equip_weapon_ancient_sword_96x96_23: 7182681706710978217
+      equip_weapon_ancient_sword_96x96_24: 6707668608239196078
+      equip_weapon_ancient_sword_96x96_25: -8250305586159010179
+      equip_weapon_ancient_sword_96x96_26: -1458617664243591934
+      equip_weapon_ancient_sword_96x96_27: 8189514846450597305
+      equip_weapon_ancient_sword_96x96_28: 1731057891886316657
+      equip_weapon_ancient_sword_96x96_29: -4162165745644040913
+      equip_weapon_ancient_sword_96x96_3: -4039094635903137146
+      equip_weapon_ancient_sword_96x96_30: -8709375266250451079
+      equip_weapon_ancient_sword_96x96_31: -4931930175707814138
+      equip_weapon_ancient_sword_96x96_32: -2412580034897905294
+      equip_weapon_ancient_sword_96x96_33: -1051069655448065311
+      equip_weapon_ancient_sword_96x96_34: -5456155686757718163
+      equip_weapon_ancient_sword_96x96_35: -7328033262809893395
+      equip_weapon_ancient_sword_96x96_36: 8894507946126872825
+      equip_weapon_ancient_sword_96x96_37: -458407116878325894
+      equip_weapon_ancient_sword_96x96_38: 2895126874668706120
+      equip_weapon_ancient_sword_96x96_39: -2168166173548617784
+      equip_weapon_ancient_sword_96x96_4: 4149170235427905672
+      equip_weapon_ancient_sword_96x96_40: 1954944196274788643
+      equip_weapon_ancient_sword_96x96_41: 1075843432189206555
+      equip_weapon_ancient_sword_96x96_42: 9154716804274643242
+      equip_weapon_ancient_sword_96x96_43: 8527268794705973105
+      equip_weapon_ancient_sword_96x96_44: -6975183382969857533
+      equip_weapon_ancient_sword_96x96_45: -4119025174190154700
+      equip_weapon_ancient_sword_96x96_46: 5601672658495171203
+      equip_weapon_ancient_sword_96x96_47: 6636301081783184577
+      equip_weapon_ancient_sword_96x96_48: 415270439950403926
+      equip_weapon_ancient_sword_96x96_49: -2297381807113895837
+      equip_weapon_ancient_sword_96x96_5: 4098258180257257359
+      equip_weapon_ancient_sword_96x96_50: 4746537457057578650
+      equip_weapon_ancient_sword_96x96_6: 4125565765557328828
+      equip_weapon_ancient_sword_96x96_7: 1117534406169003615
+      equip_weapon_ancient_sword_96x96_8: 1435518362433534592
+      equip_weapon_ancient_sword_96x96_9: -3081575423428966981
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

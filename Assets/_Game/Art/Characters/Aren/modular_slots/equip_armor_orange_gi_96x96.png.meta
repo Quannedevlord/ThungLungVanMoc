@@ -1,0 +1,1885 @@
+fileFormatVersion: 2
+guid: 78dfa4cc2e937f547914bcc435a2de7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3956523183582137827
+    second: equip_armor_orange_gi_96x96_0
+  - first:
+      213: -8637965565763429062
+    second: equip_armor_orange_gi_96x96_1
+  - first:
+      213: 5544503250714231947
+    second: equip_armor_orange_gi_96x96_2
+  - first:
+      213: 5409605211811014339
+    second: equip_armor_orange_gi_96x96_3
+  - first:
+      213: 2977380403917423015
+    second: equip_armor_orange_gi_96x96_4
+  - first:
+      213: 3889395258358008166
+    second: equip_armor_orange_gi_96x96_5
+  - first:
+      213: -4642975399538963626
+    second: equip_armor_orange_gi_96x96_6
+  - first:
+      213: -414709053215972578
+    second: equip_armor_orange_gi_96x96_7
+  - first:
+      213: 632398807409473548
+    second: equip_armor_orange_gi_96x96_8
+  - first:
+      213: -4356262888174783327
+    second: equip_armor_orange_gi_96x96_9
+  - first:
+      213: 184274815770409382
+    second: equip_armor_orange_gi_96x96_10
+  - first:
+      213: -3424434171998871623
+    second: equip_armor_orange_gi_96x96_11
+  - first:
+      213: -8741249332821762947
+    second: equip_armor_orange_gi_96x96_12
+  - first:
+      213: -6276482137745954424
+    second: equip_armor_orange_gi_96x96_13
+  - first:
+      213: 159828649509207979
+    second: equip_armor_orange_gi_96x96_14
+  - first:
+      213: -6298382140329630050
+    second: equip_armor_orange_gi_96x96_15
+  - first:
+      213: -62426731883056844
+    second: equip_armor_orange_gi_96x96_16
+  - first:
+      213: 2486655284291356190
+    second: equip_armor_orange_gi_96x96_17
+  - first:
+      213: 1035128199834964785
+    second: equip_armor_orange_gi_96x96_18
+  - first:
+      213: 3429806434614060288
+    second: equip_armor_orange_gi_96x96_19
+  - first:
+      213: -874917607504265862
+    second: equip_armor_orange_gi_96x96_20
+  - first:
+      213: 9197427186015953428
+    second: equip_armor_orange_gi_96x96_21
+  - first:
+      213: -2489866885224060991
+    second: equip_armor_orange_gi_96x96_22
+  - first:
+      213: 3373538615696660429
+    second: equip_armor_orange_gi_96x96_23
+  - first:
+      213: -2797193432996580508
+    second: equip_armor_orange_gi_96x96_24
+  - first:
+      213: -4781265318551203564
+    second: equip_armor_orange_gi_96x96_25
+  - first:
+      213: -8494549255053756621
+    second: equip_armor_orange_gi_96x96_26
+  - first:
+      213: -3858057011811021403
+    second: equip_armor_orange_gi_96x96_27
+  - first:
+      213: -7364311494537241941
+    second: equip_armor_orange_gi_96x96_28
+  - first:
+      213: -5369697025257782777
+    second: equip_armor_orange_gi_96x96_29
+  - first:
+      213: -1407164864028373431
+    second: equip_armor_orange_gi_96x96_30
+  - first:
+      213: 512781274731432411
+    second: equip_armor_orange_gi_96x96_31
+  - first:
+      213: 1117215160155196893
+    second: equip_armor_orange_gi_96x96_32
+  - first:
+      213: 7860636820380266879
+    second: equip_armor_orange_gi_96x96_33
+  - first:
+      213: 8697175071104614232
+    second: equip_armor_orange_gi_96x96_34
+  - first:
+      213: 8185686625764429329
+    second: equip_armor_orange_gi_96x96_35
+  - first:
+      213: 7707208412326542387
+    second: equip_armor_orange_gi_96x96_36
+  - first:
+      213: 352329064394833121
+    second: equip_armor_orange_gi_96x96_37
+  - first:
+      213: 1804081440115170670
+    second: equip_armor_orange_gi_96x96_38
+  - first:
+      213: -4168057125756997234
+    second: equip_armor_orange_gi_96x96_39
+  - first:
+      213: 3396559814082185677
+    second: equip_armor_orange_gi_96x96_40
+  - first:
+      213: -1600337307228923589
+    second: equip_armor_orange_gi_96x96_41
+  - first:
+      213: 6692777639816401168
+    second: equip_armor_orange_gi_96x96_42
+  - first:
+      213: 2927858545651165722
+    second: equip_armor_orange_gi_96x96_43
+  - first:
+      213: 565299858794075016
+    second: equip_armor_orange_gi_96x96_44
+  - first:
+      213: -4274366161749973874
+    second: equip_armor_orange_gi_96x96_45
+  - first:
+      213: -2681454912267868764
+    second: equip_armor_orange_gi_96x96_46
+  - first:
+      213: -2228277609780118785
+    second: equip_armor_orange_gi_96x96_47
+  - first:
+      213: -2814252062902777685
+    second: equip_armor_orange_gi_96x96_48
+  - first:
+      213: 3752236117211449406
+    second: equip_armor_orange_gi_96x96_49
+  - first:
+      213: 679723382450545495
+    second: equip_armor_orange_gi_96x96_50
+  - first:
+      213: -3023018491400589441
+    second: equip_armor_orange_gi_96x96_51
+  - first:
+      213: 4000759027912968065
+    second: equip_armor_orange_gi_96x96_52
+  - first:
+      213: 6907571634239717937
+    second: equip_armor_orange_gi_96x96_53
+  - first:
+      213: -2773386628293769389
+    second: equip_armor_orange_gi_96x96_54
+  - first:
+      213: -4033954392650145615
+    second: equip_armor_orange_gi_96x96_55
+  - first:
+      213: 4162853250338721071
+    second: equip_armor_orange_gi_96x96_56
+  - first:
+      213: -740197119313819460
+    second: equip_armor_orange_gi_96x96_57
+  - first:
+      213: -3089641190222878186
+    second: equip_armor_orange_gi_96x96_58
+  - first:
+      213: -7129292949502750323
+    second: equip_armor_orange_gi_96x96_59
+  - first:
+      213: 2563572129262579268
+    second: equip_armor_orange_gi_96x96_60
+  - first:
+      213: 2185510967962192393
+    second: equip_armor_orange_gi_96x96_61
+  - first:
+      213: -7070210583017087165
+    second: equip_armor_orange_gi_96x96_62
+  - first:
+      213: 3116100838108280664
+    second: equip_armor_orange_gi_96x96_63
+  - first:
+      213: 1393383602426614805
+    second: equip_armor_orange_gi_96x96_64
+  - first:
+      213: 2371684519271983272
+    second: equip_armor_orange_gi_96x96_65
+  - first:
+      213: 9128403215279490559
+    second: equip_armor_orange_gi_96x96_66
+  - first:
+      213: 700662926678071240
+    second: equip_armor_orange_gi_96x96_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d123df8802b9719c0800000000000000
+      internalID: -3956523183582137827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d5d967518cf1880800000000000000
+      internalID: -8637965565763429062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 24
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8402da945802fc40800000000000000
+      internalID: 5544503250714231947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6e8116747c21b40800000000000000
+      internalID: 5409605211811014339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a105b8d3b7c15920800000000000000
+      internalID: 2977380403917423015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 669848d6168e9f530800000000000000
+      internalID: 3889395258358008166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65b4a914976d09fb0800000000000000
+      internalID: -4642975399538963626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e136ce53058ae3af0800000000000000
+      internalID: -414709053215972578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08b5006d5bb6c800800000000000000
+      internalID: 632398807409473548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4ff12dbf17b83c0800000000000000
+      internalID: -4356262888174783327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9bb07f7fcae8200800000000000000
+      internalID: 184274815770409382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf5c459347f970d0800000000000000
+      internalID: -3424434171998871623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 24
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7cd9008b08d0b680800000000000000
+      internalID: -8741249332821762947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889619cffb475e8a0800000000000000
+      internalID: -6276482137745954424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf3de65f43d73200800000000000000
+      internalID: 159828649509207979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96ecf940d6a798a0800000000000000
+      internalID: -6298382140329630050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1186
+        y: 23
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4313f95d737322ff0800000000000000
+      internalID: -62426731883056844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 25
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16c8036ecf528220800000000000000
+      internalID: 2486655284291356190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1378
+        y: 23
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13317280d938d5e00800000000000000
+      internalID: 1035128199834964785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 25
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0052587c7ce199f20800000000000000
+      internalID: 3429806434614060288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 23
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d39fc421babd3f0800000000000000
+      internalID: -874917607504265862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 24
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412600eab43d3af70800000000000000
+      internalID: 9197427186015953428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c726308247327dd0800000000000000
+      internalID: -2489866885224060991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 24
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc799a84f7731de20800000000000000
+      internalID: 3373538615696660429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 23
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463fe22946f5e29d0800000000000000
+      internalID: -2797193432996580508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2050
+        y: 25
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4115cd6668885adb0800000000000000
+      internalID: -4781265318551203564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 23
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3373675657c4d1a80800000000000000
+      internalID: -8494549255053756621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 25
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad8ccfa69d657ac0800000000000000
+      internalID: -3858057011811021403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2337
+        y: 35
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa18c8a6b5bcc990800000000000000
+      internalID: -7364311494537241941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2340
+        y: 24
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702c90261010b75b0800000000000000
+      internalID: -5369697025257782777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2360
+        y: 37
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e8d2bf20fb87ce0800000000000000
+      internalID: -1407164864028373431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 2432
+        y: 33
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9c6df3ad3cd1700800000000000000
+      internalID: 512781274731432411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 2435
+        y: 24
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd4bb6d445218f00800000000000000
+      internalID: 1117215160155196893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 2528
+        y: 33
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f713f1b6a87961d60800000000000000
+      internalID: 7860636820380266879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 2531
+        y: 24
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fb296c5a292b870800000000000000
+      internalID: 8697175071104614232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 2626
+        y: 24
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11eca53dd96699170800000000000000
+      internalID: 8185686625764429329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 2725
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c30aa673185fa60800000000000000
+      internalID: 7707208412326542387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 2826
+        y: 22
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ecbc47da69b3e400800000000000000
+      internalID: 352329064394833121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d90f7e282690910800000000000000
+      internalID: 1804081440115170670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3016
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e81f7bf90261826c0800000000000000
+      internalID: -4168057125756997234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3106
+        y: 24
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc94cb8b721032f20800000000000000
+      internalID: 3396559814082185677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3129
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3990d1b2b57ac9e0800000000000000
+      internalID: -1600337307228923589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3202
+        y: 25
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0111fe5bdc581ec50800000000000000
+      internalID: 6692777639816401168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 3224
+        y: 39
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1a2126b5d7d1a820800000000000000
+      internalID: 2927858545651165722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 3298
+        y: 25
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883dffaf93958d700800000000000000
+      internalID: 565299858794075016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 3394
+        y: 24
+        width: 28
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8461f85f966ea4c0800000000000000
+      internalID: -4274366161749973874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 3489
+        y: 36
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a52c09d6fe89cad0800000000000000
+      internalID: -2681454912267868764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 3492
+        y: 23
+        width: 24
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa7910e1519311e0800000000000000
+      internalID: -2228277609780118785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 3512
+        y: 36
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba8054ac8a4c1f8d0800000000000000
+      internalID: -2814252062902777685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 3585
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3887cf4ede921430800000000000000
+      internalID: 3752236117211449406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_50
+      rect:
+        serializedVersion: 2
+        x: 3588
+        y: 23
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753ed74a0dcde6900800000000000000
+      internalID: 679723382450545495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_51
+      rect:
+        serializedVersion: 2
+        x: 3608
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f61aed2b41c06d0800000000000000
+      internalID: -3023018491400589441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_52
+      rect:
+        serializedVersion: 2
+        x: 3688
+        y: 23
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18780b2932d858730800000000000000
+      internalID: 4000759027912968065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_53
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 23
+        width: 23
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1324c6fadcf9cdf50800000000000000
+      internalID: 6907571634239717937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_54
+      rect:
+        serializedVersion: 2
+        x: 3873
+        y: 35
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3574bbb3e83f289d0800000000000000
+      internalID: -2773386628293769389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_55
+      rect:
+        serializedVersion: 2
+        x: 3876
+        y: 24
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b026f94ad38408c0800000000000000
+      internalID: -4033954392650145615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_56
+      rect:
+        serializedVersion: 2
+        x: 3896
+        y: 35
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d0586b9fc65c930800000000000000
+      internalID: 4162853250338721071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_57
+      rect:
+        serializedVersion: 2
+        x: 3969
+        y: 25
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8488744aa4ab5f0800000000000000
+      internalID: -740197119313819460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_58
+      rect:
+        serializedVersion: 2
+        x: 4067
+        y: 24
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61aa95505b36f15d0800000000000000
+      internalID: -3089641190222878186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_59
+      rect:
+        serializedVersion: 2
+        x: 4163
+        y: 24
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d811135c5d9af0d90800000000000000
+      internalID: -7129292949502750323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_60
+      rect:
+        serializedVersion: 2
+        x: 4264
+        y: 22
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ea9c8e443a39320800000000000000
+      internalID: 2563572129262579268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_61
+      rect:
+        serializedVersion: 2
+        x: 4360
+        y: 23
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a4b1265ae745e10800000000000000
+      internalID: 2185510967962192393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_62
+      rect:
+        serializedVersion: 2
+        x: 4449
+        y: 34
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f1f003fe091ed90800000000000000
+      internalID: -7070210583017087165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_63
+      rect:
+        serializedVersion: 2
+        x: 4452
+        y: 24
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857bdb3d33d9e3b20800000000000000
+      internalID: 3116100838108280664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_64
+      rect:
+        serializedVersion: 2
+        x: 4476
+        y: 36
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5141e72010b465310800000000000000
+      internalID: 1393383602426614805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_65
+      rect:
+        serializedVersion: 2
+        x: 4545
+        y: 35
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8ef7a218ae9e020800000000000000
+      internalID: 2371684519271983272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_66
+      rect:
+        serializedVersion: 2
+        x: 4548
+        y: 24
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff584452c5a9eae70800000000000000
+      internalID: 9128403215279490559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_armor_orange_gi_96x96_67
+      rect:
+        serializedVersion: 2
+        x: 4572
+        y: 38
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c79ee3383149b900800000000000000
+      internalID: 700662926678071240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_armor_orange_gi_96x96_0: -3956523183582137827
+      equip_armor_orange_gi_96x96_1: -8637965565763429062
+      equip_armor_orange_gi_96x96_10: 184274815770409382
+      equip_armor_orange_gi_96x96_11: -3424434171998871623
+      equip_armor_orange_gi_96x96_12: -8741249332821762947
+      equip_armor_orange_gi_96x96_13: -6276482137745954424
+      equip_armor_orange_gi_96x96_14: 159828649509207979
+      equip_armor_orange_gi_96x96_15: -6298382140329630050
+      equip_armor_orange_gi_96x96_16: -62426731883056844
+      equip_armor_orange_gi_96x96_17: 2486655284291356190
+      equip_armor_orange_gi_96x96_18: 1035128199834964785
+      equip_armor_orange_gi_96x96_19: 3429806434614060288
+      equip_armor_orange_gi_96x96_2: 5544503250714231947
+      equip_armor_orange_gi_96x96_20: -874917607504265862
+      equip_armor_orange_gi_96x96_21: 9197427186015953428
+      equip_armor_orange_gi_96x96_22: -2489866885224060991
+      equip_armor_orange_gi_96x96_23: 3373538615696660429
+      equip_armor_orange_gi_96x96_24: -2797193432996580508
+      equip_armor_orange_gi_96x96_25: -4781265318551203564
+      equip_armor_orange_gi_96x96_26: -8494549255053756621
+      equip_armor_orange_gi_96x96_27: -3858057011811021403
+      equip_armor_orange_gi_96x96_28: -7364311494537241941
+      equip_armor_orange_gi_96x96_29: -5369697025257782777
+      equip_armor_orange_gi_96x96_3: 5409605211811014339
+      equip_armor_orange_gi_96x96_30: -1407164864028373431
+      equip_armor_orange_gi_96x96_31: 512781274731432411
+      equip_armor_orange_gi_96x96_32: 1117215160155196893
+      equip_armor_orange_gi_96x96_33: 7860636820380266879
+      equip_armor_orange_gi_96x96_34: 8697175071104614232
+      equip_armor_orange_gi_96x96_35: 8185686625764429329
+      equip_armor_orange_gi_96x96_36: 7707208412326542387
+      equip_armor_orange_gi_96x96_37: 352329064394833121
+      equip_armor_orange_gi_96x96_38: 1804081440115170670
+      equip_armor_orange_gi_96x96_39: -4168057125756997234
+      equip_armor_orange_gi_96x96_4: 2977380403917423015
+      equip_armor_orange_gi_96x96_40: 3396559814082185677
+      equip_armor_orange_gi_96x96_41: -1600337307228923589
+      equip_armor_orange_gi_96x96_42: 6692777639816401168
+      equip_armor_orange_gi_96x96_43: 2927858545651165722
+      equip_armor_orange_gi_96x96_44: 565299858794075016
+      equip_armor_orange_gi_96x96_45: -4274366161749973874
+      equip_armor_orange_gi_96x96_46: -2681454912267868764
+      equip_armor_orange_gi_96x96_47: -2228277609780118785
+      equip_armor_orange_gi_96x96_48: -2814252062902777685
+      equip_armor_orange_gi_96x96_49: 3752236117211449406
+      equip_armor_orange_gi_96x96_5: 3889395258358008166
+      equip_armor_orange_gi_96x96_50: 679723382450545495
+      equip_armor_orange_gi_96x96_51: -3023018491400589441
+      equip_armor_orange_gi_96x96_52: 4000759027912968065
+      equip_armor_orange_gi_96x96_53: 6907571634239717937
+      equip_armor_orange_gi_96x96_54: -2773386628293769389
+      equip_armor_orange_gi_96x96_55: -4033954392650145615
+      equip_armor_orange_gi_96x96_56: 4162853250338721071
+      equip_armor_orange_gi_96x96_57: -740197119313819460
+      equip_armor_orange_gi_96x96_58: -3089641190222878186
+      equip_armor_orange_gi_96x96_59: -7129292949502750323
+      equip_armor_orange_gi_96x96_6: -4642975399538963626
+      equip_armor_orange_gi_96x96_60: 2563572129262579268
+      equip_armor_orange_gi_96x96_61: 2185510967962192393
+      equip_armor_orange_gi_96x96_62: -7070210583017087165
+      equip_armor_orange_gi_96x96_63: 3116100838108280664
+      equip_armor_orange_gi_96x96_64: 1393383602426614805
+      equip_armor_orange_gi_96x96_65: 2371684519271983272
+      equip_armor_orange_gi_96x96_66: 9128403215279490559
+      equip_armor_orange_gi_96x96_67: 700662926678071240
+      equip_armor_orange_gi_96x96_7: -414709053215972578
+      equip_armor_orange_gi_96x96_8: 632398807409473548
+      equip_armor_orange_gi_96x96_9: -4356262888174783327
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

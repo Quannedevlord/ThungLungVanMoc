@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: eeb2fe049b543e64fb6f5ee815554e26
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7214974734475126229
+    second: aren_base_body_03_hair_black_96x96_0
+  - first:
+      213: -3269872019769522637
+    second: aren_base_body_03_hair_black_96x96_1
+  - first:
+      213: 4563213941117163764
+    second: aren_base_body_03_hair_black_96x96_2
+  - first:
+      213: 2894541683879084263
+    second: aren_base_body_03_hair_black_96x96_3
+  - first:
+      213: -6948088458559378392
+    second: aren_base_body_03_hair_black_96x96_4
+  - first:
+      213: 1958839440118443614
+    second: aren_base_body_03_hair_black_96x96_5
+  - first:
+      213: 7107976716841339398
+    second: aren_base_body_03_hair_black_96x96_6
+  - first:
+      213: -3352143686337571835
+    second: aren_base_body_03_hair_black_96x96_7
+  - first:
+      213: 5143436773436692252
+    second: aren_base_body_03_hair_black_96x96_8
+  - first:
+      213: 6188373817783915255
+    second: aren_base_body_03_hair_black_96x96_9
+  - first:
+      213: -8845695893745550206
+    second: aren_base_body_03_hair_black_96x96_10
+  - first:
+      213: 6486444229461214080
+    second: aren_base_body_03_hair_black_96x96_11
+  - first:
+      213: -1713135629389982212
+    second: aren_base_body_03_hair_black_96x96_12
+  - first:
+      213: -4474041653222991881
+    second: aren_base_body_03_hair_black_96x96_13
+  - first:
+      213: 7910585688777163960
+    second: aren_base_body_03_hair_black_96x96_14
+  - first:
+      213: -7022739962991920871
+    second: aren_base_body_03_hair_black_96x96_15
+  - first:
+      213: -6678021042456682809
+    second: aren_base_body_03_hair_black_96x96_16
+  - first:
+      213: -1010964358348677686
+    second: aren_base_body_03_hair_black_96x96_17
+  - first:
+      213: 7491588108848936975
+    second: aren_base_body_03_hair_black_96x96_18
+  - first:
+      213: -7349048568196877073
+    second: aren_base_body_03_hair_black_96x96_19
+  - first:
+      213: 6479757015013664445
+    second: aren_base_body_03_hair_black_96x96_20
+  - first:
+      213: 1526714564667314724
+    second: aren_base_body_03_hair_black_96x96_21
+  - first:
+      213: -8823649110397670787
+    second: aren_base_body_03_hair_black_96x96_22
+  - first:
+      213: -9059212644097735683
+    second: aren_base_body_03_hair_black_96x96_23
+  - first:
+      213: -1753928116247848056
+    second: aren_base_body_03_hair_black_96x96_24
+  - first:
+      213: -5092047741134305568
+    second: aren_base_body_03_hair_black_96x96_25
+  - first:
+      213: 941643070894650978
+    second: aren_base_body_03_hair_black_96x96_26
+  - first:
+      213: 6899736166593438728
+    second: aren_base_body_03_hair_black_96x96_27
+  - first:
+      213: 7847826785541014488
+    second: aren_base_body_03_hair_black_96x96_28
+  - first:
+      213: 4400518624954388329
+    second: aren_base_body_03_hair_black_96x96_29
+  - first:
+      213: -4474183224764839310
+    second: aren_base_body_03_hair_black_96x96_30
+  - first:
+      213: -8651789095559205234
+    second: aren_base_body_03_hair_black_96x96_31
+  - first:
+      213: 3657913200913787054
+    second: aren_base_body_03_hair_black_96x96_32
+  - first:
+      213: 6071869941639395699
+    second: aren_base_body_03_hair_black_96x96_33
+  - first:
+      213: -6810065045315899624
+    second: aren_base_body_03_hair_black_96x96_34
+  - first:
+      213: -7564757637360347494
+    second: aren_base_body_03_hair_black_96x96_35
+  - first:
+      213: 3562973256056319070
+    second: aren_base_body_03_hair_black_96x96_36
+  - first:
+      213: -70391201698339018
+    second: aren_base_body_03_hair_black_96x96_37
+  - first:
+      213: -2588565973937552189
+    second: aren_base_body_03_hair_black_96x96_38
+  - first:
+      213: 7110268292581787920
+    second: aren_base_body_03_hair_black_96x96_39
+  - first:
+      213: -1478010840567759635
+    second: aren_base_body_03_hair_black_96x96_40
+  - first:
+      213: 879856189216349946
+    second: aren_base_body_03_hair_black_96x96_41
+  - first:
+      213: -6963818788073013862
+    second: aren_base_body_03_hair_black_96x96_42
+  - first:
+      213: -8606881599261529556
+    second: aren_base_body_03_hair_black_96x96_43
+  - first:
+      213: -540292951489423359
+    second: aren_base_body_03_hair_black_96x96_44
+  - first:
+      213: 9023202993352727859
+    second: aren_base_body_03_hair_black_96x96_45
+  - first:
+      213: 919060094201009772
+    second: aren_base_body_03_hair_black_96x96_46
+  - first:
+      213: 4548119780582316695
+    second: aren_base_body_03_hair_black_96x96_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5eecf5b4db02460800000000000000
+      internalID: 7214974734475126229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 53
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33606a8f8b41f92d0800000000000000
+      internalID: -3269872019769522637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 51
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8166a07eac35f30800000000000000
+      internalID: 4563213941117163764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e08c27535a7b2820800000000000000
+      internalID: 2894541683879084263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ca3970c5e639f90800000000000000
+      internalID: -6948088458559378392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 55
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ee848a7123f2b10800000000000000
+      internalID: 1958839440118443614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a431f0a2b94a260800000000000000
+      internalID: 7107976716841339398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504d7c3e31bca71d0800000000000000
+      internalID: -3352143686337571835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17106d8e78216740800000000000000
+      internalID: 5143436773436692252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 51
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2965a233581e550800000000000000
+      internalID: 6188373817783915255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 49
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c3a2e7376cd3580800000000000000
+      internalID: -8845695893745550206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0830b68f8aa740a50800000000000000
+      internalID: 6486444229461214080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5152eb838b938e0800000000000000
+      internalID: -1713135629389982212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 53
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7975522d209e1c0800000000000000
+      internalID: -4474041653222991881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b40ad895cb08cd60800000000000000
+      internalID: 7910585688777163960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 53
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9193de336373a8e90800000000000000
+      internalID: -7022739962991920871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce19c95e37e253a0800000000000000
+      internalID: -6678021042456682809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 55
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acddb0cb54558f1f0800000000000000
+      internalID: -1010964358348677686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1762
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f083b7f51b777f760800000000000000
+      internalID: 7491588108848936975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 55
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe4388f934fe20a90800000000000000
+      internalID: -7349048568196877073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db62cb68ca8bce950800000000000000
+      internalID: 6479757015013664445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2047
+        y: 51
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4221964cecaff2510800000000000000
+      internalID: 1526714564667314724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a2e0042e91c8580800000000000000
+      internalID: -8823649110397670787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2239
+        y: 51
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3c3d31916374280800000000000000
+      internalID: -9059212644097735683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2334
+        y: 53
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b1a75cbabc8a7e0800000000000000
+      internalID: -1753928116247848056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2429
+        y: 51
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e60c5aee896559b0800000000000000
+      internalID: -5092047741134305568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2525
+        y: 51
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26632e94263611d00800000000000000
+      internalID: 941643070894650978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 804a7b5bc79c0cf50800000000000000
+      internalID: 6899736166593438728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2719
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3c7f2c1e419ec60800000000000000
+      internalID: 7847826785541014488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2821
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f85ebdf58c11d30800000000000000
+      internalID: 4400518624954388329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2916
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27a41e3ff0288e1c0800000000000000
+      internalID: -4474183224764839310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3010
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e689f18abaee780800000000000000
+      internalID: -8651789095559205234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3103
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8adaffca483c230800000000000000
+      internalID: 3657913200913787054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3199
+        y: 51
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379b9c1ba8d934450800000000000000
+      internalID: 6071869941639395699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3295
+        y: 51
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f24ac2ce9cd71a0800000000000000
+      internalID: -6810065045315899624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3391
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9696353205940790800000000000000
+      internalID: -7564757637360347494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3486
+        y: 51
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c24778c49327130800000000000000
+      internalID: 3562973256056319070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3582
+        y: 50
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6372573339be50ff0800000000000000
+      internalID: -70391201698339018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3685
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c40ac526f0931cd0800000000000000
+      internalID: -2588565973937552189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3782
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0198f0d175fbca260800000000000000
+      internalID: 7110268292581787920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 52
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec38c9a8fc0d7be0800000000000000
+      internalID: -1478010840567759635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3967
+        y: 53
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe5babda80e53c00800000000000000
+      internalID: 879856189216349946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4062
+        y: 51
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d77b845bb8b5f90800000000000000
+      internalID: -6963818788073013862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4158
+        y: 52
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2aab2469c63e8880800000000000000
+      internalID: -8606881599261529556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4258
+        y: 53
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10853d75c6e7088f0800000000000000
+      internalID: -540292951489423359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4354
+        y: 54
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33dd703c05bd83d70800000000000000
+      internalID: 9023202993352727859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4447
+        y: 49
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c66961a494821cc00800000000000000
+      internalID: 919060094201009772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_03_hair_black_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4543
+        y: 50
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a598de7da2e1f30800000000000000
+      internalID: 4548119780582316695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aren_base_body_03_hair_black_96x96_0: 7214974734475126229
+      aren_base_body_03_hair_black_96x96_1: -3269872019769522637
+      aren_base_body_03_hair_black_96x96_10: -8845695893745550206
+      aren_base_body_03_hair_black_96x96_11: 6486444229461214080
+      aren_base_body_03_hair_black_96x96_12: -1713135629389982212
+      aren_base_body_03_hair_black_96x96_13: -4474041653222991881
+      aren_base_body_03_hair_black_96x96_14: 7910585688777163960
+      aren_base_body_03_hair_black_96x96_15: -7022739962991920871
+      aren_base_body_03_hair_black_96x96_16: -6678021042456682809
+      aren_base_body_03_hair_black_96x96_17: -1010964358348677686
+      aren_base_body_03_hair_black_96x96_18: 7491588108848936975
+      aren_base_body_03_hair_black_96x96_19: -7349048568196877073
+      aren_base_body_03_hair_black_96x96_2: 4563213941117163764
+      aren_base_body_03_hair_black_96x96_20: 6479757015013664445
+      aren_base_body_03_hair_black_96x96_21: 1526714564667314724
+      aren_base_body_03_hair_black_96x96_22: -8823649110397670787
+      aren_base_body_03_hair_black_96x96_23: -9059212644097735683
+      aren_base_body_03_hair_black_96x96_24: -1753928116247848056
+      aren_base_body_03_hair_black_96x96_25: -5092047741134305568
+      aren_base_body_03_hair_black_96x96_26: 941643070894650978
+      aren_base_body_03_hair_black_96x96_27: 6899736166593438728
+      aren_base_body_03_hair_black_96x96_28: 7847826785541014488
+      aren_base_body_03_hair_black_96x96_29: 4400518624954388329
+      aren_base_body_03_hair_black_96x96_3: 2894541683879084263
+      aren_base_body_03_hair_black_96x96_30: -4474183224764839310
+      aren_base_body_03_hair_black_96x96_31: -8651789095559205234
+      aren_base_body_03_hair_black_96x96_32: 3657913200913787054
+      aren_base_body_03_hair_black_96x96_33: 6071869941639395699
+      aren_base_body_03_hair_black_96x96_34: -6810065045315899624
+      aren_base_body_03_hair_black_96x96_35: -7564757637360347494
+      aren_base_body_03_hair_black_96x96_36: 3562973256056319070
+      aren_base_body_03_hair_black_96x96_37: -70391201698339018
+      aren_base_body_03_hair_black_96x96_38: -2588565973937552189
+      aren_base_body_03_hair_black_96x96_39: 7110268292581787920
+      aren_base_body_03_hair_black_96x96_4: -6948088458559378392
+      aren_base_body_03_hair_black_96x96_40: -1478010840567759635
+      aren_base_body_03_hair_black_96x96_41: 879856189216349946
+      aren_base_body_03_hair_black_96x96_42: -6963818788073013862
+      aren_base_body_03_hair_black_96x96_43: -8606881599261529556
+      aren_base_body_03_hair_black_96x96_44: -540292951489423359
+      aren_base_body_03_hair_black_96x96_45: 9023202993352727859
+      aren_base_body_03_hair_black_96x96_46: 919060094201009772
+      aren_base_body_03_hair_black_96x96_47: 4548119780582316695
+      aren_base_body_03_hair_black_96x96_5: 1958839440118443614
+      aren_base_body_03_hair_black_96x96_6: 7107976716841339398
+      aren_base_body_03_hair_black_96x96_7: -3352143686337571835
+      aren_base_body_03_hair_black_96x96_8: 5143436773436692252
+      aren_base_body_03_hair_black_96x96_9: 6188373817783915255
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

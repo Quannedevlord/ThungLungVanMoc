@@ -1,0 +1,845 @@
+fileFormatVersion: 2
+guid: b6efee4387281854887fac1c39923279
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 711625487042678993
+    second: equip_weapon_resonant_sword_front_96x96_0
+  - first:
+      213: -8909244525778302394
+    second: equip_weapon_resonant_sword_front_96x96_1
+  - first:
+      213: 3962045422884317288
+    second: equip_weapon_resonant_sword_front_96x96_2
+  - first:
+      213: -7218738155799559619
+    second: equip_weapon_resonant_sword_front_96x96_3
+  - first:
+      213: 6287025302709804789
+    second: equip_weapon_resonant_sword_front_96x96_4
+  - first:
+      213: 7969798103849689244
+    second: equip_weapon_resonant_sword_front_96x96_5
+  - first:
+      213: 2099500066752056597
+    second: equip_weapon_resonant_sword_front_96x96_6
+  - first:
+      213: -3434694915461300730
+    second: equip_weapon_resonant_sword_front_96x96_7
+  - first:
+      213: -7272020134918913841
+    second: equip_weapon_resonant_sword_front_96x96_8
+  - first:
+      213: 4598720150188331627
+    second: equip_weapon_resonant_sword_front_96x96_9
+  - first:
+      213: -4169374809312019572
+    second: equip_weapon_resonant_sword_front_96x96_10
+  - first:
+      213: 5206022132445268654
+    second: equip_weapon_resonant_sword_front_96x96_11
+  - first:
+      213: 7933175496577295656
+    second: equip_weapon_resonant_sword_front_96x96_12
+  - first:
+      213: -8163587809952678016
+    second: equip_weapon_resonant_sword_front_96x96_13
+  - first:
+      213: -6966381785024343913
+    second: equip_weapon_resonant_sword_front_96x96_14
+  - first:
+      213: -3401210279783752144
+    second: equip_weapon_resonant_sword_front_96x96_15
+  - first:
+      213: -6500640056702772584
+    second: equip_weapon_resonant_sword_front_96x96_16
+  - first:
+      213: 1517691625260858052
+    second: equip_weapon_resonant_sword_front_96x96_17
+  - first:
+      213: -4810864750716366388
+    second: equip_weapon_resonant_sword_front_96x96_18
+  - first:
+      213: 6213225609724790413
+    second: equip_weapon_resonant_sword_front_96x96_19
+  - first:
+      213: -1380462466337799534
+    second: equip_weapon_resonant_sword_front_96x96_20
+  - first:
+      213: 6014235375063003153
+    second: equip_weapon_resonant_sword_front_96x96_21
+  - first:
+      213: 5478009658125845840
+    second: equip_weapon_resonant_sword_front_96x96_22
+  - first:
+      213: 2028394802894803408
+    second: equip_weapon_resonant_sword_front_96x96_23
+  - first:
+      213: -7957984143810797589
+    second: equip_weapon_resonant_sword_front_96x96_24
+  - first:
+      213: 3640794445663022005
+    second: equip_weapon_resonant_sword_front_96x96_25
+  - first:
+      213: -2271980806284742282
+    second: equip_weapon_resonant_sword_front_96x96_26
+  - first:
+      213: -6466245622866109184
+    second: equip_weapon_resonant_sword_front_96x96_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 19
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d01b403c9330e900800000000000000
+      internalID: 711625487042678993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 20
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a04e79e410c5480800000000000000
+      internalID: -8909244525778302394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 19
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8686bfef1530cf630800000000000000
+      internalID: 3962045422884317288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 20
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d324201d4e3e1db90800000000000000
+      internalID: -7218738155799559619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 33
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fe19e5e330004750800000000000000
+      internalID: 6287025302709804789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 34
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90ea8f46296a9e60800000000000000
+      internalID: 7969798103849689244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 32
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d4aa4ef2ce22d10800000000000000
+      internalID: 2099500066752056597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 33
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60eb6141c238550d0800000000000000
+      internalID: -3434694915461300730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 1199
+        y: 21
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc08ba25738941b90800000000000000
+      internalID: -7272020134918913841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 20
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62186d8c9fe1df30800000000000000
+      internalID: 4598720150188331627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 19
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bbe7383b76326c0800000000000000
+      internalID: -4169374809312019572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 21
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaac839fb818f3840800000000000000
+      internalID: 5206022132445268654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1566
+        y: 27
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825a256151d481e60800000000000000
+      internalID: 7933175496577295656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 29
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08fbf0fa32c15be80800000000000000
+      internalID: -8163587809952678016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1764
+        y: 27
+        width: 26
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7905fdd0da0725f90800000000000000
+      internalID: -6966381785024343913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 29
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03e151b55497cc0d0800000000000000
+      internalID: -3401210279783752144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 2446
+        y: 16
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89a5e8f6f4619c5a0800000000000000
+      internalID: -6500640056702772584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 2533
+        y: 24
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca324afd7cef0510800000000000000
+      internalID: 1517691625260858052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 21
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc15a1f8fff5c3db0800000000000000
+      internalID: -4810864750716366388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 2838
+        y: 31
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d868101e5cfc93650800000000000000
+      internalID: 6213225609724790413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 2932
+        y: 22
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2920d2c63bc97dce0800000000000000
+      internalID: -1380462466337799534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 31
+        width: 26
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110f736753bd67350800000000000000
+      internalID: 6014235375063003153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 3680
+        y: 29
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05500c4a2ccc50c40800000000000000
+      internalID: 5478009658125845840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 3776
+        y: 31
+        width: 27
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d11bca835e462c10800000000000000
+      internalID: 2028394802894803408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 4071
+        y: 34
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef57fb959f8f8190800000000000000
+      internalID: -7957984143810797589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 4167
+        y: 35
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bba5f13243b68230800000000000000
+      internalID: 3640794445663022005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 4275
+        y: 33
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67174e08e7d4870e0800000000000000
+      internalID: -2271980806284742282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_weapon_resonant_sword_front_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 4371
+        y: 34
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d14aa9dd74346a0800000000000000
+      internalID: -6466245622866109184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_weapon_resonant_sword_front_96x96_0: 711625487042678993
+      equip_weapon_resonant_sword_front_96x96_1: -8909244525778302394
+      equip_weapon_resonant_sword_front_96x96_10: -4169374809312019572
+      equip_weapon_resonant_sword_front_96x96_11: 5206022132445268654
+      equip_weapon_resonant_sword_front_96x96_12: 7933175496577295656
+      equip_weapon_resonant_sword_front_96x96_13: -8163587809952678016
+      equip_weapon_resonant_sword_front_96x96_14: -6966381785024343913
+      equip_weapon_resonant_sword_front_96x96_15: -3401210279783752144
+      equip_weapon_resonant_sword_front_96x96_16: -6500640056702772584
+      equip_weapon_resonant_sword_front_96x96_17: 1517691625260858052
+      equip_weapon_resonant_sword_front_96x96_18: -4810864750716366388
+      equip_weapon_resonant_sword_front_96x96_19: 6213225609724790413
+      equip_weapon_resonant_sword_front_96x96_2: 3962045422884317288
+      equip_weapon_resonant_sword_front_96x96_20: -1380462466337799534
+      equip_weapon_resonant_sword_front_96x96_21: 6014235375063003153
+      equip_weapon_resonant_sword_front_96x96_22: 5478009658125845840
+      equip_weapon_resonant_sword_front_96x96_23: 2028394802894803408
+      equip_weapon_resonant_sword_front_96x96_24: -7957984143810797589
+      equip_weapon_resonant_sword_front_96x96_25: 3640794445663022005
+      equip_weapon_resonant_sword_front_96x96_26: -2271980806284742282
+      equip_weapon_resonant_sword_front_96x96_27: -6466245622866109184
+      equip_weapon_resonant_sword_front_96x96_3: -7218738155799559619
+      equip_weapon_resonant_sword_front_96x96_4: 6287025302709804789
+      equip_weapon_resonant_sword_front_96x96_5: 7969798103849689244
+      equip_weapon_resonant_sword_front_96x96_6: 2099500066752056597
+      equip_weapon_resonant_sword_front_96x96_7: -3434694915461300730
+      equip_weapon_resonant_sword_front_96x96_8: -7272020134918913841
+      equip_weapon_resonant_sword_front_96x96_9: 4598720150188331627
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

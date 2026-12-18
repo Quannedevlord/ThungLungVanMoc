@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: 1dd952a349afb704595b53bd2399cea9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8078084863084903810
+    second: equip_hat_hood_96x96_0
+  - first:
+      213: 8499496324463412676
+    second: equip_hat_hood_96x96_1
+  - first:
+      213: -1888021059033843555
+    second: equip_hat_hood_96x96_2
+  - first:
+      213: -4080548436023344079
+    second: equip_hat_hood_96x96_3
+  - first:
+      213: -7016765912266533927
+    second: equip_hat_hood_96x96_4
+  - first:
+      213: 3039436003761269859
+    second: equip_hat_hood_96x96_5
+  - first:
+      213: 341271277036026117
+    second: equip_hat_hood_96x96_6
+  - first:
+      213: 5421207705445748232
+    second: equip_hat_hood_96x96_7
+  - first:
+      213: -8496294603031274916
+    second: equip_hat_hood_96x96_8
+  - first:
+      213: -3816421839482089451
+    second: equip_hat_hood_96x96_9
+  - first:
+      213: 2340718759253531891
+    second: equip_hat_hood_96x96_10
+  - first:
+      213: -8351611901590867350
+    second: equip_hat_hood_96x96_11
+  - first:
+      213: -2837884589952550813
+    second: equip_hat_hood_96x96_12
+  - first:
+      213: 7927287600781325291
+    second: equip_hat_hood_96x96_13
+  - first:
+      213: -5027077672174513458
+    second: equip_hat_hood_96x96_14
+  - first:
+      213: -242732099403005108
+    second: equip_hat_hood_96x96_15
+  - first:
+      213: 8782616534000270856
+    second: equip_hat_hood_96x96_16
+  - first:
+      213: 217118527024777785
+    second: equip_hat_hood_96x96_17
+  - first:
+      213: 953219229266777917
+    second: equip_hat_hood_96x96_18
+  - first:
+      213: -9016630217425046828
+    second: equip_hat_hood_96x96_19
+  - first:
+      213: -8745139074619588116
+    second: equip_hat_hood_96x96_20
+  - first:
+      213: -2968591114114646001
+    second: equip_hat_hood_96x96_21
+  - first:
+      213: 709607245399751355
+    second: equip_hat_hood_96x96_22
+  - first:
+      213: 3769097122697666953
+    second: equip_hat_hood_96x96_23
+  - first:
+      213: 2687394930878636303
+    second: equip_hat_hood_96x96_24
+  - first:
+      213: -4054587366794133389
+    second: equip_hat_hood_96x96_25
+  - first:
+      213: -3995092094418287584
+    second: equip_hat_hood_96x96_26
+  - first:
+      213: -7187324559143343528
+    second: equip_hat_hood_96x96_27
+  - first:
+      213: -8470873332645286681
+    second: equip_hat_hood_96x96_28
+  - first:
+      213: -6854295699163811739
+    second: equip_hat_hood_96x96_29
+  - first:
+      213: 5441101222339569397
+    second: equip_hat_hood_96x96_30
+  - first:
+      213: -1882215701540337804
+    second: equip_hat_hood_96x96_31
+  - first:
+      213: -5402565130485072708
+    second: equip_hat_hood_96x96_32
+  - first:
+      213: -9144851397225236939
+    second: equip_hat_hood_96x96_33
+  - first:
+      213: -3762377873205244382
+    second: equip_hat_hood_96x96_34
+  - first:
+      213: -4967035040773551512
+    second: equip_hat_hood_96x96_35
+  - first:
+      213: -2994840560076113337
+    second: equip_hat_hood_96x96_36
+  - first:
+      213: 1056399972522561437
+    second: equip_hat_hood_96x96_37
+  - first:
+      213: -4399118387722262247
+    second: equip_hat_hood_96x96_38
+  - first:
+      213: 5295738840039864101
+    second: equip_hat_hood_96x96_39
+  - first:
+      213: 3147015204142289106
+    second: equip_hat_hood_96x96_40
+  - first:
+      213: 152518733279338079
+    second: equip_hat_hood_96x96_41
+  - first:
+      213: 1567399637459667251
+    second: equip_hat_hood_96x96_42
+  - first:
+      213: -8829623400930635470
+    second: equip_hat_hood_96x96_43
+  - first:
+      213: 6521696039062077051
+    second: equip_hat_hood_96x96_44
+  - first:
+      213: -9087336529503950502
+    second: equip_hat_hood_96x96_45
+  - first:
+      213: -5401784978974367153
+    second: equip_hat_hood_96x96_46
+  - first:
+      213: 2870289635474321736
+    second: equip_hat_hood_96x96_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28db2a9226f1b1070800000000000000
+      internalID: 8078084863084903810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c54165ffd644f570800000000000000
+      internalID: 8499496324463412676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 46
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d98b4d799d66cc5e0800000000000000
+      internalID: -1888021059033843555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1348d0e21dafe57c0800000000000000
+      internalID: -4080548436023344079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3984744907f9e90800000000000000
+      internalID: -7016765912266533927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 52
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36c29b911fe3e2a20800000000000000
+      internalID: 3039436003761269859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509b6c71b607cb400800000000000000
+      internalID: 341271277036026117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e44b07faffb3b40800000000000000
+      internalID: 5421207705445748232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a9047e219171a80800000000000000
+      internalID: -8496294603031274916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 50
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51090a8ae88590bc0800000000000000
+      internalID: -3816421839482089451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc56645f47eb7020800000000000000
+      internalID: 2340718759253531891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6270c7693d191c80800000000000000
+      internalID: -8351611901590867350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 368b25e400fcd98d0800000000000000
+      internalID: -2837884589952550813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3fde48212630e60800000000000000
+      internalID: 7927287600781325291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec29db3ed7b3c3ab0800000000000000
+      internalID: -5027077672174513458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43cf7f0174a1acf0800000000000000
+      internalID: -242732099403005108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80efe83943f12e970800000000000000
+      internalID: 8782616534000270856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 52
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93ac775662c530300800000000000000
+      internalID: 217118527024777785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d379481b6d38a3d00800000000000000
+      internalID: 953219229266777917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 52
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2b353e69e7ed280800000000000000
+      internalID: -9016630217425046828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1950
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce149e9685603a680800000000000000
+      internalID: -8745139074619588116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2046
+        y: 50
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00c0d72c127dc6d0800000000000000
+      internalID: -2968591114114646001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba7810b70809d900800000000000000
+      internalID: 709607245399751355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 50
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98167521dd58e4430800000000000000
+      internalID: 3769097122697666953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2334
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f01e432837b8b4520800000000000000
+      internalID: 2687394930878636303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2429
+        y: 46
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3700373a5463bb7c0800000000000000
+      internalID: -4054587366794133389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2525
+        y: 46
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0240a3338e49e88c0800000000000000
+      internalID: -3995092094418287584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ae1deb46e714c90800000000000000
+      internalID: -7187324559143343528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2717
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec2956a599617a80800000000000000
+      internalID: -8470873332645286681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2819
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5607ad19066a0e0a0800000000000000
+      internalID: -6854295699163811739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2914
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f66e78cbbca28b40800000000000000
+      internalID: 5441101222339569397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3008
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4778607bac601e5e0800000000000000
+      internalID: -1882215701540337804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3102
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc768943ab3605b0800000000000000
+      internalID: -5402565130485072708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3198
+        y: 50
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 536b7a01b16f61180800000000000000
+      internalID: -9144851397225236939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3294
+        y: 50
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ecfcc124959cbc0800000000000000
+      internalID: -3762377873205244382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3390
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a46c762fb811bb0800000000000000
+      internalID: -4967035040773551512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3486
+        y: 46
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74a3bb1c0603076d0800000000000000
+      internalID: -2994840560076113337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3582
+        y: 45
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9f80fe8d2619ae00800000000000000
+      internalID: 1056399972522561437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3683
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919ece6422133f2c0800000000000000
+      internalID: -4399118387722262247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3780
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527b0dfba6e3e7940800000000000000
+      internalID: 5295738840039864101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3870
+        y: 51
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d097a197a17cab20800000000000000
+      internalID: 3147015204142289106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3966
+        y: 52
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e15b6dafadd1200800000000000000
+      internalID: 152518733279338079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4062
+        y: 46
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3390cd37aa580c510800000000000000
+      internalID: 1567399637459667251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4158
+        y: 47
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2319d075c40e67580800000000000000
+      internalID: -8829623400930635470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4256
+        y: 50
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7efd5d7ef7b18a50800000000000000
+      internalID: 6521696039062077051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4352
+        y: 51
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a596c7cb29b43e180800000000000000
+      internalID: -9087336529503950502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4446
+        y: 48
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4221377e210905b0800000000000000
+      internalID: -5401784978974367153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_hood_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4542
+        y: 49
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 841beec473155d720800000000000000
+      internalID: 2870289635474321736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_hat_hood_96x96_0: 8078084863084903810
+      equip_hat_hood_96x96_1: 8499496324463412676
+      equip_hat_hood_96x96_10: 2340718759253531891
+      equip_hat_hood_96x96_11: -8351611901590867350
+      equip_hat_hood_96x96_12: -2837884589952550813
+      equip_hat_hood_96x96_13: 7927287600781325291
+      equip_hat_hood_96x96_14: -5027077672174513458
+      equip_hat_hood_96x96_15: -242732099403005108
+      equip_hat_hood_96x96_16: 8782616534000270856
+      equip_hat_hood_96x96_17: 217118527024777785
+      equip_hat_hood_96x96_18: 953219229266777917
+      equip_hat_hood_96x96_19: -9016630217425046828
+      equip_hat_hood_96x96_2: -1888021059033843555
+      equip_hat_hood_96x96_20: -8745139074619588116
+      equip_hat_hood_96x96_21: -2968591114114646001
+      equip_hat_hood_96x96_22: 709607245399751355
+      equip_hat_hood_96x96_23: 3769097122697666953
+      equip_hat_hood_96x96_24: 2687394930878636303
+      equip_hat_hood_96x96_25: -4054587366794133389
+      equip_hat_hood_96x96_26: -3995092094418287584
+      equip_hat_hood_96x96_27: -7187324559143343528
+      equip_hat_hood_96x96_28: -8470873332645286681
+      equip_hat_hood_96x96_29: -6854295699163811739
+      equip_hat_hood_96x96_3: -4080548436023344079
+      equip_hat_hood_96x96_30: 5441101222339569397
+      equip_hat_hood_96x96_31: -1882215701540337804
+      equip_hat_hood_96x96_32: -5402565130485072708
+      equip_hat_hood_96x96_33: -9144851397225236939
+      equip_hat_hood_96x96_34: -3762377873205244382
+      equip_hat_hood_96x96_35: -4967035040773551512
+      equip_hat_hood_96x96_36: -2994840560076113337
+      equip_hat_hood_96x96_37: 1056399972522561437
+      equip_hat_hood_96x96_38: -4399118387722262247
+      equip_hat_hood_96x96_39: 5295738840039864101
+      equip_hat_hood_96x96_4: -7016765912266533927
+      equip_hat_hood_96x96_40: 3147015204142289106
+      equip_hat_hood_96x96_41: 152518733279338079
+      equip_hat_hood_96x96_42: 1567399637459667251
+      equip_hat_hood_96x96_43: -8829623400930635470
+      equip_hat_hood_96x96_44: 6521696039062077051
+      equip_hat_hood_96x96_45: -9087336529503950502
+      equip_hat_hood_96x96_46: -5401784978974367153
+      equip_hat_hood_96x96_47: 2870289635474321736
+      equip_hat_hood_96x96_5: 3039436003761269859
+      equip_hat_hood_96x96_6: 341271277036026117
+      equip_hat_hood_96x96_7: 5421207705445748232
+      equip_hat_hood_96x96_8: -8496294603031274916
+      equip_hat_hood_96x96_9: -3816421839482089451
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1365 @@
+fileFormatVersion: 2
+guid: 5448048e937830c48a4747837f6f769e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1075564306586702532
+    second: equip_hat_iron_helm_96x96_0
+  - first:
+      213: 4825934958414153548
+    second: equip_hat_iron_helm_96x96_1
+  - first:
+      213: -7149057574158376790
+    second: equip_hat_iron_helm_96x96_2
+  - first:
+      213: -4493130915931385583
+    second: equip_hat_iron_helm_96x96_3
+  - first:
+      213: 1944934481436161219
+    second: equip_hat_iron_helm_96x96_4
+  - first:
+      213: 625940659452876790
+    second: equip_hat_iron_helm_96x96_5
+  - first:
+      213: 3001303173561149760
+    second: equip_hat_iron_helm_96x96_6
+  - first:
+      213: -2870504321819895111
+    second: equip_hat_iron_helm_96x96_7
+  - first:
+      213: 9113034963320101581
+    second: equip_hat_iron_helm_96x96_8
+  - first:
+      213: -4798936096434971847
+    second: equip_hat_iron_helm_96x96_9
+  - first:
+      213: 5555668594624906831
+    second: equip_hat_iron_helm_96x96_10
+  - first:
+      213: -7783973937633368972
+    second: equip_hat_iron_helm_96x96_11
+  - first:
+      213: 3456731498143132770
+    second: equip_hat_iron_helm_96x96_12
+  - first:
+      213: 3030867285564006068
+    second: equip_hat_iron_helm_96x96_13
+  - first:
+      213: -5366272689581053162
+    second: equip_hat_iron_helm_96x96_14
+  - first:
+      213: 5943848963309157552
+    second: equip_hat_iron_helm_96x96_15
+  - first:
+      213: -7899910064597256855
+    second: equip_hat_iron_helm_96x96_16
+  - first:
+      213: -5675355575824718239
+    second: equip_hat_iron_helm_96x96_17
+  - first:
+      213: -7838303648762736694
+    second: equip_hat_iron_helm_96x96_18
+  - first:
+      213: -8174165955819785766
+    second: equip_hat_iron_helm_96x96_19
+  - first:
+      213: 4146137167015760415
+    second: equip_hat_iron_helm_96x96_20
+  - first:
+      213: 2308099816284952814
+    second: equip_hat_iron_helm_96x96_21
+  - first:
+      213: 569545286319797037
+    second: equip_hat_iron_helm_96x96_22
+  - first:
+      213: -5479004630663320999
+    second: equip_hat_iron_helm_96x96_23
+  - first:
+      213: -4984909456372524882
+    second: equip_hat_iron_helm_96x96_24
+  - first:
+      213: -192611977043502894
+    second: equip_hat_iron_helm_96x96_25
+  - first:
+      213: -4806226755707029312
+    second: equip_hat_iron_helm_96x96_26
+  - first:
+      213: -4657517235192843176
+    second: equip_hat_iron_helm_96x96_27
+  - first:
+      213: 8255402254843140526
+    second: equip_hat_iron_helm_96x96_28
+  - first:
+      213: -7178708339271417873
+    second: equip_hat_iron_helm_96x96_29
+  - first:
+      213: 201682929419927694
+    second: equip_hat_iron_helm_96x96_30
+  - first:
+      213: -5448292907902816102
+    second: equip_hat_iron_helm_96x96_31
+  - first:
+      213: -5232598151119455605
+    second: equip_hat_iron_helm_96x96_32
+  - first:
+      213: 218226791465895720
+    second: equip_hat_iron_helm_96x96_33
+  - first:
+      213: 9144223280505198028
+    second: equip_hat_iron_helm_96x96_34
+  - first:
+      213: 4505201536991103840
+    second: equip_hat_iron_helm_96x96_35
+  - first:
+      213: 4080221318970467695
+    second: equip_hat_iron_helm_96x96_36
+  - first:
+      213: -2441101200786233608
+    second: equip_hat_iron_helm_96x96_37
+  - first:
+      213: 5946914557178919667
+    second: equip_hat_iron_helm_96x96_38
+  - first:
+      213: 976099077670955296
+    second: equip_hat_iron_helm_96x96_39
+  - first:
+      213: 1359002390215841516
+    second: equip_hat_iron_helm_96x96_40
+  - first:
+      213: 3597861302720349671
+    second: equip_hat_iron_helm_96x96_41
+  - first:
+      213: 7854269258049379941
+    second: equip_hat_iron_helm_96x96_42
+  - first:
+      213: -2656673428965532495
+    second: equip_hat_iron_helm_96x96_43
+  - first:
+      213: 5184070857844039365
+    second: equip_hat_iron_helm_96x96_44
+  - first:
+      213: -2069931413793179569
+    second: equip_hat_iron_helm_96x96_45
+  - first:
+      213: -4555307161297060833
+    second: equip_hat_iron_helm_96x96_46
+  - first:
+      213: 9098654732328700557
+    second: equip_hat_iron_helm_96x96_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2903bc90c2dee00800000000000000
+      internalID: 1075564306586702532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 53
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c474a69964a29f240800000000000000
+      internalID: 4825934958414153548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 51
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0697d730279cc90800000000000000
+      internalID: -7149057574158376790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1119592dc3135a1c0800000000000000
+      internalID: -4493130915931385583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4396d2b9bcdfa10800000000000000
+      internalID: 1944934481436161219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 54
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f79921a6b9cfa800800000000000000
+      internalID: 625940659452876790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0496d53b555c6a920800000000000000
+      internalID: 3001303173561149760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ba93b3278be928d0800000000000000
+      internalID: -2870504321819895111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcad8662401087e70800000000000000
+      internalID: 9113034963320101581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 52
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b9130db01c66db0800000000000000
+      internalID: -4798936096434971847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 50
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f464960d623b91d40800000000000000
+      internalID: 5555668594624906831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474e67ae1f4c9f390800000000000000
+      internalID: -7783973937633368972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ca9b6abf6c8ff20800000000000000
+      internalID: 3456731498143132770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 53
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be156decbdcf0a20800000000000000
+      internalID: 3030867285564006068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b24a9ab6b2785b0800000000000000
+      internalID: -5366272689581053162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 53
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcbd98e32bcc7250800000000000000
+      internalID: 5943848963309157552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1569
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965b52ad6a1ed5290800000000000000
+      internalID: -7899910064597256855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 54
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1666fe05c261d31b0800000000000000
+      internalID: -5675355575824718239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf49dd4c50c83390800000000000000
+      internalID: -7838303648762736694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 54
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1354c2f578f8e80800000000000000
+      internalID: -8174165955819785766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1950
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12d40649c90a8930800000000000000
+      internalID: 4146137167015760415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 2046
+        y: 52
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee81fc7dd84080020800000000000000
+      internalID: 2308099816284952814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 2142
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23f69a9b6e67e700800000000000000
+      internalID: 569545286319797037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2238
+        y: 52
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95aa792415aa6f3b0800000000000000
+      internalID: -5479004630663320999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2334
+        y: 53
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea81e67b24b02dab0800000000000000
+      internalID: -4984909456372524882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2429
+        y: 51
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d816d86d64b35df0800000000000000
+      internalID: -192611977043502894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2525
+        y: 51
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8ba1cea3adc4db0800000000000000
+      internalID: -4806226755707029312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2622
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854321d40cc2d5fb0800000000000000
+      internalID: -4657517235192843176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2718
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea952ed9c94119270800000000000000
+      internalID: 8255402254843140526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2820
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fefb793ccca106c90800000000000000
+      internalID: -7178708339271417873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2915
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80c5554e858cc200800000000000000
+      internalID: 201682929419927694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 3009
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a903c207776c364b0800000000000000
+      internalID: -5448292907902816102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 3102
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ab82e74b31267b0800000000000000
+      internalID: -5232598151119455605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3198
+        y: 52
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8274cc15c1c470300800000000000000
+      internalID: 218226791465895720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3294
+        y: 52
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc59e5d10aec6ee70800000000000000
+      internalID: 9144223280505198028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3390
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b06e5ade0b58e30800000000000000
+      internalID: 4505201536991103840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3486
+        y: 51
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65e532fbabdf9830800000000000000
+      internalID: 4080221318970467695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3582
+        y: 50
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f66b5234677f1ed0800000000000000
+      internalID: -2441101200786233608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3684
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fabf3a184fa78250800000000000000
+      internalID: 5946914557178919667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3781
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029e92680fccb8d00800000000000000
+      internalID: 976099077670955296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3870
+        y: 53
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6d8bd39752cd210800000000000000
+      internalID: 1359002390215841516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3966
+        y: 54
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e545c3eacb2ee130800000000000000
+      internalID: 3597861302720349671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 4062
+        y: 51
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56edd48c648fffc60800000000000000
+      internalID: 7854269258049379941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 4158
+        y: 52
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc5a4e8799912bd0800000000000000
+      internalID: -2656673428965532495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 4257
+        y: 52
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce9f349af481f740800000000000000
+      internalID: 5184070857844039365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 4353
+        y: 53
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f487f6b98502643e0800000000000000
+      internalID: -2069931413793179569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 4446
+        y: 50
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c7818954c48c0c0800000000000000
+      internalID: -4555307161297060833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_hat_iron_helm_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4542
+        y: 51
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a0166b54ae44e70800000000000000
+      internalID: 9098654732328700557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_hat_iron_helm_96x96_0: 1075564306586702532
+      equip_hat_iron_helm_96x96_1: 4825934958414153548
+      equip_hat_iron_helm_96x96_10: 5555668594624906831
+      equip_hat_iron_helm_96x96_11: -7783973937633368972
+      equip_hat_iron_helm_96x96_12: 3456731498143132770
+      equip_hat_iron_helm_96x96_13: 3030867285564006068
+      equip_hat_iron_helm_96x96_14: -5366272689581053162
+      equip_hat_iron_helm_96x96_15: 5943848963309157552
+      equip_hat_iron_helm_96x96_16: -7899910064597256855
+      equip_hat_iron_helm_96x96_17: -5675355575824718239
+      equip_hat_iron_helm_96x96_18: -7838303648762736694
+      equip_hat_iron_helm_96x96_19: -8174165955819785766
+      equip_hat_iron_helm_96x96_2: -7149057574158376790
+      equip_hat_iron_helm_96x96_20: 4146137167015760415
+      equip_hat_iron_helm_96x96_21: 2308099816284952814
+      equip_hat_iron_helm_96x96_22: 569545286319797037
+      equip_hat_iron_helm_96x96_23: -5479004630663320999
+      equip_hat_iron_helm_96x96_24: -4984909456372524882
+      equip_hat_iron_helm_96x96_25: -192611977043502894
+      equip_hat_iron_helm_96x96_26: -4806226755707029312
+      equip_hat_iron_helm_96x96_27: -4657517235192843176
+      equip_hat_iron_helm_96x96_28: 8255402254843140526
+      equip_hat_iron_helm_96x96_29: -7178708339271417873
+      equip_hat_iron_helm_96x96_3: -4493130915931385583
+      equip_hat_iron_helm_96x96_30: 201682929419927694
+      equip_hat_iron_helm_96x96_31: -5448292907902816102
+      equip_hat_iron_helm_96x96_32: -5232598151119455605
+      equip_hat_iron_helm_96x96_33: 218226791465895720
+      equip_hat_iron_helm_96x96_34: 9144223280505198028
+      equip_hat_iron_helm_96x96_35: 4505201536991103840
+      equip_hat_iron_helm_96x96_36: 4080221318970467695
+      equip_hat_iron_helm_96x96_37: -2441101200786233608
+      equip_hat_iron_helm_96x96_38: 5946914557178919667
+      equip_hat_iron_helm_96x96_39: 976099077670955296
+      equip_hat_iron_helm_96x96_4: 1944934481436161219
+      equip_hat_iron_helm_96x96_40: 1359002390215841516
+      equip_hat_iron_helm_96x96_41: 3597861302720349671
+      equip_hat_iron_helm_96x96_42: 7854269258049379941
+      equip_hat_iron_helm_96x96_43: -2656673428965532495
+      equip_hat_iron_helm_96x96_44: 5184070857844039365
+      equip_hat_iron_helm_96x96_45: -2069931413793179569
+      equip_hat_iron_helm_96x96_46: -4555307161297060833
+      equip_hat_iron_helm_96x96_47: 9098654732328700557
+      equip_hat_iron_helm_96x96_5: 625940659452876790
+      equip_hat_iron_helm_96x96_6: 3001303173561149760
+      equip_hat_iron_helm_96x96_7: -2870504321819895111
+      equip_hat_iron_helm_96x96_8: 9113034963320101581
+      equip_hat_iron_helm_96x96_9: -4798936096434971847
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

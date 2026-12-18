@@ -1,0 +1,1495 @@
+fileFormatVersion: 2
+guid: cc2aebcd1a9d28341af57bf9d65f61d2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1223326755193963189
+    second: equip_overlay_holy_seal_96x96_0
+  - first:
+      213: 2576811965726887934
+    second: equip_overlay_holy_seal_96x96_1
+  - first:
+      213: -1560852053072609351
+    second: equip_overlay_holy_seal_96x96_2
+  - first:
+      213: -8509033838315246785
+    second: equip_overlay_holy_seal_96x96_3
+  - first:
+      213: 2008626638982403706
+    second: equip_overlay_holy_seal_96x96_4
+  - first:
+      213: 9046769597966658701
+    second: equip_overlay_holy_seal_96x96_5
+  - first:
+      213: 4671928451995776360
+    second: equip_overlay_holy_seal_96x96_6
+  - first:
+      213: -4444212016201990620
+    second: equip_overlay_holy_seal_96x96_7
+  - first:
+      213: 8239061498477379791
+    second: equip_overlay_holy_seal_96x96_8
+  - first:
+      213: -5651001663931972547
+    second: equip_overlay_holy_seal_96x96_9
+  - first:
+      213: 2880571956718712161
+    second: equip_overlay_holy_seal_96x96_10
+  - first:
+      213: -6100271607448511860
+    second: equip_overlay_holy_seal_96x96_11
+  - first:
+      213: 6426898626201115624
+    second: equip_overlay_holy_seal_96x96_12
+  - first:
+      213: -6984622317110467184
+    second: equip_overlay_holy_seal_96x96_13
+  - first:
+      213: 7335943941223561523
+    second: equip_overlay_holy_seal_96x96_14
+  - first:
+      213: -1609334901834333791
+    second: equip_overlay_holy_seal_96x96_15
+  - first:
+      213: 1052868408224744652
+    second: equip_overlay_holy_seal_96x96_16
+  - first:
+      213: 7282217512398646702
+    second: equip_overlay_holy_seal_96x96_17
+  - first:
+      213: -1910880124009615134
+    second: equip_overlay_holy_seal_96x96_18
+  - first:
+      213: 983188804399726023
+    second: equip_overlay_holy_seal_96x96_19
+  - first:
+      213: 3837033759251550286
+    second: equip_overlay_holy_seal_96x96_20
+  - first:
+      213: -5818147910070019922
+    second: equip_overlay_holy_seal_96x96_21
+  - first:
+      213: 9168435131959321133
+    second: equip_overlay_holy_seal_96x96_22
+  - first:
+      213: -6388124449626639134
+    second: equip_overlay_holy_seal_96x96_23
+  - first:
+      213: 7293371966229512515
+    second: equip_overlay_holy_seal_96x96_24
+  - first:
+      213: 8811165114440311633
+    second: equip_overlay_holy_seal_96x96_25
+  - first:
+      213: 2971459451787703173
+    second: equip_overlay_holy_seal_96x96_26
+  - first:
+      213: 2532565041396313549
+    second: equip_overlay_holy_seal_96x96_27
+  - first:
+      213: -8568587467560348118
+    second: equip_overlay_holy_seal_96x96_28
+  - first:
+      213: -4164826633743465350
+    second: equip_overlay_holy_seal_96x96_29
+  - first:
+      213: -421987353414322990
+    second: equip_overlay_holy_seal_96x96_30
+  - first:
+      213: 2840853232131522602
+    second: equip_overlay_holy_seal_96x96_31
+  - first:
+      213: 3172319447019616763
+    second: equip_overlay_holy_seal_96x96_32
+  - first:
+      213: 4964508762799701698
+    second: equip_overlay_holy_seal_96x96_33
+  - first:
+      213: 7696065589102127711
+    second: equip_overlay_holy_seal_96x96_34
+  - first:
+      213: -5617784913670183925
+    second: equip_overlay_holy_seal_96x96_35
+  - first:
+      213: 4904555291012321232
+    second: equip_overlay_holy_seal_96x96_36
+  - first:
+      213: 4147831618474044980
+    second: equip_overlay_holy_seal_96x96_37
+  - first:
+      213: -4654879293046520298
+    second: equip_overlay_holy_seal_96x96_38
+  - first:
+      213: 5086671506013719674
+    second: equip_overlay_holy_seal_96x96_39
+  - first:
+      213: -2580618527614323450
+    second: equip_overlay_holy_seal_96x96_40
+  - first:
+      213: -8773490698232374202
+    second: equip_overlay_holy_seal_96x96_41
+  - first:
+      213: 5245933616803817228
+    second: equip_overlay_holy_seal_96x96_42
+  - first:
+      213: 8960617051316079490
+    second: equip_overlay_holy_seal_96x96_43
+  - first:
+      213: 2830226491162080702
+    second: equip_overlay_holy_seal_96x96_44
+  - first:
+      213: -3544480873423822162
+    second: equip_overlay_holy_seal_96x96_45
+  - first:
+      213: -6370213939274310086
+    second: equip_overlay_holy_seal_96x96_46
+  - first:
+      213: 5818464302874953691
+    second: equip_overlay_holy_seal_96x96_47
+  - first:
+      213: -9183904226797605283
+    second: equip_overlay_holy_seal_96x96_48
+  - first:
+      213: -2405544634721921750
+    second: equip_overlay_holy_seal_96x96_49
+  - first:
+      213: -527664681167001699
+    second: equip_overlay_holy_seal_96x96_50
+  - first:
+      213: 2382823486666160083
+    second: equip_overlay_holy_seal_96x96_51
+  - first:
+      213: -6574292171543022562
+    second: equip_overlay_holy_seal_96x96_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 43
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2419fc3312af010800000000000000
+      internalID: 1223326755193963189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff802e84dca2c320800000000000000
+      internalID: 2576811965726887934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 44
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bffaa5d35db65ae0800000000000000
+      internalID: -1560852053072609351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3be07d8ec6d9e980800000000000000
+      internalID: -8509033838315246785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 42
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76dee6394310eb10800000000000000
+      internalID: 2008626638982403706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 36
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c2b9b74059c8d70800000000000000
+      internalID: 9046769597966658701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 43
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 865bf359c2606d040800000000000000
+      internalID: 4671928451995776360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ef1cbb7bcf252c0800000000000000
+      internalID: -4444212016201990620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 37
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc0875bc7c6075270800000000000000
+      internalID: 8239061498477379791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 37
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d34813c4deb9391b0800000000000000
+      internalID: -5651001663931972547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 36
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165bb26cee8d9f720800000000000000
+      internalID: 2880571956718712161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 37
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a51ac2b4b775ba0800000000000000
+      internalID: -6100271607448511860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ebd926df3ee03950800000000000000
+      internalID: 6426898626201115624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0956d5a3203a11f90800000000000000
+      internalID: -6984622317110467184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 36
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3393fc4a5228ec560800000000000000
+      internalID: 7335943941223561523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1c683fe6e7aa9e0800000000000000
+      internalID: -1609334901834333791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 45
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc4877b2d3a8c9e00800000000000000
+      internalID: 1052868408224744652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1195
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead66a3ae32af0560800000000000000
+      internalID: 7282217512398646702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 44
+        width: 19
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e07d08c6a03b75e0800000000000000
+      internalID: -1910880124009615134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1291
+        y: 38
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cdf269220df4ad00800000000000000
+      internalID: 983188804399726023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1383
+        y: 37
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40de53efd1ef3530800000000000000
+      internalID: 3837033759251550286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 37
+        width: 112
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea858993d49c14fa0800000000000000
+      internalID: -5818147910070019922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 38
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22a5a21d23dc3f70800000000000000
+      internalID: 9168435131959321133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 1675
+        y: 38
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e43407a8a2d857a0800000000000000
+      internalID: -6388124449626639134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 37
+        width: 108
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34107ed4923473560800000000000000
+      internalID: 7293371966229512515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153678fecfb874a70800000000000000
+      internalID: 8811165114440311633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 38
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5837840c0aebc3920800000000000000
+      internalID: 2971459451787703173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2153
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcdeffeac7a752320800000000000000
+      internalID: 2532565041396313549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2249
+        y: 38
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a269339b813461980800000000000000
+      internalID: -8568587467560348118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2343
+        y: 46
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7482a82e309336c0800000000000000
+      internalID: -4164826633743465350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2347
+        y: 38
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d43804ecbcc42af0800000000000000
+      internalID: -421987353414322990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 2438
+        y: 36
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20483096fcbc6720800000000000000
+      internalID: 2840853232131522602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 2534
+        y: 36
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf9faa9bab7560c20800000000000000
+      internalID: 3172319447019616763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 2631
+        y: 37
+        width: 109
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ce7dfaaa6a75e440800000000000000
+      internalID: 4964508762799701698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 2637
+        y: 40
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a2a86b0eaedca60800000000000000
+      internalID: 7696065589102127711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 2830
+        y: 36
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04e324a26e9902b0800000000000000
+      internalID: -5617784913670183925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 2925
+        y: 36
+        width: 106
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0df4d0e3d0b701440800000000000000
+      internalID: 4904555291012321232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3113
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e674f71ee009930800000000000000
+      internalID: 4147831618474044980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3209
+        y: 38
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61604a112fb866fb0800000000000000
+      internalID: -4654879293046520298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3305
+        y: 38
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c8c0dc8cc779640800000000000000
+      internalID: 5086671506013719674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3401
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605b1c03f1dcf2cd0800000000000000
+      internalID: -2580618527614323450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3495
+        y: 45
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c5aa3a1bc4e3680800000000000000
+      internalID: -8773490698232374202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3499
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c072fd094dc4dc840800000000000000
+      internalID: 5245933616803817228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 36
+        width: 115
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28bc0089bb18a5c70800000000000000
+      internalID: 8960617051316079490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 3597
+        y: 39
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5bd9f9ffbf64720800000000000000
+      internalID: 2830226491162080702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 3790
+        y: 37
+        width: 106
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea22862dc697fcec0800000000000000
+      internalID: -3544480873423822162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 3977
+        y: 40
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e105e4c247897a0800000000000000
+      internalID: -6370213939274310086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 4071
+        y: 44
+        width: 19
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd70727b4765fb050800000000000000
+      internalID: 5818464302874953691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 4075
+        y: 36
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e258e93c73c8080800000000000000
+      internalID: -9183904226797605283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 4167
+        y: 36
+        width: 112
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a259d0c56e9cd9ed0800000000000000
+      internalID: -2405544634721921750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_50
+      rect:
+        serializedVersion: 2
+        x: 4171
+        y: 37
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d976586a4cb5da8f0800000000000000
+      internalID: -527664681167001699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_51
+      rect:
+        serializedVersion: 2
+        x: 4363
+        y: 36
+        width: 109
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7b13d165d711120800000000000000
+      internalID: 2382823486666160083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_overlay_holy_seal_96x96_52
+      rect:
+        serializedVersion: 2
+        x: 4553
+        y: 37
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14fb812a1c63c4a0800000000000000
+      internalID: -6574292171543022562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_overlay_holy_seal_96x96_0: 1223326755193963189
+      equip_overlay_holy_seal_96x96_1: 2576811965726887934
+      equip_overlay_holy_seal_96x96_10: 2880571956718712161
+      equip_overlay_holy_seal_96x96_11: -6100271607448511860
+      equip_overlay_holy_seal_96x96_12: 6426898626201115624
+      equip_overlay_holy_seal_96x96_13: -6984622317110467184
+      equip_overlay_holy_seal_96x96_14: 7335943941223561523
+      equip_overlay_holy_seal_96x96_15: -1609334901834333791
+      equip_overlay_holy_seal_96x96_16: 1052868408224744652
+      equip_overlay_holy_seal_96x96_17: 7282217512398646702
+      equip_overlay_holy_seal_96x96_18: -1910880124009615134
+      equip_overlay_holy_seal_96x96_19: 983188804399726023
+      equip_overlay_holy_seal_96x96_2: -1560852053072609351
+      equip_overlay_holy_seal_96x96_20: 3837033759251550286
+      equip_overlay_holy_seal_96x96_21: -5818147910070019922
+      equip_overlay_holy_seal_96x96_22: 9168435131959321133
+      equip_overlay_holy_seal_96x96_23: -6388124449626639134
+      equip_overlay_holy_seal_96x96_24: 7293371966229512515
+      equip_overlay_holy_seal_96x96_25: 8811165114440311633
+      equip_overlay_holy_seal_96x96_26: 2971459451787703173
+      equip_overlay_holy_seal_96x96_27: 2532565041396313549
+      equip_overlay_holy_seal_96x96_28: -8568587467560348118
+      equip_overlay_holy_seal_96x96_29: -4164826633743465350
+      equip_overlay_holy_seal_96x96_3: -8509033838315246785
+      equip_overlay_holy_seal_96x96_30: -421987353414322990
+      equip_overlay_holy_seal_96x96_31: 2840853232131522602
+      equip_overlay_holy_seal_96x96_32: 3172319447019616763
+      equip_overlay_holy_seal_96x96_33: 4964508762799701698
+      equip_overlay_holy_seal_96x96_34: 7696065589102127711
+      equip_overlay_holy_seal_96x96_35: -5617784913670183925
+      equip_overlay_holy_seal_96x96_36: 4904555291012321232
+      equip_overlay_holy_seal_96x96_37: 4147831618474044980
+      equip_overlay_holy_seal_96x96_38: -4654879293046520298
+      equip_overlay_holy_seal_96x96_39: 5086671506013719674
+      equip_overlay_holy_seal_96x96_4: 2008626638982403706
+      equip_overlay_holy_seal_96x96_40: -2580618527614323450
+      equip_overlay_holy_seal_96x96_41: -8773490698232374202
+      equip_overlay_holy_seal_96x96_42: 5245933616803817228
+      equip_overlay_holy_seal_96x96_43: 8960617051316079490
+      equip_overlay_holy_seal_96x96_44: 2830226491162080702
+      equip_overlay_holy_seal_96x96_45: -3544480873423822162
+      equip_overlay_holy_seal_96x96_46: -6370213939274310086
+      equip_overlay_holy_seal_96x96_47: 5818464302874953691
+      equip_overlay_holy_seal_96x96_48: -9183904226797605283
+      equip_overlay_holy_seal_96x96_49: -2405544634721921750
+      equip_overlay_holy_seal_96x96_5: 9046769597966658701
+      equip_overlay_holy_seal_96x96_50: -527664681167001699
+      equip_overlay_holy_seal_96x96_51: 2382823486666160083
+      equip_overlay_holy_seal_96x96_52: -6574292171543022562
+      equip_overlay_holy_seal_96x96_6: 4671928451995776360
+      equip_overlay_holy_seal_96x96_7: -4444212016201990620
+      equip_overlay_holy_seal_96x96_8: 8239061498477379791
+      equip_overlay_holy_seal_96x96_9: -5651001663931972547
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

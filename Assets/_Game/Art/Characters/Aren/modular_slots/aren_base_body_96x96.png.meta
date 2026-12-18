@@ -1,0 +1,1677 @@
+fileFormatVersion: 2
+guid: e3b01a355d6246d408256ca4a24ae1ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5483541043860846542
+    second: aren_base_body_96x96_0
+  - first:
+      213: 8460928472000060579
+    second: aren_base_body_96x96_1
+  - first:
+      213: 4520884545562381681
+    second: aren_base_body_96x96_2
+  - first:
+      213: 7881889869189547747
+    second: aren_base_body_96x96_3
+  - first:
+      213: -2625961797805689619
+    second: aren_base_body_96x96_4
+  - first:
+      213: 9067556413190706483
+    second: aren_base_body_96x96_5
+  - first:
+      213: 5912650968271676445
+    second: aren_base_body_96x96_6
+  - first:
+      213: -1540179192022961556
+    second: aren_base_body_96x96_7
+  - first:
+      213: -6210883104855519079
+    second: aren_base_body_96x96_8
+  - first:
+      213: 5509153474196494497
+    second: aren_base_body_96x96_9
+  - first:
+      213: 7448127232840982603
+    second: aren_base_body_96x96_10
+  - first:
+      213: -4554332145117061174
+    second: aren_base_body_96x96_11
+  - first:
+      213: -1805720958638178489
+    second: aren_base_body_96x96_12
+  - first:
+      213: -4094745978786639359
+    second: aren_base_body_96x96_13
+  - first:
+      213: 17838925456278504
+    second: aren_base_body_96x96_14
+  - first:
+      213: -4988060282870607834
+    second: aren_base_body_96x96_15
+  - first:
+      213: 8742261924061091089
+    second: aren_base_body_96x96_16
+  - first:
+      213: 4351198864240029767
+    second: aren_base_body_96x96_17
+  - first:
+      213: -6753375220763425438
+    second: aren_base_body_96x96_18
+  - first:
+      213: 754351775900949617
+    second: aren_base_body_96x96_19
+  - first:
+      213: -3742623414426535234
+    second: aren_base_body_96x96_20
+  - first:
+      213: 1470438678444293862
+    second: aren_base_body_96x96_21
+  - first:
+      213: 3913317714531035613
+    second: aren_base_body_96x96_22
+  - first:
+      213: 205492979123464752
+    second: aren_base_body_96x96_23
+  - first:
+      213: 2348025464696085096
+    second: aren_base_body_96x96_24
+  - first:
+      213: -1755466548180032843
+    second: aren_base_body_96x96_25
+  - first:
+      213: -615362215743805499
+    second: aren_base_body_96x96_26
+  - first:
+      213: -8264688895121973875
+    second: aren_base_body_96x96_27
+  - first:
+      213: 8132100047744021013
+    second: aren_base_body_96x96_28
+  - first:
+      213: -599038603278372417
+    second: aren_base_body_96x96_29
+  - first:
+      213: -6839661569418815443
+    second: aren_base_body_96x96_30
+  - first:
+      213: 8158827337564330457
+    second: aren_base_body_96x96_31
+  - first:
+      213: -6280825584143107486
+    second: aren_base_body_96x96_32
+  - first:
+      213: -7706828262870465253
+    second: aren_base_body_96x96_33
+  - first:
+      213: 7258523617361906808
+    second: aren_base_body_96x96_34
+  - first:
+      213: -1194539072438172071
+    second: aren_base_body_96x96_35
+  - first:
+      213: 7015054017115082306
+    second: aren_base_body_96x96_36
+  - first:
+      213: 8428330030638342501
+    second: aren_base_body_96x96_37
+  - first:
+      213: -5840548293695449486
+    second: aren_base_body_96x96_38
+  - first:
+      213: -6002840485474661765
+    second: aren_base_body_96x96_39
+  - first:
+      213: -938860141545423576
+    second: aren_base_body_96x96_40
+  - first:
+      213: 4397241993328043549
+    second: aren_base_body_96x96_41
+  - first:
+      213: -8068399754163499510
+    second: aren_base_body_96x96_42
+  - first:
+      213: -7087227833015675663
+    second: aren_base_body_96x96_43
+  - first:
+      213: 6856908119252555075
+    second: aren_base_body_96x96_44
+  - first:
+      213: -3402711230919468728
+    second: aren_base_body_96x96_45
+  - first:
+      213: -1974172552542522774
+    second: aren_base_body_96x96_46
+  - first:
+      213: 8452767119942113204
+    second: aren_base_body_96x96_47
+  - first:
+      213: 7754746164364545551
+    second: aren_base_body_96x96_48
+  - first:
+      213: -6672329572466091379
+    second: aren_base_body_96x96_49
+  - first:
+      213: -6784880949060768686
+    second: aren_base_body_96x96_50
+  - first:
+      213: -919346273553969514
+    second: aren_base_body_96x96_51
+  - first:
+      213: 5502456108468854816
+    second: aren_base_body_96x96_52
+  - first:
+      213: -8606529318826540715
+    second: aren_base_body_96x96_53
+  - first:
+      213: 5782177560648133127
+    second: aren_base_body_96x96_54
+  - first:
+      213: 1880228456303979405
+    second: aren_base_body_96x96_55
+  - first:
+      213: 396509177839998405
+    second: aren_base_body_96x96_56
+  - first:
+      213: 8825457210460666700
+    second: aren_base_body_96x96_57
+  - first:
+      213: -3833382087866288309
+    second: aren_base_body_96x96_58
+  - first:
+      213: 2358669062748695335
+    second: aren_base_body_96x96_59
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aren_base_body_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 17
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7b99eb683791c40800000000000000
+      internalID: 5483541043860846542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 17
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac5d8b0e914b6570800000000000000
+      internalID: 8460928472000060579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 17
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d8cc0aa886dbe30800000000000000
+      internalID: 4520884545562381681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 17
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e60bc37319126d60800000000000000
+      internalID: 7881889869189547747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4bb0868a5be8bd0800000000000000
+      internalID: -2625961797805689619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 17
+        width: 22
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3351c0d048e66dd70800000000000000
+      internalID: 9067556413190706483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 17
+        width: 22
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d14e3b4aab4fd0250800000000000000
+      internalID: 5912650968271676445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62f5016f2f20aae0800000000000000
+      internalID: -1540179192022961556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 17
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9909c9909b28ec9a0800000000000000
+      internalID: -6210883104855519079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 17
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8579265e1747c40800000000000000
+      internalID: 5509153474196494497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 17
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b406663a1401d5760800000000000000
+      internalID: 7448127232840982603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 32
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf972d3b03cbc0c0800000000000000
+      internalID: -4554332145117061174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 17
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fb4e0fa5ac0f6e0800000000000000
+      internalID: -1805720958638178489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 32
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10296f82a3a8c27c0800000000000000
+      internalID: -4094745978786639359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 16
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e30ffe78606f3000800000000000000
+      internalID: 17838925456278504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 18
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6205341c999d6cab0800000000000000
+      internalID: -4988060282870607834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 16
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1159515c6e0c25970800000000000000
+      internalID: 8742261924061091089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 18
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7403c1a3050926c30800000000000000
+      internalID: 4351198864240029767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265887384013742a0800000000000000
+      internalID: -6753375220763425438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 18
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17cd24681fef77a00800000000000000
+      internalID: 754351775900949617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1765
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebafb0775d78f0cc0800000000000000
+      internalID: -3742623414426535234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 18
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eebaa4ff2c086410800000000000000
+      internalID: 1470438678444293862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 16
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9addb4ab5ee4630800000000000000
+      internalID: 3913317714531035613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 2050
+        y: 18
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03aad7896ce0ad200800000000000000
+      internalID: 205492979123464752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 2146
+        y: 16
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a18c248bcd59020800000000000000
+      internalID: 2348025464696085096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 2242
+        y: 18
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2e5aca97453a7e0800000000000000
+      internalID: -1755466548180032843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2336
+        y: 17
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c7a46a335bc577f0800000000000000
+      internalID: -615362215743805499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2431
+        y: 17
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d9323fc3ded4d80800000000000000
+      internalID: -8264688895121973875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2527
+        y: 17
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51238bf58e50bd070800000000000000
+      internalID: 8132100047744021013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2624
+        y: 17
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1b8dc6099cfa7f0800000000000000
+      internalID: -599038603278372417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2722
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2896ea6a04a411a0800000000000000
+      internalID: -6839661569418815443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 2824
+        y: 17
+        width: 22
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d994477c3af93170800000000000000
+      internalID: 8158827337564330457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 2919
+        y: 17
+        width: 22
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26af6f0986606d8a0800000000000000
+      internalID: -6280825584143107486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 3013
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b154aa60788db0590800000000000000
+      internalID: -7706828262870465253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 3106
+        y: 17
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87cc3aec5c47bb460800000000000000
+      internalID: 7258523617361906808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 3129
+        y: 32
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9568ff4ea052c6fe0800000000000000
+      internalID: -1194539072438172071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 3202
+        y: 18
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24e4252167a7a5160800000000000000
+      internalID: 7015054017115082306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 3224
+        y: 37
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 561a4f5f18177f470800000000000000
+      internalID: 8428330030638342501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 3298
+        y: 18
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276d4cc754432fea0800000000000000
+      internalID: -5840548293695449486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 3394
+        y: 17
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a03f30260a1bca0800000000000000
+      internalID: -6002840485474661765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3488
+        y: 16
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d7961fcaf78f2f0800000000000000
+      internalID: -938860141545423576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3584
+        y: 16
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16afbb9b44260d30800000000000000
+      internalID: 4397241993328043549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3688
+        y: 18
+        width: 22
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e4c3bfb29470090800000000000000
+      internalID: -8068399754163499510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 17
+        width: 24
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4d6dae5db15ad90800000000000000
+      internalID: -7087227833015675663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 3873
+        y: 33
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3455a81ea91a82f50800000000000000
+      internalID: 6856908119252555075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 3874
+        y: 17
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84910dfe92427c0d0800000000000000
+      internalID: -3402711230919468728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 3896
+        y: 33
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a627068e5845a94e0800000000000000
+      internalID: -1974172552542522774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 3969
+        y: 33
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b7504139e24e4570800000000000000
+      internalID: 8452767119942113204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 3970
+        y: 18
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e8542dc846e9b60800000000000000
+      internalID: 7754746164364545551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 3992
+        y: 33
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a13d8fa9f1763a0800000000000000
+      internalID: -6672329572466091379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_50
+      rect:
+        serializedVersion: 2
+        x: 4064
+        y: 17
+        width: 32
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25ceae389b247d1a0800000000000000
+      internalID: -6784880949060768686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_51
+      rect:
+        serializedVersion: 2
+        x: 4160
+        y: 17
+        width: 32
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e8c336f63dd33f0800000000000000
+      internalID: -919346273553969514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_52
+      rect:
+        serializedVersion: 2
+        x: 4261
+        y: 17
+        width: 22
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020e6796da6ac5c40800000000000000
+      internalID: 5502456108468854816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_53
+      rect:
+        serializedVersion: 2
+        x: 4357
+        y: 17
+        width: 22
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5510c521f277f8880800000000000000
+      internalID: -8606529318826540715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_54
+      rect:
+        serializedVersion: 2
+        x: 4449
+        y: 32
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70aaaaa2bdb6e3050800000000000000
+      internalID: 5782177560648133127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_55
+      rect:
+        serializedVersion: 2
+        x: 4450
+        y: 17
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b6492b1d9e71a10800000000000000
+      internalID: 1880228456303979405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_56
+      rect:
+        serializedVersion: 2
+        x: 4476
+        y: 34
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5d5571ffea08500800000000000000
+      internalID: 396509177839998405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_57
+      rect:
+        serializedVersion: 2
+        x: 4545
+        y: 33
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4bfae9d2925a7a70800000000000000
+      internalID: 8825457210460666700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_58
+      rect:
+        serializedVersion: 2
+        x: 4546
+        y: 17
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47726c1d471dcac0800000000000000
+      internalID: -3833382087866288309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aren_base_body_96x96_59
+      rect:
+        serializedVersion: 2
+        x: 4572
+        y: 36
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72be6db040dabb020800000000000000
+      internalID: 2358669062748695335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aren_base_body_96x96_0: 5483541043860846542
+      aren_base_body_96x96_1: 8460928472000060579
+      aren_base_body_96x96_10: 7448127232840982603
+      aren_base_body_96x96_11: -4554332145117061174
+      aren_base_body_96x96_12: -1805720958638178489
+      aren_base_body_96x96_13: -4094745978786639359
+      aren_base_body_96x96_14: 17838925456278504
+      aren_base_body_96x96_15: -4988060282870607834
+      aren_base_body_96x96_16: 8742261924061091089
+      aren_base_body_96x96_17: 4351198864240029767
+      aren_base_body_96x96_18: -6753375220763425438
+      aren_base_body_96x96_19: 754351775900949617
+      aren_base_body_96x96_2: 4520884545562381681
+      aren_base_body_96x96_20: -3742623414426535234
+      aren_base_body_96x96_21: 1470438678444293862
+      aren_base_body_96x96_22: 3913317714531035613
+      aren_base_body_96x96_23: 205492979123464752
+      aren_base_body_96x96_24: 2348025464696085096
+      aren_base_body_96x96_25: -1755466548180032843
+      aren_base_body_96x96_26: -615362215743805499
+      aren_base_body_96x96_27: -8264688895121973875
+      aren_base_body_96x96_28: 8132100047744021013
+      aren_base_body_96x96_29: -599038603278372417
+      aren_base_body_96x96_3: 7881889869189547747
+      aren_base_body_96x96_30: -6839661569418815443
+      aren_base_body_96x96_31: 8158827337564330457
+      aren_base_body_96x96_32: -6280825584143107486
+      aren_base_body_96x96_33: -7706828262870465253
+      aren_base_body_96x96_34: 7258523617361906808
+      aren_base_body_96x96_35: -1194539072438172071
+      aren_base_body_96x96_36: 7015054017115082306
+      aren_base_body_96x96_37: 8428330030638342501
+      aren_base_body_96x96_38: -5840548293695449486
+      aren_base_body_96x96_39: -6002840485474661765
+      aren_base_body_96x96_4: -2625961797805689619
+      aren_base_body_96x96_40: -938860141545423576
+      aren_base_body_96x96_41: 4397241993328043549
+      aren_base_body_96x96_42: -8068399754163499510
+      aren_base_body_96x96_43: -7087227833015675663
+      aren_base_body_96x96_44: 6856908119252555075
+      aren_base_body_96x96_45: -3402711230919468728
+      aren_base_body_96x96_46: -1974172552542522774
+      aren_base_body_96x96_47: 8452767119942113204
+      aren_base_body_96x96_48: 7754746164364545551
+      aren_base_body_96x96_49: -6672329572466091379
+      aren_base_body_96x96_5: 9067556413190706483
+      aren_base_body_96x96_50: -6784880949060768686
+      aren_base_body_96x96_51: -919346273553969514
+      aren_base_body_96x96_52: 5502456108468854816
+      aren_base_body_96x96_53: -8606529318826540715
+      aren_base_body_96x96_54: 5782177560648133127
+      aren_base_body_96x96_55: 1880228456303979405
+      aren_base_body_96x96_56: 396509177839998405
+      aren_base_body_96x96_57: 8825457210460666700
+      aren_base_body_96x96_58: -3833382087866288309
+      aren_base_body_96x96_59: 2358669062748695335
+      aren_base_body_96x96_6: 5912650968271676445
+      aren_base_body_96x96_7: -1540179192022961556
+      aren_base_body_96x96_8: -6210883104855519079
+      aren_base_body_96x96_9: 5509153474196494497
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

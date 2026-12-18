@@ -1,0 +1,1859 @@
+fileFormatVersion: 2
+guid: 54db7f3aa50623a4c880d7481a66d06f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9166151461055000378
+    second: equip_boots_leather_96x96_0
+  - first:
+      213: -449357761178457225
+    second: equip_boots_leather_96x96_1
+  - first:
+      213: -1515163929043470004
+    second: equip_boots_leather_96x96_2
+  - first:
+      213: -64669345519228937
+    second: equip_boots_leather_96x96_3
+  - first:
+      213: 2437681629007521557
+    second: equip_boots_leather_96x96_4
+  - first:
+      213: -5351225047002647728
+    second: equip_boots_leather_96x96_5
+  - first:
+      213: 6398131528885510426
+    second: equip_boots_leather_96x96_6
+  - first:
+      213: 2409589507080232367
+    second: equip_boots_leather_96x96_7
+  - first:
+      213: -1502662520564994432
+    second: equip_boots_leather_96x96_8
+  - first:
+      213: -5578077436303784414
+    second: equip_boots_leather_96x96_9
+  - first:
+      213: -4996908348932128061
+    second: equip_boots_leather_96x96_10
+  - first:
+      213: -7489456943194015958
+    second: equip_boots_leather_96x96_11
+  - first:
+      213: 1638609769384294567
+    second: equip_boots_leather_96x96_12
+  - first:
+      213: 5316581449555641021
+    second: equip_boots_leather_96x96_13
+  - first:
+      213: 5809496725112899635
+    second: equip_boots_leather_96x96_14
+  - first:
+      213: -1741593106242686432
+    second: equip_boots_leather_96x96_15
+  - first:
+      213: -2970117959718881416
+    second: equip_boots_leather_96x96_16
+  - first:
+      213: -5112649687411029074
+    second: equip_boots_leather_96x96_17
+  - first:
+      213: 2930791493354605092
+    second: equip_boots_leather_96x96_18
+  - first:
+      213: -4575738223403350751
+    second: equip_boots_leather_96x96_19
+  - first:
+      213: -3434742258050283182
+    second: equip_boots_leather_96x96_20
+  - first:
+      213: 7038580560600781419
+    second: equip_boots_leather_96x96_21
+  - first:
+      213: -9018468482251237533
+    second: equip_boots_leather_96x96_22
+  - first:
+      213: 5207747212326030456
+    second: equip_boots_leather_96x96_23
+  - first:
+      213: 3736623274835082948
+    second: equip_boots_leather_96x96_24
+  - first:
+      213: -4858499452410616029
+    second: equip_boots_leather_96x96_25
+  - first:
+      213: -8571661642843323073
+    second: equip_boots_leather_96x96_26
+  - first:
+      213: 4451006996956787174
+    second: equip_boots_leather_96x96_27
+  - first:
+      213: -4031448464995197696
+    second: equip_boots_leather_96x96_28
+  - first:
+      213: -3834986613663586797
+    second: equip_boots_leather_96x96_29
+  - first:
+      213: 4277165646460759869
+    second: equip_boots_leather_96x96_30
+  - first:
+      213: 2076087148971333841
+    second: equip_boots_leather_96x96_31
+  - first:
+      213: 2420822418083437630
+    second: equip_boots_leather_96x96_32
+  - first:
+      213: -2724495151004643905
+    second: equip_boots_leather_96x96_33
+  - first:
+      213: -5675548316389867284
+    second: equip_boots_leather_96x96_34
+  - first:
+      213: 2511120031586896119
+    second: equip_boots_leather_96x96_35
+  - first:
+      213: -4559705850171439022
+    second: equip_boots_leather_96x96_36
+  - first:
+      213: 1632919108745920112
+    second: equip_boots_leather_96x96_37
+  - first:
+      213: -5918379329095200981
+    second: equip_boots_leather_96x96_38
+  - first:
+      213: 7478183590725856989
+    second: equip_boots_leather_96x96_39
+  - first:
+      213: -7861221355658318332
+    second: equip_boots_leather_96x96_40
+  - first:
+      213: 1887234892378309269
+    second: equip_boots_leather_96x96_41
+  - first:
+      213: -2087112441845943850
+    second: equip_boots_leather_96x96_42
+  - first:
+      213: -4564563969512556845
+    second: equip_boots_leather_96x96_43
+  - first:
+      213: 5710557001487472309
+    second: equip_boots_leather_96x96_44
+  - first:
+      213: -8872348609075754239
+    second: equip_boots_leather_96x96_45
+  - first:
+      213: -1024602041281628389
+    second: equip_boots_leather_96x96_46
+  - first:
+      213: -2349398131692252149
+    second: equip_boots_leather_96x96_47
+  - first:
+      213: 1037618173050377214
+    second: equip_boots_leather_96x96_48
+  - first:
+      213: -3697057065685368913
+    second: equip_boots_leather_96x96_49
+  - first:
+      213: -2298613562337058098
+    second: equip_boots_leather_96x96_50
+  - first:
+      213: 4396453430779668312
+    second: equip_boots_leather_96x96_51
+  - first:
+      213: 1876322339275299645
+    second: equip_boots_leather_96x96_52
+  - first:
+      213: 5138938837517731242
+    second: equip_boots_leather_96x96_53
+  - first:
+      213: 5759085163036167347
+    second: equip_boots_leather_96x96_54
+  - first:
+      213: -3118865634299733280
+    second: equip_boots_leather_96x96_55
+  - first:
+      213: -8278440463833657512
+    second: equip_boots_leather_96x96_56
+  - first:
+      213: 495476984835905440
+    second: equip_boots_leather_96x96_57
+  - first:
+      213: -5434057196705212708
+    second: equip_boots_leather_96x96_58
+  - first:
+      213: -953326669139985230
+    second: equip_boots_leather_96x96_59
+  - first:
+      213: -5086951155256615787
+    second: equip_boots_leather_96x96_60
+  - first:
+      213: 3621545886513339595
+    second: equip_boots_leather_96x96_61
+  - first:
+      213: 3289622483118511101
+    second: equip_boots_leather_96x96_62
+  - first:
+      213: -9146253122881626184
+    second: equip_boots_leather_96x96_63
+  - first:
+      213: 1123032838303441564
+    second: equip_boots_leather_96x96_64
+  - first:
+      213: 4738263450162964904
+    second: equip_boots_leather_96x96_65
+  - first:
+      213: 5813282893998753802
+    second: equip_boots_leather_96x96_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f6c918036b43f70800000000000000
+      internalID: 9166151461055000378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ba4eb3f7f83c9f0800000000000000
+      internalID: -449357761178457225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49f0e82f6e09fae0800000000000000
+      internalID: -1515163929043470004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f72878a29f3a1ff0800000000000000
+      internalID: -64669345519228937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 425
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5172d74b68264d120800000000000000
+      internalID: 2437681629007521557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053fb38fb21acb5b0800000000000000
+      internalID: -5351225047002647728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11a27d0ababac850800000000000000
+      internalID: 6398131528885510426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad9600e3e4907120800000000000000
+      internalID: 2409589507080232367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e2e642668752be0800000000000000
+      internalID: -1502662520564994432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226cd772020b692b0800000000000000
+      internalID: -5578077436303784414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c287b6d45a67aab0800000000000000
+      internalID: -4996908348932128061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27765c479a101890800000000000000
+      internalID: -7489456943194015958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_12
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a8b2ad47e28db610800000000000000
+      internalID: 1638609769384294567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_13
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db20230f8aa48c940800000000000000
+      internalID: 5316581449555641021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_14
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3384620dd7a7f9050800000000000000
+      internalID: 5809496725112899635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_15
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 022b2271c4e94d7e0800000000000000
+      internalID: -1741593106242686432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_16
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 16
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 877b2f5b37508c6d0800000000000000
+      internalID: -2970117959718881416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_17
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 18
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab8ad082383c09b0800000000000000
+      internalID: -5112649687411029074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_18
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 16
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a4320d5534ca820800000000000000
+      internalID: 2930791493354605092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_19
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 18
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125cdd04456bf70c0800000000000000
+      internalID: -4575738223403350751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_20
+      rect:
+        serializedVersion: 2
+        x: 1575
+        y: 17
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259c3e54d185550d0800000000000000
+      internalID: -3434742258050283182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_21
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 18
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6254955abf0ea160800000000000000
+      internalID: 7038580560600781419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_22
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 17
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367db5182b6f7d280800000000000000
+      internalID: -9018468482251237533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_23
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 18
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87c49be6f72a54840800000000000000
+      internalID: 5207747212326030456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_24
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 19
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce700c22172bd330800000000000000
+      internalID: 3736623274835082948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_25
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 16
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327a2ad4d74239cb0800000000000000
+      internalID: -4858499452410616029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_26
+      rect:
+        serializedVersion: 2
+        x: 2053
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f358b7386275b0980800000000000000
+      internalID: -8571661642843323073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_27
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e13362084725cd30800000000000000
+      internalID: 4451006996956787174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_28
+      rect:
+        serializedVersion: 2
+        x: 2149
+        y: 16
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00ddaa90bfa6d08c0800000000000000
+      internalID: -4031448464995197696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_29
+      rect:
+        serializedVersion: 2
+        x: 2159
+        y: 19
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31624365ef367cac0800000000000000
+      internalID: -3834986613663586797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_30
+      rect:
+        serializedVersion: 2
+        x: 2245
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f2cca7e7b8b5b30800000000000000
+      internalID: 4277165646460759869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_31
+      rect:
+        serializedVersion: 2
+        x: 2255
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8903d234ebfcc10800000000000000
+      internalID: 2076087148971333841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_32
+      rect:
+        serializedVersion: 2
+        x: 2341
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3c5a26c92d789120800000000000000
+      internalID: 2420822418083437630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_33
+      rect:
+        serializedVersion: 2
+        x: 2436
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbd081c5816a03ad0800000000000000
+      internalID: -2724495151004643905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_34
+      rect:
+        serializedVersion: 2
+        x: 2532
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0040860e66c31b0800000000000000
+      internalID: -5675548316389867284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_35
+      rect:
+        serializedVersion: 2
+        x: 2629
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8ca1f3d5a49d220800000000000000
+      internalID: 2511120031586896119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_36
+      rect:
+        serializedVersion: 2
+        x: 2727
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258c24800bba8b0c0800000000000000
+      internalID: -4559705850171439022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_37
+      rect:
+        serializedVersion: 2
+        x: 2826
+        y: 17
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e7fbf174b49a610800000000000000
+      internalID: 1632919108745920112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_38
+      rect:
+        serializedVersion: 2
+        x: 2836
+        y: 17
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f044b6b51bddda0800000000000000
+      internalID: -5918379329095200981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_39
+      rect:
+        serializedVersion: 2
+        x: 2922
+        y: 17
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddeae5aca58d7c760800000000000000
+      internalID: 7478183590725856989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_40
+      rect:
+        serializedVersion: 2
+        x: 3018
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e654bd3d457e290800000000000000
+      internalID: -7861221355658318332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_41
+      rect:
+        serializedVersion: 2
+        x: 3109
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5928ee7b22ec03a10800000000000000
+      internalID: 1887234892378309269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_42
+      rect:
+        serializedVersion: 2
+        x: 3119
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d17979ca461903e0800000000000000
+      internalID: -2087112441845943850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_43
+      rect:
+        serializedVersion: 2
+        x: 3205
+        y: 19
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d638aaf04967a0c0800000000000000
+      internalID: -4564563969512556845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_44
+      rect:
+        serializedVersion: 2
+        x: 3215
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6d7474659ff3f40800000000000000
+      internalID: 5710557001487472309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_45
+      rect:
+        serializedVersion: 2
+        x: 3301
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10bcb90a2f51fd480800000000000000
+      internalID: -8872348609075754239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_46
+      rect:
+        serializedVersion: 2
+        x: 3311
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17b44d3fd1e7c1f0800000000000000
+      internalID: -1024602041281628389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_47
+      rect:
+        serializedVersion: 2
+        x: 3397
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04548cc8d2456fd0800000000000000
+      internalID: -2349398131692252149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_48
+      rect:
+        serializedVersion: 2
+        x: 3407
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef358291b3c566e00800000000000000
+      internalID: 1037618173050377214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_49
+      rect:
+        serializedVersion: 2
+        x: 3493
+        y: 16
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafb975cf2a61bcc0800000000000000
+      internalID: -3697057065685368913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_50
+      rect:
+        serializedVersion: 2
+        x: 3589
+        y: 16
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec22105c42fa910e0800000000000000
+      internalID: -2298613562337058098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_51
+      rect:
+        serializedVersion: 2
+        x: 3688
+        y: 18
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8576b251a17530d30800000000000000
+      internalID: 4396453430779668312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_52
+      rect:
+        serializedVersion: 2
+        x: 3700
+        y: 18
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b52a4f9390a0a10800000000000000
+      internalID: 1876322339275299645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_53
+      rect:
+        serializedVersion: 2
+        x: 3784
+        y: 17
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa504bc35ad215740800000000000000
+      internalID: 5138938837517731242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_54
+      rect:
+        serializedVersion: 2
+        x: 3798
+        y: 18
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bc4efd51716cef40800000000000000
+      internalID: 5759085163036167347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_55
+      rect:
+        serializedVersion: 2
+        x: 3877
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea1465ea3097b4d0800000000000000
+      internalID: -3118865634299733280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_56
+      rect:
+        serializedVersion: 2
+        x: 3887
+        y: 20
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f89fa52421d1d80800000000000000
+      internalID: -8278440463833657512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_57
+      rect:
+        serializedVersion: 2
+        x: 3973
+        y: 21
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7968b41b940e600800000000000000
+      internalID: 495476984835905440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_58
+      rect:
+        serializedVersion: 2
+        x: 3983
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd61b3d35c95694b0800000000000000
+      internalID: -5434057196705212708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_59
+      rect:
+        serializedVersion: 2
+        x: 4069
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc3103027a15c2f0800000000000000
+      internalID: -953326669139985230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_60
+      rect:
+        serializedVersion: 2
+        x: 4165
+        y: 17
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c9a2940e48769b0800000000000000
+      internalID: -5086951155256615787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_61
+      rect:
+        serializedVersion: 2
+        x: 4266
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc9767cbc0524230800000000000000
+      internalID: 3621545886513339595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_62
+      rect:
+        serializedVersion: 2
+        x: 4362
+        y: 17
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df3da6f183617ad20800000000000000
+      internalID: 3289622483118511101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_63
+      rect:
+        serializedVersion: 2
+        x: 4453
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf55d06e3bf11180800000000000000
+      internalID: -9146253122881626184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_64
+      rect:
+        serializedVersion: 2
+        x: 4463
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c92ec269a60d59f00800000000000000
+      internalID: 1123032838303441564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_65
+      rect:
+        serializedVersion: 2
+        x: 4549
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a92e27e081b1c140800000000000000
+      internalID: 4738263450162964904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: equip_boots_leather_96x96_66
+      rect:
+        serializedVersion: 2
+        x: 4559
+        y: 17
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0886a3fdfdeca050800000000000000
+      internalID: 5813282893998753802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      equip_boots_leather_96x96_0: 9166151461055000378
+      equip_boots_leather_96x96_1: -449357761178457225
+      equip_boots_leather_96x96_10: -4996908348932128061
+      equip_boots_leather_96x96_11: -7489456943194015958
+      equip_boots_leather_96x96_12: 1638609769384294567
+      equip_boots_leather_96x96_13: 5316581449555641021
+      equip_boots_leather_96x96_14: 5809496725112899635
+      equip_boots_leather_96x96_15: -1741593106242686432
+      equip_boots_leather_96x96_16: -2970117959718881416
+      equip_boots_leather_96x96_17: -5112649687411029074
+      equip_boots_leather_96x96_18: 2930791493354605092
+      equip_boots_leather_96x96_19: -4575738223403350751
+      equip_boots_leather_96x96_2: -1515163929043470004
+      equip_boots_leather_96x96_20: -3434742258050283182
+      equip_boots_leather_96x96_21: 7038580560600781419
+      equip_boots_leather_96x96_22: -9018468482251237533
+      equip_boots_leather_96x96_23: 5207747212326030456
+      equip_boots_leather_96x96_24: 3736623274835082948
+      equip_boots_leather_96x96_25: -4858499452410616029
+      equip_boots_leather_96x96_26: -8571661642843323073
+      equip_boots_leather_96x96_27: 4451006996956787174
+      equip_boots_leather_96x96_28: -4031448464995197696
+      equip_boots_leather_96x96_29: -3834986613663586797
+      equip_boots_leather_96x96_3: -64669345519228937
+      equip_boots_leather_96x96_30: 4277165646460759869
+      equip_boots_leather_96x96_31: 2076087148971333841
+      equip_boots_leather_96x96_32: 2420822418083437630
+      equip_boots_leather_96x96_33: -2724495151004643905
+      equip_boots_leather_96x96_34: -5675548316389867284
+      equip_boots_leather_96x96_35: 2511120031586896119
+      equip_boots_leather_96x96_36: -4559705850171439022
+      equip_boots_leather_96x96_37: 1632919108745920112
+      equip_boots_leather_96x96_38: -5918379329095200981
+      equip_boots_leather_96x96_39: 7478183590725856989
+      equip_boots_leather_96x96_4: 2437681629007521557
+      equip_boots_leather_96x96_40: -7861221355658318332
+      equip_boots_leather_96x96_41: 1887234892378309269
+      equip_boots_leather_96x96_42: -2087112441845943850
+      equip_boots_leather_96x96_43: -4564563969512556845
+      equip_boots_leather_96x96_44: 5710557001487472309
+      equip_boots_leather_96x96_45: -8872348609075754239
+      equip_boots_leather_96x96_46: -1024602041281628389
+      equip_boots_leather_96x96_47: -2349398131692252149
+      equip_boots_leather_96x96_48: 1037618173050377214
+      equip_boots_leather_96x96_49: -3697057065685368913
+      equip_boots_leather_96x96_5: -5351225047002647728
+      equip_boots_leather_96x96_50: -2298613562337058098
+      equip_boots_leather_96x96_51: 4396453430779668312
+      equip_boots_leather_96x96_52: 1876322339275299645
+      equip_boots_leather_96x96_53: 5138938837517731242
+      equip_boots_leather_96x96_54: 5759085163036167347
+      equip_boots_leather_96x96_55: -3118865634299733280
+      equip_boots_leather_96x96_56: -8278440463833657512
+      equip_boots_leather_96x96_57: 495476984835905440
+      equip_boots_leather_96x96_58: -5434057196705212708
+      equip_boots_leather_96x96_59: -953326669139985230
+      equip_boots_leather_96x96_6: 6398131528885510426
+      equip_boots_leather_96x96_60: -5086951155256615787
+      equip_boots_leather_96x96_61: 3621545886513339595
+      equip_boots_leather_96x96_62: 3289622483118511101
+      equip_boots_leather_96x96_63: -9146253122881626184
+      equip_boots_leather_96x96_64: 1123032838303441564
+      equip_boots_leather_96x96_65: 4738263450162964904
+      equip_boots_leather_96x96_66: 5813282893998753802
+      equip_boots_leather_96x96_7: 2409589507080232367
+      equip_boots_leather_96x96_8: -1502662520564994432
+      equip_boots_leather_96x96_9: -5578077436303784414
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

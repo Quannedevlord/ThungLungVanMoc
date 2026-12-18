@@ -1,0 +1,471 @@
+fileFormatVersion: 2
+guid: 1cb62d25c7455014dbbbc1d07be76a9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8626495693493017472
+    second: chapter1_teleport_portal_vfx_128x128_0
+  - first:
+      213: -2166861652157701800
+    second: chapter1_teleport_portal_vfx_128x128_1
+  - first:
+      213: -2492073345709248197
+    second: chapter1_teleport_portal_vfx_128x128_2
+  - first:
+      213: -6292529159403053295
+    second: chapter1_teleport_portal_vfx_128x128_3
+  - first:
+      213: -4796280062792899744
+    second: chapter1_teleport_portal_vfx_128x128_4
+  - first:
+      213: 510028258605229726
+    second: chapter1_teleport_portal_vfx_128x128_5
+  - first:
+      213: 4015654909607821175
+    second: chapter1_teleport_portal_vfx_128x128_6
+  - first:
+      213: -2841078466741769252
+    second: chapter1_teleport_portal_vfx_128x128_7
+  - first:
+      213: -6639274298968556029
+    second: chapter1_teleport_portal_vfx_128x128_8
+  - first:
+      213: 3921544707703002634
+    second: chapter1_teleport_portal_vfx_128x128_9
+  - first:
+      213: -3402369086226747455
+    second: chapter1_teleport_portal_vfx_128x128_10
+  - first:
+      213: -2378387542000122846
+    second: chapter1_teleport_portal_vfx_128x128_11
+  - first:
+      213: 2360303865279936313
+    second: chapter1_teleport_portal_vfx_128x128_12
+  - first:
+      213: -2330850453408332197
+    second: chapter1_teleport_portal_vfx_128x128_13
+  - first:
+      213: 8714384488002570551
+    second: chapter1_teleport_portal_vfx_128x128_14
+  - first:
+      213: 5275753655739866904
+    second: chapter1_teleport_portal_vfx_128x128_15
+  - first:
+      213: -5704400835746601836
+    second: chapter1_teleport_portal_vfx_128x128_16
+  - first:
+      213: -3737900617204366160
+    second: chapter1_teleport_portal_vfx_128x128_17
+  - first:
+      213: -6201714955811876386
+    second: chapter1_teleport_portal_vfx_128x128_18
+  - first:
+      213: -3354246363391051894
+    second: chapter1_teleport_portal_vfx_128x128_19
+  - first:
+      213: -1351814299966040944
+    second: chapter1_teleport_portal_vfx_128x128_20
+  - first:
+      213: -689648552047742088
+    second: chapter1_teleport_portal_vfx_128x128_21
+  - first:
+      213: -8329474958979601619
+    second: chapter1_teleport_portal_vfx_128x128_22
+  - first:
+      213: -8771437402726138549
+    second: chapter1_teleport_portal_vfx_128x128_23
+  - first:
+      213: 605918115769738102
+    second: chapter1_teleport_portal_vfx_128x128_24
+  - first:
+      213: -179693929219040646
+    second: chapter1_teleport_portal_vfx_128x128_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08469e43fd7884880800000000000000
+      internalID: -8626495693493017472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85169b1dec2cde1e0800000000000000
+      internalID: -2166861652157701800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31f7c2ee706a6dd0800000000000000
+      internalID: -2492073345709248197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f5efa91127ca8a0800000000000000
+      internalID: -6292529159403053295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063e0f5d1b0307db0800000000000000
+      internalID: -4796280062792899744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e96639bbffbf31700800000000000000
+      internalID: 510028258605229726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f3abb4dd87ab730800000000000000
+      internalID: 4015654909607821175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb68daef267298d0800000000000000
+      internalID: -2841078466741769252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e3993933f8cd3a0800000000000000
+      internalID: -6639274298968556029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06537962202c6630800000000000000
+      internalID: 3921544707703002634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf2fa4b75b58c0d0800000000000000
+      internalID: -3402369086226747455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chapter1_teleport_portal_vfx_128x128_11
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2244edcb1254efed0800000000000000
+      internalID: -2378387542000122846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 24b15f91511a4e04995e13bdb011e739
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chapter1_teleport_portal_vfx_128x128_0: -8626495693493017472
+      chapter1_teleport_portal_vfx_128x128_1: -2166861652157701800
+      chapter1_teleport_portal_vfx_128x128_10: -3402369086226747455
+      chapter1_teleport_portal_vfx_128x128_11: -2378387542000122846
+      chapter1_teleport_portal_vfx_128x128_2: -2492073345709248197
+      chapter1_teleport_portal_vfx_128x128_3: -6292529159403053295
+      chapter1_teleport_portal_vfx_128x128_4: -4796280062792899744
+      chapter1_teleport_portal_vfx_128x128_5: 510028258605229726
+      chapter1_teleport_portal_vfx_128x128_6: 4015654909607821175
+      chapter1_teleport_portal_vfx_128x128_7: -2841078466741769252
+      chapter1_teleport_portal_vfx_128x128_8: -6639274298968556029
+      chapter1_teleport_portal_vfx_128x128_9: 3921544707703002634
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

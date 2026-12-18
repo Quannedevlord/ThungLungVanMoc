@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!78 &1
 TagManager:
-  serializedVersion: 2
+  serializedVersion: 3
   tags: []
   layers:
   - Default
@@ -41,3 +41,29 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 3803529630
+    locked: 0
+  - name: GroundDetail
+    uniqueID: 646211231
+    locked: 0
+  - name: Water
+    uniqueID: 3593819824
+    locked: 0
+  - name: Props_Low
+    uniqueID: 1901212368
+    locked: 0
+  - name: Y_Sorted
+    uniqueID: 4181279748
+    locked: 0
+  - name: Props_High
+    uniqueID: 3095727794
+    locked: 0
+  - name: Canopy
+    uniqueID: 3604544361
+    locked: 0
+  - name: AtmosphereFX
+    uniqueID: 1086877763
+    locked: 0
+  m_RenderingLayers:
+  - Default

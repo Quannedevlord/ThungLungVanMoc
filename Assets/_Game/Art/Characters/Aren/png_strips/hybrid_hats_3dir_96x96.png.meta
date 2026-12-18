@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: a87c73a4045325f47b2780e847c86864
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7990594870384338261
+    second: hybrid_hats_3dir_96x96_0
+  - first:
+      213: -4274902995412589846
+    second: hybrid_hats_3dir_96x96_1
+  - first:
+      213: -1621658134742092906
+    second: hybrid_hats_3dir_96x96_2
+  - first:
+      213: 7841198641543438431
+    second: hybrid_hats_3dir_96x96_3
+  - first:
+      213: -3196587774463978518
+    second: hybrid_hats_3dir_96x96_4
+  - first:
+      213: 7726372917840919407
+    second: hybrid_hats_3dir_96x96_5
+  - first:
+      213: -5672964080255318678
+    second: hybrid_hats_3dir_96x96_6
+  - first:
+      213: 6794213343193680551
+    second: hybrid_hats_3dir_96x96_7
+  - first:
+      213: 2024533428017013308
+    second: hybrid_hats_3dir_96x96_8
+  - first:
+      213: -5822453546723164404
+    second: hybrid_hats_3dir_96x96_9
+  - first:
+      213: -5781467223942797387
+    second: hybrid_hats_3dir_96x96_10
+  - first:
+      213: 7350088749062188007
+    second: hybrid_hats_3dir_96x96_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 350
+        width: 30
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5552159d2bb44ee60800000000000000
+      internalID: 7990594870384338261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 349
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2ed25006e7ca4c0800000000000000
+      internalID: -4274902995412589846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_2
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 345
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6933393b486be79e0800000000000000
+      internalID: -1621658134742092906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_3
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 239
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50e87abe9881dc60800000000000000
+      internalID: 7841198641543438431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_4
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 243
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3d7b9fa5073a3d0800000000000000
+      internalID: -3196587774463978518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_5
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 241
+        width: 36
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b3b129b37993b60800000000000000
+      internalID: 7726372917840919407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_6
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 148
+        width: 36
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65c4d4c9359541b0800000000000000
+      internalID: -5672964080255318678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_7
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 149
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa4741d905e94e50800000000000000
+      internalID: 6794213343193680551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_8
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 147
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c32abd42d66981c10800000000000000
+      internalID: 2024533428017013308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_9
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 62
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f3a52195d723fa0800000000000000
+      internalID: -5822453546723164404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_10
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 62
+        width: 39
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7635cf03a14cfa0800000000000000
+      internalID: -5781467223942797387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hybrid_hats_3dir_96x96_11
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 62
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb627b56c2c00660800000000000000
+      internalID: 7350088749062188007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hybrid_hats_3dir_96x96_0: 7990594870384338261
+      hybrid_hats_3dir_96x96_1: -4274902995412589846
+      hybrid_hats_3dir_96x96_10: -5781467223942797387
+      hybrid_hats_3dir_96x96_11: 7350088749062188007
+      hybrid_hats_3dir_96x96_2: -1621658134742092906
+      hybrid_hats_3dir_96x96_3: 7841198641543438431
+      hybrid_hats_3dir_96x96_4: -3196587774463978518
+      hybrid_hats_3dir_96x96_5: 7726372917840919407
+      hybrid_hats_3dir_96x96_6: -5672964080255318678
+      hybrid_hats_3dir_96x96_7: 6794213343193680551
+      hybrid_hats_3dir_96x96_8: 2024533428017013308
+      hybrid_hats_3dir_96x96_9: -5822453546723164404
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

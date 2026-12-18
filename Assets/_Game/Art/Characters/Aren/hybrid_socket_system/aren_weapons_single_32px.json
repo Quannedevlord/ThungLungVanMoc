@@ -1,0 +1,34 @@
+{ "frames": {
+   "aren_weapons_single_32px.ase": {
+    "frame": { "x": 0, "y": 0, "w": 192, "h": 96 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 192, "h": 96 },
+    "sourceSize": { "w": 192, "h": 96 },
+    "duration": 100
+   }
+ },
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-dev",
+  "image": "aren_weapons_single_32px.png",
+  "format": "RGBA8888",
+  "size": { "w": 192, "h": 96 },
+  "scale": "1",
+  "frameTags": [
+  ],
+  "layers": [
+   { "name": "01_weapons_single", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+   { "name": "fx_parry_spark", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 32, "w": 64, "h": 64 }, "pivot": {"x": 32, "y": 32 } }] },
+   { "name": "fx_slash_holy", "keys": [{ "frame": 0, "bounds": {"x": 64, "y": 32, "w": 64, "h": 64 }, "pivot": {"x": 32, "y": 32 } }] },
+   { "name": "fx_slash_silver", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 32, "w": 64, "h": 64 }, "pivot": {"x": 32, "y": 32 } }] },
+   { "name": "wp_wind_scimitar", "keys": [{ "frame": 0, "bounds": {"x": 128, "y": 0, "w": 32, "h": 32 }, "pivot": {"x": 16, "y": 24 } }] },
+   { "name": "wp_wooden_practice", "keys": [{ "frame": 0, "bounds": {"x": 96, "y": 0, "w": 32, "h": 32 }, "pivot": {"x": 16, "y": 24 } }] },
+   { "name": "wp_iron_broadsword", "keys": [{ "frame": 0, "bounds": {"x": 64, "y": 0, "w": 32, "h": 32 }, "pivot": {"x": 16, "y": 24 } }] },
+   { "name": "wp_resonant_sword", "keys": [{ "frame": 0, "bounds": {"x": 32, "y": 0, "w": 32, "h": 32 }, "pivot": {"x": 16, "y": 24 } }] },
+   { "name": "wp_ancient_sword", "keys": [{ "frame": 0, "bounds": {"x": 0, "y": 0, "w": 32, "h": 32 }, "pivot": {"x": 16, "y": 24 } }] }
+  ]
+ }
+}

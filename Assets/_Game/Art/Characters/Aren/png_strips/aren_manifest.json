@@ -1,0 +1,148 @@
+{
+  "canvas": [
+    96,
+    96
+  ],
+  "strip_dimensions": [
+    4608,
+    96
+  ],
+  "frame_count": 48,
+  "ppu": 32,
+  "pivot_px": [
+    48,
+    77
+  ],
+  "pivot_unity_normalized": [
+    0.5,
+    0.19791666666666666
+  ],
+  "durations_ms": [
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    120,
+    100,
+    85,
+    85,
+    100,
+    100,
+    85,
+    85,
+    100,
+    100,
+    85,
+    85,
+    100,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    170,
+    170,
+    170,
+    170,
+    170,
+    170
+  ],
+  "tags": [
+    {
+      "name": "idle_down",
+      "from": 0,
+      "to": 3
+    },
+    {
+      "name": "idle_side",
+      "from": 4,
+      "to": 7
+    },
+    {
+      "name": "idle_up",
+      "from": 8,
+      "to": 11
+    },
+    {
+      "name": "walk_down",
+      "from": 12,
+      "to": 15
+    },
+    {
+      "name": "walk_side",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "name": "walk_up",
+      "from": 20,
+      "to": 23
+    },
+    {
+      "name": "attack_down",
+      "from": 24,
+      "to": 27
+    },
+    {
+      "name": "attack_side",
+      "from": 28,
+      "to": 31
+    },
+    {
+      "name": "attack_up",
+      "from": 32,
+      "to": 35
+    },
+    {
+      "name": "dash_down",
+      "from": 36,
+      "to": 37
+    },
+    {
+      "name": "dash_side",
+      "from": 38,
+      "to": 39
+    },
+    {
+      "name": "dash_up",
+      "from": 40,
+      "to": 41
+    },
+    {
+      "name": "parry_down",
+      "from": 42,
+      "to": 43
+    },
+    {
+      "name": "parry_side",
+      "from": 44,
+      "to": 45
+    },
+    {
+      "name": "parry_up",
+      "from": 46,
+      "to": 47
+    }
+  ],
+  "empty_frame_preservation": "All 48 cells (96x96) kept aligned by index 0..47 without trimming empty frames."
+}

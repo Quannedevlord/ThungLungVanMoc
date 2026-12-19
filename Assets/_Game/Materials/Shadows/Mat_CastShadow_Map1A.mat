@@ -34,16 +34,16 @@ Material:
     - _GlobalFlipSign: 1
     - _GroundOffset: 0
     - _PadWorld: 0.24
-    - _ShadowIntensity: 0.56
+    - _ShadowIntensity: 0.78
     - _ShadowScaleY: 0.23802197
     - _SkewX: 0.6886992
-    - _TipFade: 0.36
-    - _TipSoftness: 0.088
+    - _TipFade: 0.26
+    - _TipSoftness: 0.082
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _FixedWallOffset: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.22, g: 0.34, b: 0.4, a: 1}
+    - _ShadowColor: {r: 0.14, g: 0.22, b: 0.32, a: 1}
     - _SpriteLocalBounds: {r: -0.5, g: 0, b: 0.5, a: 1}
     - _SpriteUVRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []

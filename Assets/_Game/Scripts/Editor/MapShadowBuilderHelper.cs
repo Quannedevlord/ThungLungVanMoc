@@ -29,14 +29,14 @@ namespace ThungLungVanMoc.EditorTools
             SunAzimuthDegrees = 208f, // Nang xien tu Tay-Nam -> bong do sang Phai-Tren (khop mai nha & tan cay)
             ShadowLength = 0.78f,
             VerticalProjectionScale = 0.65f,
-            ShadowColor = new Color(0.22f, 0.34f, 0.40f, 1f),
-            ShadowIntensity = 0.56f,
+            ShadowColor = new Color(0.14f, 0.22f, 0.32f, 1f),
+            ShadowIntensity = 0.78f,
             BaseSoftness = 0.025f,
-            TipSoftness = 0.088f,
-            TipFade = 0.36f,
+            TipSoftness = 0.082f,
+            TipFade = 0.26f,
             SourceAlphaCutoff = 0.68f,
-            ContactShadowColor = new Color(0.18f, 0.28f, 0.32f, 1f),
-            ContactShadowIntensity = 0.52f,
+            ContactShadowColor = new Color(0.12f, 0.19f, 0.28f, 1f),
+            ContactShadowIntensity = 0.72f,
             HasNorthCliffPlateau = true
         };
 
@@ -266,11 +266,14 @@ namespace ThungLungVanMoc.EditorTools
 
                 ProjectedSpriteShadow shadow = sr.GetComponent<ProjectedSpriteShadow>();
                 if (shadow == null) shadow = sr.gameObject.AddComponent<ProjectedSpriteShadow>();
-                Material cleanLitMat = GetOrCreateCleanLitMaterial();
+                bool useFoliageSway = preset.Id == "Map1A" &&
+                                      (spLower.StartsWith("tree_", StringComparison.Ordinal) ||
+                                       spLower.StartsWith("bush_", StringComparison.Ordinal));
+                Material sourceMat = useFoliageSway ? GetOrCreateFoliageSwayMaterial() : GetOrCreateCleanLitMaterial();
                 bool stripBakedOval = ShouldStripBakedOval(spLower);
                 shadow.Configure(controller.castShadowMaterial, groundOffset, shadowLayer, shadowOrder, opacity,
                     parallelWall: isVerticalWallRun, wallOffset: new Vector2(0.24f, 0.05f),
-                    cleanPropMaterial: cleanLitMat, stripBakedOval: stripBakedOval);
+                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval);
                 count++;
             }
 
@@ -281,6 +284,12 @@ namespace ThungLungVanMoc.EditorTools
         {
             EnsureFolderPath("Assets/_Game/Materials/Shadows");
             return GetOrCreateMaterial("Assets/_Game/Materials/Shadows/Mat_CleanLitProp.mat", "ThungLungVanMoc/2D/Sprite-Lit-CleanProp");
+        }
+
+        public static Material GetOrCreateFoliageSwayMaterial()
+        {
+            EnsureFolderPath("Assets/_Game/Materials/Shadows");
+            return GetOrCreateMaterial("Assets/_Game/Materials/Shadows/Mat_FoliageSway_Map1A.mat", "ThungLungVanMoc/2D/Sprite-Lit-FoliageSway");
         }
 
         private static bool ShouldStripBakedOval(string spriteLower)
@@ -345,9 +354,9 @@ namespace ThungLungVanMoc.EditorTools
         {
             string lower = spriteName.ToLowerInvariant();
             if (lower.StartsWith("fence_", StringComparison.Ordinal) || lower.StartsWith("cliff_fence_", StringComparison.Ordinal))
-                return 0.78f;
+                return 0.88f;
             if (lower.StartsWith("bush_", StringComparison.Ordinal) || lower.StartsWith("reeds_", StringComparison.Ordinal))
-                return 0.85f;
+                return 0.94f;
             return 1.0f;
         }
 

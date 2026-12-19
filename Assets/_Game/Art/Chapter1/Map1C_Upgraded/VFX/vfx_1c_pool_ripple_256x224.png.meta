@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: ea5f0dc15ad3dbf4296ae116ee35c600
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -933256685580494716
+    second: vfx_1c_pool_ripple_256x224_0
+  - first:
+      213: 965713740919778628
+    second: vfx_1c_pool_ripple_256x224_1
+  - first:
+      213: -140159454371759606
+    second: vfx_1c_pool_ripple_256x224_2
+  - first:
+      213: -8521544461974395775
+    second: vfx_1c_pool_ripple_256x224_3
+  - first:
+      213: -9091793922690160200
+    second: vfx_1c_pool_ripple_256x224_4
+  - first:
+      213: -3104335831740488729
+    second: vfx_1c_pool_ripple_256x224_5
+  - first:
+      213: -5746565171985814406
+    second: vfx_1c_pool_ripple_256x224_6
+  - first:
+      213: 3904336088159502417
+    second: vfx_1c_pool_ripple_256x224_7
+  - first:
+      213: -5703165184132697791
+    second: vfx_1c_pool_ripple_256x224_8
+  - first:
+      213: 5853489976267312541
+    second: vfx_1c_pool_ripple_256x224_9
+  - first:
+      213: 8703885359450179401
+    second: vfx_1c_pool_ripple_256x224_10
+  - first:
+      213: 1775569787777067590
+    second: vfx_1c_pool_ripple_256x224_11
+  - first:
+      213: 3745692477526098573
+    second: vfx_1c_pool_ripple_256x224_12
+  - first:
+      213: 5671408116888830244
+    second: vfx_1c_pool_ripple_256x224_13
+  - first:
+      213: -5358244887136171507
+    second: vfx_1c_pool_ripple_256x224_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_0
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 131
+        width: 43
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48857b33df76c03f0800000000000000
+      internalID: -933256685580494716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_1
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 136
+        width: 34
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44dac32e787e66d00800000000000000
+      internalID: 965713740919778628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_2
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 140
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0a324608bd0e0ef0800000000000000
+      internalID: -140159454371759606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_3
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 100
+        width: 10
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184a15ef5746db980800000000000000
+      internalID: -8521544461974395775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_4
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 113
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b96ff2099573d180800000000000000
+      internalID: -9091793922690160200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_5
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 121
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3679d220f2be4d0800000000000000
+      internalID: -3104335831740488729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_6
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 115
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c67253c691040b0800000000000000
+      internalID: -5746565171985814406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_7
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 83
+        width: 17
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1504c727cfcfe2630800000000000000
+      internalID: 3904336088159502417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_8
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 73
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14135605b794ad0b0800000000000000
+      internalID: -5703165184132697791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_9
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 96
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d09bbce16cb3150800000000000000
+      internalID: 5853489976267312541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 106
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94740c78e996ac870800000000000000
+      internalID: 8703885359450179401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_11
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 95
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a2e5a805714a810800000000000000
+      internalID: 1775569787777067590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_12
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 82
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82cbc8767f5bf330800000000000000
+      internalID: 3745692477526098573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_13
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 78
+        width: 31
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4210d6742a3e4be40800000000000000
+      internalID: 5671408116888830244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vfx_1c_pool_ripple_256x224_14
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 59
+        width: 55
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a02b21aa0b3a5b0800000000000000
+      internalID: -5358244887136171507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vfx_1c_pool_ripple_256x224_0: -933256685580494716
+      vfx_1c_pool_ripple_256x224_1: 965713740919778628
+      vfx_1c_pool_ripple_256x224_10: 8703885359450179401
+      vfx_1c_pool_ripple_256x224_11: 1775569787777067590
+      vfx_1c_pool_ripple_256x224_12: 3745692477526098573
+      vfx_1c_pool_ripple_256x224_13: 5671408116888830244
+      vfx_1c_pool_ripple_256x224_14: -5358244887136171507
+      vfx_1c_pool_ripple_256x224_2: -140159454371759606
+      vfx_1c_pool_ripple_256x224_3: -8521544461974395775
+      vfx_1c_pool_ripple_256x224_4: -9091793922690160200
+      vfx_1c_pool_ripple_256x224_5: -3104335831740488729
+      vfx_1c_pool_ripple_256x224_6: -5746565171985814406
+      vfx_1c_pool_ripple_256x224_7: 3904336088159502417
+      vfx_1c_pool_ripple_256x224_8: -5703165184132697791
+      vfx_1c_pool_ripple_256x224_9: 5853489976267312541
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

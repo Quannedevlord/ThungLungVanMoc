@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Mat_SunAtmosphere_Map1B
-  m_Shader: {fileID: 4800000, guid: 3f0475520277cd24ea1f8267c866d2d1, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6cda3264fc045064fa9403fefdc6b0b6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -32,11 +32,12 @@ Material:
     - _CloudCoverage: 0.44
     - _CloudScale: 0.088
     - _CloudSoftness: 0.18
-    - _CornerGlowStrength: 0.085
+    - _CornerGlowStrength: 0.055
+    - _EdgeClipFeather: 1
     - _RayStrength: 0.075
     m_Colors:
     - _CloudSpeed: {r: 0.68, g: -0.18, b: 0, a: 0}
     - _MapHalfSize: {r: 18, g: 13, b: 0, a: 0}
-    - _SunColor: {r: 1, g: 0.94, b: 0.72, a: 1}
+    - _SunColor: {r: 1, g: 0.94, b: 0.78, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

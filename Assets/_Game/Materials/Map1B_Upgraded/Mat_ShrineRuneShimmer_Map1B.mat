@@ -45,8 +45,8 @@ Material:
     - _BakedShadowMaxV: 0.4
     - _BakedShadowMinAlpha: 0.36
     - _EnableExternalAlpha: 0
-    - _PulseSpeed: 1.9
-    - _RuneBoostStrength: 0.42
+    - _PulseSpeed: 0.85
+    - _RuneBoostStrength: 0.28
     - _StripBakedShadow: 0
     - _ZWrite: 0
     m_Colors:

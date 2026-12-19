@@ -30,9 +30,9 @@ Material:
     m_Ints: []
     m_Floats:
     - _FalloffPower: 2.3
-    - _FlickerAmount: 0.1
-    - _FlickerSpeed: 2.1
-    - _Intensity: 0.52
+    - _FlickerAmount: 0.04
+    - _FlickerSpeed: 0.65
+    - _Intensity: 0.44
     m_Colors:
     - _GlowColor: {r: 0.43137255, g: 0.9607843, b: 0.93333334, a: 1}
   m_BuildTextureStacks: []

@@ -999,7 +999,8 @@ namespace ThungLungVanMoc.EditorTools
                     new Vector3(8.55f, 2.02f, 0f), new Vector2(6.1f, 4.4f), 0.72f, "GroundDetail", 1);
             }
 
-            // Calm, seamless periodic cloud shadows & static sunlit wash clipped strictly to 36x26 map bounds (zero flicker, zero void spill!)
+            // Calm, seamless periodic cloud shadows & b4acd64 warm diagonal sunbeams synced to cloud gaps
+            // (clipped strictly to 36x26 map bounds -> zero flicker, zero void spill!)
             Transform skyAtmosphere = CreateGroup(parent, "Dynamic_Cloud_And_Sun_Atmosphere");
             Sprite whiteSp = AssetDatabase.LoadAssetAtPath<Sprite>(WhiteOverlayPath);
             Material cloudMat = GetOrCreateMap1BMaterial("Mat_CloudShadows_Map1B", "ThungLungVanMoc/2D/Map1B_CalmCloudShadows");
@@ -1023,8 +1024,14 @@ namespace ThungLungVanMoc.EditorTools
             }
             if (sunMat != null && whiteSp != null)
             {
-                sunMat.SetColor("_SunColor", new Color(1.0f, 0.94f, 0.78f, 1f));
-                sunMat.SetFloat("_CornerGlowStrength", 0.055f);
+                // Exact b4acd64 warm golden god-ray look synced to Map1B_CalmCloudShadows drift/coverage
+                sunMat.SetColor("_SunColor", new Color(1.0f, 0.94f, 0.72f, 1f));
+                sunMat.SetFloat("_CornerGlowStrength", 0.085f);
+                sunMat.SetFloat("_RayStrength", 0.075f);
+                sunMat.SetFloat("_CloudScale", 0.084f);
+                sunMat.SetVector("_CloudSpeed", new Vector4(0.28f, -0.08f, 0f, 0f));
+                sunMat.SetFloat("_CloudCoverage", 0.42f);
+                sunMat.SetFloat("_CloudSoftness", 0.18f);
                 sunMat.SetVector("_MapHalfSize", new Vector4(18f, 13f, 0f, 0f));
                 sunMat.SetFloat("_EdgeClipFeather", 1.0f);
                 EditorUtility.SetDirty(sunMat);

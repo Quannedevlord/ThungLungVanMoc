@@ -29,15 +29,15 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CloudCoverage: 0.44
-    - _CloudScale: 0.088
+    - _CloudCoverage: 0.42
+    - _CloudScale: 0.084
     - _CloudSoftness: 0.18
-    - _CornerGlowStrength: 0.055
+    - _CornerGlowStrength: 0.085
     - _EdgeClipFeather: 1
     - _RayStrength: 0.075
     m_Colors:
-    - _CloudSpeed: {r: 0.68, g: -0.18, b: 0, a: 0}
+    - _CloudSpeed: {r: 0.28, g: -0.08, b: 0, a: 0}
     - _MapHalfSize: {r: 18, g: 13, b: 0, a: 0}
-    - _SunColor: {r: 1, g: 0.94, b: 0.78, a: 1}
+    - _SunColor: {r: 1, g: 0.94, b: 0.72, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

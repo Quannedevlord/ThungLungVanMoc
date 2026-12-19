@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
@@ -25,6 +26,7 @@ namespace ThungLungVanMoc.EditorTools
         private const string PineExtrasPath = "Assets/_Game/Art/Chapter1/map1a_pine_extras_64px.png";
         private const string PixelLeafPath = "Assets/_Game/Art/EnvironmentFX/fx_pixel_leaf_64px.png";
         private const string WhiteOverlayPath = "Assets/_Game/Art/EnvironmentFX/fx_white_4x4.png";
+        private const string SmokePuffPath = "Assets/_Game/Art/EnvironmentFX/fx_smoke_puff_32px.png";
 
         // Pham vi luoi 38 x 30 tiles (PPU = 64, 1 tile = 1x1 world unit, ti le ~4:3 khop map1A.png)
         private const int MinX = -19;
@@ -105,8 +107,10 @@ namespace ThungLungVanMoc.EditorTools
                 EditorUtility.DisplayProgressBar("Build Map 1A (Moc Khe)", "Configuring 07_Interactables_And_Spawns & world bounds...", 0.97f);
                 BuildInteractablesAndSpawns(grp07.transform);
 
+                ApplyExactYSortAnchors(grp02.transform, grp03.transform, grp04.transform);
                 MapShadowController shadowCtrl = grp05.GetComponentInChildren<MapShadowController>();
                 int castShadowCount = MapShadowBuilderHelper.AttachCastShadowsToSceneProps(shadowCtrl, MapShadowPreset.Map1A);
+                ApplyFireAndWindowGlows(grp02.transform, grp04.transform, grp06.transform);
                 ApplyWaterFlowMaterials(grp01.transform, grp02.transform);
 
                 AssetDatabase.SaveAssets();
@@ -307,8 +311,9 @@ namespace ThungLungVanMoc.EditorTools
                 SetTile(tmWaterV, 12, y, vRiverTiles[Mathf.Abs(y) % vRiverTiles.Length]);
             }
 
-            // 4d. Suoi Dong chay doc (X = 12, Y = -7..5) -> tach Y = -1..0 duoi cau da sang Visual khong collider
-            for (int y = -7; y <= 5; y++)
+            // 4d. Suoi Dong chay doc (X = 12, Y = -9..5) -> chi tach Y = -1..0 duoi cau da sang Visual khong collider
+            //     Giu Y = -8 va Y = -9 tren tmWaterV de khoa kin 100% dong suoi qua thac bac xuong ho la sen!
+            for (int y = -9; y <= 5; y++)
             {
                 string vTile = vRiverTiles[Mathf.Abs(y) % vRiverTiles.Length];
                 if (y == -1 || y == 0)
@@ -364,7 +369,8 @@ namespace ThungLungVanMoc.EditorTools
             // 5b. Vach dat thap ngan Tang 2 (Lang) -> Tang 1 (Bai chien dau Nam) tai Y = -8
             //     Bo trong hoan toan X = -1..0 tren Tilemap_Cliffs (0 collider chan!) & lap kin sau stair_wood_2x1 tren tmCliffsFill
             PaintLowCliffSegment(tmCliffs, -11, -2, -8, capLeft: true, capRight: false);
-            PaintLowCliffSegment(tmCliffs, 1, 10, -8, capLeft: false, capRight: true);
+            PaintLowCliffSegment(tmCliffs, 1, 11, -8, capLeft: false, capRight: false);
+            PaintLowCliffSegment(tmCliffs, 13, 13, -8, capLeft: false, capRight: true);
             PaintLowCliffSegment(tmCliffsFill, -1, 0, -8, capLeft: false, capRight: false);
 
             //     Doan vach thap trang tri sat ria rung Tay-Nam (giong map1A.png, ngoai loi di)
@@ -375,13 +381,86 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void SyncCompositeColliders(Transform gridTransform)
         {
-            foreach (TilemapCollider2D tc in gridTransform.GetComponentsInChildren<TilemapCollider2D>(true))
+            // Replace Unity CompositeCollider2D (which silently dropped 64 water/cliff tiles in Unity 6)
+            // with deterministic merged solid BoxCollider2Ds computed directly from every filled Tilemap cell!
+            foreach (Tilemap tm in gridTransform.GetComponentsInChildren<Tilemap>(true))
             {
-                tc.enabled = false;
-                tc.enabled = true;
-                tc.ProcessTilemapChanges();
-                CompositeCollider2D comp = tc.GetComponent<CompositeCollider2D>();
-                if (comp != null) comp.GenerateGeometry();
+                string nm = tm.gameObject.name;
+                bool isWaterH = nm == "Tilemap_Water_H";
+                bool isWaterV = nm == "Tilemap_Water_V";
+                bool isCliffs = nm == "Tilemap_Cliffs";
+                if (!isWaterH && !isWaterV && !isCliffs) continue;
+
+                // Ensure clean solid static body with zero stale Composite/TilemapCollider2D
+                tm.CompressBounds();
+                CompositeCollider2D oldComp = tm.GetComponent<CompositeCollider2D>();
+                if (oldComp != null) UnityEngine.Object.DestroyImmediate(oldComp);
+                TilemapCollider2D oldTc = tm.GetComponent<TilemapCollider2D>();
+                if (oldTc != null) UnityEngine.Object.DestroyImmediate(oldTc);
+                foreach (BoxCollider2D oldBox in tm.GetComponents<BoxCollider2D>())
+                    UnityEngine.Object.DestroyImmediate(oldBox);
+
+                Rigidbody2D rb = tm.GetComponent<Rigidbody2D>();
+                if (rb == null) rb = tm.gameObject.AddComponent<Rigidbody2D>();
+                rb.bodyType = RigidbodyType2D.Static;
+                rb.simulated = true;
+
+                // Inset perpendicular to river flow so Aren walks cleanly up to grassy banks without hitting grass walls
+                float padL = 0f, padR = 0f, padB = 0f, padT = 0f;
+                if (isWaterH) { padB = 0.14f; padT = 0.12f; }
+                else if (isWaterV) { padL = 0.16f; padR = 0.16f; }
+
+                BoundsInt cb = tm.cellBounds;
+                bool[,] filled = new bool[cb.size.x, cb.size.y];
+                for (int dy = 0; dy < cb.size.y; dy++)
+                    for (int dx = 0; dx < cb.size.x; dx++)
+                        filled[dx, dy] = tm.GetTile(new Vector3Int(cb.xMin + dx, cb.yMin + dy, 0)) != null;
+
+                bool[,] used = new bool[cb.size.x, cb.size.y];
+                int boxCount = 0;
+                for (int dy = 0; dy < cb.size.y; dy++)
+                {
+                    for (int dx = 0; dx < cb.size.x; dx++)
+                    {
+                        if (!filled[dx, dy] || used[dx, dy]) continue;
+
+                        // Expand greedily horizontally first, then vertically where full row matches
+                        int w = 1;
+                        while (dx + w < cb.size.x && filled[dx + w, dy] && !used[dx + w, dy]) w++;
+                        int h = 1;
+                        while (dy + h < cb.size.y)
+                        {
+                            bool rowOk = true;
+                            for (int ix = dx; ix < dx + w; ix++)
+                                if (!filled[ix, dy + h] || used[ix, dy + h]) { rowOk = false; break; }
+                            if (!rowOk) break;
+                            h++;
+                        }
+                        for (int iy = dy; iy < dy + h; iy++)
+                            for (int ix = dx; ix < dx + w; ix++)
+                                used[ix, iy] = true;
+
+                        float x0 = cb.xMin + dx + padL;
+                        float x1 = cb.xMin + dx + w - padR;
+                        float y0 = cb.yMin + dy + padB;
+                        float y1 = cb.yMin + dy + h - padT;
+
+                        BoxCollider2D bc = tm.gameObject.AddComponent<BoxCollider2D>();
+                        bc.isTrigger = false;
+                        bc.size = new Vector2(x1 - x0, y1 - y0);
+                        bc.offset = new Vector2((x0 + x1) * 0.5f, (y0 + y1) * 0.5f);
+                        boxCount++;
+                    }
+                }
+                // Extra full-width cap on T-junction cell (12, 6) so horizontal & vertical water meet with zero seam
+                if (isWaterV && tm.GetTile(new Vector3Int(12, 6, 0)) != null)
+                {
+                    BoxCollider2D tj = tm.gameObject.AddComponent<BoxCollider2D>();
+                    tj.isTrigger = false;
+                    tj.size = new Vector2(1.0f, 0.78f);
+                    tj.offset = new Vector2(12.5f, 6.51f);
+                }
+                Debug.Log($"[BuildMap1AEditor] Exact BoxCollider2Ds for {nm}: {boxCount}");
             }
             Physics2D.SyncTransforms();
         }
@@ -467,13 +546,6 @@ namespace ThungLungVanMoc.EditorTools
                 Rigidbody2D rb = go.AddComponent<Rigidbody2D>();
                 rb.bodyType = RigidbodyType2D.Static;
                 rb.simulated = true;
-
-                TilemapCollider2D tmCol = go.AddComponent<TilemapCollider2D>();
-                tmCol.compositeOperation = Collider2D.CompositeOperation.Merge;
-
-                CompositeCollider2D comp = go.AddComponent<CompositeCollider2D>();
-                comp.geometryType = CompositeCollider2D.GeometryType.Polygons;
-                comp.generationType = CompositeCollider2D.GenerationType.Synchronous;
             }
 
             return tm;
@@ -532,36 +604,76 @@ namespace ThungLungVanMoc.EditorTools
             // =========================================================================
             Transform waterAndTransit = CreateGroup(parent, "WaterFeatures_Bridges_And_Stairs");
 
-            // Thac Tay (3x3, tam (-11.5, 7.5) -> phu X=[-13..-10], Y=[6..9], khop song Bac Y=6 ca 2 ben)
+            // Thac Tay (3x3, tam (-11.5, 7.5) -> hitbox om sat mat da thac)
             PlaceSprite(waterAndTransit, "Waterfall_Cliff_West", "waterfall_cliff_west_3x3",
                 new Vector3(-11.5f, 7.5f, 0f), "Props_Low", 4, true,
-                new Vector2(2.8f, 2.8f), Vector2.zero);
+                new Vector2(2.60f, 2.25f), new Vector2(0f, -0.08f));
 
-            // Thac Dong (2x3, tam (12.5, 8.5) -> phu X=[11.5..13.5], Y=[7..10], khop thuong nguon Y=10 va nga ba T (12,6))
+            // Thac Dong (2x3, tam (12.5, 8.5) -> hitbox om sat long thac doc)
             PlaceSprite(waterAndTransit, "Waterfall_River_Cascade_East", "waterfall_river_cascade_2x3",
                 new Vector3(12.5f, 8.5f, 0f), "Props_Low", 4, true,
-                new Vector2(1.1f, 3.0f), Vector2.zero);
+                new Vector2(0.95f, 2.30f), new Vector2(0f, -0.05f));
             // Noi dong chay doc tu (12, 10) muot vao mieng thac Dong (che net vien ngang 3px tren dinh cascade)
             PlaceSprite(waterAndTransit, "Waterfall_East_InletBlend", "river_modular_r1c0",
                 new Vector3(12.5f, 10.06f, 0f), "Water", 3, false);
 
-            // Thac bac thap do xuong ho la sen (2x2, tam (12.5, -8.0) -> phu Y=[-9..-7])
+            // Thac bac thap do xuong ho la sen (2x2, tam (12.5, -8.0) -> hitbox sat bac da & long nuoc y=-8.16..-7.44)
             PlaceSprite(waterAndTransit, "Waterfall_Pond_Step_SE", "waterfall_pond_step_2x2",
                 new Vector3(12.5f, -8.0f, 0f), "Props_Low", 4, true,
-                new Vector2(1.1f, 2.0f), Vector2.zero);
+                new Vector2(1.00f, 0.72f), new Vector2(0f, 0.20f));
 
-            // Ho la sen Dong-Nam (3x3, tam (12.5, -10.5) -> phu X=[11..14], Y=[-12..-9])
-            PlaceSprite(waterAndTransit, "Lake_Lilypad_SE", "lake_lilypad_3x3",
-                new Vector3(12.5f, -10.5f, 0f), "Water", 2, true,
-                new Vector2(2.6f, 2.7f), Vector2.zero);
+            // Ho la sen Dong-Nam (3x3, tam (12.5, -10.5) -> CircleCollider2D om tron mep ho + 2 co noi kin vao suoi Bac/Nam!)
+            GameObject lakeGo = PlaceSprite(waterAndTransit, "Lake_Lilypad_SE", "lake_lilypad_3x3",
+                new Vector3(12.5f, -10.5f, 0f), "Water", 2, false);
+            if (lakeGo != null)
+            {
+                CircleCollider2D lakeCol = lakeGo.AddComponent<CircleCollider2D>();
+                lakeCol.isTrigger = false;
+                lakeCol.radius = 1.18f;
+                lakeCol.offset = Vector2.zero;
 
-            // Cau go Bac (2x2, KHONG collider, bac ngang song Bac tai X=-1..0, Y=6)
-            PlaceSprite(waterAndTransit, "Bridge_Wood_North", "bridge_wood_plank_2x2",
+                BoxCollider2D neckN = lakeGo.AddComponent<BoxCollider2D>();
+                neckN.isTrigger = false;
+                neckN.size = new Vector2(0.68f, 0.72f);
+                neckN.offset = new Vector2(0f, 1.35f);
+
+                BoxCollider2D neckS = lakeGo.AddComponent<BoxCollider2D>();
+                neckS.isTrigger = false;
+                neckS.size = new Vector2(0.68f, 0.72f);
+                neckS.offset = new Vector2(0f, -1.35f);
+            }
+
+            // Cau go Bac (2x2, mat cau di duoc + 2 lan can go chan ngang tai X=+-0.80 -> khong roi xuong song!)
+            GameObject woodBridge = PlaceSprite(waterAndTransit, "Bridge_Wood_North", "bridge_wood_plank_2x2",
                 new Vector3(0.0f, 6.5f, 0f), "Props_Low", 5, false);
+            if (woodBridge != null)
+            {
+                BoxCollider2D railL = woodBridge.AddComponent<BoxCollider2D>();
+                railL.isTrigger = false;
+                railL.size = new Vector2(0.28f, 1.92f);
+                railL.offset = new Vector2(-0.80f, 0f);
 
-            // Cau da Dong (2x2, KHONG collider, bac ngang suoi Dong tai X=12, Y=-1..0 sang Map 1B)
-            PlaceSprite(waterAndTransit, "Bridge_Stone_East", "bridge_stone_arch_2x2",
+                BoxCollider2D railR = woodBridge.AddComponent<BoxCollider2D>();
+                railR.isTrigger = false;
+                railR.size = new Vector2(0.28f, 1.92f);
+                railR.offset = new Vector2(0.80f, 0f);
+            }
+
+            // Cau da Dong (2x2, mat cau di duoc + 2 thanh lan can da chan doc tai Y=+0.84 / -0.70 -> khong di xuyen lan can xuong suoi!)
+            GameObject stoneBridge = PlaceSprite(waterAndTransit, "Bridge_Stone_East", "bridge_stone_arch_2x2",
                 new Vector3(12.5f, 0.0f, 0f), "Props_Low", 5, false);
+            if (stoneBridge != null)
+            {
+                BoxCollider2D railTop = stoneBridge.AddComponent<BoxCollider2D>();
+                railTop.isTrigger = false;
+                railTop.size = new Vector2(1.94f, 0.28f);
+                railTop.offset = new Vector2(0f, 0.84f);
+
+                BoxCollider2D railBot = stoneBridge.AddComponent<BoxCollider2D>();
+                railBot.isTrigger = false;
+                railBot.size = new Vector2(1.94f, 0.36f);
+                railBot.offset = new Vector2(0f, -0.70f);
+            }
 
             // Cau thang da Bac (2x2, KHONG collider, am vao vach da Bac tai X=-1..0, Y=8..10)
             PlaceSprite(waterAndTransit, "Stair_Stone_North", "stair_stone_north_2x2",
@@ -571,52 +683,52 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(waterAndTransit, "Stair_Wood_South", "stair_wood_2x1",
                 new Vector3(0.0f, -7.5f, 0f), "Props_Low", 5, false);
 
-            // Cong vom da co tren dinh cao nguyen Bac (4x3, BottomCenter, chi chan 2 tru hai ben -> cua giua thong thoang!)
+            // Cong vom da co tren dinh cao nguyen Bac (4x3, BottomCenter, chi chan sat 2 tru da -> cua giua thong thoang!)
             PlaceSprite(waterAndTransit, "Gate_Arch_Ruined_North", "gate_arch_ruined_north",
                 new Vector3(0.0f, 9.75f, 0f), "Y_Sorted", 0, false);
-            CreateSolidBoundary(waterAndTransit, "Gate_Arch_Pillar_Left", new Vector3(-1.45f, 10.35f, 0f), new Vector2(1.05f, 0.9f));
-            CreateSolidBoundary(waterAndTransit, "Gate_Arch_Pillar_Right", new Vector3(1.45f, 10.35f, 0f), new Vector2(1.05f, 0.9f));
+            CreateSolidBoundary(waterAndTransit, "Gate_Arch_Pillar_Left", new Vector3(-1.35f, 10.12f, 0f), new Vector2(0.82f, 0.65f));
+            CreateSolidBoundary(waterAndTransit, "Gate_Arch_Pillar_Right", new Vector3(1.35f, 10.12f, 0f), new Vector2(0.82f, 0.65f));
 
-            // 2 ghe go tren them co phia Bac 2 ben duong cau go -> cau thang da (nhu map1A.png)
+            // 2 ghe go tren them co phia Bac 2 ben duong cau go -> cau thang da
             PlaceSprite(waterAndTransit, "Bench_NorthTerrace_L", "bench_wood_plaza",
-                new Vector3(-3.0f, 7.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.6f, 0.45f), new Vector2(0f, 0.25f));
+                new Vector3(-3.0f, 7.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceSprite(waterAndTransit, "Bench_NorthTerrace_R", "bench_wood_plaza",
-                new Vector3(3.0f, 7.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.6f, 0.45f), new Vector2(0f, 0.25f));
+                new Vector3(3.0f, 7.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
 
             // =========================================================================
             // 2. QUANG TRUONG TRUNG TAM (X = -3..2, Y = -3..2) - Bo cuc can doi, thoang mat
             // =========================================================================
             Transform plaza = CreateGroup(parent, "Central_Plaza");
 
-            // Gieng da o tam quang truong (giu truc nhin thang tu Aren -> Gieng -> Cau go -> Cong Bac!)
+            // Gieng da o tam quang truong
             PlaceSprite(plaza, "Well_Plaza_Center", "well_plaza_stone",
-                new Vector3(0.0f, 0.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.85f, 0.65f), new Vector2(0f, 0.35f));
+                new Vector3(0.0f, 0.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.48f), new Vector2(0f, 0.34f));
 
             // Sap xanh-trang goc tren-trai & sap do-cam goc duoi-phai
             PlaceSprite(plaza, "Stall_Plaza_Green", "stall_canopy_green",
-                new Vector3(-1.75f, 0.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.55f, 0.75f), new Vector2(0f, 0.45f));
+                new Vector3(-1.75f, 0.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
             PlaceSprite(plaza, "Stall_Plaza_Red", "stall_canopy_red",
-                new Vector3(1.70f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.55f, 0.75f), new Vector2(0f, 0.45f));
+                new Vector3(1.70f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
 
             // Bang thong bao goc duoi-trai & ghe go goc tren-phai
             PlaceSprite(plaza, "NoticeBoard_Plaza", "notice_board_plaza",
-                new Vector3(-1.85f, -1.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.8f, 0.45f), new Vector2(0f, 0.25f));
+                new Vector3(-1.85f, -1.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.62f, 0.30f), new Vector2(0f, 0.26f));
             PlaceSprite(plaza, "Bench_Plaza_NE", "bench_wood_plaza",
-                new Vector3(1.60f, 0.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.55f, 0.45f), new Vector2(0f, 0.25f));
+                new Vector3(1.60f, 0.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
 
             // Cap tru den long trung co + co xanh nam gon tren 4 goc quang truong da
             PlaceMedievalLantern(plaza, "LampBanner_Plaza_NW", new Vector3(-2.15f, 2.05f, 0f));
             PlaceMedievalLantern(plaza, "LampBanner_Plaza_NE", new Vector3(2.15f, 2.05f, 0f));
             PlaceSprite(plaza, "BannerFlag_Plaza_SW", "banner_flag_green",
-                new Vector3(-2.15f, -2.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.45f, 0.4f), new Vector2(0f, 0.2f));
+                new Vector3(-2.15f, -2.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.24f, 0.24f), new Vector2(0f, 0.24f));
             PlaceSprite(plaza, "BannerFlag_Plaza_SE", "banner_flag_green",
-                new Vector3(2.15f, -2.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.45f, 0.4f), new Vector2(0f, 0.2f));
+                new Vector3(2.15f, -2.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.24f, 0.24f), new Vector2(0f, 0.24f));
 
             // Bien chi duong sang Map 1B canh dau cau da Dong + bia da ben bo Dong
             PlaceSprite(plaza, "Signpost_East_ToMap1B", "signpost_east",
-                new Vector3(10.8f, 0.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.45f, 0.35f), new Vector2(0f, 0.2f));
+                new Vector3(10.8f, 0.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.24f, 0.22f), new Vector2(-0.02f, 0.22f));
             PlaceSprite(plaza, "Tombstone_Waymarker_EastBank", "tombstone_waymarker",
-                new Vector3(13.8f, 1.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.25f));
+                new Vector3(13.8f, 1.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.48f, 0.28f), new Vector2(0f, 0.24f));
 
             // =========================================================================
             // 3. CUM NHA TAY-BAC (bo rao de len quang truong & tach ghe go khoi luong ca rot!)
@@ -625,7 +737,7 @@ namespace ThungLungVanMoc.EditorTools
 
             PlaceSprite(nw, "House_Tudor_Red_NW", "house_tudor_red_nw",
                 new Vector3(-5.25f, 1.55f, 0f), "Y_Sorted", 0, true,
-                new Vector2(2.6f, 1.6f), new Vector2(0f, 0.85f));
+                new Vector2(2.10f, 1.25f), new Vector2(0f, 0.80f));
 
             // Vuon rau hong trai nha NW (3 hang x 2 cot = 6 luong rau gon ben trong hang rao, chua san ngoi cho ghe go!)
             float[] nwColXs = { -8.70f, -7.70f };
@@ -638,22 +750,22 @@ namespace ThungLungVanMoc.EditorTools
 
             // Hang rao bao vuon Tay-Bac gon gang tren co (KHONG de len quang truong da!)
             PlaceFenceVRun(nw, "Fence_NW_Left", -9.5f, new float[] { 1.0f, 2.0f, 3.0f, 3.5f });
-            PlaceSprite(nw, "Fence_NW_TL", "fence_corner_TL", new Vector3(-9.5f, 4.5f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(nw, "Fence_NW_TL", "fence_corner_TL", new Vector3(-9.5f, 4.5f, 0f));
             PlaceFenceHRun(nw, "Fence_NW_Top", -8.5f, -7.5f, 4.5f, capLeft: false, capRight: true);
-            PlaceSprite(nw, "Fence_NW_BL", "fence_corner_BL", new Vector3(-9.5f, 0.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(nw, "Fence_NW_BL", "fence_corner_BL", new Vector3(-9.5f, 0.0f, 0f));
             PlaceFenceHRun(nw, "Fence_NW_Bot", -8.5f, -7.5f, 0.0f, capLeft: false, capRight: true);
 
             // Dao cu gon sat tuong nha NW (0 de len vuon rau hay quang truong da!)
             PlaceSprite(nw, "NW_Bench_Yard", "bench_wood_plaza",
-                new Vector3(-8.20f, 0.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.45f, 0.45f), new Vector2(0f, 0.22f));
+                new Vector3(-8.20f, 0.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceSprite(nw, "NW_Barrels_Left", "barrels_twin_wood",
-                new Vector3(-6.75f, 2.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(-6.75f, 2.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(nw, "NW_Barrels_Right", "barrels_twin_wood",
-                new Vector3(-3.65f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(-3.65f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(nw, "NW_Crates_Right", "crates_stacked_2",
-                new Vector3(-3.65f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(-3.65f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(nw, "NW_PineSapling", "tree_pine_sapling_1x2",
-                new Vector3(-3.55f, 3.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.25f));
+                new Vector3(-3.55f, 3.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
             PlaceSprite(nw, "NW_HerbBush", "bush_flower_herb",
                 new Vector3(-6.90f, 0.65f, 0f), "Y_Sorted", 0, false);
 
@@ -664,24 +776,24 @@ namespace ThungLungVanMoc.EditorTools
 
             PlaceSprite(ne, "House_Dormer_Red_NE", "house_dormer_red_ne",
                 new Vector3(5.25f, 1.55f, 0f), "Y_Sorted", 0, true,
-                new Vector2(2.6f, 1.55f), new Vector2(0f, 0.85f));
+                new Vector2(2.22f, 1.25f), new Vector2(0.03f, 0.80f));
 
             // Hang rao om gon san ben phai nha NE (x=6.8..8.8, y=0..2 -> khop khit, 0 ke ho)
             PlaceFenceHRun(ne, "Fence_NE_Top", 6.8f, 7.8f, 2.0f, capLeft: false, capRight: false);
-            PlaceSprite(ne, "Fence_NE_TR", "fence_corner_TR", new Vector3(8.8f, 2.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
-            PlaceSprite(ne, "Fence_NE_R", "fence_V", new Vector3(8.8f, 1.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.35f, 0.95f), new Vector2(0f, 0.45f));
-            PlaceSprite(ne, "Fence_NE_BR", "fence_corner_BR", new Vector3(8.8f, 0.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(ne, "Fence_NE_TR", "fence_corner_TR", new Vector3(8.8f, 2.0f, 0f));
+            PlaceSprite(ne, "Fence_NE_R", "fence_V", new Vector3(8.8f, 1.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
+            PlaceFenceCorner(ne, "Fence_NE_BR", "fence_corner_BR", new Vector3(8.8f, 0.0f, 0f));
             PlaceFenceHRun(ne, "Fence_NE_Bot", 6.8f, 7.8f, 0.0f, capLeft: true, capRight: false);
 
             PlaceSprite(ne, "NE_Firewood", "firewood_pile_chopped",
-                new Vector3(7.25f, 1.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.8f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(7.25f, 1.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
             PlaceSprite(ne, "NE_Crates_Upper", "crates_stacked_2",
-                new Vector3(8.05f, 1.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(8.05f, 1.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(ne, "NE_Crates_Lower", "crates_stacked_2",
-                new Vector3(8.05f, 0.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(8.05f, 0.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceMedievalLantern(ne, "NE_LampPost", new Vector3(3.45f, 1.35f, 0f));
             PlaceSprite(ne, "NE_PineSapling", "tree_pine_sapling_1x2",
-                new Vector3(3.60f, 3.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.25f));
+                new Vector3(3.60f, 3.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
             PlaceSprite(ne, "NE_HerbBush_1", "bush_flower_herb",
                 new Vector3(6.85f, 3.35f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(ne, "NE_HerbBush_2", "bush_flower_herb",
@@ -694,7 +806,7 @@ namespace ThungLungVanMoc.EditorTools
 
             PlaceSprite(sw, "House_Thatch_Woodshed_SW", "house_thatch_woodshed_sw",
                 new Vector3(-6.55f, -3.20f, 0f), "Y_Sorted", 0, true,
-                new Vector2(2.65f, 1.5f), new Vector2(0f, 0.8f));
+                new Vector2(2.26f, 1.22f), new Vector2(-0.08f, 0.80f));
 
             // Luong rau SW dat gon giua hang rao duoi (y=-7.0) va duong dat (y=-4.0), 0 de len hang rao!
             float[] swCropXs = { -7.5f, -6.5f, -5.5f, -4.5f };
@@ -704,26 +816,26 @@ namespace ThungLungVanMoc.EditorTools
                 PlaceSprite(sw, $"SW_Cabbage_{c}_1", "crops_cabbage_row", new Vector3(swCropXs[c], -4.80f, 0f), "Props_Low", 3, false);
             }
 
-            PlaceSprite(sw, "Fence_SW_BL", "fence_corner_BL", new Vector3(-9.5f, -7.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(sw, "Fence_SW_BL", "fence_corner_BL", new Vector3(-9.5f, -7.0f, 0f));
             PlaceFenceHRun(sw, "Fence_SW_Bot", -8.5f, -4.5f, -7.0f, capLeft: false, capRight: false);
-            PlaceSprite(sw, "Fence_SW_BR", "fence_corner_BR", new Vector3(-3.5f, -7.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
-            PlaceSprite(sw, "Fence_SW_R_Low", "fence_V", new Vector3(-3.5f, -6.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.35f, 0.95f), new Vector2(0f, 0.45f));
-            PlaceSprite(sw, "Fence_SW_R_End", "fence_post_end", new Vector3(-3.5f, -5.17f, 0f), "Y_Sorted", 0, true, new Vector2(0.4f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(sw, "Fence_SW_BR", "fence_corner_BR", new Vector3(-3.5f, -7.0f, 0f));
+            PlaceSprite(sw, "Fence_SW_R_Low", "fence_V", new Vector3(-3.5f, -6.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
+            PlaceSprite(sw, "Fence_SW_R_End", "fence_post_end", new Vector3(-3.5f, -5.17f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 0.22f), new Vector2(0.01f, 0.20f));
 
             PlaceFenceVRun(sw, "Fence_SW_Left", -9.5f, new float[] { -6.0f, -5.0f, -4.0f, -3.0f });
-            PlaceSprite(sw, "Fence_SW_TL", "fence_corner_TL", new Vector3(-9.5f, -2.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(sw, "Fence_SW_TL", "fence_corner_TL", new Vector3(-9.5f, -2.0f, 0f));
             PlaceFenceHRun(sw, "Fence_SW_TopL", -8.5f, -8.5f, -2.0f, capLeft: false, capRight: true);
 
             PlaceFenceHRun(sw, "Fence_SW_TopR", -4.7f, -4.7f, -2.0f, capLeft: true, capRight: false);
-            PlaceSprite(sw, "Fence_SW_TR", "fence_corner_TR", new Vector3(-3.7f, -2.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
-            PlaceSprite(sw, "Fence_SW_R_Top", "fence_V", new Vector3(-3.7f, -2.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.35f, 0.95f), new Vector2(0f, 0.45f));
+            PlaceFenceCorner(sw, "Fence_SW_TR", "fence_corner_TR", new Vector3(-3.7f, -2.0f, 0f));
+            PlaceSprite(sw, "Fence_SW_R_Top", "fence_V", new Vector3(-3.7f, -2.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
 
             PlaceSprite(sw, "SW_Firewood_1", "firewood_pile_chopped",
-                new Vector3(-8.55f, -5.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.8f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(-8.55f, -5.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
             PlaceSprite(sw, "SW_Stump_Oak", "stump_oak",
-                new Vector3(-8.55f, -4.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.65f, 0.45f), new Vector2(0f, 0.22f));
+                new Vector3(-8.55f, -4.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.60f, 0.32f), new Vector2(0f, 0.22f));
             PlaceSprite(sw, "SW_Cart_Supply", "cart_supply_empty",
-                new Vector3(-4.50f, -2.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.45f, 0.7f), new Vector2(0f, 0.35f));
+                new Vector3(-4.50f, -2.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceMedievalLantern(sw, "SW_LampPost", new Vector3(-2.65f, -5.55f, 0f));
 
             // =========================================================================
@@ -733,11 +845,11 @@ namespace ThungLungVanMoc.EditorTools
 
             PlaceSprite(se, "House_Cottage_Thatch_SE", "house_cottage_thatch_se",
                 new Vector3(4.8f, -3.25f, 0f), "Y_Sorted", 0, true,
-                new Vector2(2.45f, 1.45f), new Vector2(0f, 0.8f));
+                new Vector2(1.76f, 1.18f), new Vector2(-0.02f, 0.78f));
 
             PlaceSprite(se, "Barn_Gambrel_Red_SE", "barn_gambrel_red_se",
                 new Vector3(8.8f, -3.25f, 0f), "Y_Sorted", 0, true,
-                new Vector2(2.6f, 1.55f), new Vector2(0f, 0.85f));
+                new Vector2(2.04f, 1.28f), new Vector2(0f, 0.82f));
 
             for (int c = 4; c <= 6; c++)
             {
@@ -750,31 +862,31 @@ namespace ThungLungVanMoc.EditorTools
                 PlaceSprite(se, $"SE_Farm_Cabbages_{c}_1", "crops_cabbage_row", new Vector3(c + 0.5f, -4.80f, 0f), "Props_Low", 3, false);
             }
 
-            PlaceSprite(se, "Fence_SE_BL", "fence_corner_BL", new Vector3(3.5f, -7.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(se, "Fence_SE_BL", "fence_corner_BL", new Vector3(3.5f, -7.0f, 0f));
             PlaceFenceHRun(se, "Fence_SE_Bot", 4.5f, 9.5f, -7.0f, capLeft: false, capRight: false);
-            PlaceSprite(se, "Fence_SE_BR", "fence_corner_BR", new Vector3(10.5f, -7.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
-            PlaceSprite(se, "Fence_SE_L_Low", "fence_V", new Vector3(3.5f, -6.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.35f, 0.95f), new Vector2(0f, 0.45f));
-            PlaceSprite(se, "Fence_SE_L_End", "fence_post_end", new Vector3(3.5f, -5.17f, 0f), "Y_Sorted", 0, true, new Vector2(0.4f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(se, "Fence_SE_BR", "fence_corner_BR", new Vector3(10.5f, -7.0f, 0f));
+            PlaceSprite(se, "Fence_SE_L_Low", "fence_V", new Vector3(3.5f, -6.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
+            PlaceSprite(se, "Fence_SE_L_End", "fence_post_end", new Vector3(3.5f, -5.17f, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 0.22f), new Vector2(0.01f, 0.20f));
             PlaceFenceVRun(se, "Fence_SE_Right", 10.5f, new float[] { -6.0f, -5.0f, -4.0f, -3.0f });
-            PlaceSprite(se, "Fence_SE_TR", "fence_corner_TR", new Vector3(10.5f, -2.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(se, "Fence_SE_TR", "fence_corner_TR", new Vector3(10.5f, -2.0f, 0f));
             PlaceFenceHRun(se, "Fence_SE_TopR", 9.5f, 9.5f, -2.0f, capLeft: true, capRight: false);
 
             // Dao cu nong trai xep gon giua nha & nha kho (DUONG DAT y=-4 HOAN TOAN SACH!)
             PlaceSprite(se, "SE_Barrels_1", "barrels_twin_wood",
-                new Vector3(6.35f, -3.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(6.35f, -3.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Crates_1", "crates_stacked_2",
-                new Vector3(7.15f, -2.70f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(7.15f, -2.70f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Barrels_2", "barrels_twin_wood",
-                new Vector3(7.25f, -3.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(7.25f, -3.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_PineSapling", "tree_pine_sapling_1x2",
-                new Vector3(10.85f, -1.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.25f));
+                new Vector3(10.85f, -1.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
             PlaceMedievalLantern(se, "SE_LampPost", new Vector3(3.15f, -3.35f, 0f));
         }
 
         private static void PlaceMedievalLantern(Transform parent, string name, Vector3 pos)
         {
             GameObject post = PlaceSprite(parent, name, "lamp_banner_green_post",
-                pos, "Y_Sorted", 0, true, new Vector2(0.45f, 0.4f), new Vector2(0f, 0.2f));
+                pos, "Y_Sorted", 0, true, new Vector2(0.42f, 0.28f), new Vector2(-0.02f, 0.24f));
             if (post == null) return;
 
             GameObject lightGo = new GameObject("Lantern_PointLight2D");
@@ -790,13 +902,32 @@ namespace ThungLungVanMoc.EditorTools
             light.falloffIntensity = 0.70f;
         }
 
+        private static void PlaceFenceCorner(Transform parent, string name, string spriteName, Vector3 pos)
+        {
+            GameObject go = PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, false);
+            if (go == null) return;
+
+            bool isLeft = spriteName.EndsWith("TL") || spriteName.EndsWith("BL");
+            bool isBot = spriteName.EndsWith("BL") || spriteName.EndsWith("BR");
+
+            BoxCollider2D hBar = go.AddComponent<BoxCollider2D>();
+            hBar.isTrigger = false;
+            hBar.size = new Vector2(0.58f, 0.22f);
+            hBar.offset = new Vector2(isLeft ? 0.21f : -0.21f, 0.20f);
+
+            BoxCollider2D vBar = go.AddComponent<BoxCollider2D>();
+            vBar.isTrigger = false;
+            vBar.size = new Vector2(0.20f, isBot ? 0.80f : 0.22f);
+            vBar.offset = new Vector2(0.01f, isBot ? 0.60f : 0.11f);
+        }
+
         private static void PlaceFenceHRun(Transform parent, string prefix, float xStart, float xEnd, float y, bool capLeft, bool capRight)
         {
             if (capLeft)
             {
                 PlaceSprite(parent, $"{prefix}_CapL", "fence_post_end",
                     new Vector3(xStart - 0.5f, y, 0f), "Y_Sorted", 0, true,
-                    new Vector2(0.35f, 0.35f), new Vector2(0f, 0.2f));
+                    new Vector2(0.20f, 0.22f), new Vector2(0.01f, 0.20f));
             }
 
             int idx = 0;
@@ -804,14 +935,14 @@ namespace ThungLungVanMoc.EditorTools
             {
                 PlaceSprite(parent, $"{prefix}_{idx++}", "fence_H",
                     new Vector3(x, y, 0f), "Y_Sorted", 0, true,
-                    new Vector2(0.98f, 0.35f), new Vector2(0f, 0.2f));
+                    new Vector2(1.00f, 0.22f), new Vector2(0f, 0.20f));
             }
 
             if (capRight)
             {
                 PlaceSprite(parent, $"{prefix}_CapR", "fence_post_end",
                     new Vector3(xEnd + 0.5f, y, 0f), "Y_Sorted", 0, true,
-                    new Vector2(0.35f, 0.35f), new Vector2(0f, 0.2f));
+                    new Vector2(0.20f, 0.22f), new Vector2(0.01f, 0.20f));
             }
         }
 
@@ -821,7 +952,7 @@ namespace ThungLungVanMoc.EditorTools
             {
                 PlaceSprite(parent, $"{prefix}_{i}", "fence_V",
                     new Vector3(x, ys[i], 0f), "Y_Sorted", 0, true,
-                    new Vector2(0.35f, 0.98f), new Vector2(0f, 0.45f));
+                    new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
             }
         }
 
@@ -887,9 +1018,9 @@ namespace ThungLungVanMoc.EditorTools
             }
 
             // Bui ram, goc cay, khuc go & tinh linh rung (wisp_forest_spirit) doc bia rung Tay
-            PlaceSprite(westForest, "West_Log_1", "fallen_log_green", new Vector3(-11.4f, 0.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.85f, 0.45f), new Vector2(0f, 0.2f));
-            PlaceSprite(westForest, "West_Log_2", "fallen_log_green", new Vector3(-11.8f, -13.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.85f, 0.45f), new Vector2(0f, 0.2f));
-            PlaceSprite(westForest, "West_Stump_1", "stump_oak", new Vector3(-11.0f, -6.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.65f, 0.45f), new Vector2(0f, 0.2f));
+            PlaceSprite(westForest, "West_Log_1", "fallen_log_green", new Vector3(-11.4f, 0.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.74f, 0.30f), new Vector2(-0.02f, 0.22f));
+            PlaceSprite(westForest, "West_Log_2", "fallen_log_green", new Vector3(-11.8f, -13.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.74f, 0.30f), new Vector2(-0.02f, 0.22f));
+            PlaceSprite(westForest, "West_Stump_1", "stump_oak", new Vector3(-11.0f, -6.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.60f, 0.32f), new Vector2(0f, 0.22f));
             PlaceSprite(westForest, "West_Bush_1", "bush_double_lush", new Vector3(-10.7f, 4.5f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "West_Bush_2", "bush_round_lush", new Vector3(-10.8f, -0.8f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "West_Bush_3", "bush_flower_herb", new Vector3(-10.7f, -4.1f, 0f), "Y_Sorted", 0, false);
@@ -998,12 +1129,24 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void PlaceTree(Transform parent, string name, string spriteName, Vector3 pos)
         {
-            Vector2 colSize = spriteName.Contains("3x3") ? new Vector2(1.1f, 0.7f)
-                : spriteName.Contains("2x3") ? new Vector2(0.95f, 0.65f)
-                : spriteName.Contains("2x2") ? new Vector2(0.85f, 0.55f)
-                : new Vector2(0.55f, 0.4f);
+            Vector2 colSize;
+            Vector2 colOffset;
+            switch (spriteName)
+            {
+                case "tree_oak_wide_3x3":    colSize = new Vector2(0.74f, 0.42f); colOffset = new Vector2(0f, 0.34f); break;
+                case "tree_pine_wide_3x3":   colSize = new Vector2(0.62f, 0.38f); colOffset = new Vector2(0f, 0.34f); break;
+                case "tree_forest_tall_2x3": colSize = new Vector2(0.56f, 0.38f); colOffset = new Vector2(0f, 0.34f); break;
+                case "tree_pine_narrow_2x3": colSize = new Vector2(0.46f, 0.36f); colOffset = new Vector2(0f, 0.32f); break;
+                case "tree_medium_round_2x2":colSize = new Vector2(0.52f, 0.36f); colOffset = new Vector2(0f, 0.28f); break;
+                case "tree_oak_compact_2x2": colSize = new Vector2(0.48f, 0.36f); colOffset = new Vector2(0f, 0.28f); break;
+                case "tree_birch_slim_2x2":  colSize = new Vector2(0.34f, 0.32f); colOffset = new Vector2(0f, 0.26f); break;
+                case "tree_pine_sapling_1x2":colSize = new Vector2(0.30f, 0.28f); colOffset = new Vector2(0f, 0.24f); break;
+                case "tree_sapling_small":   colSize = new Vector2(0.30f, 0.26f); colOffset = new Vector2(0f, 0.22f); break;
+                case "tree_sapling_tiny":    colSize = new Vector2(0.24f, 0.22f); colOffset = new Vector2(0f, 0.20f); break;
+                default:                     colSize = new Vector2(0.48f, 0.34f); colOffset = new Vector2(0f, 0.28f); break;
+            }
 
-            PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, new Vector2(0f, 0.35f));
+            PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, colOffset);
         }
 
         #endregion
@@ -1018,9 +1161,9 @@ namespace ThungLungVanMoc.EditorTools
             // =========================================================================
             Transform campLeft = CreateGroup(parent, "Camp_Training_Left");
             PlaceSprite(campLeft, "TrainingDummy_South", "training_dummy_straw",
-                new Vector3(-4.15f, -9.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.25f));
+                new Vector3(-4.15f, -9.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.28f, 0.24f), new Vector2(0f, 0.24f));
             GameObject campfire = PlaceSprite(campLeft, "Campfire_South", "campfire_ring_stone",
-                new Vector3(-4.25f, -11.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(-4.25f, -11.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.40f), new Vector2(0f, 0.28f));
             if (campfire != null)
             {
                 GameObject fireLightGo = new GameObject("Campfire_PointLight2D");
@@ -1035,36 +1178,35 @@ namespace ThungLungVanMoc.EditorTools
                 fireLight.falloffIntensity = 0.68f;
             }
             PlaceSprite(campLeft, "WeaponRack_South", "weapon_rack_wood",
-                new Vector3(-5.25f, -12.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.85f, 0.45f), new Vector2(0f, 0.25f));
+                new Vector3(-5.25f, -12.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.28f), new Vector2(0f, 0.26f));
             PlaceSprite(campLeft, "SouthCliff_Bush_L", "bush_round_lush",
                 new Vector3(-2.15f, -8.55f, 0f), "Y_Sorted", 0, false);
 
             // Hang rao goc khoa gon ben trai gia vu khi & dong lua trai (-6.5, -14..-11) noi khit rao Nam
-            for (int y = -14; y <= -12; y++)
+            PlaceFenceCorner(campLeft, "SouthYard_WestFence_-14", "fence_corner_BL", new Vector3(-6.5f, -14.0f, 0f));
+            for (int y = -13; y <= -12; y++)
             {
-                string sp = (y == -14) ? "fence_corner_BL" : "fence_V";
-                PlaceSprite(campLeft, $"SouthYard_WestFence_{y}", sp,
-                    new Vector3(-6.5f, y, 0f), "Y_Sorted", 0, true, new Vector2(0.35f, 0.98f), new Vector2(0f, 0.45f));
+                PlaceSprite(campLeft, $"SouthYard_WestFence_{y}", "fence_V",
+                    new Vector3(-6.5f, y, 0f), "Y_Sorted", 0, true, new Vector2(0.20f, 1.00f), new Vector2(0.01f, 0.50f));
             }
-            PlaceSprite(campLeft, "SouthYard_WestFence_TL", "fence_corner_TL",
-                new Vector3(-6.5f, -11.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.35f), new Vector2(0f, 0.2f));
+            PlaceFenceCorner(campLeft, "SouthYard_WestFence_TL", "fence_corner_TL", new Vector3(-6.5f, -11.0f, 0f));
             PlaceFenceHRun(campLeft, "SouthYard_WestFence_Top", -5.5f, -5.5f, -11.0f, capLeft: false, capRight: true);
 
             Transform campRight = CreateGroup(parent, "Camp_Barricades_Right");
             PlaceSprite(campRight, "SouthCliff_Rock_Moss", "rock_moss_cluster",
-                new Vector3(1.85f, -8.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.85f, 0.55f), new Vector2(0f, 0.25f));
+                new Vector3(1.85f, -8.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.66f, 0.34f), new Vector2(0.02f, 0.24f));
             PlaceSprite(campRight, "SouthCliff_Rock_Twin", "rock_grey_twin",
-                new Vector3(3.15f, -8.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(3.15f, -8.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.32f), new Vector2(0.02f, 0.22f));
             PlaceSprite(campRight, "Cart_SouthYard", "cart_supply_empty",
-                new Vector3(4.55f, -9.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.45f, 0.7f), new Vector2(0f, 0.35f));
+                new Vector3(4.55f, -9.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceSprite(campRight, "Barricade_Spiked_1", "barricade_wooden_spiked",
-                new Vector3(5.15f, -11.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.1f, 0.6f), new Vector2(0f, 0.3f));
+                new Vector3(5.15f, -11.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.62f, 0.44f), new Vector2(-0.04f, 0.38f));
             PlaceSprite(campRight, "Crates_SouthYard", "crates_stacked_2",
-                new Vector3(5.25f, -12.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.55f), new Vector2(0f, 0.3f));
+                new Vector3(5.25f, -12.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(campRight, "Barricade_Spiked_2", "barricade_spikes_alt",
-                new Vector3(4.15f, -13.45f, 0f), "Y_Sorted", 0, true, new Vector2(1.1f, 0.6f), new Vector2(0f, 0.3f));
+                new Vector3(4.15f, -13.45f, 0f), "Y_Sorted", 0, true, new Vector2(1.62f, 0.44f), new Vector2(-0.02f, 0.38f));
             PlaceSprite(campRight, "Barrels_SouthYard", "barrels_twin_wood",
-                new Vector3(5.55f, -13.45f, 0f), "Y_Sorted", 0, true, new Vector2(0.75f, 0.5f), new Vector2(0f, 0.25f));
+                new Vector3(5.55f, -13.45f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
 
             // =========================================================================
             // KHOA MEP NAM (KHONG CO VACH DA - CHI RAO GO + BUI + CAY, CHUA 1 LOI VAO GIUA X=-1..0)
@@ -1081,7 +1223,7 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(southBorder, "SouthGate_Bush_L", "bush_round_lush", new Vector3(-2.45f, -14.65f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(southBorder, "SouthGate_Bush_R", "bush_round_lush", new Vector3(2.45f, -14.65f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(southBorder, "SouthGate_Bush_FarR", "bush_double_lush", new Vector3(6.8f, -14.45f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(southBorder, "SouthGate_Tombstone", "tombstone_waymarker", new Vector3(-3.10f, -13.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.55f, 0.4f), new Vector2(0f, 0.22f));
+            PlaceSprite(southBorder, "SouthGate_Tombstone", "tombstone_waymarker", new Vector3(-3.10f, -13.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.48f, 0.28f), new Vector2(0f, 0.24f));
         }
 
         #endregion
@@ -1303,25 +1445,400 @@ namespace ThungLungVanMoc.EditorTools
             portalTo1C.AddComponent<ScenePortalTrigger>().Configure("Map1C_TempleGate", "Spawn_FromSouth", requireSword: true);
 
             Transform bounds = CreateGroup(parent, "WorldBounds_Colliders");
-            // Bit kin 100% mep Tay (0 duong cut)
-            CreateSolidBoundary(bounds, "Bound_West_Sealed", new Vector3(-11.4f, -0.5f, 0f), new Vector2(1.0f, 31.0f));
+            // Mo rong bien Tay ra sat mep ngoai ban do (X = -19.2) de Aren di tham hiem thoai mai ca khu rung Tay!
+            CreateSolidBoundary(bounds, "Bound_West_Edge", new Vector3(-19.2f, -0.5f, 0f), new Vector2(1.0f, 32.0f));
 
             // Bien Bac (chua cua Bac X = -1..1 len Map 1C)
-            CreateSolidBoundary(bounds, "Bound_North_Left", new Vector3(-10.5f, 14.8f, 0f), new Vector2(18.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_North_Right", new Vector3(10.0f, 14.8f, 0f), new Vector2(17.5f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_North_Left", new Vector3(-10.5f, 15.0f, 0f), new Vector2(18.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_North_Right", new Vector3(10.0f, 15.0f, 0f), new Vector2(17.5f, 1.0f));
 
             // Bien Dong (chua cua Dong Y = -1..1 sang Map 1B)
-            CreateSolidBoundary(bounds, "Bound_East_Top", new Vector3(18.8f, 8.2f, 0f), new Vector2(1.0f, 14.2f));
-            CreateSolidBoundary(bounds, "Bound_East_Bottom", new Vector3(18.8f, -8.3f, 0f), new Vector2(1.0f, 14.4f));
+            CreateSolidBoundary(bounds, "Bound_East_Top", new Vector3(19.0f, 8.2f, 0f), new Vector2(1.0f, 14.2f));
+            CreateSolidBoundary(bounds, "Bound_East_Bottom", new Vector3(19.0f, -8.3f, 0f), new Vector2(1.0f, 14.4f));
 
             // Bien Nam (chua dung 1 loi vao Nam X = -1..1)
-            CreateSolidBoundary(bounds, "Bound_South_Left", new Vector3(-10.5f, -15.3f, 0f), new Vector2(18.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_South_Right", new Vector3(10.0f, -15.3f, 0f), new Vector2(17.5f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_South_Left", new Vector3(-10.5f, -15.5f, 0f), new Vector2(18.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_South_Right", new Vector3(10.0f, -15.5f, 0f), new Vector2(17.5f, 1.0f));
         }
 
         #endregion
 
         #region Helpers
+
+        /// <summary>
+        /// Anchors every Y_Sorted sprite's SortingGroup at its real opaque ground baseline (skipping transparent bottom padding)
+        /// so Aren ALWAYS renders in front of houses/trees/props when standing right against their front walls/bases!
+        /// Keeps all visuals, colliders, lights, and cast shadows at exact original world coordinates.
+        /// </summary>
+        private static void ApplyExactYSortAnchors(params Transform[] groups)
+        {
+            Dictionary<Texture2D, Texture2D> readableCopies = new Dictionary<Texture2D, Texture2D>();
+            Dictionary<Sprite, float> minYCache = new Dictionary<Sprite, float>();
+            int anchored = 0;
+
+            try
+            {
+                for (int g = 0; g < groups.Length; g++)
+                {
+                    if (groups[g] == null) continue;
+                    SpriteRenderer[] srs = groups[g].GetComponentsInChildren<SpriteRenderer>(true);
+                    for (int i = 0; i < srs.Length; i++)
+                    {
+                        SpriteRenderer sr = srs[i];
+                        if (sr == null || sr.sprite == null) continue;
+                        if (!string.Equals(sr.sortingLayerName, "Y_Sorted", StringComparison.Ordinal)) continue;
+                        if (sr.gameObject.name == "_Visual" || sr.gameObject.name.StartsWith("_CastShadow", StringComparison.Ordinal)) continue;
+
+                        Sprite sp = sr.sprite;
+                        if (sp.name.StartsWith("wisp_", StringComparison.OrdinalIgnoreCase)) continue;
+
+                        float opaMinY = GetSpriteOpaqueBottomOffsetY(sp, readableCopies, minYCache);
+                        if (opaMinY <= 0.01f) continue;
+
+                        GameObject root = sr.gameObject;
+                        // Copy visual properties onto _Visual child offset down by -opaMinY so image stays pixel-identical
+                        GameObject vis = new GameObject("_Visual");
+                        SpriteRenderer visSr = vis.AddComponent<SpriteRenderer>();
+                        visSr.sprite = sp;
+                        visSr.color = sr.color;
+                        visSr.flipX = sr.flipX;
+                        visSr.flipY = sr.flipY;
+                        visSr.sharedMaterial = sr.sharedMaterial;
+                        visSr.sortingLayerName = sr.sortingLayerName;
+                        visSr.sortingOrder = sr.sortingOrder;
+                        visSr.spriteSortPoint = SpriteSortPoint.Pivot;
+
+                        int oldOrder = sr.sortingOrder;
+                        UnityEngine.Object.DestroyImmediate(sr);
+
+                        // Shift existing children (PointLight2D, etc.) so they remain at exact same world pixels
+                        for (int c = 0; c < root.transform.childCount; c++)
+                        {
+                            Transform ch = root.transform.GetChild(c);
+                            ch.localPosition = new Vector3(ch.localPosition.x, ch.localPosition.y - opaMinY, ch.localPosition.z);
+                        }
+
+                        // Shift BoxCollider2D/CircleCollider2D offsets down so physics stays at exact same world bounds
+                        foreach (BoxCollider2D bc in root.GetComponents<BoxCollider2D>())
+                            bc.offset = new Vector2(bc.offset.x, bc.offset.y - opaMinY);
+                        foreach (CircleCollider2D cc in root.GetComponents<CircleCollider2D>())
+                            cc.offset = new Vector2(cc.offset.x, cc.offset.y - opaMinY);
+
+                        // Move root anchor UP to the exact visible wall/trunk ground contact line + add SortingGroup
+                        Vector3 p = root.transform.position;
+                        root.transform.position = new Vector3(p.x, p.y + opaMinY, p.z);
+
+                        vis.transform.SetParent(root.transform, false);
+                        vis.transform.localPosition = new Vector3(0f, -opaMinY, 0f);
+
+                        SortingGroup sg = root.GetComponent<SortingGroup>();
+                        if (sg == null) sg = root.AddComponent<SortingGroup>();
+                        sg.sortingLayerName = "Y_Sorted";
+                        sg.sortingOrder = oldOrder;
+                        anchored++;
+                    }
+                }
+            }
+            finally
+            {
+                foreach (Texture2D tmp in readableCopies.Values)
+                    if (tmp != null) UnityEngine.Object.DestroyImmediate(tmp);
+            }
+
+            Debug.Log($"[BuildMap1AEditor] Anchored exact Y-sort ground baselines for {anchored} Y_Sorted objects!");
+        }
+
+        private static float GetSpriteOpaqueBottomOffsetY(Sprite sp, Dictionary<Texture2D, Texture2D> readableCopies, Dictionary<Sprite, float> cache)
+        {
+            if (cache.TryGetValue(sp, out float cached)) return cached;
+
+            Texture2D src = sp.texture;
+            if (src == null) return 0f;
+            if (!readableCopies.TryGetValue(src, out Texture2D readable))
+            {
+                string path = AssetDatabase.GetAssetPath(src);
+                if (string.IsNullOrEmpty(path) || !System.IO.File.Exists(path)) return 0f;
+                readable = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                readable.LoadImage(System.IO.File.ReadAllBytes(path));
+                readableCopies[src] = readable;
+            }
+
+            Rect r = sp.textureRect;
+            int x0 = Mathf.Clamp(Mathf.RoundToInt(r.x), 0, readable.width - 1);
+            int y0 = Mathf.Clamp(Mathf.RoundToInt(r.y), 0, readable.height - 1);
+            int w = Mathf.Clamp(Mathf.RoundToInt(r.width), 1, readable.width - x0);
+            int h = Mathf.Clamp(Mathf.RoundToInt(r.height), 1, readable.height - y0);
+
+            Color32[] pixels = readable.GetPixels32();
+            int stride = readable.width;
+            int firstOpaqueRow = -1;
+            for (int row = 0; row < h; row++)
+            {
+                int baseIdx = (y0 + row) * stride + x0;
+                for (int col = 0; col < w; col++)
+                {
+                    if (pixels[baseIdx + col].a > 128)
+                    {
+                        firstOpaqueRow = row;
+                        break;
+                    }
+                }
+                if (firstOpaqueRow >= 0) break;
+            }
+
+            float pivotY = sp.pivot.y;
+            float offset = (firstOpaqueRow > 0) ? (firstOpaqueRow - pivotY) / sp.pixelsPerUnit : 0f;
+            cache[sp] = Mathf.Max(0f, offset);
+            return cache[sp];
+        }
+
+        private static void ApplyFireAndWindowGlows(Transform buildingsGroup, Transform combatGroup, Transform atmosphereGroup)
+        {
+            Sprite whiteSp = EnsureWhiteOverlaySprite();
+            Shader emissiveSh = Shader.Find("ThungLungVanMoc/2D/Sprite-Lit-EmissiveFire");
+            Shader glowSh = Shader.Find("ThungLungVanMoc/2D/WarmGlowHalo");
+            if (emissiveSh == null || glowSh == null || whiteSp == null)
+            {
+                Debug.LogWarning($"[BuildMap1AEditor] Thieu shader/sprite glow! emissive={emissiveSh != null}, glow={glowSh != null}, white={whiteSp != null}");
+                return;
+            }
+
+            Material fireMat = GetOrCreateFXMaterial("Mat_FireFlame_Map1A", emissiveSh);
+            fireMat.SetFloat("_EmissiveMode", 0f);
+            fireMat.SetFloat("_EmissionBoost", 1.10f);
+            fireMat.SetFloat("_FlickerSpeed", 9.8f);
+            EditorUtility.SetDirty(fireMat);
+
+            Material winMat = GetOrCreateFXMaterial("Mat_LitWindow_Map1A", emissiveSh);
+            winMat.SetFloat("_EmissiveMode", 1f);
+            winMat.SetFloat("_EmissionBoost", 0.92f);
+            winMat.SetFloat("_FlickerSpeed", 2.4f);
+            EditorUtility.SetDirty(winMat);
+
+            Material glowFireMat = GetOrCreateFXMaterial("Mat_GlowFire_Map1A", glowSh);
+            glowFireMat.SetColor("_GlowColor", new Color(1.0f, 0.56f, 0.14f, 1f));
+            glowFireMat.SetFloat("_Intensity", 0.62f);
+            glowFireMat.SetFloat("_FlickerSpeed", 6.5f);
+            glowFireMat.SetFloat("_FlickerAmount", 0.18f);
+            glowFireMat.SetFloat("_FalloffPower", 2.2f);
+            EditorUtility.SetDirty(glowFireMat);
+
+            Material glowLanternMat = GetOrCreateFXMaterial("Mat_GlowLantern_Map1A", glowSh);
+            glowLanternMat.SetColor("_GlowColor", new Color(1.0f, 0.72f, 0.28f, 1f));
+            glowLanternMat.SetFloat("_Intensity", 0.44f);
+            glowLanternMat.SetFloat("_FlickerSpeed", 2.8f);
+            glowLanternMat.SetFloat("_FlickerAmount", 0.10f);
+            glowLanternMat.SetFloat("_FalloffPower", 2.4f);
+            EditorUtility.SetDirty(glowLanternMat);
+
+            Material glowWindowMat = GetOrCreateFXMaterial("Mat_GlowWindow_Map1A", glowSh);
+            glowWindowMat.SetColor("_GlowColor", new Color(1.0f, 0.74f, 0.30f, 1f));
+            glowWindowMat.SetFloat("_Intensity", 0.42f);
+            glowWindowMat.SetFloat("_FlickerSpeed", 2.1f);
+            glowWindowMat.SetFloat("_FlickerAmount", 0.08f);
+            glowWindowMat.SetFloat("_FalloffPower", 2.3f);
+            EditorUtility.SetDirty(glowWindowMat);
+
+            Material emberMat = GetOrCreateFXMaterial("Mat_CampfireEmbers", Shader.Find("Sprites/Default"));
+            emberMat.SetTexture("_MainTex", whiteSp.texture);
+            EditorUtility.SetDirty(emberMat);
+
+            AssetDatabase.ImportAsset(SmokePuffPath, ImportAssetOptions.ForceUpdate);
+            TextureImporter smokeImp = AssetImporter.GetAtPath(SmokePuffPath) as TextureImporter;
+            if (smokeImp != null)
+            {
+                bool dirty = false;
+                if (smokeImp.textureType != TextureImporterType.Default) { smokeImp.textureType = TextureImporterType.Default; dirty = true; }
+                if (smokeImp.wrapMode != TextureWrapMode.Clamp) { smokeImp.wrapMode = TextureWrapMode.Clamp; dirty = true; }
+                if (smokeImp.filterMode != FilterMode.Bilinear) { smokeImp.filterMode = FilterMode.Bilinear; dirty = true; }
+                if (smokeImp.mipmapEnabled) { smokeImp.mipmapEnabled = false; dirty = true; }
+                if (smokeImp.textureCompression != TextureImporterCompression.Uncompressed) { smokeImp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+                if (dirty) smokeImp.SaveAndReimport();
+            }
+            Texture2D smokeTex = AssetDatabase.LoadAssetAtPath<Texture2D>(SmokePuffPath);
+            Material smokeMat = GetOrCreateFXMaterial("Mat_CampfireSmoke", Shader.Find("Sprites/Default"));
+            if (smokeTex != null) smokeMat.SetTexture("_MainTex", smokeTex);
+            EditorUtility.SetDirty(smokeMat);
+
+            Transform halosRoot = CreateGroup(atmosphereGroup, "Warm_Glow_Halos");
+
+            // 1. Campfire_South: animated pixel flame + flickering Light2D + glowing halo + rising embers & smoke!
+            Transform campfire = FindDeep(combatGroup, "Campfire_South");
+            if (campfire != null)
+            {
+                SpriteRenderer sr = GetVisualSpriteRenderer(campfire);
+                if (sr != null)
+                {
+                    AssignEmissiveMaterial(sr, fireMat);
+                    Vector3 flameWorld = sr.transform.position + new Vector3(0.016f, 0.469f, 0f);
+                    SpawnGlowHalo(halosRoot, "Halo_Campfire_South", whiteSp, glowFireMat, flameWorld, new Vector2(2.35f, 2.10f));
+
+                    GameObject fxGo = new GameObject("Campfire_EmbersAndSmoke");
+                    fxGo.transform.SetParent(halosRoot, false);
+                    fxGo.transform.position = flameWorld;
+                    fxGo.AddComponent<ParticleSystem>();
+                    ParticleSystemRenderer psr = fxGo.GetComponent<ParticleSystemRenderer>();
+                    psr.sharedMaterial = emberMat;
+                    psr.sortingLayerName = "AtmosphereFX";
+                    psr.sortingOrder = 7;
+
+                    GameObject smokeGo = new GameObject("Campfire_Smoke");
+                    smokeGo.transform.SetParent(fxGo.transform, false);
+                    smokeGo.transform.localPosition = Vector3.zero;
+                    ParticleSystem smokePs = smokeGo.AddComponent<ParticleSystem>();
+                    ParticleSystemRenderer smokePsr = smokeGo.GetComponent<ParticleSystemRenderer>();
+                    smokePsr.sharedMaterial = smokeTex != null ? smokeMat : emberMat;
+                    smokePsr.sortingLayerName = "AtmosphereFX";
+                    smokePsr.sortingOrder = 6;
+
+                    CampfireEmbersFX fx = fxGo.AddComponent<CampfireEmbersFX>();
+                    SerializedObject fxSo = new SerializedObject(fx);
+                    fxSo.FindProperty("smokeSystem").objectReferenceValue = smokePs;
+                    fxSo.ApplyModifiedPropertiesWithoutUndo();
+                }
+
+                Light2D fireLight = campfire.GetComponentInChildren<Light2D>(true);
+                if (fireLight != null)
+                {
+                    fireLight.color = new Color(1.0f, 0.62f, 0.22f, 1f);
+                    fireLight.intensity = 0.82f;
+                    fireLight.pointLightOuterRadius = 3.45f;
+                    Light2DFlicker fl = fireLight.GetComponent<Light2DFlicker>() ?? fireLight.gameObject.AddComponent<Light2DFlicker>();
+                    fl.Configure(0.22f, 0.34f, 7.2f);
+                }
+            }
+
+            // 2. All 5 medieval hanging lanterns: glowing glass + subtle breathing light + warm halo
+            string[] lanterns = { "LampBanner_Plaza_NW", "LampBanner_Plaza_NE", "NE_LampPost", "SW_LampPost", "SE_LampPost" };
+            foreach (string nm in lanterns)
+            {
+                Transform lamp = FindDeep(buildingsGroup, nm);
+                if (lamp == null) continue;
+                SpriteRenderer sr = GetVisualSpriteRenderer(lamp);
+                if (sr != null)
+                {
+                    AssignEmissiveMaterial(sr, winMat);
+                    Vector3 lanternWorld = sr.transform.position + new Vector3(0.234f, 1.328f, 0f);
+                    SpawnGlowHalo(halosRoot, $"Halo_{nm}", whiteSp, glowLanternMat, lanternWorld, new Vector2(1.55f, 1.55f));
+                }
+                Light2D ll = lamp.GetComponentInChildren<Light2D>(true);
+                if (ll != null)
+                {
+                    ll.intensity = 0.48f;
+                    ll.color = new Color(1.0f, 0.78f, 0.40f, 1f);
+                    Light2DFlicker fl = ll.GetComponent<Light2DFlicker>() ?? ll.gameObject.AddComponent<Light2DFlicker>();
+                    fl.Configure(0.06f, 0.14f, 3.2f);
+                }
+            }
+
+            // 3. All 7 lit windows across the 4 village cottages (exact pixel coordinates from chapter1_moc_khe_village_64px.png)
+            var windows = new (string house, Vector2[] offsets, float[] scales)[]
+            {
+                ("House_Tudor_Red_NW",       new[] { new Vector2(-0.578f, 1.141f), new Vector2(0.578f, 1.141f), new Vector2(0.016f, 1.953f) }, new[] { 1.30f, 1.30f, 0.92f }),
+                ("House_Dormer_Red_NE",      new[] { new Vector2( 0.164f, 1.141f), new Vector2(-0.180f, 1.984f) },                               new[] { 1.32f, 0.92f }),
+                ("House_Thatch_Woodshed_SW", new[] { new Vector2( 0.476f, 1.141f) },                                                             new[] { 1.32f }),
+                ("House_Cottage_Thatch_SE",  new[] { new Vector2( 0.258f, 1.141f) },                                                             new[] { 1.32f }),
+            };
+
+            foreach (var entry in windows)
+            {
+                Transform house = FindDeep(buildingsGroup, entry.house);
+                if (house == null) continue;
+                SpriteRenderer sr = GetVisualSpriteRenderer(house);
+                if (sr == null) continue;
+
+                AssignEmissiveMaterial(sr, winMat);
+                for (int i = 0; i < entry.offsets.Length; i++)
+                {
+                    Vector3 wp = sr.transform.position + new Vector3(entry.offsets[i].x, entry.offsets[i].y, 0f);
+                    float sc = entry.scales[i];
+                    SpawnGlowHalo(halosRoot, $"Halo_{entry.house}_Win{i}", whiteSp, glowWindowMat, wp, new Vector2(sc, sc * 0.95f));
+
+                    // Warm amber Light2D spill right onto window sill & plaster wall
+                    GameObject lgo = new GameObject($"WindowLight_{entry.house}_{i}");
+                    lgo.transform.SetParent(halosRoot, false);
+                    lgo.transform.position = wp;
+                    Light2D wl = lgo.AddComponent<Light2D>();
+                    wl.lightType = Light2D.LightType.Point;
+                    wl.color = new Color(1.0f, 0.76f, 0.34f, 1f);
+                    wl.intensity = sc > 1.0f ? 0.36f : 0.24f;
+                    wl.pointLightInnerRadius = 0.12f;
+                    wl.pointLightOuterRadius = sc > 1.0f ? 2.15f : 1.45f;
+                    wl.falloffIntensity = 0.72f;
+                    Light2DFlicker fl = lgo.AddComponent<Light2DFlicker>();
+                    fl.Configure(0.04f, 0.08f, 2.3f);
+                }
+            }
+        }
+
+        private static Material GetOrCreateFXMaterial(string matName, Shader shader)
+        {
+            EnsureFolderPath("Assets/_Game/Materials/FX");
+            string path = $"Assets/_Game/Materials/FX/{matName}.mat";
+            Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(shader);
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            else if (mat.shader != shader)
+            {
+                mat.shader = shader;
+            }
+            return mat;
+        }
+
+        private static Transform FindDeep(Transform root, string targetName)
+        {
+            if (root == null) return null;
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == targetName) return t;
+            return null;
+        }
+
+        private static SpriteRenderer GetVisualSpriteRenderer(Transform owner)
+        {
+            Transform vis = owner.Find("_Visual");
+            return vis != null ? vis.GetComponent<SpriteRenderer>() : owner.GetComponent<SpriteRenderer>();
+        }
+
+        private static void AssignEmissiveMaterial(SpriteRenderer sr, Material mat)
+        {
+            if (sr == null || sr.sprite == null || mat == null) return;
+            sr.sharedMaterial = mat;
+
+            MaterialPropertyBlock mpb = new MaterialPropertyBlock();
+            sr.GetPropertyBlock(mpb);
+            mpb.SetVector("_SpriteUVRect", UnityEngine.Sprites.DataUtility.GetOuterUV(sr.sprite));
+            sr.SetPropertyBlock(mpb);
+
+            // Sync ProjectedSpriteShadow's cleanSourceMaterial so OnEnable/OnValidate never reverts the emissive shader!
+            ProjectedSpriteShadow pss = sr.GetComponent<ProjectedSpriteShadow>();
+            if (pss != null)
+            {
+                SerializedObject so = new SerializedObject(pss);
+                SerializedProperty cleanProp = so.FindProperty("cleanSourceMaterial");
+                if (cleanProp != null)
+                {
+                    cleanProp.objectReferenceValue = mat;
+                    so.ApplyModifiedPropertiesWithoutUndo();
+                }
+            }
+        }
+
+        private static void SpawnGlowHalo(Transform parent, string name, Sprite whiteSp, Material mat, Vector3 worldPos, Vector2 scale)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = worldPos;
+            go.transform.localScale = new Vector3(scale.x, scale.y, 1f);
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = whiteSp;
+            sr.sharedMaterial = mat;
+            sr.color = Color.white;
+            sr.sortingLayerName = "AtmosphereFX";
+            sr.sortingOrder = 6;
+        }
 
         private static void ApplyWaterFlowMaterials(Transform gridGroup, Transform buildingsGroup)
         {

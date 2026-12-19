@@ -28,7 +28,9 @@ namespace ThungLungVanMoc.Systems
 
         [Tooltip("Bat cho hang rao/tuong chay doc North-South de bong do song song lien mach khong bi rang cua.")]
         [SerializeField] private bool useParallelWallOffset;
-        [SerializeField] private Vector2 parallelWallOffset = new Vector2(0.22f, 0.06f);
+        [SerializeField] private Vector2 parallelWallOffset = new Vector2(0.26f, -0.08f);
+        [Tooltip("Bat cho cay/bui de bong tan la co dom nang xuyen ke la va dung dua nhe theo gio.")]
+        [SerializeField] private bool isFoliageShadow;
 
         [SerializeField, HideInInspector] private SpriteRenderer shadowRenderer;
 
@@ -46,6 +48,7 @@ namespace ThungLungVanMoc.Systems
         private static readonly int GlobalFlipSignId = Shader.PropertyToID("_GlobalFlipSign");
         private static readonly int FixedWallOffsetId = Shader.PropertyToID("_FixedWallOffset");
         private static readonly int StripBakedShadowId = Shader.PropertyToID("_StripBakedShadow");
+        private static readonly int IsFoliageId = Shader.PropertyToID("_IsFoliage");
 
         private void OnEnable()
         {
@@ -77,6 +80,12 @@ namespace ThungLungVanMoc.Systems
             {
                 RefreshProperties(force: false);
             }
+
+            if (shadowRenderer.transform.parent != transform)
+            {
+                shadowRenderer.transform.position = transform.position;
+                shadowRenderer.transform.rotation = transform.rotation;
+            }
         }
 
         /// <summary>
@@ -91,11 +100,13 @@ namespace ThungLungVanMoc.Systems
             bool parallelWall = false,
             Vector2 wallOffset = default,
             Material cleanPropMaterial = null,
-            bool stripBakedOval = true)
+            bool stripBakedOval = true,
+            bool foliageDapple = false)
         {
             shadowMaterial = material;
             cleanSourceMaterial = cleanPropMaterial;
             stripBakedBaseShadow = stripBakedOval;
+            isFoliageShadow = foliageDapple;
             groundOffsetY = computedGroundOffsetY;
             shadowSortingLayer = sortingLayer;
             shadowSortingOrder = sortingOrder;
@@ -142,6 +153,7 @@ namespace ThungLungVanMoc.Systems
             _mpb.SetVector(FixedWallOffsetId, useParallelWallOffset
                 ? new Vector4(parallelWallOffset.x * signX, parallelWallOffset.y, 1f, 0f)
                 : Vector4.zero);
+            _mpb.SetFloat(IsFoliageId, isFoliageShadow ? 1f : 0f);
             shadowRenderer.SetPropertyBlock(_mpb);
 
             if (stripBakedBaseShadow && cleanSourceMaterial != null && _sourceRenderer.sharedMaterial == cleanSourceMaterial)
@@ -168,6 +180,10 @@ namespace ThungLungVanMoc.Systems
         {
             SortingGroup sg = GetComponentInParent<SortingGroup>();
             Transform desiredParent = (sg != null && sg.transform.parent != null) ? sg.transform.parent : transform;
+            // Use owner-unique shadow name when detached outside a SortingGroup so sibling props never share one shadow!
+            string childName = (desiredParent != transform && gameObject.name == "_Visual" && transform.parent != null)
+                ? $"{ShadowChildName}_{transform.parent.name}"
+                : ShadowChildName;
 
             if (shadowRenderer != null)
             {
@@ -178,7 +194,7 @@ namespace ThungLungVanMoc.Systems
                 return;
             }
 
-            Transform existing = desiredParent.Find(ShadowChildName);
+            Transform existing = desiredParent.Find(childName);
             if (existing == null && desiredParent != transform)
             {
                 existing = transform.Find(ShadowChildName);
@@ -194,11 +210,11 @@ namespace ThungLungVanMoc.Systems
 
             if (!allowCreate) return;
 
-            GameObject child = new GameObject(ShadowChildName);
+            GameObject child = new GameObject(childName);
             child.transform.SetParent(desiredParent, false);
-            child.transform.localPosition = Vector3.zero;
-            child.transform.localRotation = Quaternion.identity;
             child.transform.localScale = Vector3.one;
+            child.transform.position = transform.position;
+            child.transform.rotation = transform.rotation;
             shadowRenderer = child.AddComponent<SpriteRenderer>();
         }
 
@@ -215,6 +231,11 @@ namespace ThungLungVanMoc.Systems
             shadowRenderer.sortingOrder = shadowSortingOrder;
             shadowRenderer.color = new Color(1f, 1f, 1f, shadowOpacity);
             shadowRenderer.spriteSortPoint = SpriteSortPoint.Center;
+            if (shadowRenderer.transform.parent != transform)
+            {
+                shadowRenderer.transform.position = transform.position;
+                shadowRenderer.transform.rotation = transform.rotation;
+            }
         }
     }
 }

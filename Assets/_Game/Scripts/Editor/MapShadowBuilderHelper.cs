@@ -26,17 +26,17 @@ namespace ThungLungVanMoc.EditorTools
         public static MapShadowPreset Map1A => new MapShadowPreset
         {
             Id = "Map1A",
-            SunAzimuthDegrees = 208f, // Nang xien tu Tay-Nam -> bong do sang Phai-Tren (khop mai nha & tan cay)
-            ShadowLength = 0.78f,
-            VerticalProjectionScale = 0.65f,
-            ShadowColor = new Color(0.14f, 0.22f, 0.32f, 1f),
-            ShadowIntensity = 0.78f,
-            BaseSoftness = 0.025f,
-            TipSoftness = 0.082f,
-            TipFade = 0.26f,
+            SunAzimuthDegrees = 148f, // Nang xien tu Tay-Bac -> bong do sang Phai-Duoi (+X,-Y) khop video @cobomakegames & anh sang sprite
+            ShadowLength = 0.72f,
+            VerticalProjectionScale = 0.78f,
+            ShadowColor = new Color(0.12f, 0.25f, 0.25f, 1f),
+            ShadowIntensity = 0.80f,
+            BaseSoftness = 0.020f,
+            TipSoftness = 0.095f,
+            TipFade = 0.16f,
             SourceAlphaCutoff = 0.68f,
-            ContactShadowColor = new Color(0.12f, 0.19f, 0.28f, 1f),
-            ContactShadowIntensity = 0.72f,
+            ContactShadowColor = new Color(0.11f, 0.20f, 0.24f, 1f),
+            ContactShadowIntensity = 0.70f,
             HasNorthCliffPlateau = true
         };
 
@@ -269,11 +269,13 @@ namespace ThungLungVanMoc.EditorTools
                 bool useFoliageSway = preset.Id == "Map1A" &&
                                       (spLower.StartsWith("tree_", StringComparison.Ordinal) ||
                                        spLower.StartsWith("bush_", StringComparison.Ordinal));
+                bool isFoliage = spLower.StartsWith("tree_", StringComparison.Ordinal) ||
+                                 spLower.StartsWith("bush_", StringComparison.Ordinal);
                 Material sourceMat = useFoliageSway ? GetOrCreateFoliageSwayMaterial() : GetOrCreateCleanLitMaterial();
                 bool stripBakedOval = ShouldStripBakedOval(spLower);
                 shadow.Configure(controller.castShadowMaterial, groundOffset, shadowLayer, shadowOrder, opacity,
-                    parallelWall: isVerticalWallRun, wallOffset: new Vector2(0.24f, 0.05f),
-                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval);
+                    parallelWall: isVerticalWallRun, wallOffset: new Vector2(0.26f, -0.08f),
+                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval, foliageDapple: isFoliage);
                 count++;
             }
 
@@ -321,7 +323,7 @@ namespace ThungLungVanMoc.EditorTools
         private static bool ShouldCastShadow(SpriteRenderer sr)
         {
             if (sr == null || sr.sprite == null) return false;
-            if (sr.gameObject.name == "_CastShadow") return false;
+            if (sr.gameObject.name.StartsWith("_CastShadow", StringComparison.Ordinal)) return false;
             if (sr.GetComponent<ContactShadowElement>() != null) return false;
             if (sr.GetComponent<ParticleSystem>() != null) return false;
 

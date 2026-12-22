@@ -31,6 +31,8 @@ namespace ThungLungVanMoc.Systems
         [SerializeField] private Vector2 parallelWallOffset = new Vector2(0.26f, -0.08f);
         [Tooltip("Bat cho cay/bui de bong tan la co dom nang xuyen ke la va dung dua nhe theo gio.")]
         [SerializeField] private bool isFoliageShadow;
+        [Tooltip("Bat cho bui cay thap va da de bong om sat chan theo hinh dang thuc (khong lat nguoc/phinh canh).")]
+        [SerializeField] private bool isGroundHuggerShadow;
 
         [SerializeField, HideInInspector] private SpriteRenderer shadowRenderer;
 
@@ -41,6 +43,7 @@ namespace ThungLungVanMoc.Systems
         private bool _lastFlipX;
         private bool _lastFlipY;
         private float _lastFlipSign;
+        private Vector3 _lastLossyScale;
 
         private static readonly int SpriteUVRectId = Shader.PropertyToID("_SpriteUVRect");
         private static readonly int SpriteLocalBoundsId = Shader.PropertyToID("_SpriteLocalBounds");
@@ -49,6 +52,7 @@ namespace ThungLungVanMoc.Systems
         private static readonly int FixedWallOffsetId = Shader.PropertyToID("_FixedWallOffset");
         private static readonly int StripBakedShadowId = Shader.PropertyToID("_StripBakedShadow");
         private static readonly int IsFoliageId = Shader.PropertyToID("_IsFoliage");
+        private static readonly int IsGroundHuggerId = Shader.PropertyToID("_IsGroundHugger");
 
         private void OnEnable()
         {
@@ -73,19 +77,15 @@ namespace ThungLungVanMoc.Systems
 
             bool spriteChanged = _sourceRenderer.sprite != _lastSprite;
             bool flipChanged = _sourceRenderer.flipX != _lastFlipX || _sourceRenderer.flipY != _lastFlipY;
-            float signX = transform.lossyScale.x < 0f ? -1f : 1f;
-            bool scaleChanged = !Mathf.Approximately(signX, _lastFlipSign);
+            Vector3 lossy = transform.lossyScale;
+            bool scaleChanged = (lossy - _lastLossyScale).sqrMagnitude > 1e-6f;
 
             if (spriteChanged || flipChanged || scaleChanged)
             {
                 RefreshProperties(force: false);
             }
 
-            if (shadowRenderer.transform.parent != transform)
-            {
-                shadowRenderer.transform.position = transform.position;
-                shadowRenderer.transform.rotation = transform.rotation;
-            }
+            SyncDetachedShadowTransform();
         }
 
         /// <summary>
@@ -101,12 +101,14 @@ namespace ThungLungVanMoc.Systems
             Vector2 wallOffset = default,
             Material cleanPropMaterial = null,
             bool stripBakedOval = true,
-            bool foliageDapple = false)
+            bool foliageDapple = false,
+            bool groundHugger = false)
         {
             shadowMaterial = material;
             cleanSourceMaterial = cleanPropMaterial;
             stripBakedBaseShadow = stripBakedOval;
             isFoliageShadow = foliageDapple;
+            isGroundHuggerShadow = groundHugger;
             groundOffsetY = computedGroundOffsetY;
             shadowSortingLayer = sortingLayer;
             shadowSortingOrder = sortingOrder;
@@ -143,7 +145,8 @@ namespace ThungLungVanMoc.Systems
             Vector4 uvRect = DataUtility.GetOuterUV(sp);
             Bounds b = sp.bounds;
             Vector4 localBounds = new Vector4(b.min.x, b.min.y, b.max.x, b.max.y);
-            float signX = transform.lossyScale.x < 0f ? -1f : 1f;
+            _lastLossyScale = transform.lossyScale;
+            float signX = _lastLossyScale.x < 0f ? -1f : 1f;
             _lastFlipSign = signX;
 
             _mpb.SetVector(SpriteUVRectId, uvRect);
@@ -154,6 +157,7 @@ namespace ThungLungVanMoc.Systems
                 ? new Vector4(parallelWallOffset.x * signX, parallelWallOffset.y, 1f, 0f)
                 : Vector4.zero);
             _mpb.SetFloat(IsFoliageId, isFoliageShadow ? 1f : 0f);
+            _mpb.SetFloat(IsGroundHuggerId, isGroundHuggerShadow ? 1f : 0f);
             shadowRenderer.SetPropertyBlock(_mpb);
 
             if (stripBakedBaseShadow && cleanSourceMaterial != null && _sourceRenderer.sharedMaterial == cleanSourceMaterial)
@@ -212,10 +216,31 @@ namespace ThungLungVanMoc.Systems
 
             GameObject child = new GameObject(childName);
             child.transform.SetParent(desiredParent, false);
-            child.transform.localScale = Vector3.one;
-            child.transform.position = transform.position;
-            child.transform.rotation = transform.rotation;
             shadowRenderer = child.AddComponent<SpriteRenderer>();
+            SyncDetachedShadowTransform();
+        }
+
+        private void SyncDetachedShadowTransform()
+        {
+            if (shadowRenderer == null || shadowRenderer.transform.parent == transform) return;
+            Transform st = shadowRenderer.transform;
+            st.position = transform.position;
+            st.rotation = transform.rotation;
+
+            Vector3 srcScale = transform.lossyScale;
+            Transform sp = st.parent;
+            if (sp != null)
+            {
+                Vector3 ps = sp.lossyScale;
+                st.localScale = new Vector3(
+                    Mathf.Abs(ps.x) > 1e-5f ? srcScale.x / ps.x : srcScale.x,
+                    Mathf.Abs(ps.y) > 1e-5f ? srcScale.y / ps.y : srcScale.y,
+                    Mathf.Abs(ps.z) > 1e-5f ? srcScale.z / ps.z : srcScale.z);
+            }
+            else
+            {
+                st.localScale = srcScale;
+            }
         }
 
         private void ApplyStaticRendererSettings()
@@ -231,11 +256,7 @@ namespace ThungLungVanMoc.Systems
             shadowRenderer.sortingOrder = shadowSortingOrder;
             shadowRenderer.color = new Color(1f, 1f, 1f, shadowOpacity);
             shadowRenderer.spriteSortPoint = SpriteSortPoint.Center;
-            if (shadowRenderer.transform.parent != transform)
-            {
-                shadowRenderer.transform.position = transform.position;
-                shadowRenderer.transform.rotation = transform.rotation;
-            }
+            SyncDetachedShadowTransform();
         }
     }
 }

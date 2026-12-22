@@ -36,6 +36,7 @@ Material:
     - _GlobalFlipSign: 1
     - _GroundOffset: 0
     - _IsFoliage: 0
+    - _IsGroundHugger: 0
     - _PadWorld: 0.24
     - _ShadowIntensity: 0.76
     - _ShadowScaleY: -0.29760265

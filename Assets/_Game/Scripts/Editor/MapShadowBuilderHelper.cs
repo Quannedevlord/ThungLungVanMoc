@@ -269,13 +269,19 @@ namespace ThungLungVanMoc.EditorTools
                 bool useFoliageSway = preset.Id == "Map1A" &&
                                       (spLower.StartsWith("tree_", StringComparison.Ordinal) ||
                                        spLower.StartsWith("bush_", StringComparison.Ordinal));
-                bool isFoliage = spLower.StartsWith("tree_", StringComparison.Ordinal) ||
-                                 spLower.StartsWith("bush_", StringComparison.Ordinal);
+                bool isFoliage = (spLower.StartsWith("tree_", StringComparison.Ordinal) &&
+                                  !spLower.Contains("dead_gnarled")) ||
+                                 spLower.StartsWith("bush_", StringComparison.Ordinal) ||
+                                 spLower.StartsWith("fern_", StringComparison.Ordinal);
+                bool isGroundHugger = spLower.StartsWith("bush_", StringComparison.Ordinal) ||
+                                      spLower.StartsWith("rock_", StringComparison.Ordinal) ||
+                                      spLower.StartsWith("boulder_", StringComparison.Ordinal) ||
+                                      spLower.StartsWith("fern_", StringComparison.Ordinal);
                 Material sourceMat = useFoliageSway ? GetOrCreateFoliageSwayMaterial() : GetOrCreateCleanLitMaterial();
                 bool stripBakedOval = ShouldStripBakedOval(spLower);
                 shadow.Configure(controller.castShadowMaterial, groundOffset, shadowLayer, shadowOrder, opacity,
                     parallelWall: isVerticalWallRun, wallOffset: new Vector2(0.26f, -0.08f),
-                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval, foliageDapple: isFoliage);
+                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval, foliageDapple: isFoliage, groundHugger: isGroundHugger);
                 count++;
             }
 
@@ -340,11 +346,18 @@ namespace ThungLungVanMoc.EditorTools
                     return false;
             }
 
-            // Bo qua VFX prefab root
+            // Bo qua VFX prefab root & additive light/ring/beam overlays (giu bong cho brazier pedestal!)
             string goName = sr.gameObject.name;
             if (goName.StartsWith("VFX_", StringComparison.Ordinal) ||
                 goName.Contains("GlowAura") ||
-                goName.Contains("Flame") && !goName.Contains("Brazier"))
+                goName.Contains("GlowHalo") ||
+                (goName.Contains("Flame") && !goName.Contains("Brazier")))
+            {
+                return false;
+            }
+            if (spriteName.StartsWith("vfx_", StringComparison.Ordinal) &&
+                !spriteName.Contains("pedestal") &&
+                !spriteName.Contains("brazier"))
             {
                 return false;
             }
@@ -357,8 +370,10 @@ namespace ThungLungVanMoc.EditorTools
             string lower = spriteName.ToLowerInvariant();
             if (lower.StartsWith("fence_", StringComparison.Ordinal) || lower.StartsWith("cliff_fence_", StringComparison.Ordinal))
                 return 0.88f;
-            if (lower.StartsWith("bush_", StringComparison.Ordinal) || lower.StartsWith("reeds_", StringComparison.Ordinal))
-                return 0.94f;
+            if (lower.StartsWith("bush_", StringComparison.Ordinal) || lower.StartsWith("reeds_", StringComparison.Ordinal) || lower.StartsWith("fern_", StringComparison.Ordinal))
+                return 0.72f;
+            if (lower.StartsWith("rock_", StringComparison.Ordinal) || lower.StartsWith("boulder_", StringComparison.Ordinal))
+                return 0.76f;
             return 1.0f;
         }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Player;
 using UnityEngine;
 
@@ -153,14 +154,16 @@ namespace ThungLungVanMoc.Systems
             _rb.linearVelocity = _dead ? Vector2.zero : (_desiredVelocity + _knockbackVel);
         }
 
-        public void TakeDamage(int amount, Vector2 knockbackImpulse)
+        public void TakeDamage(int amount, Vector2 knockbackImpulse, bool isHeavyOrCrit = false)
         {
             if (_dead) return;
 
-            _hp -= Mathf.Max(1, amount);
+            int appliedDamage = Mathf.Max(1, amount);
+            _hp -= appliedDamage;
             _hitStunTimer = 0.16f;
             _sr.color = new Color(1f, 0.4f, 0.4f, 1f);
             _knockbackVel = isBoss ? knockbackImpulse * 0.3f : knockbackImpulse;
+            EnemyCombatJuice.TriggerHit(this, _sr, appliedDamage, knockbackImpulse, isBoss, isHeavyOrCrit);
             PlayFirstValidAnim("hit", "idle");
 
             if (_hp <= 0)

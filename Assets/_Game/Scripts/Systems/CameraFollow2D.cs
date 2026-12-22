@@ -1,3 +1,4 @@
+using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Player;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -86,7 +87,7 @@ namespace ThungLungVanMoc.Systems
             float halfTexelX = ((_cam.pixelWidth & 1) != 0) ? 0.5f * unitsPerPixel : 0f;
             float halfTexelY = ((_cam.pixelHeight & 1) != 0) ? 0.5f * unitsPerPixel : 0f;
 
-            Vector3 cameraPos = ComputeClampedTargetPos(_cam.transform.position);
+            Vector3 cameraPos = ComputeClampedTargetPos(_cam.transform.position) + CombatFeelManager.CurrentShakeOffset;
             Vector3 snappedPos = new Vector3(
                 Mathf.Round(cameraPos.x / unitsPerPixel) * unitsPerPixel + halfTexelX,
                 Mathf.Round(cameraPos.y / unitsPerPixel) * unitsPerPixel + halfTexelY,

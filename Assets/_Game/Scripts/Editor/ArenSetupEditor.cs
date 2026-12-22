@@ -37,7 +37,8 @@ namespace ThungLungVanMoc.EditorTools
             "hat_bandana_down", "hat_bandana_side", "hat_bandana_up"
         };
 
-        [MenuItem("ThungLungVanMoc/2. Setup && Slice Player Aren", priority = 2)]
+        // Menu item consolidated into ThungLungVanMoc/Setup Player Aren (Smooth) in ArenChibiSetupEditor.cs.
+        // Public methods & constants below are preserved because BuildMap1AEditor & BuildMap1BEditor depend on them.
         public static void RunSetupAren()
         {
             EnsureArenSlicedAndPrefab(sliceSheets: true);

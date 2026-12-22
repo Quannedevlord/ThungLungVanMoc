@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c322b13250e62f479b2d23cddb673cc, type: 3}
+  m_Name: ArenChibiResources
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.CombatFeel.ArenChibiResources
+  slashArcSprite: {fileID: 21300000, guid: 1ce859fff9172bd4daaaa8998768b350, type: 3}
+  slashSmearWideSprite: {fileID: 21300000, guid: 1ce859fff9172bd4daaaa8998768b350, type: 3}
+  slashSmearHeavySprite: {fileID: 21300000, guid: a2b12527b838d364a897feb234d422dc, type: 3}
+  scabbardSprite: {fileID: 0}
+  contactShadowSprite: {fileID: 21300000, guid: 6b9595ce7bc0a164ea31a7f513695500, type: 3}
+  vfxParticlesTexture: {fileID: 2800000, guid: 2360ecc4fd3172f4db742be2042e9b87, type: 3}
+  chibiLitFlashMaterial: {fileID: 2100000, guid: 7ec0989f525efe0429080efc80902617, type: 2}
+  whiteFlashMaterial: {fileID: 2100000, guid: 5167e7f8ac6fe6342a1425b6f5bb8123, type: 2}
+  slashMaterial: {fileID: 2100000, guid: 09589ae163053534ab219ed3a82df717, type: 2}
+  particlesMaterial: {fileID: 2100000, guid: 2bca14fc26b5b794db8b727699a0ff50, type: 2}

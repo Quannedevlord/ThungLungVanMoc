@@ -22,6 +22,7 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
         [HideInInspector] _GlobalFlipSign ("Global Scale X Sign", Float) = 1.0
         [HideInInspector] _FixedWallOffset ("Fixed Wall Offset (x,y,enabled,0)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _IsFoliage ("Is Foliage Shadow (0/1)", Float) = 0.0
+        [HideInInspector] _IsGroundHugger ("Is Low Bush/Rock Shadow (0/1)", Float) = 0.0
         [HideInInspector] _Color ("Tint", Color) = (1, 1, 1, 1)
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1, 1, 1, 1)
     }
@@ -91,6 +92,7 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 float _GlobalFlipSign;
                 float4 _FixedWallOffset;
                 float _IsFoliage;
+                float _IsGroundHugger;
             CBUFFER_END
 
             float Hash21(float2 p)
@@ -167,6 +169,16 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                     pos.xy += _FixedWallOffset.xy;
                     o.height01 = 0.35;
                 }
+                else if (_IsGroundHugger > 0.5)
+                {
+                    // Ground-hugging soft directional shadow for low rounded bushes & rocks (no vertical flip, no dome bulge).
+                    float3 baseWS = TransformObjectToWorld(float3(0.0, _GroundOffset, 0.0));
+                    float sway = sin(_Time.y * 1.35 + baseWS.x * 0.65 + baseWS.y * 0.35) * (_ShadowSwayStrength * 0.30) * o.height01 * _IsFoliage;
+                    float dirX = _SkewX * _GlobalFlipSign;
+                    float dirY = _ShadowScaleY;
+                    pos.x += dirX * (totalH * 0.08 + height * 0.38) + sway;
+                    pos.y = _GroundOffset + height * 0.56 + dirY * (totalH * 0.18) - totalH * 0.04;
+                }
                 else
                 {
                     // Project silhouette linearly from ground contact line (_GroundOffset).
@@ -192,7 +204,9 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 float groundRatio = saturate((_GroundOffset - _SpriteLocalBounds.y) / spriteSize.y);
                 float uvGroundMinV = lerp(_SpriteUVRect.y, _SpriteUVRect.w, groundRatio);
 
-                float worldRadius = lerp(_BaseSoftness, _TipSoftness, input.height01);
+                float worldRadius = _IsGroundHugger > 0.5
+                    ? lerp(0.028, 0.068, input.height01)
+                    : lerp(_BaseSoftness, _TipSoftness, input.height01);
                 float2 uvRadius = (worldRadius / spriteSize) * uvSpan;
 
                 // 13-tap Gaussian-weighted disc kernel to feather sharp pixel silhouettes into soft penumbra.
@@ -230,13 +244,15 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
 
                 // Soft ramp preserves opacity on thin poles/lamps while keeping edges smooth.
                 half softMask = smoothstep(0.04h, 0.72h, sum);
-                // Punch warm organic dappled sunlight holes inside tree/bush canopy shadows!
-                if (_IsFoliage > 0.5)
+                // Punch warm organic dappled sunlight holes only inside tall tree canopy shadows (not low bushes/rocks).
+                if (_IsFoliage > 0.5 && _IsGroundHugger < 0.5)
                 {
                     float dapple = FoliageDapple(input.uv, input.posWS, input.height01);
                     softMask *= (half)(1.0 - dapple * _DappledStrength);
                 }
-                half tipAtten = lerp(1.0h, 1.0h - _TipFade, (half)input.height01);
+                half tipAtten = _IsGroundHugger > 0.5
+                    ? lerp(1.0h, 0.62h, (half)input.height01)
+                    : lerp(1.0h, 1.0h - _TipFade, (half)input.height01);
                 half strength = saturate(softMask * _ShadowIntensity * tipAtten * input.color.a);
 
                 half3 multColor = lerp(half3(1.0h, 1.0h, 1.0h), _ShadowColor.rgb, strength);

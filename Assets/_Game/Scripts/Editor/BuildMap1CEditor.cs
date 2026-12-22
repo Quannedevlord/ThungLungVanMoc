@@ -1179,11 +1179,28 @@ namespace ThungLungVanMoc.EditorTools
             {
                 Vector2 colSize = treeSpots[i].sp.Contains("3x3") ? new Vector2(0.95f, 0.55f) :
                                   treeSpots[i].sp.Contains("1x2") ? new Vector2(0.55f, 0.40f) : new Vector2(0.80f, 0.50f);
-                GameObject treeGo = PlaceSprite(trees, $"CorruptedTree_{i}", treeSpots[i].sp,
+                string treeName = $"CorruptedTree_{i}";
+                GameObject treeGo = PlaceSprite(trees, treeName, treeSpots[i].sp,
                     new Vector3(treeSpots[i].x, treeSpots[i].y, 0f), "Y_Sorted", 0, true, colSize, new Vector2(0f, 0.30f));
-                if (treeGo != null && Mathf.Abs(treeSpots[i].scale - 1f) > 0.01f)
+                if (treeGo != null)
                 {
-                    treeGo.transform.localScale = new Vector3(treeSpots[i].scale, treeSpots[i].scale, 1f);
+                    float minScale = treeSpots[i].sp.Contains("3x3") ? 0.76f :
+                                     treeSpots[i].sp.Contains("blossom") ? 0.80f :
+                                     treeSpots[i].sp.Contains("1x2") ? 0.76f : 0.75f;
+                    float maxScale = treeSpots[i].sp.Contains("3x3") ? 1.28f :
+                                     treeSpots[i].sp.Contains("blossom") ? 1.24f :
+                                     treeSpots[i].sp.Contains("1x2") ? 1.20f : 1.26f;
+                    unchecked
+                    {
+                        uint h = 2166136261u;
+                        string key = treeName + "|" + treeSpots[i].sp;
+                        for (int k = 0; k < key.Length; k++)
+                            h = (h ^ key[k]) * 16777619u;
+                        float t = (h & 0xFFFFu) / 65535f;
+                        // Uniform scale (sx == sy > 0) keeps square pixels, top-left shading, and parallel cast shadows.
+                        float s = Mathf.Round(Mathf.Lerp(minScale, maxScale, t) * 100f) / 100f;
+                        treeGo.transform.localScale = new Vector3(s, s, 1f);
+                    }
                 }
             }
 

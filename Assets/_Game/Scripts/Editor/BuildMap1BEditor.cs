@@ -850,7 +850,27 @@ namespace ThungLungVanMoc.EditorTools
                 : spriteName.Contains("2x3") || spriteName.Contains("2x2") ? new Vector2(0.75f, 0.50f)
                 : new Vector2(0.50f, 0.36f);
 
-            PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, new Vector2(0f, 0.32f));
+            GameObject go = PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, new Vector2(0f, 0.32f));
+            if (go == null) return;
+            float minScale = spriteName.Contains("3x3") ? 0.76f : spriteName.Contains("2x3") ? 0.75f : spriteName.Contains("2x2") ? 0.78f : 0.76f;
+            float maxScale = spriteName.Contains("3x3") ? 1.28f : spriteName.Contains("2x3") ? 1.26f : 1.22f;
+            ApplyRandomTreeScale(go, name, spriteName, minScale, maxScale);
+        }
+
+        private static void ApplyRandomTreeScale(GameObject go, string name, string spriteName, float minScale, float maxScale)
+        {
+            if (go == null) return;
+            unchecked
+            {
+                uint h = 2166136261u;
+                string key = name + "|" + spriteName;
+                for (int i = 0; i < key.Length; i++)
+                    h = (h ^ key[i]) * 16777619u;
+                float t = (h & 0xFFFFu) / 65535f;
+                // Uniform scale (sx == sy > 0) keeps square pixels, top-left shading, and parallel cast shadows.
+                float s = Mathf.Round(Mathf.Lerp(minScale, maxScale, t) * 100f) / 100f;
+                go.transform.localScale = new Vector3(s, s, 1f);
+            }
         }
 
         #endregion
@@ -1362,8 +1382,9 @@ namespace ThungLungVanMoc.EditorTools
                         foreach (CircleCollider2D cc in root.GetComponents<CircleCollider2D>())
                             cc.offset = new Vector2(cc.offset.x, cc.offset.y - opaMinY);
 
+                        float scaleY = Mathf.Abs(root.transform.lossyScale.y);
                         Vector3 p = root.transform.position;
-                        root.transform.position = new Vector3(p.x, p.y + opaMinY, p.z);
+                        root.transform.position = new Vector3(p.x, p.y + opaMinY * scaleY, p.z);
 
                         vis.transform.SetParent(root.transform, false);
                         vis.transform.localPosition = new Vector3(0f, -opaMinY, 0f);

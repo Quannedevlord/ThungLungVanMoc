@@ -764,8 +764,9 @@ namespace ThungLungVanMoc.EditorTools
                 new Vector3(-3.65f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(nw, "NW_Crates_Right", "crates_stacked_2",
                 new Vector3(-3.65f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
-            PlaceSprite(nw, "NW_PineSapling", "tree_pine_sapling_1x2",
+            GameObject nwSap = PlaceSprite(nw, "NW_PineSapling", "tree_pine_sapling_1x2",
                 new Vector3(-3.55f, 3.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
+            ApplyRandomTreeScale(nwSap, "NW_PineSapling", "tree_pine_sapling_1x2", 0.84f, 1.12f);
             PlaceSprite(nw, "NW_HerbBush", "bush_flower_herb",
                 new Vector3(-6.90f, 0.65f, 0f), "Y_Sorted", 0, false);
 
@@ -792,8 +793,9 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(ne, "NE_Crates_Lower", "crates_stacked_2",
                 new Vector3(8.05f, 0.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceMedievalLantern(ne, "NE_LampPost", new Vector3(3.45f, 1.35f, 0f));
-            PlaceSprite(ne, "NE_PineSapling", "tree_pine_sapling_1x2",
+            GameObject neSap = PlaceSprite(ne, "NE_PineSapling", "tree_pine_sapling_1x2",
                 new Vector3(3.60f, 3.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
+            ApplyRandomTreeScale(neSap, "NE_PineSapling", "tree_pine_sapling_1x2", 0.84f, 1.12f);
             PlaceSprite(ne, "NE_HerbBush_1", "bush_flower_herb",
                 new Vector3(6.85f, 3.35f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(ne, "NE_HerbBush_2", "bush_flower_herb",
@@ -878,8 +880,9 @@ namespace ThungLungVanMoc.EditorTools
                 new Vector3(7.15f, -2.70f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Barrels_2", "barrels_twin_wood",
                 new Vector3(7.25f, -3.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
-            PlaceSprite(se, "SE_PineSapling", "tree_pine_sapling_1x2",
+            GameObject seSap = PlaceSprite(se, "SE_PineSapling", "tree_pine_sapling_1x2",
                 new Vector3(10.85f, -1.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.30f, 0.28f), new Vector2(0f, 0.24f));
+            ApplyRandomTreeScale(seSap, "SE_PineSapling", "tree_pine_sapling_1x2", 0.82f, 1.12f);
             PlaceMedievalLantern(se, "SE_LampPost", new Vector3(3.15f, -3.35f, 0f));
         }
 
@@ -1037,10 +1040,10 @@ namespace ThungLungVanMoc.EditorTools
             Transform northForest = CreateGroup(parent, "North_Plateau_Forest");
 
             // Cap thong nhon bieu trung om 2 ben cong da co (dan mat huong len Map 1C!)
-            PlaceTree(northForest, "NorthGate_Pine_L1", "tree_pine_narrow_2x3", new Vector3(-3.35f, 10.65f, 0f));
-            PlaceTree(northForest, "NorthGate_Pine_L2", "tree_pine_wide_3x3",   new Vector3(-5.10f, 11.45f, 0f));
-            PlaceTree(northForest, "NorthGate_Pine_R1", "tree_pine_narrow_2x3", new Vector3(3.35f, 10.65f, 0f));
-            PlaceTree(northForest, "NorthGate_Pine_R2", "tree_pine_wide_3x3",   new Vector3(5.10f, 11.45f, 0f));
+            PlaceTree(northForest, "NorthGate_Pine_L1", "tree_pine_narrow_2x3", new Vector3(-3.35f, 10.65f, 0f), 1.06f);
+            PlaceTree(northForest, "NorthGate_Pine_L2", "tree_pine_wide_3x3",   new Vector3(-5.10f, 11.45f, 0f), 1.24f);
+            PlaceTree(northForest, "NorthGate_Pine_R1", "tree_pine_narrow_2x3", new Vector3(3.35f, 10.65f, 0f), 0.92f);
+            PlaceTree(northForest, "NorthGate_Pine_R2", "tree_pine_wide_3x3",   new Vector3(5.10f, 11.45f, 0f), 1.16f);
 
             // Rung Tay-Bac (X = -18.0..-6.0, Y = 10.6..13.8)
             for (float y = 10.6f; y <= 13.6f; y += 2.0f)
@@ -1079,8 +1082,10 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(northForest, "EastWaterfall_CapRock_R", "rock_moss_cluster", new Vector3(13.7f, 9.55f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(northForest, "CliffTop_Bush_West", "bush_double_lush", new Vector3(-7.6f, 9.35f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(northForest, "CliffTop_Bush_East", "bush_double_lush", new Vector3(7.4f, 9.35f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(northForest, "North_Sapling_L", "tree_pine_sapling_1x2", new Vector3(-2.65f, 12.1f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(northForest, "North_Sapling_R", "tree_pine_sapling_1x2", new Vector3(2.65f, 12.1f, 0f), "Y_Sorted", 0, false);
+            GameObject northSapL = PlaceSprite(northForest, "North_Sapling_L", "tree_pine_sapling_1x2", new Vector3(-2.65f, 12.1f, 0f), "Y_Sorted", 0, false);
+            GameObject northSapR = PlaceSprite(northForest, "North_Sapling_R", "tree_pine_sapling_1x2", new Vector3(2.65f, 12.1f, 0f), "Y_Sorted", 0, false);
+            ApplyRandomTreeScale(northSapL, "North_Sapling_L", "tree_pine_sapling_1x2", 0.78f, 1.18f);
+            ApplyRandomTreeScale(northSapR, "North_Sapling_R", "tree_pine_sapling_1x2", 0.78f, 1.18f);
 
             // =========================================================================
             // 3. RUNG BO DONG (X = 14..18) & QUANH HO LA SEN - THEM RUNG THONG XANH MAT
@@ -1127,26 +1132,55 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(eastForest, "Wisp_Lake_SE", "wisp_forest_spirit", new Vector3(10.45f, -10.55f, 0f), "Y_Sorted", 0, false);
         }
 
-        private static void PlaceTree(Transform parent, string name, string spriteName, Vector3 pos)
+        private static void PlaceTree(Transform parent, string name, string spriteName, Vector3 pos, float? explicitScale = null)
         {
             Vector2 colSize;
             Vector2 colOffset;
+            float minScale = 0.78f;
+            float maxScale = 1.24f;
             switch (spriteName)
             {
-                case "tree_oak_wide_3x3":    colSize = new Vector2(0.74f, 0.42f); colOffset = new Vector2(0f, 0.34f); break;
-                case "tree_pine_wide_3x3":   colSize = new Vector2(0.62f, 0.38f); colOffset = new Vector2(0f, 0.34f); break;
-                case "tree_forest_tall_2x3": colSize = new Vector2(0.56f, 0.38f); colOffset = new Vector2(0f, 0.34f); break;
-                case "tree_pine_narrow_2x3": colSize = new Vector2(0.46f, 0.36f); colOffset = new Vector2(0f, 0.32f); break;
-                case "tree_medium_round_2x2":colSize = new Vector2(0.52f, 0.36f); colOffset = new Vector2(0f, 0.28f); break;
-                case "tree_oak_compact_2x2": colSize = new Vector2(0.48f, 0.36f); colOffset = new Vector2(0f, 0.28f); break;
-                case "tree_birch_slim_2x2":  colSize = new Vector2(0.34f, 0.32f); colOffset = new Vector2(0f, 0.26f); break;
-                case "tree_pine_sapling_1x2":colSize = new Vector2(0.30f, 0.28f); colOffset = new Vector2(0f, 0.24f); break;
-                case "tree_sapling_small":   colSize = new Vector2(0.30f, 0.26f); colOffset = new Vector2(0f, 0.22f); break;
-                case "tree_sapling_tiny":    colSize = new Vector2(0.24f, 0.22f); colOffset = new Vector2(0f, 0.20f); break;
+                case "tree_oak_wide_3x3":    colSize = new Vector2(0.74f, 0.42f); colOffset = new Vector2(0f, 0.34f); minScale = 0.78f; maxScale = 1.26f; break;
+                case "tree_pine_wide_3x3":   colSize = new Vector2(0.62f, 0.38f); colOffset = new Vector2(0f, 0.34f); minScale = 0.76f; maxScale = 1.28f; break;
+                case "tree_forest_tall_2x3": colSize = new Vector2(0.56f, 0.38f); colOffset = new Vector2(0f, 0.34f); minScale = 0.76f; maxScale = 1.26f; break;
+                case "tree_pine_narrow_2x3": colSize = new Vector2(0.46f, 0.36f); colOffset = new Vector2(0f, 0.32f); minScale = 0.74f; maxScale = 1.26f; break;
+                case "tree_medium_round_2x2":colSize = new Vector2(0.52f, 0.36f); colOffset = new Vector2(0f, 0.28f); minScale = 0.78f; maxScale = 1.22f; break;
+                case "tree_oak_compact_2x2": colSize = new Vector2(0.48f, 0.36f); colOffset = new Vector2(0f, 0.28f); minScale = 0.78f; maxScale = 1.22f; break;
+                case "tree_birch_slim_2x2":  colSize = new Vector2(0.34f, 0.32f); colOffset = new Vector2(0f, 0.26f); minScale = 0.80f; maxScale = 1.20f; break;
+                case "tree_pine_sapling_1x2":colSize = new Vector2(0.30f, 0.28f); colOffset = new Vector2(0f, 0.24f); minScale = 0.74f; maxScale = 1.22f; break;
+                case "tree_sapling_small":   colSize = new Vector2(0.30f, 0.26f); colOffset = new Vector2(0f, 0.22f); minScale = 0.80f; maxScale = 1.25f; break;
+                case "tree_sapling_tiny":    colSize = new Vector2(0.24f, 0.22f); colOffset = new Vector2(0f, 0.20f); minScale = 0.80f; maxScale = 1.25f; break;
                 default:                     colSize = new Vector2(0.48f, 0.34f); colOffset = new Vector2(0f, 0.28f); break;
             }
 
-            PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, colOffset);
+            GameObject go = PlaceSprite(parent, name, spriteName, pos, "Y_Sorted", 0, true, colSize, colOffset);
+            if (go == null) return;
+            if (explicitScale.HasValue)
+            {
+                float s = explicitScale.Value;
+                go.transform.localScale = new Vector3(s, s, 1f);
+            }
+            else
+            {
+                ApplyRandomTreeScale(go, name, spriteName, minScale, maxScale);
+            }
+        }
+
+        private static void ApplyRandomTreeScale(GameObject go, string name, string spriteName, float minScale, float maxScale)
+        {
+            if (go == null) return;
+            // Deterministic FNV-1a hash per tree so rebuilds stay identical while giving varied large/small silhouettes.
+            unchecked
+            {
+                uint h = 2166136261u;
+                string key = name + "|" + spriteName;
+                for (int i = 0; i < key.Length; i++)
+                    h = (h ^ key[i]) * 16777619u;
+                float t = (h & 0xFFFFu) / 65535f;
+                // Keep uniform scale (sx == sy > 0) to preserve square pixels, top-left shading, and parallel cast shadows.
+                float s = Mathf.Round(Mathf.Lerp(minScale, maxScale, t) * 100f) / 100f;
+                go.transform.localScale = new Vector3(s, s, 1f);
+            }
         }
 
         #endregion
@@ -1525,8 +1559,10 @@ namespace ThungLungVanMoc.EditorTools
                             cc.offset = new Vector2(cc.offset.x, cc.offset.y - opaMinY);
 
                         // Move root anchor UP to the exact visible wall/trunk ground contact line + add SortingGroup
+                        // Multiply by lossyScale.y so scaled trees keep exact zero-drift world ground baselines.
+                        float scaleY = Mathf.Abs(root.transform.lossyScale.y);
                         Vector3 p = root.transform.position;
-                        root.transform.position = new Vector3(p.x, p.y + opaMinY, p.z);
+                        root.transform.position = new Vector3(p.x, p.y + opaMinY * scaleY, p.z);
 
                         vis.transform.SetParent(root.transform, false);
                         vis.transform.localPosition = new Vector3(0f, -opaMinY, 0f);

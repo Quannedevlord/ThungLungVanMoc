@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ThungLungVanMoc.CombatFeel
 {
@@ -37,7 +38,7 @@ namespace ThungLungVanMoc.CombatFeel
         [SerializeField] private float defaultHitstop = 0.032f;
         [SerializeField] private float heavyHitstop = 0.040f;
         [SerializeField] private float shakeFrequency = 48f;
-        [SerializeField] private float comboDecaySeconds = 2.0f;
+        [SerializeField] private float comboDecaySeconds = 3.0f;
 
         private ArenChibiResources _res;
         private Material _runtimeFlashMat;
@@ -70,9 +71,19 @@ namespace ThungLungVanMoc.CombatFeel
         private WorldOutlinedText _totalDisplay;
         private WorldOutlinedText _hitsBannerDisplay;
 
-        // Active slash smears & individual drifting hit numbers
+        // Active slash smears, thrust streaks & subtle roll afterimages
         private readonly List<SlashArcItem> _slashes = new List<SlashArcItem>();
         private readonly List<DamagePopupItem> _popups = new List<DamagePopupItem>();
+        private readonly List<AfterimageItem> _afterimages = new List<AfterimageItem>();
+
+        private sealed class AfterimageItem
+        {
+            public GameObject go;
+            public SpriteRenderer sr;
+            public float age;
+            public float lifetime;
+            public Color startColor;
+        }
 
         private sealed class SlashArcItem
         {
@@ -86,6 +97,7 @@ namespace ThungLungVanMoc.CombatFeel
             public float baseScaleY;
             public float flipY;
             public Color baseColor;
+            public bool isThrustStreak;
         }
 
         private sealed class DamagePopupItem
@@ -193,6 +205,7 @@ namespace ThungLungVanMoc.CombatFeel
             }
             _instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += HandleSceneLoaded;
             EnsureResources();
             EnsureParticleSystems();
         }
@@ -205,11 +218,30 @@ namespace ThungLungVanMoc.CombatFeel
 
         private void OnDestroy()
         {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             RestoreTimeScaleSafely();
             CurrentShakeOffset = Vector3.zero;
             if (_totalDisplay != null && _totalDisplay.go != null) Destroy(_totalDisplay.go);
             if (_hitsBannerDisplay != null && _hitsBannerDisplay.go != null) Destroy(_hitsBannerDisplay.go);
             if (_instance == this) _instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            ResetComboState();
+            CurrentShakeOffset = Vector3.zero;
+            RestoreTimeScaleSafely();
+        }
+
+        public void ResetComboState()
+        {
+            _comboCount = 0;
+            _cumulativeDamage = 0;
+            _comboTimer = 0f;
+            _comboPop = 0f;
+            _comboAnchorTarget = null;
+            if (_totalDisplay != null && _totalDisplay.go != null) _totalDisplay.go.SetActive(false);
+            if (_hitsBannerDisplay != null && _hitsBannerDisplay.go != null) _hitsBannerDisplay.go.SetActive(false);
         }
 
         private void OnApplicationQuit()
@@ -264,16 +296,26 @@ namespace ThungLungVanMoc.CombatFeel
             // 3. Running cumulative combo total + compact world-space "N HITS!" popup
             UpdateCumulativeComboDisplay(udt);
 
-            // 4. Update active pixel crescent slash smears
+            // 4. Update active pixel crescent slash smears & thrust streaks
             for (int i = _slashes.Count - 1; i >= 0; i--)
             {
                 SlashArcItem s = _slashes[i];
                 if (s.go == null) { _slashes.RemoveAt(i); continue; }
                 s.age += udt;
                 float t = Mathf.Clamp01(s.age / s.lifetime);
-                float pop = Mathf.Lerp(0.72f, 1.08f, 1f - (1f - t) * (1f - t));
-                s.go.transform.position = s.basePos + s.slideDir * (t * 0.12f);
-                s.go.transform.localScale = new Vector3(s.baseScaleX * pop, s.baseScaleY * pop * s.flipY, 1f);
+                if (s.isThrustStreak)
+                {
+                    float stretchX = Mathf.Lerp(0.55f, 1.32f, 1f - (1f - t) * (1f - t));
+                    float squeezeY = Mathf.Lerp(1.15f, 0.35f, t);
+                    s.go.transform.position = s.basePos + s.slideDir * (t * 0.42f);
+                    s.go.transform.localScale = new Vector3(s.baseScaleX * stretchX, s.baseScaleY * squeezeY, 1f);
+                }
+                else
+                {
+                    float pop = Mathf.Lerp(0.72f, 1.08f, 1f - (1f - t) * (1f - t));
+                    s.go.transform.position = s.basePos + s.slideDir * (t * 0.12f);
+                    s.go.transform.localScale = new Vector3(s.baseScaleX * pop, s.baseScaleY * pop * s.flipY, 1f);
+                }
                 float alpha = t < 0.28f ? 1f : Mathf.Clamp01(1f - (t - 0.28f) / 0.72f);
                 Color c = s.baseColor;
                 c.a = alpha;
@@ -308,6 +350,42 @@ namespace ThungLungVanMoc.CombatFeel
                     _popups.RemoveAt(i);
                 }
             }
+
+            // 6. Update subtle fading pixel afterimages (used cleanly by Dodge Roll)
+            for (int i = _afterimages.Count - 1; i >= 0; i--)
+            {
+                AfterimageItem a = _afterimages[i];
+                if (a.go == null) { _afterimages.RemoveAt(i); continue; }
+                a.age += udt;
+                float t = Mathf.Clamp01(a.age / Mathf.Max(0.02f, a.lifetime));
+                Color c = a.startColor;
+                c.a = a.startColor.a * (1f - t) * (1f - t);
+                a.sr.color = c;
+                if (t >= 1f)
+                {
+                    Destroy(a.go);
+                    _afterimages.RemoveAt(i);
+                }
+            }
+        }
+
+        public void SpawnAfterimage(SpriteRenderer source, Color tint, float lifetime = 0.16f)
+        {
+            if (source == null || source.sprite == null) return;
+            GameObject go = new GameObject("VFX_RollAfterimage");
+            go.transform.position = source.transform.position;
+            go.transform.rotation = source.transform.rotation;
+            go.transform.localScale = source.transform.lossyScale;
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = source.sprite;
+            sr.flipX = source.flipX;
+            sr.color = tint;
+            sr.sortingLayerName = "Props_Low";
+            sr.sortingOrder = 10;
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
+
+            _afterimages.Add(new AfterimageItem { go = go, sr = sr, age = 0f, lifetime = lifetime, startColor = tint });
         }
 
         public void TriggerHitstop(bool isHeavy = false, float customDuration = -1f)
@@ -585,7 +663,8 @@ namespace ThungLungVanMoc.CombatFeel
             bool isHeavy = false,
             float scaleYMult = 1.0f,
             float angleOffsetDeg = 0f,
-            float forwardOffset = 0.16f)
+            float forwardOffset = 0.16f,
+            float scaleXMult = 1.0f)
         {
             EnsureResources();
             Sprite smear = isHeavy
@@ -611,8 +690,8 @@ namespace ThungLungVanMoc.CombatFeel
             sr.color = tint;
 
             float baseRadiusScale = (smear.rect.width >= 160f ? 0.56f : 0.86f) * scale;
-            float sx = isHeavy ? baseRadiusScale * 1.16f : baseRadiusScale;
-            float sy = sx * Mathf.Clamp(scaleYMult, 0.55f, 1.25f);
+            float sx = (isHeavy ? baseRadiusScale * 1.16f : baseRadiusScale) * Mathf.Clamp(scaleXMult, 0.45f, 1.35f);
+            float sy = (isHeavy ? baseRadiusScale * 1.16f : baseRadiusScale) * Mathf.Clamp(scaleYMult, 0.55f, 1.45f);
             _slashes.Add(new SlashArcItem
             {
                 go = go,
@@ -628,6 +707,67 @@ namespace ThungLungVanMoc.CombatFeel
             });
 
             SpawnSwingTrailSparks(worldPos + (Vector3)(dir * 0.58f), dir, isHeavy);
+        }
+
+        public void SpawnThrustStreak(Vector3 worldPos, Vector2 attackDir, float scale = 1.0f)
+        {
+            EnsureResources();
+            Sprite streak = _res != null ? _res.thrustStreakSprite : null;
+            if (streak == null)
+            {
+                SpawnSlashArc(worldPos, attackDir, flipArc: false, scale: scale * 0.95f, isHeavy: true, scaleYMult: 0.56f, angleOffsetDeg: 0f, forwardOffset: 0.22f);
+                return;
+            }
+
+            Vector2 dir = attackDir.sqrMagnitude > 0.001f ? attackDir.normalized : Vector2.right;
+            GameObject go = new GameObject("VFX_ArenThrustStreak");
+            go.transform.position = worldPos + (Vector3)(dir * 0.16f);
+            go.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
+
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = streak;
+            if (_res != null && _res.slashMaterial != null) sr.sharedMaterial = _res.slashMaterial;
+            sr.sortingLayerName = "Props_High";
+            sr.sortingOrder = 1;
+
+            Color tint = new Color(0.95f, 1.0f, 1.0f, 0.96f);
+            sr.color = tint;
+
+            _slashes.Add(new SlashArcItem
+            {
+                go = go,
+                sr = sr,
+                basePos = go.transform.position,
+                slideDir = dir,
+                age = 0f,
+                lifetime = 0.165f,
+                baseScaleX = 1.08f * scale,
+                baseScaleY = 1.00f * scale,
+                flipY = 1f,
+                baseColor = tint,
+                isThrustStreak = true
+            });
+
+            // Sharp directional piercing sparks shooting along the thrust axis
+            EnsureParticleSystems();
+            if (_sparkPS != null)
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    float spread = Random.Range(-18f, 18f) * Mathf.Deg2Rad;
+                    float cs = Mathf.Cos(spread), sn = Mathf.Sin(spread);
+                    Vector2 v = new Vector2(dir.x * cs - dir.y * sn, dir.x * sn + dir.y * cs);
+                    var ep = new ParticleSystem.EmitParams
+                    {
+                        position = worldPos + (Vector3)(dir * Random.Range(0.25f, 0.95f)),
+                        velocity = new Vector3(v.x * Random.Range(2.4f, 4.4f), v.y * Random.Range(2.4f, 4.4f), 0f),
+                        startSize = Random.Range(0.14f, 0.24f),
+                        startLifetime = Random.Range(0.11f, 0.20f),
+                        startColor = i % 2 == 0 ? Color.white : new Color(0.55f, 0.97f, 0.98f, 0.95f)
+                    };
+                    _sparkPS.Emit(ep, 1);
+                }
+            }
         }
 
         private void SpawnSwingTrailSparks(Vector3 pos, Vector2 dir, bool isHeavy)

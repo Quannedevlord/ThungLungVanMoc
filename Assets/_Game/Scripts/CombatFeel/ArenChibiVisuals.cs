@@ -6,16 +6,14 @@ namespace ThungLungVanMoc.CombatFeel
 {
     /// <summary>
     /// Aren Visual &amp; Classic 3/4 ARPG Combat Feel Controller:
-    /// - DEFAULT MODE (useSmoothSheet = true when wired by Setup Player Aren (Smooth)):
-    ///   Drives the 48-frame ArenSmooth sheet (PPU=64, 1:1 world pixel density, URP 2D Sprite-Lit):
-    ///   4 breathing Idle frames + 6 ARPG Run frames (Contact A -> Down -> Passing -> Contact B -> Down -> Passing) +
-    ///   4 Attack frames + 2 Dash frames per direction (Down, Right [mirror X for Left], Up).
-    /// - Falls back gracefully to legacy modular ArenHybridEquipment 48-frame strips if SmoothBody is not yet baked.
-    /// - Shared classic ARPG combat feel:
-    ///   * Tight oval contact shadow locked under feet + warm-earth footstep dust puffs strictly on Contact frames
-    ///   * Hand-anchored sword (hidden until [E] Rut Kiem Co unlock; zero idle hovering — tucks cleanly to back/hip)
-    ///   * Crisp 3-phase attack state machine (Windup -> Snap Active -> Follow-through Hold) with 4 alternating combo angles
-    ///     and sharp white-edge / icy-cyan pixel crescent smears locked strictly to the attack hitbox direction.
+    /// - 48-frame ArenSmooth sheet (PPU=64, 1:1 world density, URP 2D Sprite-Lit) featuring slate-teal split-front
+    ///   traveler mantle with dynamic sway/billow &amp; wide-stride kinematics.
+    /// - 4 dedicated crisp pixel sword poses (aren_sword_poses.png, PPU=64):
+    ///   * rest_back (diagonal back-carry matching Down/Up/Right views; strictly hidden before [E] Rut Kiem Co!)
+    ///   * slash_sweep (Hit 1 wide crescent sweep)
+    ///   * back_follow (Hit 2 flipped narrower reverse return slash)
+    ///   * thrust_flat (Hit 3 forward thrust lunge finisher + sharp straight cyan-white thrust streak!)
+    /// - Tight oval contact shadow locked under feet + warm-earth footstep dust puffs on Contact frames.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class ArenChibiVisuals : MonoBehaviour
@@ -27,22 +25,38 @@ namespace ThungLungVanMoc.CombatFeel
         public Transform smoothVisualRoot;
         public SpriteRenderer smoothBodySR;
         public SpriteRenderer contactShadowSR;
+        public SpriteRenderer backScabbardSR;
+        public SpriteRenderer attackSwordOverlaySR;
 
         [Header("Smooth Sheet Frame Arrays (Down / Right [flipX=Left] / Up)")]
         public Sprite[] downIdle4;
         public Sprite[] downRun6;
+        public Sprite[] downSprint6;
+        public Sprite[] downRoll4;
         public Sprite[] downAttack4;
         public Sprite[] downDash2;
 
         public Sprite[] rightIdle4;
         public Sprite[] rightRun6;
+        public Sprite[] rightSprint6;
+        public Sprite[] rightRoll4;
         public Sprite[] rightAttack4;
         public Sprite[] rightDash2;
 
         public Sprite[] upIdle4;
         public Sprite[] upRun6;
+        public Sprite[] upSprint6;
+        public Sprite[] upRoll4;
         public Sprite[] upAttack4;
         public Sprite[] upDash2;
+
+        [Header("Dedicated Scabbard &amp; Sword Pose Sprites (aren_sword_poses.png, PPU=64)")]
+        public Sprite swordSheathedSprite;
+        public Sprite swordScabbardEmptySprite;
+        public Sprite swordRestBackSprite;
+        public Sprite swordSlashSweepSprite;
+        public Sprite swordThrustFlatSprite;
+        public Sprite swordBackFollowSprite;
 
         [Header("Classic Pixel-Art Grounded Motion")]
         [Range(0f, 2.5f)]    public float classicWalkBobPixels = 1.5f;
@@ -50,28 +64,30 @@ namespace ThungLungVanMoc.CombatFeel
         [Range(0.35f, 1.0f)] public float contactShadowAlpha = 0.65f;
 
         [Header("Hand Anchor Offsets (BodyParts Local @ PPU=32, 0.5x World)")]
-        public Vector2 handOffsetDown  = new Vector2( 0.24f, 0.53f);
-        public Vector2 handOffsetRight = new Vector2( 0.18f, 0.53f);
-        public Vector2 handOffsetLeft  = new Vector2(-0.18f, 0.53f);
-        public Vector2 handOffsetUp    = new Vector2( 0.25f, 0.58f);
+        public Vector2 handOffsetDown  = new Vector2( 0.24f, 0.54f);
+        public Vector2 handOffsetRight = new Vector2( 0.20f, 0.54f);
+        public Vector2 handOffsetLeft  = new Vector2(-0.20f, 0.54f);
+        public Vector2 handOffsetUp    = new Vector2( 0.24f, 0.60f);
 
-        [Header("Snug Back-Tuck Pose When Sheathed (No Idle Hovering)")]
-        public Vector2 backTuckOffsetDown = new Vector2(-0.11f, 0.64f);
-        public float   backTuckAngleDown  = -146f;
-        public Vector2 backTuckOffsetSide = new Vector2(-0.16f, 0.64f);
-        public float   backTuckAngleSide  = -140f;
-        public Vector2 backTuckOffsetUp   = new Vector2(-0.11f, 0.65f);
-        public float   backTuckAngleUp    = -144f;
-        [Range(0.70f, 1.05f)] public float backTuckScale = 0.88f;
+        [Header("Diagonal Back-Scabbard Carry — LOCKED Orientation (HasSword == true)")]
+        public Vector2 backCarryOffsetDown = new Vector2(-0.03f, 0.66f);
+        public float   backCarryAngleDown  = 40f;   // flipX=true,  order 2 (<3): hilt UPPER-LEFT, tip LOWER-RIGHT
+        public Vector2 backCarryOffsetUp   = new Vector2( 0.00f, 0.66f);
+        public float   backCarryAngleUp    = -40f;  // flipX=false, order 4 (>3): hilt UPPER-RIGHT, tip LOWER-LEFT
+        public Vector2 backCarryOffsetSide = new Vector2(-0.25f, 0.47f); // Locked lower-cape peek (keep_side_right.png!)
+        public float   backCarryAngleSide  = -52f;  // Right: flipX=false z=-52 (down-left); Left: flipX=true z=+52 (down-right)
+        [Range(0.75f, 1.15f)] public float backCarryScale = 0.96f;
 
-        [Header("3-Phase Attack Timing (Classic 3/4 ARPG Snappy Feel)")]
-        [Range(0.05f, 0.11f)] public float windupDuration = 0.075f;
-        [Range(0.04f, 0.09f)] public float snapActiveDuration = 0.060f;
-        [Range(0.09f, 0.20f)] public float followThroughHoldDuration = 0.140f;
-        [Range(0.00f, 0.03f)] public float finisherExtraWindup = 0.012f;
+        [Header("3-Hit Melee Timing (Windup -> Snap Active -> Follow-Through Hold)")]
+        [Range(0.04f, 0.11f)] public float hit1Windup = 0.065f;
+        [Range(0.04f, 0.11f)] public float hit2Windup = 0.060f;
+        [Range(0.05f, 0.12f)] public float hit3Windup = 0.075f;
+        [Range(0.04f, 0.09f)] public float snapActiveDuration = 0.062f;
+        [Range(0.10f, 0.24f)] public float followThroughHoldDuration = 0.155f;
+        [Range(0.00f, 0.06f)] public float hit3ExtraHold = 0.025f;
         [Range(0.15f, 0.80f)] public float resheathDelay = 0.36f;
         [Range(0.05f, 0.24f)] public float resheathBlendDuration = 0.11f;
-        [Range(0.75f, 1.50f)] public float slashRadius = 1.02f;
+        [Range(0.75f, 1.50f)] public float slashRadius = 1.04f;
 
         private ArenHybridEquipment _legacyEquipment;
         private Transform _bodyPartsTransform;
@@ -80,21 +96,24 @@ namespace ThungLungVanMoc.CombatFeel
         private bool _modeInitialized;
         private bool _appliedSmooth;
         private float _bobPhase;
+        private bool _isSprintingVisual;
 
-        // Shared 3-Phase Attack State Machine (4-hit alternating combo)
+        // 3-Hit Normal Combo State Machine (0 = Horizontal Sweep, 1 = Reverse Return Slash, 2 = Forward Thrust Lunge)
         private bool _isSwinging;
         private SwingPhase _swingPhase = SwingPhase.None;
         private float _swingElapsed;
         private float _activeWindup;
         private float _activeSnap;
         private float _activeHold;
-        private int _comboStep; // 0 = low horizontal sweep, 1 = overhead vertical chop, 2 = reverse diagonal slash, 3 = wider finishing sweep
+        private int _comboStep;
         private Vector2 _swingAimDir = Vector2.down;
-        private bool _snapSmearSpawned;
+        private bool _snapVfxSpawned;
         private float _drawnHoldTimer;
         private float _resheathBlend;
         private Vector3 _lastHandLocalPos;
         private float _lastHandLocalAngle;
+        private Sprite _lastDrawnSprite;
+        private float _lastDrawnScaleMult = 1f;
 
         public bool IsSmoothActive =>
             useSmoothSheet &&
@@ -105,18 +124,17 @@ namespace ThungLungVanMoc.CombatFeel
         public ProjectedSpriteShadow ActiveCastShadow => IsSmoothActive ? null : _legacyCastShadow;
         public SwingPhase CurrentSwingPhase => _swingPhase;
         public bool HasReachedSnapActive => _isSwinging && (_swingPhase == SwingPhase.SnapActive || _swingPhase == SwingPhase.FollowThrough);
+        public bool HasDedicatedSprintSprites => downSprint6 != null && downSprint6.Length >= 6 && downSprint6[0] != null;
+        public bool HasDedicatedRollSprites => downRoll4 != null && downRoll4.Length >= 4 && downRoll4[0] != null;
         public Vector2 LockedSwingDirection => _swingAimDir;
 
         public float GetTotalAttackDuration(int comboStep)
         {
-            float w = windupDuration + (comboStep == 3 ? finisherExtraWindup : 0f);
-            return w + snapActiveDuration + followThroughHoldDuration;
+            float w = comboStep == 0 ? hit1Windup : (comboStep == 1 ? hit2Windup : hit3Windup);
+            float h = followThroughHoldDuration + (comboStep == 2 ? hit3ExtraHold : 0f);
+            return w + snapActiveDuration + h;
         }
 
-        /// <summary>
-        /// Maps the 3-phase attack timeline onto the 4 attack frames:
-        /// Windup -> 0, Snap Active -> 1..2, Follow-through Hold -> 3.
-        /// </summary>
         public int ResolveClassicAttackSubFrame()
         {
             if (!_isSwinging) return 3;
@@ -133,14 +151,20 @@ namespace ThungLungVanMoc.CombatFeel
         private void Awake()
         {
             CacheReferences();
+            LoadSwordPoseFallbacks();
             EnsureContactShadowRuntime();
+            EnsureBackScabbardRuntime();
+            EnsureAttackSwordOverlayRuntime();
             ApplyVisualMode(force: true);
         }
 
         private void OnEnable()
         {
             CacheReferences();
+            LoadSwordPoseFallbacks();
             EnsureContactShadowRuntime();
+            EnsureBackScabbardRuntime();
+            EnsureAttackSwordOverlayRuntime();
             ApplyVisualMode(force: true);
         }
 
@@ -153,6 +177,9 @@ namespace ThungLungVanMoc.CombatFeel
         private void OnDisable()
         {
             ResetBodyPartsTransform();
+            if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+            if (backScabbardSR != null) backScabbardSR.enabled = false;
+            SetVisualAlpha(1f);
         }
 
         private void CacheReferences()
@@ -166,6 +193,56 @@ namespace ThungLungVanMoc.CombatFeel
                 Transform existing = transform.Find("ArenContactShadow") ?? transform.Find("ChibiContactShadow");
                 if (existing != null) contactShadowSR = existing.GetComponent<SpriteRenderer>();
             }
+            if (backScabbardSR == null && _bodyPartsTransform != null)
+            {
+                Transform sc = _bodyPartsTransform.Find("BackScabbard");
+                if (sc != null) backScabbardSR = sc.GetComponent<SpriteRenderer>();
+            }
+            if (attackSwordOverlaySR == null)
+            {
+                Transform ov = transform.Find("AttackSwordOverlay");
+                if (ov != null) attackSwordOverlaySR = ov.GetComponent<SpriteRenderer>();
+            }
+        }
+
+        private void EnsureBackScabbardRuntime()
+        {
+            if (!Application.isPlaying || backScabbardSR != null || _bodyPartsTransform == null) return;
+            GameObject go = new GameObject("BackScabbard");
+            go.transform.SetParent(_bodyPartsTransform, false);
+            backScabbardSR = go.AddComponent<SpriteRenderer>();
+            if (smoothBodySR != null && smoothBodySR.sharedMaterial != null)
+                backScabbardSR.sharedMaterial = smoothBodySR.sharedMaterial;
+            backScabbardSR.sortingLayerName = "Y_Sorted";
+            backScabbardSR.sortingOrder = 2;
+            backScabbardSR.spriteSortPoint = SpriteSortPoint.Pivot;
+            backScabbardSR.enabled = false;
+        }
+
+        private void EnsureAttackSwordOverlayRuntime()
+        {
+            if (!Application.isPlaying || attackSwordOverlaySR != null) return;
+            GameObject go = new GameObject("AttackSwordOverlay");
+            go.transform.SetParent(transform, false);
+            attackSwordOverlaySR = go.AddComponent<SpriteRenderer>();
+            if (smoothBodySR != null && smoothBodySR.sharedMaterial != null)
+                attackSwordOverlaySR.sharedMaterial = smoothBodySR.sharedMaterial;
+            attackSwordOverlaySR.sortingLayerName = "Props_High";
+            attackSwordOverlaySR.sortingOrder = 3;
+            attackSwordOverlaySR.enabled = false;
+        }
+
+        private void LoadSwordPoseFallbacks()
+        {
+            if (!Application.isPlaying) return;
+            ArenChibiResources res = CombatFeelManager.Instance.LoadedResources;
+            if (res == null) return;
+            if (swordSheathedSprite == null)      swordSheathedSprite      = res.swordSheathedSprite != null ? res.swordSheathedSprite : res.swordRestBackSprite;
+            if (swordScabbardEmptySprite == null) swordScabbardEmptySprite = res.swordScabbardEmptySprite;
+            if (swordRestBackSprite == null)      swordRestBackSprite      = swordSheathedSprite;
+            if (swordSlashSweepSprite == null)    swordSlashSweepSprite    = res.swordSlashSweepSprite;
+            if (swordThrustFlatSprite == null)    swordThrustFlatSprite    = res.swordThrustFlatSprite;
+            if (swordBackFollowSprite == null)    swordBackFollowSprite    = res.swordBackFollowSprite;
         }
 
         private void EnsureContactShadowRuntime()
@@ -212,10 +289,7 @@ namespace ThungLungVanMoc.CombatFeel
                 ToggleLegacyRenderer(_legacyEquipment.hairSR, !smoothOn);
                 ToggleLegacyRenderer(_legacyEquipment.holySealOverlaySR, false);
                 ToggleLegacyRenderer(_legacyEquipment.slashFxSR, false);
-                if (smoothOn)
-                {
-                    ToggleLegacyRenderer(_legacyEquipment.hatSR, false);
-                }
+                if (smoothOn) ToggleLegacyRenderer(_legacyEquipment.hatSR, false);
             }
 
             if (_legacyCastShadow != null)
@@ -246,10 +320,15 @@ namespace ThungLungVanMoc.CombatFeel
         public void SyncSwordVisibility()
         {
             bool unlocked = Application.isPlaying && PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasSword;
+            if (!unlocked)
+            {
+                if (backScabbardSR != null) backScabbardSR.enabled = false;
+                if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+            }
             if (_legacyEquipment != null)
             {
                 if (_legacyEquipment.weaponSR != null)
-                    _legacyEquipment.weaponSR.enabled = unlocked && _legacyEquipment.equippedWeaponSprite != null;
+                    _legacyEquipment.weaponSR.enabled = unlocked && (swordSheathedSprite != null || _legacyEquipment.equippedWeaponSprite != null);
                 if (_legacyEquipment.slashFxSR != null)
                     _legacyEquipment.slashFxSR.enabled = false;
             }
@@ -258,18 +337,52 @@ namespace ThungLungVanMoc.CombatFeel
         public void SetTint(Color c)
         {
             if (smoothBodySR != null) smoothBodySR.color = c;
+            if (backScabbardSR != null) backScabbardSR.color = c;
+            if (attackSwordOverlaySR != null) attackSwordOverlaySR.color = c;
+        }
+
+        public void SetVisualAlpha(float alpha)
+        {
+            float a = Mathf.Clamp01(alpha);
+            if (smoothBodySR != null)
+            {
+                Color c = smoothBodySR.color; c.a = a; smoothBodySR.color = c;
+            }
+            if (backScabbardSR != null)
+            {
+                Color c = backScabbardSR.color; c.a = a; backScabbardSR.color = c;
+            }
+            if (_legacyEquipment != null && _legacyEquipment.weaponSR != null)
+            {
+                Color c = _legacyEquipment.weaponSR.color; c.a = a; _legacyEquipment.weaponSR.color = c;
+            }
+            if (attackSwordOverlaySR != null)
+            {
+                Color c = attackSwordOverlaySR.color; c.a = a; attackSwordOverlaySR.color = c;
+            }
+        }
+
+        public void SpawnRollAfterimage()
+        {
+            SpawnDashAfterimage(new Color(0.56f, 0.80f, 0.88f, 0.36f), 0.18f);
+        }
+
+        public void SpawnDashAfterimage(Color tint, float lifetime = 0.20f)
+        {
+            if (!Application.isPlaying || smoothBodySR == null || smoothBodySR.sprite == null) return;
+            CombatFeelManager.Instance.SpawnAfterimage(smoothBodySR, tint, lifetime);
         }
 
         public void TriggerFootstepDust(Vector2 moveDir, int count = 2, float sizeMult = 0.62f)
         {
             Vector2 dir = moveDir.sqrMagnitude > 0.01f ? moveDir.normalized : Vector2.down;
-            Vector3 footPos = transform.position + new Vector3(-dir.x * 0.10f, 0.03f, 0f);
+            Vector3 footPos = transform.position + new Vector3(-dir.x * 0.12f, 0.03f, 0f);
             CombatFeelManager.Instance.SpawnDustBurst(footPos, dir, count: count, sizeMult: sizeMult);
         }
 
         /// <summary>
-        /// Drives Smooth 48-frame sprites (or legacy fallback) + tight oval contact shadow + hand-anchored 3-phase weapon.
-        /// stateCode: 0 = Idle, 1 = Run, 2 = Dash, 3 = Attack.
+        /// Drives Smooth 78-frame sprites (Idle/Walk/Sprint/Roll/Attack/Dash) + contact shadow + sword layering.
+        /// stateCode: 0 = Idle, 1 = Walk, 2 = Dash, 3 = Attack, 4 = Sprint, 5 = Roll.
         /// </summary>
         public void UpdateClassicCombatVisuals(
             int stateCode,
@@ -278,12 +391,15 @@ namespace ThungLungVanMoc.CombatFeel
             Vector2 velocity,
             int facingDir,
             bool flipX,
+            bool isSprinting,
             float dt)
         {
             ApplyVisualMode();
             EnsureContactShadowRuntime();
+            EnsureAttackSwordOverlayRuntime();
+            _isSprintingVisual = (stateCode == 4) || (isSprinting && stateCode == 1);
 
-            bool isMoving = stateCode == 1 && (moveInput.sqrMagnitude > 0.02f || velocity.sqrMagnitude > 0.12f);
+            bool isMoving = (stateCode == 1 || stateCode == 4) && (moveInput.sqrMagnitude > 0.02f || velocity.sqrMagnitude > 0.12f);
             bool smoothOn = IsSmoothActive;
 
             if (smoothOn)
@@ -293,29 +409,26 @@ namespace ThungLungVanMoc.CombatFeel
                 {
                     smoothBodySR.sprite = target;
                     smoothBodySR.flipX = (facingDir == 1) && flipX;
+                    smoothBodySR.sortingOrder = 3; // Canonical anchor: behind-weapon=2, body=3, front-weapon=4!
                 }
 
-                // Baked 1-2px vertical bounce is already inside aren_smooth_sheet.png!
-                // Keep BodyParts anchored at zero so planted feet NEVER float or ice-skate.
                 ResetBodyPartsTransform();
                 _bobPhase = 0f;
 
-                // Subtle contact shadow breathing strictly tied to the Passing frames (run_2 / run_5).
                 if (contactShadowSR != null)
                 {
                     contactShadowSR.transform.localPosition = new Vector3(0f, 0.04f, 0f);
                     bool airbornePassing = isMoving && (animSubIndex == 2 || animSubIndex == 5);
-                    float shScale = airbornePassing ? 1.72f : 1.88f;
+                    float shScale = stateCode == 5 ? 1.56f : (airbornePassing ? 1.72f : (_isSprintingVisual ? 1.96f : 1.88f));
                     contactShadowSR.transform.localScale = new Vector3(shScale, 1.70f, 1f);
                 }
             }
             else
             {
-                // Fallback bob for legacy 4-frame modular strips before Smooth sheet is baked.
                 float bobLocalY = 0f;
                 if (isMoving)
                 {
-                    _bobPhase += dt * classicWalkBobSpeed;
+                    _bobPhase += dt * classicWalkBobSpeed * (_isSprintingVisual ? 1.25f : 1f);
                     float snappedPx = Mathf.Round(Mathf.Abs(Mathf.Sin(_bobPhase)) * classicWalkBobPixels);
                     bobLocalY = snappedPx / 32f;
                 }
@@ -334,13 +447,12 @@ namespace ThungLungVanMoc.CombatFeel
                 if (contactShadowSR != null)
                 {
                     contactShadowSR.transform.localPosition = new Vector3(0f, 0.04f, 0f);
-                    float shScale = bobLocalY > 0.01f ? 1.78f : 1.88f;
-                    contactShadowSR.transform.localScale = new Vector3(shScale, 1.70f, 1f);
+                    contactShadowSR.transform.localScale = new Vector3(bobLocalY > 0.01f ? 1.78f : 1.88f, 1.70f, 1f);
                 }
             }
 
             AdvanceSwingTimeline(dt);
-            UpdateClassicWeaponAnchor(facingDir, flipX, dt);
+            UpdateClassicWeaponAnchor(stateCode, facingDir, flipX, dt);
         }
 
         private Sprite ResolveSmoothSprite(int stateCode, int facingDir, int subIndex)
@@ -349,13 +461,28 @@ namespace ThungLungVanMoc.CombatFeel
             switch (facingDir)
             {
                 case 2: // Up
-                    arr = stateCode == 1 ? upRun6 : (stateCode == 2 ? upDash2 : (stateCode == 3 ? upAttack4 : upIdle4));
+                    arr = stateCode == 5 ? (upRoll4 != null && upRoll4.Length > 0 ? upRoll4 : upDash2)
+                        : stateCode == 4 ? (upSprint6 != null && upSprint6.Length > 0 ? upSprint6 : upRun6)
+                        : stateCode == 1 ? upRun6
+                        : stateCode == 2 ? upDash2
+                        : stateCode == 3 ? upAttack4
+                        : upIdle4;
                     break;
                 case 1: // Right (mirrored via flipX for Left)
-                    arr = stateCode == 1 ? rightRun6 : (stateCode == 2 ? rightDash2 : (stateCode == 3 ? rightAttack4 : rightIdle4));
+                    arr = stateCode == 5 ? (rightRoll4 != null && rightRoll4.Length > 0 ? rightRoll4 : rightDash2)
+                        : stateCode == 4 ? (rightSprint6 != null && rightSprint6.Length > 0 ? rightSprint6 : rightRun6)
+                        : stateCode == 1 ? rightRun6
+                        : stateCode == 2 ? rightDash2
+                        : stateCode == 3 ? rightAttack4
+                        : rightIdle4;
                     break;
                 default: // Down
-                    arr = stateCode == 1 ? downRun6 : (stateCode == 2 ? downDash2 : (stateCode == 3 ? downAttack4 : downIdle4));
+                    arr = stateCode == 5 ? (downRoll4 != null && downRoll4.Length > 0 ? downRoll4 : downDash2)
+                        : stateCode == 4 ? (downSprint6 != null && downSprint6.Length > 0 ? downSprint6 : downRun6)
+                        : stateCode == 1 ? downRun6
+                        : stateCode == 2 ? downDash2
+                        : stateCode == 3 ? downAttack4
+                        : downIdle4;
                     break;
             }
             if (arr == null || arr.Length == 0) return null;
@@ -381,86 +508,57 @@ namespace ThungLungVanMoc.CombatFeel
             else if (_swingElapsed < snapEnd)
             {
                 _swingPhase = SwingPhase.SnapActive;
-                SpawnPhase2CrescentIfNeeded();
+                SpawnPhase2VfxIfNeeded();
             }
             else if (_swingElapsed < total)
             {
                 _swingPhase = SwingPhase.FollowThrough;
-                SpawnPhase2CrescentIfNeeded();
+                SpawnPhase2VfxIfNeeded();
             }
             else
             {
-                SpawnPhase2CrescentIfNeeded();
+                SpawnPhase2VfxIfNeeded();
                 _isSwinging = false;
                 _swingPhase = SwingPhase.None;
             }
         }
 
-        private void SpawnPhase2CrescentIfNeeded()
+        private void SpawnPhase2VfxIfNeeded()
         {
-            if (_snapSmearSpawned) return;
-            _snapSmearSpawned = true;
-
-            GetComboArcParams(_comboStep, _swingAimDir, out _, out _, out bool flipArc, out float smearScaleX, out float smearScaleY, out float smearAngleOffset);
-            bool isFinisher = (_comboStep == 3);
+            if (_snapVfxSpawned) return;
+            _snapVfxSpawned = true;
 
             Vector3 origin = transform.position + new Vector3(0f, 0.34f, 0f);
-            CombatFeelManager.Instance.SpawnSlashArc(
-                origin,
-                _swingAimDir,
-                flipArc: flipArc,
-                scale: slashRadius * smearScaleX,
-                isHeavy: isFinisher,
-                scaleYMult: smearScaleY,
-                angleOffsetDeg: smearAngleOffset,
-                forwardOffset: 0.14f);
-        }
+            float sideSign = (_swingAimDir.x < -0.05f) ? -1f : 1f;
+            bool verticalAim = Mathf.Abs(_swingAimDir.y) > 0.65f;
 
-        private static void GetComboArcParams(
-            int step,
-            Vector2 attackDir,
-            out float startRelDeg,
-            out float endRelDeg,
-            out bool flipArc,
-            out float smearScaleX,
-            out float smearScaleY,
-            out float smearAngleOffsetDeg)
-        {
-            float sideSign = (attackDir.x < -0.05f) ? -1f : 1f;
-            switch (step)
+            if (_comboStep == 0)
             {
-                case 0: // Low horizontal sweep
-                    startRelDeg = +86f * sideSign;
-                    endRelDeg   = -92f * sideSign;
-                    flipArc = sideSign < 0f;
-                    smearScaleX = 0.98f;
-                    smearScaleY = 0.96f;
-                    smearAngleOffsetDeg = 0f;
-                    break;
-                case 1: // Overhead vertical chop
-                    startRelDeg = +134f * sideSign;
-                    endRelDeg   = -58f * sideSign;
-                    flipArc = sideSign < 0f;
-                    smearScaleX = 1.02f;
-                    smearScaleY = 0.72f;
-                    smearAngleOffsetDeg = +12f * sideSign;
-                    break;
-                case 2: // Reverse diagonal slash
-                    startRelDeg = -94f * sideSign;
-                    endRelDeg   = +92f * sideSign;
-                    flipArc = sideSign > 0f;
-                    smearScaleX = 1.02f;
-                    smearScaleY = 0.90f;
-                    smearAngleOffsetDeg = -10f * sideSign;
-                    break;
-                default: // Hit 4: Wider finishing sweep
-                    startRelDeg = +112f * sideSign;
-                    endRelDeg   = -118f * sideSign;
-                    flipArc = sideSign < 0f;
-                    smearScaleX = 1.18f;
-                    smearScaleY = 1.10f;
-                    smearAngleOffsetDeg = 0f;
-                    break;
+                // Hit 1: Sleek wide crescent sweep (when aiming Up/Down, compress radial reach & widen horizontally — NO tall pinched horseshoe!)
+                float sxMult = verticalAim ? 0.60f : 1.00f;
+                float syMult = verticalAim ? 1.24f : 1.00f;
+                float fwdOff = verticalAim ? 0.30f : 0.24f;
+                CombatFeelManager.Instance.SpawnSlashArc(
+                    origin, _swingAimDir, flipArc: sideSign < 0f,
+                    scale: slashRadius * 1.04f, isHeavy: false,
+                    scaleYMult: syMult, angleOffsetDeg: 0f, forwardOffset: fwdOff, scaleXMult: sxMult);
+            }
+            else if (_comboStep == 1)
+            {
+                // Hit 2: Flipped/mirrored narrower reverse return slash centered strictly on _swingAimDir
+                float sxMult = verticalAim ? 0.56f : 0.96f;
+                float syMult = verticalAim ? 1.08f : 0.82f;
+                float fwdOff = verticalAim ? 0.28f : 0.24f;
+                CombatFeelManager.Instance.SpawnSlashArc(
+                    origin, _swingAimDir, flipArc: sideSign > 0f,
+                    scale: slashRadius * 1.00f, isHeavy: false,
+                    scaleYMult: syMult, angleOffsetDeg: 0f, forwardOffset: fwdOff, scaleXMult: sxMult);
+            }
+            else
+            {
+                // Hit 3: Sharp straight cyan-white piercing thrust streak (~1.25u forward) + backward skid dust!
+                CombatFeelManager.Instance.SpawnThrustStreak(origin, _swingAimDir, scale: 1.08f);
+                TriggerFootstepDust(_swingAimDir, count: 6, sizeMult: 0.72f);
             }
         }
 
@@ -474,37 +572,43 @@ namespace ThungLungVanMoc.CombatFeel
             }
         }
 
-        private void GetBackTuckLocal(int facingDir, bool flipX, out Vector3 localPos, out float angleZ, out int sortingOrder)
+        private void GetBackCarryLocal(int stateCode, int facingDir, bool flipX, out Vector3 localPos, out float angleZ, out bool scabFlipX, out int sortingOrder)
         {
             switch (facingDir)
             {
-                case 2:
-                    localPos = new Vector3(backTuckOffsetUp.x, backTuckOffsetUp.y, 0f);
-                    angleZ = backTuckAngleUp;
-                    sortingOrder = 6;
+                case 2: // Up (back): IN FRONT of back cape (order 4 > 3), flipX=false, z=-40 -> gold hilt UPPER-RIGHT, brass tip LOWER-LEFT!
+                    localPos = new Vector3(backCarryOffsetUp.x, backCarryOffsetUp.y, 0f);
+                    angleZ = backCarryAngleUp;
+                    scabFlipX = false;
+                    sortingOrder = 4;
                     break;
-                case 1:
+                case 1: // Right/Left (side): LOCKED lower-cape peek (keep_side_right.png / ref_side_left.png!), order 2 (<3) behind cape!
                 {
                     float s = flipX ? -1f : 1f;
-                    localPos = new Vector3(backTuckOffsetSide.x * s, backTuckOffsetSide.y, 0f);
-                    angleZ = backTuckAngleSide * s;
-                    sortingOrder = 1;
+                    bool rushing = (stateCode == 4 || stateCode == 2);
+                    float xShift = rushing ? -0.03f : 0f;
+                    float zPitch = (stateCode == 2) ? -4f : (stateCode == 4 ? -2f : 0f);
+                    localPos = new Vector3((backCarryOffsetSide.x + xShift) * s, backCarryOffsetSide.y, 0f);
+                    angleZ = (backCarryAngleSide + zPitch) * s; // Right: -52/-56 (tip down-left); Left: +52/+56 (tip down-right)
+                    scabFlipX = flipX;
+                    sortingOrder = 2;
                     break;
                 }
-                default:
-                    localPos = new Vector3(backTuckOffsetDown.x, backTuckOffsetDown.y, 0f);
-                    angleZ = backTuckAngleDown;
-                    sortingOrder = 1;
+                default: // Down (front): BEHIND body & mantle (order 2 < 3), flipX=true, z=+40 -> hilt UPPER-LEFT, tip LOWER-RIGHT!
+                    localPos = new Vector3(backCarryOffsetDown.x, backCarryOffsetDown.y, 0f);
+                    angleZ = backCarryAngleDown;
+                    scabFlipX = true;
+                    sortingOrder = 2;
                     break;
             }
         }
 
         public void SnapClassicWeaponImmediate(int facingDir, bool flipX)
         {
-            UpdateClassicWeaponAnchor(facingDir, flipX, 0f);
+            UpdateClassicWeaponAnchor(0, facingDir, flipX, 0f);
         }
 
-        private void UpdateClassicWeaponAnchor(int facingDir, bool flipX, float dt)
+        private void UpdateClassicWeaponAnchor(int stateCode, int facingDir, bool flipX, float dt)
         {
             if (_legacyEquipment == null) return;
             if (_legacyEquipment.slashFxSR != null) _legacyEquipment.slashFxSR.enabled = false;
@@ -513,16 +617,31 @@ namespace ThungLungVanMoc.CombatFeel
             if (wsr == null) return;
 
             bool unlocked = Application.isPlaying && PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasSword;
-            if (!unlocked || _legacyEquipment.equippedWeaponSprite == null)
+            // Completely hide sword AND scabbard before unlock AND during Dodge Roll (stateCode == 5)!
+            if (!unlocked || stateCode == 5)
             {
                 wsr.enabled = false;
+                if (backScabbardSR != null) backScabbardSR.enabled = false;
+                if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
                 return;
             }
 
-            wsr.enabled = true;
-            wsr.sprite = _legacyEquipment.equippedWeaponSprite;
+            Sprite sheathedSp = swordSheathedSprite != null ? swordSheathedSprite : (swordRestBackSprite != null ? swordRestBackSprite : _legacyEquipment.equippedWeaponSprite);
+            Sprite emptyScabSp = swordScabbardEmptySprite != null ? swordScabbardEmptySprite : sheathedSp;
+            Sprite sweepSp  = swordSlashSweepSprite != null ? swordSlashSweepSprite : _legacyEquipment.equippedWeaponSprite;
+            Sprite thrustSp = swordThrustFlatSprite != null ? swordThrustFlatSprite : _legacyEquipment.equippedWeaponSprite;
+            Sprite followSp = swordBackFollowSprite != null ? swordBackFollowSprite : _legacyEquipment.equippedWeaponSprite;
+            if (sheathedSp == null)
+            {
+                wsr.enabled = false;
+                if (backScabbardSR != null) backScabbardSR.enabled = false;
+                if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+                return;
+            }
 
-            GetBackTuckLocal(facingDir, flipX, out Vector3 tuckPos, out float tuckAngle, out int tuckOrder);
+            EnsureBackScabbardRuntime();
+            GetBackCarryLocal(stateCode, facingDir, flipX, out Vector3 tuckPos, out float tuckAngle, out bool scabFlipX, out int tuckOrder);
+            float restBaseScale = ((swordSheathedSprite != null || swordRestBackSprite != null) ? 2.0f : 1.0f) * backCarryScale;
 
             if (_isSwinging)
             {
@@ -539,105 +658,224 @@ namespace ThungLungVanMoc.CombatFeel
                 _resheathBlend = Mathf.Max(0f, _resheathBlend - dt / Mathf.Max(0.04f, resheathBlendDuration));
             }
 
+            // SHEATHED / BACK-CARRY STATE (Idle, Walk, Sprint, Dash) -> scabbard_full (hilt UP, tip DOWN!)
             if (_resheathBlend <= 0.001f)
             {
-                wsr.transform.localPosition = tuckPos;
-                wsr.transform.localRotation = Quaternion.Euler(0f, 0f, tuckAngle);
-                wsr.transform.localScale = Vector3.one * backTuckScale;
-                wsr.sortingOrder = tuckOrder;
-                wsr.flipX = false;
-                return;
-            }
-
-            Vector2 dir = _swingAimDir.sqrMagnitude > 0.01f ? _swingAimDir : Vector2.down;
-            float baseAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
-            GetComboArcParams(_comboStep, dir, out float startRel, out float endRel, out _, out _, out _, out _);
-
-            Vector2 handAnchor = GetHandAnchorLocal(facingDir, flipX);
-            float relAngle;
-            Vector2 wristOffset = Vector2.zero;
-            bool behindBody = (facingDir == 2);
-
-            if (_isSwinging)
-            {
-                float snapEnd = _activeWindup + _activeSnap;
-                if (_swingElapsed < _activeWindup)
+                if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+                wsr.enabled = false;
+                if (backScabbardSR != null)
                 {
-                    float w = Mathf.Clamp01(_swingElapsed / Mathf.Max(0.01f, _activeWindup));
-                    float easedW = 1f - (1f - w) * (1f - w);
-                    relAngle = Mathf.Lerp(startRel * 0.72f, startRel, easedW);
-                    wristOffset = -dir * (0.08f * easedW) + (_comboStep == 1 ? new Vector2(0f, 0.11f * easedW) : Vector2.zero);
-                    behindBody = true;
-                }
-                else if (_swingElapsed < snapEnd)
-                {
-                    float s = Mathf.Clamp01((_swingElapsed - _activeWindup) / Mathf.Max(0.01f, _activeSnap));
-                    float easedS = 1f - Mathf.Pow(1f - s, 3f);
-                    relAngle = Mathf.Lerp(startRel, endRel, easedS);
-                    wristOffset = dir * (0.09f * Mathf.Sin(s * Mathf.PI)) + (_comboStep == 1 ? new Vector2(0f, Mathf.Lerp(0.08f, -0.04f, easedS)) : Vector2.zero);
-                    behindBody = (facingDir == 2);
+                    backScabbardSR.enabled = true;
+                    backScabbardSR.sprite = sheathedSp;
+                    backScabbardSR.transform.localPosition = tuckPos;
+                    backScabbardSR.transform.localRotation = Quaternion.Euler(0f, 0f, tuckAngle);
+                    backScabbardSR.transform.localScale = Vector3.one * restBaseScale;
+                    backScabbardSR.sortingOrder = tuckOrder;
+                    backScabbardSR.flipX = scabFlipX;
                 }
                 else
                 {
-                    float h = Mathf.Clamp01((_swingElapsed - snapEnd) / Mathf.Max(0.01f, _activeHold));
-                    float settle = 1f - Mathf.Pow(1f - h, 2f);
-                    float overShoot = Mathf.Sign(endRel - startRel) * 5f;
-                    relAngle = Mathf.Lerp(endRel + overShoot, endRel, settle);
-                    wristOffset = dir * (0.04f * (1f - settle));
-                    behindBody = (facingDir == 2);
+                    wsr.enabled = true;
+                    wsr.sprite = sheathedSp;
+                    wsr.transform.localPosition = tuckPos;
+                    wsr.transform.localRotation = Quaternion.Euler(0f, 0f, tuckAngle);
+                    wsr.transform.localScale = Vector3.one * restBaseScale;
+                    wsr.sortingOrder = tuckOrder;
+                    wsr.flipX = scabFlipX;
+                }
+                return;
+            }
+
+            // DRAWN STATE -> Swap back-carry to EMPTY scabbard (scabbard_empty) while bare steel blade swings!
+            if (backScabbardSR != null)
+            {
+                backScabbardSR.enabled = true;
+                backScabbardSR.sprite = emptyScabSp;
+                backScabbardSR.transform.localPosition = tuckPos;
+                backScabbardSR.transform.localRotation = Quaternion.Euler(0f, 0f, tuckAngle);
+                backScabbardSR.transform.localScale = Vector3.one * restBaseScale;
+                backScabbardSR.sortingOrder = tuckOrder;
+                backScabbardSR.flipX = scabFlipX;
+            }
+
+            // DRAWN 3-HIT COMBO STATE (Strictly locked to _swingAimDir!)
+            Vector2 dir = _swingAimDir.sqrMagnitude > 0.01f ? _swingAimDir : Vector2.down;
+            float aimDeg = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg; // 0 = Right (+X), 90 = Up (+Y)
+            float upBaseAngle = aimDeg - 90f; // For UP-pointing poses (slash_sweep & back_follow)
+            float sideSign = (dir.x < -0.05f) ? -1f : 1f;
+            Vector2 handAnchor = GetHandAnchorLocal(facingDir, flipX);
+
+            Sprite poseSp;
+            float poseBaseScale;
+            float targetAngle;
+            Vector2 wristOffset = Vector2.zero;
+            bool behindBody = (facingDir == 2);
+
+            if (_comboStep == 2)
+            {
+                // HIT 3 — FORWARD THRUST LUNGE (thrust_flat points RIGHT +X -> rotate straight to aimDeg!)
+                poseSp = thrustSp;
+                poseBaseScale = (swordThrustFlatSprite != null ? 2.0f : 1.0f);
+                targetAngle = swordThrustFlatSprite != null ? aimDeg : upBaseAngle;
+
+                if (_isSwinging)
+                {
+                    float snapEnd = _activeWindup + _activeSnap;
+                    if (_swingElapsed < _activeWindup)
+                    {
+                        float w = Mathf.Clamp01(_swingElapsed / Mathf.Max(0.01f, _activeWindup));
+                        wristOffset = -dir * (0.20f * w); // Coil tightly behind shoulder/hip!
+                        behindBody = true;
+                    }
+                    else if (_swingElapsed < snapEnd)
+                    {
+                        float s = Mathf.Clamp01((_swingElapsed - _activeWindup) / Mathf.Max(0.01f, _activeSnap));
+                        float eased = 1f - Mathf.Pow(1f - s, 3f);
+                        wristOffset = dir * Mathf.Lerp(-0.16f, 0.34f, eased); // Explosive forward extension!
+                        behindBody = (facingDir == 2);
+                    }
+                    else
+                    {
+                        float h = Mathf.Clamp01((_swingElapsed - snapEnd) / Mathf.Max(0.01f, _activeHold));
+                        wristOffset = dir * Mathf.Lerp(0.34f, 0.22f, h); // Held extended thrust finish
+                        behindBody = (facingDir == 2);
+                    }
+                }
+                else
+                {
+                    wristOffset = dir * 0.14f;
                 }
             }
             else
             {
-                relAngle = endRel;
+                // HIT 1 (slash_sweep) & HIT 2 (reverse back_follow)
+                bool isHit1 = (_comboStep == 0);
+                Sprite chosen = isHit1 ? sweepSp : followSp;
+                poseSp = chosen;
+                poseBaseScale = ((isHit1 ? swordSlashSweepSprite : swordBackFollowSprite) != null ? 2.0f : 1.0f);
+
+                float startRel = isHit1 ? (+88f * sideSign) : (-92f * sideSign);
+                float endRel   = isHit1 ? (-90f * sideSign) : (+88f * sideSign);
+                float relAngle = endRel;
+
+                if (_isSwinging)
+                {
+                    float snapEnd = _activeWindup + _activeSnap;
+                    if (_swingElapsed < _activeWindup)
+                    {
+                        float w = Mathf.Clamp01(_swingElapsed / Mathf.Max(0.01f, _activeWindup));
+                        float easedW = 1f - (1f - w) * (1f - w);
+                        relAngle = Mathf.Lerp(startRel * 0.72f, startRel, easedW);
+                        wristOffset = -dir * (0.08f * easedW);
+                        behindBody = true;
+                    }
+                    else if (_swingElapsed < snapEnd)
+                    {
+                        float s = Mathf.Clamp01((_swingElapsed - _activeWindup) / Mathf.Max(0.01f, _activeSnap));
+                        float easedS = 1f - Mathf.Pow(1f - s, 3f);
+                        relAngle = Mathf.Lerp(startRel, endRel, easedS);
+                        wristOffset = dir * (0.14f * Mathf.Sin(s * Mathf.PI));
+                        behindBody = (facingDir == 2);
+                    }
+                    else
+                    {
+                        float h = Mathf.Clamp01((_swingElapsed - snapEnd) / Mathf.Max(0.01f, _activeHold));
+                        float settle = 1f - Mathf.Pow(1f - h, 2f);
+                        float overShoot = Mathf.Sign(endRel - startRel) * 5f;
+                        relAngle = Mathf.Lerp(endRel + overShoot, endRel, settle);
+                        wristOffset = dir * (0.05f * (1f - settle));
+                        behindBody = (facingDir == 2);
+                    }
+                }
+                targetAngle = upBaseAngle + relAngle;
             }
 
-            float targetAngle = baseAngle + relAngle;
             Vector3 handPos = new Vector3(handAnchor.x + wristOffset.x, handAnchor.y + wristOffset.y, 0f);
-            float activeScale = (_comboStep == 3 && _isSwinging && _swingPhase == SwingPhase.SnapActive) ? 1.06f : 1.0f;
+            float activeScale = poseBaseScale * ((_comboStep == 2 && _isSwinging && _swingPhase == SwingPhase.SnapActive) ? 1.08f : 1.0f);
 
             if (_resheathBlend >= 0.999f)
             {
                 _lastHandLocalPos = handPos;
                 _lastHandLocalAngle = targetAngle;
+                _lastDrawnSprite = poseSp;
+                _lastDrawnScaleMult = poseBaseScale;
+
+                wsr.sprite = poseSp;
                 wsr.transform.localPosition = handPos;
                 wsr.transform.localRotation = Quaternion.Euler(0f, 0f, targetAngle);
                 wsr.transform.localScale = Vector3.one * activeScale;
-                wsr.sortingOrder = behindBody ? 1 : 7;
                 wsr.flipX = false;
+
+                // During active Snap/FollowThrough, mirror blade onto AttackSwordOverlay (Props_High Order 3)
+                // so the steel blade ALWAYS stays razor-crisp ON TOP of the smear core (Props_High Order 1)!
+                bool drawAboveSmear = attackSwordOverlaySR != null && _isSwinging &&
+                                      (_swingPhase == SwingPhase.SnapActive || _swingPhase == SwingPhase.FollowThrough);
+                if (drawAboveSmear)
+                {
+                    wsr.enabled = false;
+                    attackSwordOverlaySR.enabled = true;
+                    attackSwordOverlaySR.sprite = poseSp;
+                    attackSwordOverlaySR.flipX = false;
+                    attackSwordOverlaySR.sortingLayerName = "Props_High";
+                    attackSwordOverlaySR.sortingOrder = 3;
+                    attackSwordOverlaySR.transform.position = wsr.transform.position;
+                    attackSwordOverlaySR.transform.rotation = wsr.transform.rotation;
+                    attackSwordOverlaySR.transform.localScale = new Vector3(activeScale, activeScale, 1f);
+                }
+                else
+                {
+                    if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+                    wsr.enabled = true;
+                    wsr.sortingOrder = behindBody ? 2 : 4;
+                }
             }
             else
             {
+                if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+                wsr.enabled = true;
                 float sm = _resheathBlend * _resheathBlend * (3f - 2f * _resheathBlend);
+                wsr.sprite = sm > 0.45f ? (_lastDrawnSprite ?? poseSp) : sheathedSp;
                 wsr.transform.localPosition = Vector3.Lerp(tuckPos, _lastHandLocalPos, sm);
                 wsr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.LerpAngle(tuckAngle, _lastHandLocalAngle, sm));
-                wsr.transform.localScale = Vector3.one * Mathf.Lerp(backTuckScale, 1.0f, sm);
-                wsr.sortingOrder = sm > 0.45f ? (behindBody ? 1 : 7) : tuckOrder;
-                wsr.flipX = false;
+                wsr.transform.localScale = Vector3.one * Mathf.Lerp(restBaseScale, _lastDrawnScaleMult, sm);
+                wsr.sortingOrder = sm > 0.45f ? (behindBody ? 2 : 4) : tuckOrder;
+                wsr.flipX = sm > 0.45f ? false : scabFlipX;
             }
+        }
+
+        public void CancelActiveAttackForRoll()
+        {
+            _isSwinging = false;
+            _swingPhase = SwingPhase.None;
+            _snapVfxSpawned = true;
+            _drawnHoldTimer = 0f;
+            _resheathBlend = 0f;
+            if (backScabbardSR != null) backScabbardSR.enabled = false;
+            if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
+            if (_legacyEquipment != null && _legacyEquipment.weaponSR != null) _legacyEquipment.weaponSR.enabled = false;
         }
 
         public void TriggerDashStart(Vector2 dashDir)
         {
-            CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.04f, 0f), dashDir, count: 4, sizeMult: 0.78f);
+            CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.04f, 0f), dashDir, count: 5, sizeMult: 0.72f);
         }
 
         public void TriggerDashEnd(Vector2 dashDir)
         {
-            CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.04f, 0f), -dashDir, count: 2, sizeMult: 0.62f);
+            CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.04f, 0f), -dashDir, count: 4, sizeMult: 0.62f);
         }
 
         public void TriggerAttackSwing(Vector2 attackDir, int comboStep, bool isHeavy)
         {
             _swingAimDir = attackDir.sqrMagnitude > 0.01f ? attackDir.normalized : Vector2.down;
-            _comboStep = Mathf.Clamp(comboStep, 0, 3);
-            _activeWindup = windupDuration + (_comboStep == 3 ? finisherExtraWindup : 0f);
+            _comboStep = Mathf.Clamp(comboStep, 0, 2);
+            _activeWindup = _comboStep == 0 ? hit1Windup : (_comboStep == 1 ? hit2Windup : hit3Windup);
             _activeSnap   = snapActiveDuration;
-            _activeHold   = followThroughHoldDuration;
+            _activeHold   = followThroughHoldDuration + (_comboStep == 2 ? hit3ExtraHold : 0f);
             _swingElapsed = 0f;
             _swingPhase   = SwingPhase.Windup;
             _isSwinging   = true;
-            _snapSmearSpawned = false;
+            _snapVfxSpawned = false;
             _drawnHoldTimer = resheathDelay;
             _resheathBlend = 1f;
         }

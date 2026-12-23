@@ -20,6 +20,10 @@ namespace ThungLungVanMoc.CombatFeel
         private Vector3 _baseScale;
         private bool _initialized;
         private bool _isFlashing;
+        private bool _isDying;
+        private float _deathElapsed;
+        private float _deathDuration;
+        private bool _deathIsBoss;
         private float _flashElapsed;
         private float _flashTotalDuration;
         private Vector2 _scaleSpring = Vector2.one;
@@ -35,6 +39,35 @@ namespace ThungLungVanMoc.CombatFeel
             EnemyCombatJuice juice = owner.GetComponent<EnemyCombatJuice>();
             if (juice == null) juice = owner.gameObject.AddComponent<EnemyCombatJuice>();
             juice.ApplyHit(sr, damage, knockbackImpulse, isBoss, isHeavyOrCrit);
+        }
+
+        public static void TriggerDeathBeat(MonoBehaviour owner, SpriteRenderer sr, bool isBoss, float duration = 0.30f)
+        {
+            if (owner == null || sr == null) return;
+            EnemyCombatJuice juice = owner.GetComponent<EnemyCombatJuice>();
+            if (juice == null) juice = owner.gameObject.AddComponent<EnemyCombatJuice>();
+            juice.StartDeathBeat(sr, isBoss, Mathf.Clamp(duration, 0.20f, 0.45f));
+        }
+
+        private void StartDeathBeat(SpriteRenderer sr, bool isBoss, float duration)
+        {
+            InitIfNeeded(sr);
+            _isDying = true;
+            _deathElapsed = 0f;
+            _deathDuration = duration;
+            _deathIsBoss = isBoss;
+
+            // Brief crisp white flash beat on death + warm burst dust
+            Material flashMat = CombatFeelManager.Instance.WhiteFlashMaterial;
+            if (_sr != null && flashMat != null)
+            {
+                if (!_isFlashing) _originalMaterial = _sr.sharedMaterial;
+                _sr.sharedMaterial = flashMat;
+                ApplyFlashProperty(1f, Color.white);
+                _isFlashing = true;
+            }
+            CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.22f, 0f), Vector2.up, count: isBoss ? 10 : 6, sizeMult: isBoss ? 1.15f : 0.85f);
+            CombatFeelManager.Instance.SpawnHitSparks(transform.position + new Vector3(0f, isBoss ? 0.45f : 0.26f, 0f), Vector2.up, isCrit: true);
         }
 
         private void InitIfNeeded(SpriteRenderer sr)
@@ -81,6 +114,30 @@ namespace ThungLungVanMoc.CombatFeel
             if (!_initialized) return;
 
             float dt = Time.unscaledDeltaTime;
+
+            if (_isDying)
+            {
+                _deathElapsed += dt;
+                float t = Mathf.Clamp01(_deathElapsed / Mathf.Max(0.05f, _deathDuration));
+                if (_deathElapsed >= 0.08f && _isFlashing)
+                {
+                    RestoreMaterialSafely();
+                }
+                float shrink = Mathf.Lerp(1.0f, _deathIsBoss ? 0.72f : 0.50f, t);
+                transform.localScale = _baseScale * shrink;
+                if (_sr != null)
+                {
+                    Color c = _sr.color;
+                    c.a = Mathf.Clamp01(1f - Mathf.Max(0f, (t - 0.18f) / 0.82f));
+                    _sr.color = c;
+                }
+                if (t >= 1f)
+                {
+                    RestoreMaterialSafely();
+                    Destroy(gameObject);
+                }
+                return;
+            }
 
             if (_isFlashing)
             {

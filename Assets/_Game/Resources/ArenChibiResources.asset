@@ -15,7 +15,14 @@ MonoBehaviour:
   slashArcSprite: {fileID: 21300000, guid: 1ce859fff9172bd4daaaa8998768b350, type: 3}
   slashSmearWideSprite: {fileID: 21300000, guid: 1ce859fff9172bd4daaaa8998768b350, type: 3}
   slashSmearHeavySprite: {fileID: 21300000, guid: a2b12527b838d364a897feb234d422dc, type: 3}
-  scabbardSprite: {fileID: 0}
+  thrustStreakSprite: {fileID: 21300000, guid: fc11e1294de82a3499d4a5ea18b32cdc, type: 3}
+  swordSheathedSprite: {fileID: 1739080328, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
+  swordScabbardEmptySprite: {fileID: -958511949, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
+  swordRestBackSprite: {fileID: 1739080328, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
+  swordSlashSweepSprite: {fileID: 1288782727, guid: 958f096911eaa6b4e9510ae60dde45e3, type: 3}
+  swordThrustFlatSprite: {fileID: -1412169894, guid: 958f096911eaa6b4e9510ae60dde45e3, type: 3}
+  swordBackFollowSprite: {fileID: -1972999920, guid: 958f096911eaa6b4e9510ae60dde45e3, type: 3}
+  scabbardSprite: {fileID: -958511949, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
   contactShadowSprite: {fileID: 21300000, guid: 6b9595ce7bc0a164ea31a7f513695500, type: 3}
   vfxParticlesTexture: {fileID: 2800000, guid: 2360ecc4fd3172f4db742be2042e9b87, type: 3}
   chibiLitFlashMaterial: {fileID: 2100000, guid: 7ec0989f525efe0429080efc80902617, type: 2}

@@ -189,11 +189,14 @@ namespace ThungLungVanMoc.Systems
                 _rb.linearVelocity = Vector2.zero;
                 _rb.simulated = false;
             }
-            _sr.enabled = false;
+            if (_anim != null) _anim.enabled = false;
             if (_shadow != null)
             {
+                _shadow.enabled = false;
                 _shadow.RefreshProperties(false);
             }
+            // Crisp 0.30s death beat (white flash -> dust burst -> shrink & fade -> Destroy) instead of 1-frame vanish!
+            EnemyCombatJuice.TriggerDeathBeat(this, _sr, isBoss, 0.30f);
             enabled = false;
         }
 

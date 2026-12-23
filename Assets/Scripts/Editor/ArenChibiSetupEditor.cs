@@ -9,11 +9,14 @@ namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
     /// Unity 6.3 LTS single-button setup tool for Smooth Classic 3/4 ARPG Aren &amp; CombatFeel resources:
-    /// - Slices Assets/Sprites/Characters/ArenSmooth/aren_smooth_sheet.png (1536x288, 16x3 = 48 frames @ 96x96):
+    /// - Slices Assets/Sprites/Characters/ArenSmooth/aren_smooth_sheet.png (1536x288, 16x3 = 48 frames @ 96x96)
+    ///   with slate-teal traveler mantle, dynamic sway/billow & wide run stride.
     ///   Per direction (Down, Right [mirror X for Left], Up): 4 idle breathing + 6 ARPG run + 4 attack + 2 dash.
     ///   Import standard: PPU=64, FilterMode.Point, Uncompressed, mipmapEnabled=false, FullRect, bottom-center feet pivot (0.5, 19/96).
-    /// - Configures shared combat VFX textures &amp; materials inside Assets/Sprites/Characters/ArenChibi/ (preserved GUIDs).
-    /// - Updates Assets/_Game/Resources/ArenChibiResources.asset &amp; Player_Aren.prefab cleanly (URP 2D Sprite-Lit,
+    /// - Slices Assets/Sprites/Characters/ArenSmooth/aren_sword_poses.png (192x48, 4 poses @ 48x48)
+    ///   and configures aren_thrust_streak.png (96x32) @ PPU=64, Point, Uncompressed, FullRect.
+    /// - Configures shared combat VFX textures & materials inside Assets/Sprites/Characters/ArenChibi/ (preserved GUIDs).
+    /// - Updates Assets/_Game/Resources/ArenChibiResources.asset & Player_Aren.prefab cleanly (URP 2D Sprite-Lit,
     ///   tight oval contact shadow, hand-anchored weapon slot intact, 0 missing scripts).
     /// Menu: ThungLungVanMoc/Setup Player Aren (Smooth)
     /// </summary>
@@ -21,6 +24,10 @@ namespace ThungLungVanMoc.EditorTools
     {
         private const string SmoothFolder      = "Assets/Sprites/Characters/ArenSmooth";
         private const string SmoothSheetPath   = SmoothFolder + "/aren_smooth_sheet.png";
+        private const string SprintRollPath    = SmoothFolder + "/aren_sprint_roll_sheet.png";
+        private const string ScabbardPath      = SmoothFolder + "/aren_scabbard.png";
+        private const string SwordPosesPath    = SmoothFolder + "/aren_sword_poses.png";
+        private const string ThrustStreakPath  = SmoothFolder + "/aren_thrust_streak.png";
 
         private const string VfxFolder         = "Assets/Sprites/Characters/ArenChibi";
         private const string MatFolder         = "Assets/Materials/ArenChibi";
@@ -81,6 +88,50 @@ namespace ThungLungVanMoc.EditorTools
             }
             SliceSheet(SmoothSheetPath, 1536, 288, 2048, specs.ToArray());
 
+            // 1a. Slice 960x288 dedicated Sprint (6f) + Dodge Roll (4f) sheet (10x3 = 30 frames @ 96x96, PPU=64)
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(SprintRollPath) == null)
+                AssetDatabase.ImportAsset(SprintRollPath, ImportAssetOptions.ForceUpdate);
+            List<SliceSpec> srSpecs = new List<SliceSpec>(30);
+            for (int row = 0; row < DirNames.Length; row++)
+            {
+                string d = DirNames[row];
+                int topY = row * 96;
+                for (int i = 0; i < 6; i++)
+                    srSpecs.Add(new SliceSpec($"aren_smooth_{d}_sprint_{i}", i * 96, topY, 96, 96, SpriteAlignment.Custom, feetPivot));
+                for (int i = 0; i < 4; i++)
+                    srSpecs.Add(new SliceSpec($"aren_smooth_{d}_roll_{i}", (6 + i) * 96, topY, 96, 96, SpriteAlignment.Custom, feetPivot));
+            }
+            SliceSheet(SprintRollPath, 960, 288, 1024, srSpecs.ToArray());
+
+            // 1a-scab. Slice 96x48 dedicated upright scabbard sheet (scabbard_full | scabbard_empty, centered pivot 0.5,0.5, PPU=64)
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(ScabbardPath) == null)
+                AssetDatabase.ImportAsset(ScabbardPath, ImportAssetOptions.ForceUpdate);
+            SliceSheet(ScabbardPath, 96, 48, 128, new[]
+            {
+                new SliceSpec("scabbard_full",   0, 0, 48, 48, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("scabbard_empty", 48, 0, 48, 48, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+            });
+
+            // 1b. Slice 240x48 (bare steel blade attack poses @ 48x48, PPU=64, Point, Uncompressed, FullRect)
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(SwordPosesPath) == null)
+                AssetDatabase.ImportAsset(SwordPosesPath, ImportAssetOptions.ForceUpdate);
+            SliceSheet(SwordPosesPath, 240, 48, 256, new[]
+            {
+                // sword_sheathed: center pivot (0.5, 0.5) -> gold hilt UP (+Y), scabbard chape tip DOWN (-Y)
+                new SliceSpec("sword_sheathed",          0, 0, 48, 48, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                // sword_scabbard_empty: center pivot (0.5, 0.5) -> open collar UP (+Y), tip DOWN (-Y) during swings
+                new SliceSpec("sword_scabbard_empty",   48, 0, 48, 48, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                // slash_sweep: grip pivot (24,34 top-left -> 0.5, 14/48 Unity), bare steel blade UP +Y
+                new SliceSpec("aren_sword_slash_sweep", 96, 0, 48, 48, SpriteAlignment.Custom, new Vector2(0.5f, 14f / 48f)),
+                // thrust_flat: grip pivot (13,24 top-left -> 13/48, 0.5 Unity), bare steel blade RIGHT +X
+                new SliceSpec("aren_sword_thrust_flat",144, 0, 48, 48, SpriteAlignment.Custom, new Vector2(13f / 48f, 0.5f)),
+                // back_follow: grip pivot (24,34 top-left -> 0.5, 14/48 Unity), reverse-lit bare steel blade UP +Y
+                new SliceSpec("aren_sword_back_follow",192, 0, 48, 48, SpriteAlignment.Custom, new Vector2(0.5f, 14f / 48f)),
+            });
+
+            // 1c. Configure Hit 3 long straight cyan-white thrust streak (128x40 @ PPU=64, pivot right at hilt/guard)
+            ConfigureSingleSprite(ThrustStreakPath, 256, SpriteAlignment.Custom, new Vector2(12f / 128f, 0.5f));
+
             // 2. Configure shared combat VFX assets (GUID-preserved)
             ConfigureSingleSprite(ContactShadowPath,   256, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
             ConfigureSingleSprite(SlashSmearWidePath,  256, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
@@ -124,29 +175,46 @@ namespace ThungLungVanMoc.EditorTools
                 res = ScriptableObject.CreateInstance<ArenChibiResources>();
                 AssetDatabase.CreateAsset(res, ResourcesPath);
             }
+            Dictionary<string, Sprite> scabMap  = LoadSpritesDict(ScabbardPath);
+            scabMap.TryGetValue("scabbard_full",  out Sprite scabFull);
+            scabMap.TryGetValue("scabbard_empty", out Sprite scabEmpty);
+
+            Dictionary<string, Sprite> swordMap = LoadSpritesDict(SwordPosesPath);
+            swordMap.TryGetValue("aren_sword_slash_sweep",  out Sprite poseSweep);
+            swordMap.TryGetValue("aren_sword_thrust_flat",  out Sprite poseThrust);
+            swordMap.TryGetValue("aren_sword_back_follow",  out Sprite poseFollow);
+            Sprite thrustStreakSp = AssetDatabase.LoadAssetAtPath<Sprite>(ThrustStreakPath);
+
             Sprite wideSp  = AssetDatabase.LoadAssetAtPath<Sprite>(SlashSmearWidePath);
             Sprite heavySp = AssetDatabase.LoadAssetAtPath<Sprite>(SlashSmearHeavyPath);
-            res.slashArcSprite        = wideSp;
-            res.slashSmearWideSprite  = wideSp;
-            res.slashSmearHeavySprite = heavySp;
-            res.scabbardSprite        = null;
-            res.contactShadowSprite   = AssetDatabase.LoadAssetAtPath<Sprite>(ContactShadowPath);
-            res.vfxParticlesTexture   = fxTex;
-            res.chibiLitFlashMaterial = litFlashMat;
-            res.whiteFlashMaterial    = whiteFlashMat;
-            res.slashMaterial         = slashMat;
-            res.particlesMaterial     = particlesMat;
+            res.slashArcSprite           = wideSp;
+            res.slashSmearWideSprite     = wideSp;
+            res.slashSmearHeavySprite    = heavySp;
+            res.thrustStreakSprite       = thrustStreakSp;
+            res.swordSheathedSprite      = scabFull;
+            res.swordScabbardEmptySprite = scabEmpty;
+            res.swordRestBackSprite      = scabFull;
+            res.swordSlashSweepSprite    = poseSweep;
+            res.swordThrustFlatSprite    = poseThrust;
+            res.swordBackFollowSprite    = poseFollow;
+            res.scabbardSprite           = scabEmpty;
+            res.contactShadowSprite      = AssetDatabase.LoadAssetAtPath<Sprite>(ContactShadowPath);
+            res.vfxParticlesTexture      = fxTex;
+            res.chibiLitFlashMaterial    = litFlashMat;
+            res.whiteFlashMaterial       = whiteFlashMat;
+            res.slashMaterial            = slashMat;
+            res.particlesMaterial        = particlesMat;
             EditorUtility.SetDirty(res);
 
-            // 4. Safely update Player_Aren.prefab with Smooth 48-frame Sprite-Lit body & tight contact shadow
-            UpdatePlayerArenPrefab();
+            // 4. Safely update Player_Aren.prefab (dedicated scabbard_full/scabbard_empty, Sprint 6f, snappy Dash, NO somersault!)
+            UpdatePlayerArenPrefab(scabFull, scabEmpty, poseSweep, poseThrust, poseFollow);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[ArenSetup] Configured Player_Aren.prefab with ArenSmooth (48 frames @ PPU=64, 4 idle + 6 run + 4 attack + 2 dash per dir) & classic 3-phase combat feel!");
+            Debug.Log("[ArenSetup] Configured Player_Aren.prefab with aren_scabbard.png (scabbard_full/scabbard_empty), Sprint 6f, snappy Dash & 3-hit lunge combo!");
         }
 
-        private static void UpdatePlayerArenPrefab()
+        private static void UpdatePlayerArenPrefab(Sprite poseSheathed, Sprite poseEmptyScab, Sprite poseSweep, Sprite poseThrust, Sprite poseFollow)
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefab) == null)
             {
@@ -155,6 +223,7 @@ namespace ThungLungVanMoc.EditorTools
             }
 
             Dictionary<string, Sprite> smoothMap = LoadSpritesDict(SmoothSheetPath);
+            Dictionary<string, Sprite> srMap     = LoadSpritesDict(SprintRollPath);
             Sprite shadowSp = AssetDatabase.LoadAssetAtPath<Sprite>(ContactShadowPath);
             Material urpSpriteLit = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(SpriteLitDefaultGuid));
 
@@ -171,8 +240,29 @@ namespace ThungLungVanMoc.EditorTools
                 // Clean up obsolete Chibi hierarchy & old shadow names
                 DestroyChildIfExists(bodyParts, "ChibiVisualRoot");
                 DestroyChildIfExists(bodyParts, "SmoothVisualRoot");
+                DestroyChildIfExists(bodyParts, "BackScabbard");
                 DestroyChildIfExists(root.transform, "ChibiContactShadow");
                 DestroyChildIfExists(root.transform, "ArenContactShadow");
+                DestroyChildIfExists(root.transform, "AttackSwordOverlay");
+
+                // Dedicated Back Scabbard inside BodyParts SortingGroup (shows sword_sheathed at rest, sword_scabbard_empty when blade drawn!)
+                GameObject scabObj = new GameObject("BackScabbard");
+                scabObj.transform.SetParent(bodyParts, false);
+                SpriteRenderer scabSr = scabObj.AddComponent<SpriteRenderer>();
+                if (urpSpriteLit != null) scabSr.sharedMaterial = urpSpriteLit;
+                scabSr.sortingLayerName = "Y_Sorted";
+                scabSr.sortingOrder = 2; // Dynamically set to 2 (Down/Side behind) or 4 (Up in front of cape)
+                scabSr.spriteSortPoint = SpriteSortPoint.Pivot;
+                scabSr.enabled = false;
+
+                // Active attack sword overlay OUTSIDE BodyParts SortingGroup on Props_High Order 3 (ALWAYS ON TOP of smears on Props_High Order 1!)
+                GameObject atkOverlayObj = new GameObject("AttackSwordOverlay");
+                atkOverlayObj.transform.SetParent(root.transform, false);
+                SpriteRenderer atkOverlaySr = atkOverlayObj.AddComponent<SpriteRenderer>();
+                if (urpSpriteLit != null) atkOverlaySr.sharedMaterial = urpSpriteLit;
+                atkOverlaySr.sortingLayerName = "Props_High";
+                atkOverlaySr.sortingOrder = 3;
+                atkOverlaySr.enabled = false;
 
                 // Tight crisp oval contact shadow directly beneath boots OUTSIDE BodyParts SortingGroup
                 GameObject shadowObj = new GameObject("ArenContactShadow");
@@ -208,21 +298,36 @@ namespace ThungLungVanMoc.EditorTools
                 vis.smoothVisualRoot = smoothRoot.transform;
                 vis.smoothBodySR = smoothSr;
                 vis.contactShadowSR = shadowSr;
+                vis.backScabbardSR = scabSr;
+                vis.attackSwordOverlaySR = atkOverlaySr;
 
                 vis.downIdle4   = LoadStrip(smoothMap, "down",  "idle",   4);
                 vis.downRun6    = LoadStrip(smoothMap, "down",  "run",    6);
+                vis.downSprint6 = LoadStrip(srMap,     "down",  "sprint", 6);
+                vis.downRoll4   = Array.Empty<Sprite>();
                 vis.downAttack4 = LoadStrip(smoothMap, "down",  "attack", 4);
                 vis.downDash2   = LoadStrip(smoothMap, "down",  "dash",   2);
 
                 vis.rightIdle4   = LoadStrip(smoothMap, "right", "idle",   4);
                 vis.rightRun6    = LoadStrip(smoothMap, "right", "run",    6);
+                vis.rightSprint6 = LoadStrip(srMap,     "right", "sprint", 6);
+                vis.rightRoll4   = Array.Empty<Sprite>();
                 vis.rightAttack4 = LoadStrip(smoothMap, "right", "attack", 4);
                 vis.rightDash2   = LoadStrip(smoothMap, "right", "dash",   2);
 
                 vis.upIdle4   = LoadStrip(smoothMap, "up", "idle",   4);
                 vis.upRun6    = LoadStrip(smoothMap, "up", "run",    6);
+                vis.upSprint6 = LoadStrip(srMap,     "up", "sprint", 6);
+                vis.upRoll4   = Array.Empty<Sprite>();
                 vis.upAttack4 = LoadStrip(smoothMap, "up", "attack", 4);
                 vis.upDash2   = LoadStrip(smoothMap, "up", "dash",   2);
+
+                vis.swordSheathedSprite      = poseSheathed;
+                vis.swordScabbardEmptySprite = poseEmptyScab;
+                vis.swordRestBackSprite      = poseSheathed;
+                vis.swordSlashSweepSprite    = poseSweep;
+                vis.swordThrustFlatSprite    = poseThrust;
+                vis.swordBackFollowSprite    = poseFollow;
 
                 vis.ApplyVisualMode(force: true);
                 PrefabUtility.SaveAsPrefabAsset(root, PlayerPrefab);

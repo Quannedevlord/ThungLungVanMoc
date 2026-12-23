@@ -20,18 +20,33 @@ namespace ThungLungVanMoc.Player
     {
         public static ArenPlayerController Instance { get; private set; }
 
-        private enum AnimState { Idle, Walk, Dash, Attack }
+        private enum AnimState { Idle, Walk, Sprint, Roll, Attack }
 
-        [Header("RPG Movement & Combat")]
+        [Header("RPG Movement & Sprint")]
         [SerializeField] private float moveSpeed = 4.0f;
+        [SerializeField] private float sprintSpeedMultiplier = 1.4f;
+        [SerializeField] private float sprintAnimSpeedMultiplier = 1.15f;
         [SerializeField] private float accelTime = 0.065f;
         [SerializeField] private float decelTime = 0.070f;
         [SerializeField] private float baseRunFps = 10.5f;
+        [SerializeField] private float baseSprintFps = 13.5f;
         [SerializeField] private float idleFps = 5.8f;
-        [SerializeField] private float dashSpeed = 8.0f;
-        [SerializeField] private float dashDuration = 0.16f;
-        [SerializeField] private float dashCooldown = 0.45f;
+
+        [Header("Snappy Dash — Space (NO Somersault!)")]
+        [SerializeField] private Key dashKey = Key.Space;
+        [SerializeField] private float dashSpeed = 9.4f;
+        [SerializeField] private float dashDuration = 0.22f;
+        [SerializeField] private float dashCooldown = 0.55f;
+        [SerializeField] private float dashIFrames = 0.20f;
+        [SerializeField, Range(0.80f, 0.96f)] private float dashBodyAlpha = 0.88f;
+
+        [Header("3-Hit Melee Combo & Micro-Lunge")]
         [SerializeField] private float attackDuration = 0.28f;
+        [SerializeField] private float hit1LungeDistance = 0.21f;
+        [SerializeField] private float hit2LungeDistance = 0.21f;
+        [SerializeField] private float hit3LungeDistance = 0.48f;
+        [SerializeField] private float comboStepWindow = 1.50f;
+        [SerializeField] private float hurtIFrames = 0.60f;
         [SerializeField] private float attackRange = 1.15f;
         [SerializeField] private int attackDamage = 25;
         [SerializeField] private float attackKnockback = 5.5f;
@@ -53,16 +68,32 @@ namespace ThungLungVanMoc.Player
         private Vector2 _currentAttackDir = Vector2.down;
 
         private InputAction _moveAction;
+        private InputAction _sprintAction;
         private InputAction _attackAction;
         private InputAction _interactAction;
         private InputAction _dashAction;
 
         private Vector2 _moveInput;
+        private bool _isSprinting;
+        private bool _isRolling;
+        private bool _isInvulnerable;
+        private float _rollElapsed;
+        private Vector2 _rollDir = Vector2.down;
+        private float _rollAfterimageTimer;
+        private float _currentSpeedMult = 1.0f;
         private Vector2 _smoothedVelocity;
         private Vector2 _prevMoveDir;
         private Vector2 _facingVector = Vector2.down;
         private int _facingDir; // 0 = Down, 1 = Side (Right mirrored for Left), 2 = Up
         private bool _flipX;
+
+        // Collision-safe attack micro-lunge state
+        private float _lungeRemainingDist;
+        private float _lungeTotalDist;
+        private float _lungeTimer;
+        private float _lungeDuration = 0.09f;
+        private Vector2 _lungeDir;
+        private readonly RaycastHit2D[] _lungeHits = new RaycastHit2D[4];
 
         private AnimState _state = AnimState.Idle;
         private float _stateTimer;
@@ -131,12 +162,34 @@ namespace ThungLungVanMoc.Player
 
         private void OnDisable()
         {
+            ResetTransientStates();
             EnableInputActions(false);
             SceneManager.sceneLoaded -= HandleSceneLoaded;
             if (PlayerProgressState.HasInstance)
             {
                 PlayerProgressState.Instance.OnSwordAcquired -= HandleSwordAcquired;
             }
+        }
+
+        private void OnDestroy()
+        {
+            ResetTransientStates();
+        }
+
+        private void ResetTransientStates()
+        {
+            _isSprinting = false;
+            _isRolling = false;
+            _isInvulnerable = false;
+            _invulnTimer = 0f;
+            _hitFlashTimer = 0f;
+            _rollElapsed = 0f;
+            _currentSpeedMult = 1.0f;
+            _lungeRemainingDist = 0f;
+            _lungeTimer = 0f;
+            _queuedNextAttack = false;
+            SetBodyTint(Color.white);
+            _visuals?.SetVisualAlpha(1f);
         }
 
         private void Start()
@@ -149,26 +202,51 @@ namespace ThungLungVanMoc.Player
         private void Update()
         {
             if (_dashCooldownTimer > 0f) _dashCooldownTimer -= Time.deltaTime;
-            if (_invulnTimer > 0f) _invulnTimer -= Time.deltaTime;
+            if (_invulnTimer > 0f)
+            {
+                _invulnTimer -= Time.deltaTime;
+                if (_invulnTimer <= 0f && !_isRolling) _isInvulnerable = false;
+            }
             if (_comboResetTimer > 0f)
             {
                 _comboResetTimer -= Time.deltaTime;
                 if (_comboResetTimer <= 0f) _comboSwingIndex = 0;
             }
 
+            // Distinct player hurt feedback: brief white-warm pop (0.06s) + crisp i-frame blink (separate from enemy solid red!)
             if (_hitFlashTimer > 0f)
             {
                 _hitFlashTimer -= Time.deltaTime;
-                SetBodyTint(_hitFlashTimer > 0f ? new Color(1f, 0.45f, 0.45f, 1f) : Color.white);
+                SetBodyTint(_hitFlashTimer > 0f ? new Color(1f, 0.72f, 0.72f, 1f) : Color.white);
+            }
+            if (_isRolling)
+            {
+                _visuals?.SetVisualAlpha(dashBodyAlpha);
+            }
+            else if (_invulnTimer > 0f)
+            {
+                float blinkAlpha = (Mathf.FloorToInt(Time.time * 14f) % 2 == 0) ? 0.45f : 1.0f;
+                _visuals?.SetVisualAlpha(blinkAlpha);
+            }
+            else
+            {
+                _visuals?.SetVisualAlpha(1f);
             }
 
             _moveInput = _moveAction.ReadValue<Vector2>();
             if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
 
-            if (_state != AnimState.Attack && _state != AnimState.Dash && _moveInput.sqrMagnitude > 0.01f)
+            // Hold Left Shift or Right Shift to Sprint (smoothly switches to dedicated sprint_* animation!)
+            bool shiftHeld = _sprintAction != null && _sprintAction.IsPressed();
+            _isSprinting = shiftHeld && _moveInput.sqrMagnitude > 0.01f && _state != AnimState.Attack && _state != AnimState.Roll;
+            float targetMult = _isSprinting ? Mathf.Max(1f, sprintSpeedMultiplier) : 1.0f;
+            _currentSpeedMult = (_state == AnimState.Attack || _state == AnimState.Roll)
+                ? 1.0f
+                : Mathf.MoveTowards(_currentSpeedMult, targetMult, Time.deltaTime * 6.5f);
+
+            if (_state != AnimState.Attack && _state != AnimState.Roll && _moveInput.sqrMagnitude > 0.01f)
             {
                 Vector2 dirNorm = _moveInput.normalized;
-                // Subtle warm-earth dust puff when sharply reversing direction while running
                 if (_prevMoveDir.sqrMagnitude > 0.5f && _smoothedVelocity.sqrMagnitude > 2.2f && Vector2.Dot(_prevMoveDir, dirNorm) < -0.35f)
                 {
                     _visuals?.TriggerFootstepDust(-dirNorm, count: 2, sizeMult: 0.62f);
@@ -177,17 +255,19 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame())
+            if (_interactAction.WasPressedThisFrame() && !_isRolling)
             {
                 TryInteractNearest();
             }
 
-            if (_dashAction.WasPressedThisFrame() && _dashCooldownTimer <= 0f && _state != AnimState.Attack)
+            // Dodge Roll (configurable rollKey = Space by default) with clean cancel out of attack Follow-Through!
+            bool canCancelAttack = _state == AnimState.Attack && _visuals != null && _visuals.CurrentSwingPhase == ArenChibiVisuals.SwingPhase.FollowThrough;
+            if (_dashAction.WasPressedThisFrame() && !_isRolling && _dashCooldownTimer <= 0f && (_state != AnimState.Attack || canCancelAttack))
             {
-                StartDash();
+                StartRoll();
             }
 
-            if (_attackAction.WasPressedThisFrame() && PlayerProgressState.Instance.HasSword && _state != AnimState.Dash)
+            if (_attackAction.WasPressedThisFrame() && PlayerProgressState.Instance.HasSword && !_isRolling)
             {
                 if (_state != AnimState.Attack)
                 {
@@ -204,43 +284,99 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
+            float fdt = Time.fixedDeltaTime;
+
+            // Collision-safe forward micro-lunge for Hit 1/2/3 (Unity 6 ContactFilter2D.noFilter — 0 warnings!)
+            if (_lungeTimer > 0f && _lungeRemainingDist > 0.0005f && _rb != null)
+            {
+                _lungeTimer -= fdt;
+                float norm = Mathf.Clamp01(_lungeTimer / Mathf.Max(0.02f, _lungeDuration));
+                float step = Mathf.Min(_lungeRemainingDist, (_lungeTotalDist / Mathf.Max(0.02f, _lungeDuration)) * (0.45f + 1.1f * norm) * fdt);
+                if (step > 0.0005f)
+                {
+                    ContactFilter2D filter = ContactFilter2D.noFilter;
+                    filter.useTriggers = false;
+                    int hitCount = _rb.Cast(_lungeDir, filter, _lungeHits, step + 0.04f);
+                    float allowed = step;
+                    for (int i = 0; i < hitCount; i++)
+                    {
+                        Collider2D c = _lungeHits[i].collider;
+                        if (c == null || c.gameObject == gameObject) continue;
+                        allowed = Mathf.Min(allowed, Mathf.Max(0f, _lungeHits[i].distance - 0.03f));
+                    }
+                    if (allowed > 0.0005f)
+                    {
+                        _rb.MovePosition(_rb.position + _lungeDir * allowed);
+                        _lungeRemainingDist -= allowed;
+                    }
+                    else
+                    {
+                        _lungeRemainingDist = 0f;
+                        _lungeTimer = 0f;
+                    }
+                }
+            }
+
             Vector2 desiredVelocity;
             switch (_state)
             {
-                case AnimState.Dash:
-                    desiredVelocity = _facingVector.normalized * dashSpeed;
-                    _smoothedVelocity = desiredVelocity;
-                    break;
-                case AnimState.Attack:
+                case AnimState.Roll:
+                {
+                    // Snappy Dash (uses sprint_* leaning pose, NOT somersault) + ease-out tail in final 25% + ContactFilter2D.noFilter!
+                    float norm = Mathf.Clamp01(_rollElapsed / Mathf.Max(0.05f, dashDuration));
+                    float ease = norm > 0.75f ? Mathf.Lerp(1f, 0.35f, (norm - 0.75f) / 0.25f) : 1f;
+                    float currentDashSpeed = dashSpeed * ease;
                     desiredVelocity = Vector2.zero;
-                    _smoothedVelocity = Vector2.MoveTowards(_smoothedVelocity, Vector2.zero, (moveSpeed / Mathf.Max(0.03f, decelTime)) * 1.4f * Time.fixedDeltaTime);
+                    _smoothedVelocity = Vector2.zero;
+
+                    if (_rb != null)
+                    {
+                        float step = currentDashSpeed * fdt;
+                        ContactFilter2D filter = ContactFilter2D.noFilter;
+                        filter.useTriggers = false;
+                        int hitCount = _rb.Cast(_rollDir, filter, _lungeHits, step + 0.04f);
+                        float allowed = step;
+                        for (int i = 0; i < hitCount; i++)
+                        {
+                            Collider2D c = _lungeHits[i].collider;
+                            if (c == null || c.gameObject == gameObject) continue;
+                            allowed = Mathf.Min(allowed, Mathf.Max(0f, _lungeHits[i].distance - 0.03f));
+                        }
+                        if (allowed > 0.0005f) _rb.MovePosition(_rb.position + _rollDir * allowed);
+                    }
+                    break;
+                }
+                case AnimState.Attack:
+                    _smoothedVelocity = Vector2.MoveTowards(_smoothedVelocity, Vector2.zero, (moveSpeed / Mathf.Max(0.03f, decelTime)) * 1.6f * fdt);
                     desiredVelocity = _smoothedVelocity;
                     break;
                 default:
                 {
-                    Vector2 target = _moveInput * moveSpeed;
+                    float activeMaxSpeed = moveSpeed * _currentSpeedMult;
+                    Vector2 target = _moveInput * activeMaxSpeed;
                     bool accelerating = target.sqrMagnitude > _smoothedVelocity.sqrMagnitude && _moveInput.sqrMagnitude > 0.01f;
                     float rampTime = Mathf.Max(0.03f, accelerating ? accelTime : decelTime);
-                    float maxDelta = (moveSpeed / rampTime) * Time.fixedDeltaTime;
+                    float maxDelta = (activeMaxSpeed / rampTime) * fdt;
                     _smoothedVelocity = Vector2.MoveTowards(_smoothedVelocity, target, maxDelta);
                     desiredVelocity = _smoothedVelocity;
                     break;
                 }
             }
 
-            _knockbackVelocity = Vector2.MoveTowards(_knockbackVelocity, Vector2.zero, 30f * Time.fixedDeltaTime);
+            _knockbackVelocity = Vector2.MoveTowards(_knockbackVelocity, Vector2.zero, 30f * fdt);
             _rb.linearVelocity = desiredVelocity + _knockbackVelocity;
         }
 
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
-            if (_invulnTimer > 0f) return;
+            if (_isInvulnerable || _isRolling || _invulnTimer > 0f) return;
 
             PlayerProgressState.Instance.ApplyDamage(damage);
-            _invulnTimer = 0.55f;
-            _hitFlashTimer = 0.14f;
+            _isInvulnerable = true;
+            _invulnTimer = hurtIFrames;
+            _hitFlashTimer = 0.065f;
             _knockbackVelocity = knockbackImpulse;
-            SetBodyTint(new Color(1f, 0.45f, 0.45f, 1f));
+            SetBodyTint(new Color(1f, 0.72f, 0.72f, 1f));
             _visuals?.TriggerDamageFlash();
         }
 
@@ -294,6 +430,10 @@ namespace ThungLungVanMoc.Player
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            _comboSwingIndex = 0;
+            _comboResetTimer = 0f;
+            ResetTransientStates();
+            if (_state == AnimState.Roll || _state == AnimState.Attack) _state = AnimState.Idle;
             MoveToPendingSpawnIfNeeded();
             SyncSwordVisual();
             RefreshBodyShadow();
@@ -393,17 +533,33 @@ namespace ThungLungVanMoc.Player
             }
         }
 
-        private void StartDash()
+        private int _dashAfterimagesSpawned;
+
+        private void StartRoll()
         {
-            _state = AnimState.Dash;
+            if (_state == AnimState.Attack) _visuals?.CancelActiveAttackForRoll();
+
+            _rollDir = _moveInput.sqrMagnitude > 0.05f ? _moveInput.normalized : (_facingVector.sqrMagnitude > 0.01f ? _facingVector.normalized : Vector2.down);
+            UpdateFacingFromVector(_rollDir, forceSnap: true);
+
+            _state = AnimState.Roll;
+            _isRolling = true;
+            _isSprinting = false;
+            _currentSpeedMult = 1.0f;
+            _isInvulnerable = true;
+            _invulnTimer = Mathf.Max(_invulnTimer, dashIFrames);
+            _rollElapsed = 0f;
+            _rollAfterimageTimer = 0f;
+            _dashAfterimagesSpawned = 0;
             _stateTimer = dashDuration;
             _dashCooldownTimer = dashCooldown;
             _frameTimer = 0f;
             _animSubIndex = 0;
             _lastDustSubIndex = -1;
             _queuedNextAttack = false;
-            if (_moveInput.sqrMagnitude > 0.01f) UpdateFacingFromVector(_moveInput, forceSnap: true);
-            _visuals?.TriggerDashStart(_facingVector);
+            _lungeRemainingDist = 0f;
+            _lungeTimer = 0f;
+            _visuals?.TriggerDashStart(_rollDir);
         }
 
         private void StartAttack()
@@ -418,13 +574,17 @@ namespace ThungLungVanMoc.Player
 
             _currentAttackDir = ResolveCursorOrFacingDir();
             UpdateFacingFromVector(_currentAttackDir, forceSnap: true);
+            _isSprinting = false;
+            _currentSpeedMult = 1.0f;
 
-            // Alternating 4-Hit Combo:
-            // 0 = Low horizontal sweep -> 1 = Overhead vertical chop -> 2 = Reverse diagonal slash -> 3 = Wider finishing sweep
+            // Snappy 3-Hit Normal Combo:
+            // 0 = Horizontal Crescent Sweep (+0.21u micro-lunge)
+            // 1 = Reverse Return Slash (+0.21u micro-lunge)
+            // 2 = Forward Thrust Lunge Finisher (+0.40u collision-safe lunge + cyan-white streak + heavier hitstop!)
             _activeComboStep = _comboSwingIndex;
-            _currentSwingHeavy = (_activeComboStep == 3);
-            _comboSwingIndex = (_comboSwingIndex + 1) % 4;
-            _comboResetTimer = 0.85f;
+            _currentSwingHeavy = (_activeComboStep == 2);
+            _comboSwingIndex = (_comboSwingIndex + 1) % 3;
+            _comboResetTimer = comboStepWindow;
 
             if (_visuals != null)
             {
@@ -435,6 +595,17 @@ namespace ThungLungVanMoc.Player
             {
                 _stateTimer = attackDuration;
             }
+        }
+
+        private void TriggerAttackMicroLunge()
+        {
+            float dist = _activeComboStep == 0 ? hit1LungeDistance : (_activeComboStep == 1 ? hit2LungeDistance : hit3LungeDistance);
+            if (dist <= 0.005f) return;
+            _lungeDir = _currentAttackDir.sqrMagnitude > 0.01f ? _currentAttackDir.normalized : _facingVector.normalized;
+            _lungeTotalDist = dist;
+            _lungeRemainingDist = dist;
+            _lungeDuration = _activeComboStep == 2 ? 0.115f : 0.080f;
+            _lungeTimer = _lungeDuration;
         }
 
         private Vector2 ResolveCursorOrFacingDir()
@@ -454,14 +625,34 @@ namespace ThungLungVanMoc.Player
             bool smoothActive = _visuals != null && _visuals.IsSmoothActive;
             float actualSpeed = _rb != null ? _rb.linearVelocity.magnitude : _smoothedVelocity.magnitude;
 
-            if (_state == AnimState.Dash)
+            if (_state == AnimState.Roll)
             {
                 _stateTimer -= dt;
-                AdvanceFrames(dt, 2, 0.08f, loop: false);
+                _rollElapsed += dt;
+                // Cycle athletic leaning sprint_* pose (NO somersault ball!)
+                float norm = Mathf.Clamp01(_rollElapsed / Mathf.Max(0.05f, dashDuration));
+                _animSubIndex = Mathf.Clamp(Mathf.FloorToInt(norm * 6f), 0, 5);
+
+                // Emit exactly 3 crisp fading pixel afterimages (alpha 0.48 -> 0.28 -> 0.12)
+                _rollAfterimageTimer -= dt;
+                if (_dashAfterimagesSpawned < 3 && _rollAfterimageTimer <= 0f)
+                {
+                    float[] alphas = { 0.48f, 0.28f, 0.12f };
+                    Color tint = Color.Lerp(new Color(0.45f, 0.72f, 0.80f, 1f), new Color(0.86f, 0.98f, 1f, 1f), _dashAfterimagesSpawned * 0.35f);
+                    tint.a = alphas[_dashAfterimagesSpawned];
+                    _visuals?.SpawnDashAfterimage(tint, 0.22f);
+                    _dashAfterimagesSpawned++;
+                    _rollAfterimageTimer = 0.055f;
+                }
+
                 if (_stateTimer <= 0f)
                 {
-                    _visuals?.TriggerDashEnd(_facingVector);
-                    _state = (_moveInput.sqrMagnitude > 0.01f || actualSpeed > 0.35f) ? AnimState.Walk : AnimState.Idle;
+                    _isRolling = false;
+                    if (_invulnTimer <= 0f) _isInvulnerable = false;
+                    _visuals?.SetVisualAlpha(1f);
+                    _visuals?.TriggerDashEnd(_rollDir);
+                    bool moveHeld = _moveInput.sqrMagnitude > 0.01f;
+                    _state = moveHeld ? (_sprintAction != null && _sprintAction.IsPressed() ? AnimState.Sprint : AnimState.Walk) : AnimState.Idle;
                     _animSubIndex = 0;
                     _frameTimer = 0f;
                     _lastDustSubIndex = -1;
@@ -487,7 +678,8 @@ namespace ThungLungVanMoc.Player
                     }
                     else
                     {
-                        _state = (_moveInput.sqrMagnitude > 0.01f || actualSpeed > 0.35f) ? AnimState.Walk : AnimState.Idle;
+                        bool moveHeld = _moveInput.sqrMagnitude > 0.01f || actualSpeed > 0.35f;
+                        _state = moveHeld ? (_isSprinting ? AnimState.Sprint : AnimState.Walk) : AnimState.Idle;
                         _animSubIndex = 0;
                         _frameTimer = 0f;
                         _lastDustSubIndex = -1;
@@ -497,7 +689,7 @@ namespace ThungLungVanMoc.Player
             else
             {
                 bool moving = _moveInput.sqrMagnitude > 0.01f || actualSpeed > 0.30f;
-                AnimState next = moving ? AnimState.Walk : AnimState.Idle;
+                AnimState next = moving ? (_isSprinting ? AnimState.Sprint : AnimState.Walk) : AnimState.Idle;
                 if (next != _state)
                 {
                     _state = next;
@@ -506,20 +698,20 @@ namespace ThungLungVanMoc.Player
                     _lastDustSubIndex = -1;
                 }
 
-                if (_state == AnimState.Walk)
+                if (_state == AnimState.Walk || _state == AnimState.Sprint)
                 {
                     int runCount = smoothActive ? 6 : 4;
-                    float speedRatio = Mathf.Clamp(actualSpeed / Mathf.Max(0.5f, moveSpeed), 0.35f, 1.35f);
-                    float fps = (smoothActive ? baseRunFps : 8.7f) * speedRatio;
+                    float refSpeed = _state == AnimState.Sprint ? moveSpeed * sprintSpeedMultiplier : moveSpeed;
+                    float speedRatio = Mathf.Clamp(actualSpeed / Mathf.Max(0.5f, refSpeed), 0.40f, 1.25f);
+                    float fps = (_state == AnimState.Sprint ? baseSprintFps * sprintAnimSpeedMultiplier : (smoothActive ? baseRunFps : 8.7f)) * speedRatio;
                     AdvanceFrames(dt, runCount, 1f / fps, loop: true);
 
-                    // Spawn warm-earth pixel footstep dust puffs strictly on Contact A (0) and Contact B (3)!
                     int contactB = smoothActive ? 3 : 2;
                     if ((_animSubIndex == 0 || _animSubIndex == contactB) && _animSubIndex != _lastDustSubIndex && actualSpeed > 0.85f)
                     {
                         _lastDustSubIndex = _animSubIndex;
                         Vector2 dustDir = _rb != null && _rb.linearVelocity.sqrMagnitude > 0.1f ? _rb.linearVelocity.normalized : _facingVector;
-                        _visuals?.TriggerFootstepDust(dustDir, count: 2, sizeMult: 0.54f);
+                        _visuals?.TriggerFootstepDust(dustDir, count: _state == AnimState.Sprint ? 3 : 2, sizeMult: _state == AnimState.Sprint ? 0.62f : 0.50f);
                     }
                 }
                 else
@@ -528,7 +720,11 @@ namespace ThungLungVanMoc.Player
                 }
             }
 
-            int stateCode = _state == AnimState.Walk ? 1 : (_state == AnimState.Dash ? 2 : (_state == AnimState.Attack ? 3 : 0));
+            // State 4 = Sprint (also used for Space Dash — athletic leaning pose, NEVER a ball roll!)
+            int stateCode = _state == AnimState.Walk ? 1
+                          : _state == AnimState.Attack ? 3
+                          : (_state == AnimState.Sprint || _state == AnimState.Roll) ? 4
+                          : 0;
             if (!smoothActive)
             {
                 _equipment.ApplyFrame(ResolveLegacyFrameIndex(), _flipX);
@@ -540,6 +736,7 @@ namespace ThungLungVanMoc.Player
                 _rb != null ? _rb.linearVelocity : _smoothedVelocity,
                 _facingDir,
                 _flipX,
+                _isSprinting,
                 dt);
 
             if (_state == AnimState.Attack && !_attackHitTriggered)
@@ -548,6 +745,7 @@ namespace ThungLungVanMoc.Player
                 if (readyForHit)
                 {
                     _attackHitTriggered = true;
+                    TriggerAttackMicroLunge();
                     PerformSwordSweepHit();
                 }
             }
@@ -576,10 +774,11 @@ namespace ThungLungVanMoc.Player
                 case AnimState.Idle:
                     return _facingDir * 4 + (_animSubIndex % 4);
                 case AnimState.Walk:
+                case AnimState.Sprint:
                     return 12 + _facingDir * 4 + (_animSubIndex % 4);
                 case AnimState.Attack:
                     return 24 + _facingDir * 4 + (_animSubIndex % 4);
-                case AnimState.Dash:
+                case AnimState.Roll:
                     return 36 + _facingDir * 2 + (_animSubIndex % 2);
                 default:
                     return 0;
@@ -591,8 +790,9 @@ namespace ThungLungVanMoc.Player
             Vector2 dir = _currentAttackDir.sqrMagnitude > 0.01f
                 ? _currentAttackDir.normalized
                 : (_facingVector.sqrMagnitude > 0.01f ? _facingVector.normalized : Vector2.down);
-            float reach = _currentSwingHeavy ? attackRange * 1.14f : attackRange;
-            Vector2 hitCenter = (Vector2)transform.position + new Vector2(0f, 0.35f) + dir * 0.72f;
+            bool isThrustFinisher = (_activeComboStep == 2);
+            float reach = isThrustFinisher ? attackRange * 1.24f : attackRange;
+            Vector2 hitCenter = (Vector2)transform.position + new Vector2(0f, 0.35f) + dir * (isThrustFinisher ? 0.96f : 0.72f);
             Collider2D[] hits = Physics2D.OverlapCircleAll(hitCenter, reach);
 
             for (int i = 0; i < hits.Length; i++)
@@ -605,9 +805,11 @@ namespace ThungLungVanMoc.Player
                 {
                     Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
                     if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
-                    bool isCritOrHeavy = _currentSwingHeavy || Random.value < 0.16f;
-                    int dmg = isCritOrHeavy ? Mathf.RoundToInt(attackDamage * 1.38f) : attackDamage;
-                    float kb = isCritOrHeavy ? attackKnockback * 1.28f : attackKnockback;
+                    bool isCritOrHeavy = isThrustFinisher || Random.value < 0.16f;
+                    int dmg = isThrustFinisher
+                        ? Mathf.RoundToInt(attackDamage * 1.45f)
+                        : (isCritOrHeavy ? Mathf.RoundToInt(attackDamage * 1.32f) : attackDamage);
+                    float kb = isThrustFinisher ? attackKnockback * 1.45f : attackKnockback;
                     enemy.TakeDamage(dmg, kbDir * kb, isCritOrHeavy);
                 }
             }
@@ -668,6 +870,10 @@ namespace ThungLungVanMoc.Player
                 .With("Right", "<Keyboard>/rightArrow");
             _moveAction.AddBinding("<Gamepad>/leftStick");
 
+            _sprintAction = new InputAction("Sprint", InputActionType.Button);
+            _sprintAction.AddBinding("<Keyboard>/leftShift");
+            _sprintAction.AddBinding("<Keyboard>/rightShift");
+
             _attackAction = new InputAction("Attack", InputActionType.Button);
             _attackAction.AddBinding("<Mouse>/leftButton");
             _attackAction.AddBinding("<Keyboard>/j");
@@ -678,9 +884,10 @@ namespace ThungLungVanMoc.Player
             _interactAction.AddBinding("<Keyboard>/f");
             _interactAction.AddBinding("<Gamepad>/buttonSouth");
 
+            // Snappy Dash uses configurable dashKey (default Space — conflict-free with Shift Sprint, E Interact & LeftClick/J Attack!)
             _dashAction = new InputAction("Dash", InputActionType.Button);
-            _dashAction.AddBinding("<Keyboard>/leftShift");
-            _dashAction.AddBinding("<Keyboard>/space");
+            string keyName = dashKey.ToString();
+            _dashAction.AddBinding($"<Keyboard>/{keyName.ToLowerInvariant()}");
             _dashAction.AddBinding("<Gamepad>/buttonEast");
         }
 
@@ -689,6 +896,7 @@ namespace ThungLungVanMoc.Player
             if (enable)
             {
                 _moveAction?.Enable();
+                _sprintAction?.Enable();
                 _attackAction?.Enable();
                 _interactAction?.Enable();
                 _dashAction?.Enable();
@@ -696,6 +904,7 @@ namespace ThungLungVanMoc.Player
             else
             {
                 _moveAction?.Disable();
+                _sprintAction?.Disable();
                 _attackAction?.Disable();
                 _interactAction?.Disable();
                 _dashAction?.Disable();

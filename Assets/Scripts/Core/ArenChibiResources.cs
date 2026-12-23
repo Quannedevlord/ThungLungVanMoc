@@ -3,14 +3,21 @@ using UnityEngine;
 namespace ThungLungVanMoc.CombatFeel
 {
     /// <summary>
-    /// Lightweight Resources asset holding references to combat VFX smears, particles, contact shadow &amp; flash materials
-    /// so CombatFeelManager &amp; ArenChibiVisuals work cleanly across all Chapter 1 scenes without touching any map scene.
+    /// Lightweight Resources asset holding references to combat VFX smears, dedicated sword/scabbard poses,
+    /// thrust streak, particles, contact shadow &amp; flash materials across all Chapter 1 scenes.
     /// </summary>
     public class ArenChibiResources : ScriptableObject
     {
         public Sprite slashArcSprite;
         public Sprite slashSmearWideSprite;
         public Sprite slashSmearHeavySprite;
+        public Sprite thrustStreakSprite;
+        public Sprite swordSheathedSprite;
+        public Sprite swordScabbardEmptySprite;
+        public Sprite swordRestBackSprite;
+        public Sprite swordSlashSweepSprite;
+        public Sprite swordThrustFlatSprite;
+        public Sprite swordBackFollowSprite;
         public Sprite scabbardSprite;
         public Sprite contactShadowSprite;
         public Texture2D vfxParticlesTexture;

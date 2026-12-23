@@ -16,14 +16,14 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class ArenSetupEditor
     {
-        public const string ArenStripsFolder = "Assets/_Game/Art/Characters/Aren/png_strips";
-        public const string ArenWeaponSheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/hybrid_weapons_single_32px.png";
-        public const string ArenHatSheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/hybrid_hats_3dir_96x96.png";
-        public const string BodySheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/aren_base_body_02_body_96x96.png";
-        public const string HairSheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/aren_base_body_03_hair_black_96x96.png";
-        public const string BootsSheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/equip_boots_leather_96x96.png";
-        public const string ArmorSheetPath = "Assets/_Game/Art/Characters/Aren/png_strips/equip_armor_orange_gi_96x96.png";
-        public const string PlayerPrefabPath = "Assets/_Game/Prefabs/Player/Player_Aren.prefab";
+        public const string ArenStripsFolder = "Assets/Sprites/Characters/Aren/png_strips";
+        public const string ArenWeaponSheetPath = "Assets/Sprites/Characters/Aren/png_strips/hybrid_weapons_single_32px.png";
+        public const string ArenHatSheetPath = "Assets/Sprites/Characters/Aren/png_strips/hybrid_hats_3dir_96x96.png";
+        public const string BodySheetPath = "Assets/Sprites/Characters/Aren/png_strips/aren_base_body_02_body_96x96.png";
+        public const string HairSheetPath = "Assets/Sprites/Characters/Aren/png_strips/aren_base_body_03_hair_black_96x96.png";
+        public const string BootsSheetPath = "Assets/Sprites/Characters/Aren/png_strips/equip_boots_leather_96x96.png";
+        public const string ArmorSheetPath = "Assets/Sprites/Characters/Aren/png_strips/equip_armor_orange_gi_96x96.png";
+        public const string PlayerPrefabPath = "Assets/Prefabs/Player/Player_Aren.prefab";
 
         private static readonly string[] HatCellNamesByRowFromBottom =
         {
@@ -241,7 +241,7 @@ namespace ThungLungVanMoc.EditorTools
 
         private static GameObject BuildPlayerArenPrefab()
         {
-            EnsureFolderPath("Assets/_Game/Prefabs/Player");
+            EnsureFolderPath("Assets/Prefabs/Player");
 
             Material litMat = AssetDatabase.LoadAssetAtPath<Material>(
                 AssetDatabase.GUIDToAssetPath("a97c105638bdf8b4a8650670310a4cd3"));
@@ -293,7 +293,7 @@ namespace ThungLungVanMoc.EditorTools
                 eq.ApplyFrame(0, false);
 
                 ProjectedSpriteShadow castShadow = eq.bodySR.gameObject.AddComponent<ProjectedSpriteShadow>();
-                Material castMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Game/Materials/Shadows/Mat_CastShadow_Map1A.mat");
+                Material castMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/Shadows/Mat_CastShadow_Map1A.mat");
                 if (castMat != null)
                 {
                     castShadow.Configure(castMat, 0f, "GroundDetail", 4, 1.0f, false, default, null, false);

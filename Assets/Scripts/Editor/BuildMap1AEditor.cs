@@ -13,7 +13,7 @@ using UnityEngine.Tilemaps;
 namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
-    /// Unity 6.3 LTS Scene Builder cho Map 1A - Lang Moc Khe (Assets/_Game/Scenes/Map1A_MocKhe.unity).
+    /// Unity 6.3 LTS Scene Builder cho Map 1A - Lang Moc Khe (Assets/Scenes/Map1A_MocKhe.unity).
     /// Su dung 100% bo asset dong nhat 64px (chapter1_moc_khe_village_64px.png, PPU = 64 -> 1 o = 1 Unity unit)
     /// cho toan bo dia hinh, vach dat, song/thac/ho, cau, bac thang, nha, hang rao, cay va dao cu.
     /// Anh sang ban ngay tuoi sang (GlobalLight2D = #FFFDF7, Intensity = 1.10), khong phu mang toi/duc.
@@ -21,12 +21,12 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class BuildMap1AEditor
     {
-        private const string ScenePath = "Assets/_Game/Scenes/Map1A_MocKhe.unity";
-        private const string TilesFolder64 = "Assets/_Game/Art/Tiles/MocKheVillage64";
-        private const string PineExtrasPath = "Assets/_Game/Art/Chapter1/map1a_pine_extras_64px.png";
-        private const string PixelLeafPath = "Assets/_Game/Art/EnvironmentFX/fx_pixel_leaf_64px.png";
-        private const string WhiteOverlayPath = "Assets/_Game/Art/EnvironmentFX/fx_white_4x4.png";
-        private const string SmokePuffPath = "Assets/_Game/Art/EnvironmentFX/fx_smoke_puff_32px.png";
+        private const string ScenePath = "Assets/Scenes/Map1A_MocKhe.unity";
+        private const string TilesFolder64 = "Assets/Tilemaps/MocKheVillage64";
+        private const string PineExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_pine_extras_64px.png";
+        private const string PixelLeafPath = "Assets/Sprites/Environment/EnvironmentFX/fx_pixel_leaf_64px.png";
+        private const string WhiteOverlayPath = "Assets/Sprites/Environment/EnvironmentFX/fx_white_4x4.png";
+        private const string SmokePuffPath = "Assets/Sprites/Environment/EnvironmentFX/fx_smoke_puff_32px.png";
 
         // Pham vi luoi 38 x 30 tiles (PPU = 64, 1 tile = 1x1 world unit, ti le ~4:3 khop map1A.png)
         private const int MinX = -19;
@@ -36,8 +36,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static readonly string[] FxSheetPaths =
         {
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_animated_fx_32px.png",
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_animated_fx_32px.png",
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
         private static Dictionary<string, Sprite> _sprites;
@@ -71,7 +71,7 @@ namespace ThungLungVanMoc.EditorTools
                 PixelArtSetupTool.ConfigureYSorting();
 
                 EnsureFolderPath(TilesFolder64);
-                EnsureFolderPath("Assets/_Game/Scenes");
+                EnsureFolderPath("Assets/Scenes");
 
                 EditorUtility.DisplayProgressBar("Build Map 1A (Moc Khe)", "Creating scene & bright daytime lighting...", 0.2f);
                 Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -1323,8 +1323,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static Material GetOrCreateAtmosphereMaterial(string matName, string shaderName)
         {
-            EnsureFolderPath("Assets/_Game/Materials/Atmosphere");
-            string path = $"Assets/_Game/Materials/Atmosphere/{matName}.mat";
+            EnsureFolderPath("Assets/Materials/Atmosphere");
+            string path = $"Assets/Materials/Atmosphere/{matName}.mat";
             Shader shader = Shader.Find(shaderName);
             if (shader == null)
             {
@@ -1809,8 +1809,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static Material GetOrCreateFXMaterial(string matName, Shader shader)
         {
-            EnsureFolderPath("Assets/_Game/Materials/FX");
-            string path = $"Assets/_Game/Materials/FX/{matName}.mat";
+            EnsureFolderPath("Assets/Materials/FX");
+            string path = $"Assets/Materials/FX/{matName}.mat";
             Material mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null)
             {
@@ -1912,8 +1912,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static Material GetOrCreateWaterFlowMaterial(string matName, float flowMode, float flowSpeed, float shimmer, Vector2 lakeCenter)
         {
-            EnsureFolderPath("Assets/_Game/Materials/Water");
-            string path = $"Assets/_Game/Materials/Water/{matName}.mat";
+            EnsureFolderPath("Assets/Materials/Water");
+            string path = $"Assets/Materials/Water/{matName}.mat";
             Shader shader = Shader.Find("ThungLungVanMoc/2D/Sprite-Lit-WaterFlow");
             if (shader == null)
             {
@@ -2000,8 +2000,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static Material GetOrCreateFallingLeavesMaterial()
         {
-            EnsureFolderPath("Assets/_Game/Materials/FX");
-            string path = "Assets/_Game/Materials/FX/Mat_FallingLeaves.mat";
+            EnsureFolderPath("Assets/Materials/FX");
+            string path = "Assets/Materials/FX/Mat_FallingLeaves.mat";
             Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(PixelLeafPath);
             Shader shader = Shader.Find("Sprites/Default");
             if (tex == null || shader == null) return null;
@@ -2033,7 +2033,7 @@ namespace ThungLungVanMoc.EditorTools
             }
             else
             {
-                Debug.LogError("[BuildMap1AEditor] Khong tim thay file chapter1_moc_khe_village*.png (64px) trong Assets/_Game/Art/Chapter1/!");
+                Debug.LogError("[BuildMap1AEditor] Khong tim thay file chapter1_moc_khe_village*.png (64px) trong Assets/Sprites/Environment/Chapter1/!");
             }
 
             // 2. Nap bo cay thong nhon bo sung (map1a_pine_extras_64px.png)

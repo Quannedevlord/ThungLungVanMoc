@@ -15,8 +15,8 @@ namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
     /// Unity 6.3 LTS Scene Builder for upgraded Map 1B - Enchanted Sword Glade
-    /// (Assets/_Game/Scenes/Map1B_SwordGlade.unity).
-    /// - Uses dedicated seamless 64px pixel-art assets in Assets/_Game/Art/Chapter1/Map1B_Upgraded/
+    /// (Assets/Scenes/Map1B_SwordGlade.unity).
+    /// - Uses dedicated seamless 64px pixel-art assets in Assets/Sprites/Environment/Chapter1/Map1B_Upgraded/
     /// - Reuses Map 1A pines, FX overlays, cloud/sun shaders, shadow controller, and leaf dropper READ-ONLY.
     /// - Preserves 100% of gameplay layout, 7-group Hierarchy, colliders, portals, SwordAltarInteractable,
     ///   and all 5 tutorial monster prefabs (3 Forest Slimes + 2 Corrupted Wolves).
@@ -24,10 +24,10 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class BuildMap1BEditor
     {
-        private const string ScenePath = "Assets/_Game/Scenes/Map1B_SwordGlade.unity";
-        private const string UpgradedArtFolder = "Assets/_Game/Art/Chapter1/Map1B_Upgraded";
-        private const string UpgradedMatFolder = "Assets/_Game/Materials/Map1B_Upgraded";
-        private const string TilesFolder1B = "Assets/_Game/Art/Tiles/MocKheSwordGlade64";
+        private const string ScenePath = "Assets/Scenes/Map1B_SwordGlade.unity";
+        private const string UpgradedArtFolder = "Assets/Sprites/Environment/Chapter1/Map1B_Upgraded";
+        private const string UpgradedMatFolder = "Assets/Materials/Map1B_Upgraded";
+        private const string TilesFolder1B = "Assets/Tilemaps/MocKheSwordGlade64";
 
         // Dedicated Map 1B upgraded PNGs (generated pixel-exact at PPU = 64, Point, Uncompressed)
         private const string GroundCanvasPath = UpgradedArtFolder + "/map1b_ground_canvas_64px.png";
@@ -39,12 +39,12 @@ namespace ThungLungVanMoc.EditorTools
         private const string FxWispsPath      = UpgradedArtFolder + "/map1b_fx_wisps_32px.png";
 
         // Read-only shared assets (NEVER re-imported or modified!)
-        private const string Map1APineExtrasPath = "Assets/_Game/Art/Chapter1/map1a_pine_extras_64px.png";
-        private const string WhiteOverlayPath    = "Assets/_Game/Art/EnvironmentFX/fx_white_4x4.png";
+        private const string Map1APineExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_pine_extras_64px.png";
+        private const string WhiteOverlayPath    = "Assets/Sprites/Environment/EnvironmentFX/fx_white_4x4.png";
         private static readonly string[] FxSheetPaths =
         {
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_animated_fx_32px.png",
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_animated_fx_32px.png",
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
         // Map world bounds: 36 x 26 tiles (X = -18..17 -> world -18..+18, Y = -13..12 -> world -13..+13)
@@ -90,7 +90,7 @@ namespace ThungLungVanMoc.EditorTools
             {
                 EditorUtility.DisplayProgressBar("Build Map 1B (Sword Glade)", "Importing & slicing upgraded Map 1B 64px assets...", 0.10f);
                 EnsureFolderPath(UpgradedMatFolder);
-                EnsureFolderPath("Assets/_Game/Scenes");
+                EnsureFolderPath("Assets/Scenes");
                 EnsureMap1BUpgradedAssetsImportedAndSliced();
 
                 _sprites = LoadAllSprites();

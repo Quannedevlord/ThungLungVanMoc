@@ -96,7 +96,7 @@ namespace ThungLungVanMoc.EditorTools
     {
         private const string CastShaderName = "ThungLungVanMoc/2D/PixelProjectedShadow";
         private const string ContactShaderName = "ThungLungVanMoc/2D/SoftMultiplyContactShadow";
-        private const string ShadowMatFolder = "Assets/_Game/Materials/Shadows";
+        private const string ShadowMatFolder = "Assets/Materials/Shadows";
 
         private static readonly string[] SkipPrefixes =
         {
@@ -290,14 +290,14 @@ namespace ThungLungVanMoc.EditorTools
 
         public static Material GetOrCreateCleanLitMaterial()
         {
-            EnsureFolderPath("Assets/_Game/Materials/Shadows");
-            return GetOrCreateMaterial("Assets/_Game/Materials/Shadows/Mat_CleanLitProp.mat", "ThungLungVanMoc/2D/Sprite-Lit-CleanProp");
+            EnsureFolderPath("Assets/Materials/Shadows");
+            return GetOrCreateMaterial("Assets/Materials/Shadows/Mat_CleanLitProp.mat", "ThungLungVanMoc/2D/Sprite-Lit-CleanProp");
         }
 
         public static Material GetOrCreateFoliageSwayMaterial()
         {
-            EnsureFolderPath("Assets/_Game/Materials/Shadows");
-            return GetOrCreateMaterial("Assets/_Game/Materials/Shadows/Mat_FoliageSway_Map1A.mat", "ThungLungVanMoc/2D/Sprite-Lit-FoliageSway");
+            EnsureFolderPath("Assets/Materials/Shadows");
+            return GetOrCreateMaterial("Assets/Materials/Shadows/Mat_FoliageSway_Map1A.mat", "ThungLungVanMoc/2D/Sprite-Lit-FoliageSway");
         }
 
         private static bool ShouldStripBakedOval(string spriteLower)

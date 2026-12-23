@@ -13,8 +13,8 @@ namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
     /// Unity 6.3 LTS Scene Builder for upgraded Map 1C - Temple Gate (Corrupted / Blighted Zone)
-    /// (Assets/_Game/Scenes/Map1C_TempleGate.unity).
-    /// - Uses dedicated seamless 64px pixel-art assets in Assets/_Game/Art/Chapter1/Map1C_Upgraded/
+    /// (Assets/Scenes/Map1C_TempleGate.unity).
+    /// - Uses dedicated seamless 64px pixel-art assets in Assets/Sprites/Environment/Chapter1/Map1C_Upgraded/
     ///   locked to the image_ae8804.jpg / map1C.png dusty plum-charcoal, burgundy-plum cliff,
     ///   warm-taupe plaza, vivid magenta-violet rune, abyssal-teal pool & pink spirit blossom palette.
     /// - Uses custom Map 1C shaders (CorruptedMiasma, RunePulse, PoolRipple, FoliageSway),
@@ -26,9 +26,9 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class BuildMap1CEditor
     {
-        private const string ScenePath = "Assets/_Game/Scenes/Map1C_TempleGate.unity";
-        private const string UpgradedArtFolder = "Assets/_Game/Art/Chapter1/Map1C_Upgraded";
-        private const string UpgradedMatFolder = "Assets/_Game/Materials/Map1C_Upgraded";
+        private const string ScenePath = "Assets/Scenes/Map1C_TempleGate.unity";
+        private const string UpgradedArtFolder = "Assets/Sprites/Environment/Chapter1/Map1C_Upgraded";
+        private const string UpgradedMatFolder = "Assets/Materials/Map1C_Upgraded";
 
         // Dedicated Map 1C upgraded PNGs (PPU = 64, Point, Uncompressed)
         private const string UpgradedVfxFolder  = UpgradedArtFolder + "/VFX";
@@ -78,11 +78,11 @@ namespace ThungLungVanMoc.EditorTools
         };
 
         // Read-only shared assets (NEVER re-imported or modified)
-        private const string WhiteOverlayPath = "Assets/_Game/Art/EnvironmentFX/fx_white_4x4.png";
+        private const string WhiteOverlayPath = "Assets/Sprites/Environment/EnvironmentFX/fx_white_4x4.png";
         private static readonly string[] FxSheetPaths =
         {
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_animated_fx_32px.png",
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_animated_fx_32px.png",
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
         // Exact Map 1C landmarks & anchors (36 x 26 grid -> world X=-18..18, Y=-13..13)
@@ -136,7 +136,7 @@ namespace ThungLungVanMoc.EditorTools
             {
                 EditorUtility.DisplayProgressBar("Build Map 1C (Temple Gate)", "Importing & slicing upgraded Map 1C 64px assets...", 0.10f);
                 EnsureFolderPath(UpgradedMatFolder);
-                EnsureFolderPath("Assets/_Game/Scenes");
+                EnsureFolderPath("Assets/Scenes");
                 EnsureMap1CUpgradedAssetsImportedAndSliced();
 
                 _sprites = LoadAllSprites();
@@ -1350,7 +1350,7 @@ namespace ThungLungVanMoc.EditorTools
         {
             MapShadowPreset preset = CreateUpgradedMap1CShadowPreset();
 
-            // Dedicated Map 1C shadow materials stored cleanly inside Assets/_Game/Materials/Map1C_Upgraded/
+            // Dedicated Map 1C shadow materials stored cleanly inside Assets/Materials/Map1C_Upgraded/
             Material castMat = GetOrCreateMap1CMaterial("Mat_CastShadow_Map1C", "ThungLungVanMoc/2D/PixelProjectedShadow");
             Material contactStripMat = GetOrCreateMap1CMaterial("Mat_ContactStrip_Map1C", "ThungLungVanMoc/2D/SoftMultiplyContactShadow");
             Material contactRadialMat = GetOrCreateMap1CMaterial("Mat_ContactRadial_Map1C", "ThungLungVanMoc/2D/SoftMultiplyContactShadow");

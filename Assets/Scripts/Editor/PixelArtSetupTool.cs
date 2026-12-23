@@ -22,14 +22,14 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class PixelArtSetupTool
     {
-        private const string ArtRoot = "Assets/_Game/Art";
-        private const string Chapter1Folder = "Assets/_Game/Art/Chapter1";
-        private const string MocKhe64TilesFolder = "Assets/_Game/Art/Tiles/MocKheVillage64";
-        private const string SwordGlade64TilesFolder = "Assets/_Game/Art/Tiles/MocKheSwordGlade64";
-        private const string TempleGate64TilesFolder = "Assets/_Game/Art/Tiles/MocKheTempleGate64";
-        private const string Chapter1AnimFolder = "Assets/_Game/Art/Animations/Chapter1";
-        private const string Chapter1PrefabFolder = "Assets/_Game/Prefabs/Chapter1";
-        private const string MaterialsFolder = "Assets/_Game/Art/Materials";
+        private const string ArtRoot = "Assets/Sprites";
+        private const string Chapter1Folder = "Assets/Sprites/Environment/Chapter1";
+        private const string MocKhe64TilesFolder = "Assets/Tilemaps/MocKheVillage64";
+        private const string SwordGlade64TilesFolder = "Assets/Tilemaps/MocKheSwordGlade64";
+        private const string TempleGate64TilesFolder = "Assets/Tilemaps/MocKheTempleGate64";
+        private const string Chapter1AnimFolder = "Assets/Animations/Chapter1";
+        private const string Chapter1PrefabFolder = "Assets/Prefabs/Chapter1";
+        private const string MaterialsFolder = "Assets/Materials";
         private const string Renderer2DPath = "Assets/Settings/Renderer2D.asset";
         private const string GraphicsSettingsPath = "ProjectSettings/GraphicsSettings.asset";
         private const string TagManagerPath = "ProjectSettings/TagManager.asset";
@@ -37,25 +37,26 @@ namespace ThungLungVanMoc.EditorTools
         private const float Sheet64PPU = 64f;
 
         // Map 1B Animation Strips & Prefabs
-        public const string SlimeSheetPath = "Assets/_Game/Art/Chapter1/chapter1_monster_forest_slime_64x64.png";
-        public const string WolfSheetPath = "Assets/_Game/Art/Chapter1/chapter1_monster_corrupted_wolf_64x64.png";
-        public const string SwordPullVfxSheetPath = "Assets/_Game/Art/Chapter1/chapter1_sword_pull_vfx_64x64.png";
-        public const string SlimePrefabPath = "Assets/_Game/Prefabs/Chapter1/Monster_ForestSlime.prefab";
-        public const string WolfPrefabPath = "Assets/_Game/Prefabs/Chapter1/Monster_CorruptedWolf.prefab";
-        public const string SwordPullVfxPrefabPath = "Assets/_Game/Prefabs/Chapter1/VFX_SwordPull.prefab";
+        public const string SlimeSheetPath = "Assets/Sprites/Characters/Chapter1/chapter1_monster_forest_slime_64x64.png";
+        public const string WolfSheetPath = "Assets/Sprites/Characters/Chapter1/chapter1_monster_corrupted_wolf_64x64.png";
+        public const string SwordPullVfxSheetPath = "Assets/Sprites/Environment/Chapter1/chapter1_sword_pull_vfx_64x64.png";
+        public const string SlimePrefabPath = "Assets/Prefabs/Chapter1/Monster_ForestSlime.prefab";
+        public const string WolfPrefabPath = "Assets/Prefabs/Chapter1/Monster_CorruptedWolf.prefab";
+        public const string SwordPullVfxPrefabPath = "Assets/Prefabs/Chapter1/VFX_SwordPull.prefab";
 
         // Map 1C Animation Strips & Prefabs
-        public const string TeleportPortalVfxSheetPath = "Assets/_Game/Art/Chapter1/chapter1_teleport_portal_vfx_128x128.png";
-        public const string TempleBrazierSheetPath = "Assets/_Game/Art/Chapter1/chapter1_temple_brazier_flame_64x64.png";
-        public const string BossGuardianSheetPath = "Assets/_Game/Art/Chapter1/chapter1_boss_guardian_64x64.png";
-        public const string TeleportPortalVfxPrefabPath = "Assets/_Game/Prefabs/Chapter1/VFX_TeleportPortal.prefab";
-        public const string TempleBrazierPrefabPath = "Assets/_Game/Prefabs/Chapter1/Prop_TempleBrazier.prefab";
-        public const string BossGuardianPrefabPath = "Assets/_Game/Prefabs/Chapter1/Boss_Guardian.prefab";
+        public const string TeleportPortalVfxSheetPath = "Assets/Sprites/Environment/Chapter1/chapter1_teleport_portal_vfx_128x128.png";
+        public const string TempleBrazierSheetPath = "Assets/Sprites/Environment/Chapter1/chapter1_temple_brazier_flame_64x64.png";
+        public const string BossGuardianSheetPath = "Assets/Sprites/Characters/Chapter1/chapter1_boss_guardian_64x64.png";
+        public const string TeleportPortalVfxPrefabPath = "Assets/Prefabs/Chapter1/VFX_TeleportPortal.prefab";
+        public const string TempleBrazierPrefabPath = "Assets/Prefabs/Chapter1/Prop_TempleBrazier.prefab";
+        public const string BossGuardianPrefabPath = "Assets/Prefabs/Chapter1/Boss_Guardian.prefab";
 
         private static readonly string[] JsonSliceFolders =
         {
-            "Assets/_Game/Art/Chapter1",
-            "Assets/_Game/Art/EnvironmentFX"
+            "Assets/Sprites/Environment/Chapter1",
+            "Assets/Sprites/Characters/Chapter1",
+            "Assets/Sprites/Environment/EnvironmentFX"
         };
 
         public static readonly string[] RequiredSortingLayers =

@@ -9,24 +9,24 @@ namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
     /// Unity 6.3 LTS single-button setup tool for Smooth Classic 3/4 ARPG Aren &amp; CombatFeel resources:
-    /// - Slices Assets/_Game/Art/Characters/ArenSmooth/aren_smooth_sheet.png (1536x288, 16x3 = 48 frames @ 96x96):
+    /// - Slices Assets/Sprites/Characters/ArenSmooth/aren_smooth_sheet.png (1536x288, 16x3 = 48 frames @ 96x96):
     ///   Per direction (Down, Right [mirror X for Left], Up): 4 idle breathing + 6 ARPG run + 4 attack + 2 dash.
     ///   Import standard: PPU=64, FilterMode.Point, Uncompressed, mipmapEnabled=false, FullRect, bottom-center feet pivot (0.5, 19/96).
-    /// - Configures shared combat VFX textures &amp; materials inside Assets/_Game/Art/Characters/ArenChibi/ (preserved GUIDs).
+    /// - Configures shared combat VFX textures &amp; materials inside Assets/Sprites/Characters/ArenChibi/ (preserved GUIDs).
     /// - Updates Assets/_Game/Resources/ArenChibiResources.asset &amp; Player_Aren.prefab cleanly (URP 2D Sprite-Lit,
     ///   tight oval contact shadow, hand-anchored weapon slot intact, 0 missing scripts).
     /// Menu: ThungLungVanMoc/Setup Player Aren (Smooth)
     /// </summary>
     public static class ArenChibiSetupEditor
     {
-        private const string SmoothFolder      = "Assets/_Game/Art/Characters/ArenSmooth";
+        private const string SmoothFolder      = "Assets/Sprites/Characters/ArenSmooth";
         private const string SmoothSheetPath   = SmoothFolder + "/aren_smooth_sheet.png";
 
-        private const string VfxFolder         = "Assets/_Game/Art/Characters/ArenChibi";
-        private const string MatFolder         = VfxFolder + "/Materials";
+        private const string VfxFolder         = "Assets/Sprites/Characters/ArenChibi";
+        private const string MatFolder         = "Assets/Materials/ArenChibi";
         private const string ResourcesFolder   = "Assets/_Game/Resources";
         private const string ResourcesPath     = ResourcesFolder + "/ArenChibiResources.asset";
-        private const string PlayerPrefab      = "Assets/_Game/Prefabs/Player/Player_Aren.prefab";
+        private const string PlayerPrefab      = "Assets/Prefabs/Player/Player_Aren.prefab";
 
         private const string ContactShadowPath   = VfxFolder + "/aren_chibi_contact_shadow.png";
         private const string SlashSmearWidePath  = VfxFolder + "/aren_slash_smear_wide.png";

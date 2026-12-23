@@ -13,10 +13,10 @@ namespace ThungLungVanMoc.EditorTools
 {
     /// <summary>
     /// Unity 6.3 LTS Scene Builder for upgraded Map 1D - Boss Arena (Chapter 1 Finale)
-    /// (Assets/_Game/Scenes/Map1D_BossArena.unity).
-    /// - Uses dedicated 64px pixel-art & VFX assets in Assets/_Game/Art/Chapter1/Map1D_Upgraded/,
+    /// (Assets/Scenes/Map1D_BossArena.unity).
+    /// - Uses dedicated 64px pixel-art & VFX assets in Assets/Sprites/Environment/Chapter1/Map1D_Upgraded/,
     ///   dedicated shaders in Assets/_Game/Shaders/Map1D_*.shader, and materials/profile in
-    ///   Assets/_Game/Materials/Map1D_Upgraded/.
+    ///   Assets/Materials/Map1D_Upgraded/.
     /// - Does NOT modify Map 1A, 1B, 1C, Assets/Settings/UniversalRP.asset, MapShadowBuilderHelper.cs,
     ///   or any shared asset GUIDs.
     /// - Preserves 100% of gameplay coordinates, Boss_Guardian (1.5x active + AI), Boss_Arena_Trigger,
@@ -25,10 +25,10 @@ namespace ThungLungVanMoc.EditorTools
     /// </summary>
     public static class BuildMap1DEditor
     {
-        private const string ScenePath = "Assets/_Game/Scenes/Map1D_BossArena.unity";
-        private const string UpgradedArtFolder = "Assets/_Game/Art/Chapter1/Map1D_Upgraded";
+        private const string ScenePath = "Assets/Scenes/Map1D_BossArena.unity";
+        private const string UpgradedArtFolder = "Assets/Sprites/Environment/Chapter1/Map1D_Upgraded";
         private const string UpgradedVfxFolder = UpgradedArtFolder + "/VFX";
-        private const string UpgradedMatFolder = "Assets/_Game/Materials/Map1D_Upgraded";
+        private const string UpgradedMatFolder = "Assets/Materials/Map1D_Upgraded";
         private const string VolumeProfilePath = UpgradedMatFolder + "/Profile_Map1D_BossArena.asset";
 
         // Dedicated Map 1D upgraded PNGs (PPU = 64, Point, Uncompressed, FullRect)
@@ -45,11 +45,11 @@ namespace ThungLungVanMoc.EditorTools
         private const string VfxGlowDiscPath     = UpgradedVfxFolder + "/vfx_1d_glow_disc_64.png";
 
         // Read-only shared assets (NEVER re-imported or modified)
-        private const string WhiteOverlayPath = "Assets/_Game/Art/EnvironmentFX/fx_white_4x4.png";
+        private const string WhiteOverlayPath = "Assets/Sprites/Environment/EnvironmentFX/fx_white_4x4.png";
         private static readonly string[] FxSheetPaths =
         {
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_animated_fx_32px.png",
-            "Assets/_Game/Art/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_animated_fx_32px.png",
+            "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
         // Preserved exact gameplay coordinates (playable stone floor X=-9..10, Y=-6..7)
@@ -123,7 +123,7 @@ namespace ThungLungVanMoc.EditorTools
             {
                 EditorUtility.DisplayProgressBar("Build Map 1D (Boss Arena)", "Importing & slicing upgraded Map 1D 64px assets...", 0.10f);
                 EnsureFolderPath(UpgradedMatFolder);
-                EnsureFolderPath("Assets/_Game/Scenes");
+                EnsureFolderPath("Assets/Scenes");
                 EnsureMap1DUpgradedAssetsImportedAndSliced();
 
                 _sprites = LoadAllSprites();

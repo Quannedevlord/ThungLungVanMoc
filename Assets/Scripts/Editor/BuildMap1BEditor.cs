@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
@@ -153,6 +154,11 @@ namespace ThungLungVanMoc.EditorTools
 
                 EditorUtility.DisplayProgressBar("Build Map 1B (Sword Glade)", "Adding mystic cyan aura, cloud rays, falling leaves & pollen wisps...", 0.96f);
                 BuildAtmosphereFX(grp06.transform);
+
+                // Global 4-period Day/Night Time-of-Day system (persists cleanly across Map 1A <-> Map 1B!)
+                GameObject timeSysGo = new GameObject("Game_TimeOfDay_System");
+                timeSysGo.AddComponent<GameTimeOfDayManager>();
+                timeSysGo.AddComponent<TimeOfDayHud>();
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -554,7 +560,7 @@ namespace ThungLungVanMoc.EditorTools
             altarLight.pointLightOuterRadius = 4.8f;
             altarLight.falloffIntensity = 0.62f;
             Light2DFlicker flicker = altarLightObj.AddComponent<Light2DFlicker>();
-            flicker.Configure(0.025f, 0.06f, 0.65f); // Very slow calm breathing, zero sharp spikes
+            flicker.Configure(0.025f, 0.06f, 0.65f, alwaysLitFire: true); // Very slow calm breathing, stays glowing 24/7
             _altarPointLightRef = altarLight;
 
             // Flanking inscribed tablet & standing menhir runestones

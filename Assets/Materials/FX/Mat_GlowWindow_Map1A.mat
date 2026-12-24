@@ -32,6 +32,7 @@ Material:
     - _FalloffPower: 2.3
     - _FlickerAmount: 0.08
     - _FlickerSpeed: 2.1
+    - _IgnoreTimeBoost: 0
     - _Intensity: 0.42
     m_Colors:
     - _GlowColor: {r: 1, g: 0.74, b: 0.3, a: 1}

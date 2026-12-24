@@ -30,13 +30,13 @@ Material:
     m_Ints: []
     m_Floats:
     - _CloudCoverage: 0.43
-    - _CloudScale: 0.095
+    - _CloudScale: 0.085
     - _CloudSoftness: 0.16
     - _CornerGlowStrength: 0.075
     - _RayStrength: 0.065
     m_Colors:
     - _CloudSpeed: {r: 0.75, g: -0.22, b: 0, a: 0}
-    - _MapHalfSize: {r: 19, g: 15, b: 0, a: 0}
+    - _MapHalfSize: {r: 34, g: 26, b: 0, a: 0}
     - _SunColor: {r: 1, g: 0.9, b: 0.64, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -49,7 +49,7 @@ Material:
     - _ZWrite: 0
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _LakeCenter: {r: 12.5, g: -10.5, b: 0, a: 0}
+    - _LakeCenter: {r: 23.5, g: -14.5, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

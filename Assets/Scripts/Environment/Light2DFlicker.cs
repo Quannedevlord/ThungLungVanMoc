@@ -13,17 +13,27 @@ namespace ThungLungVanMoc.Systems
         [SerializeField] private float intensityAmplitude = 0.14f;
         [SerializeField] private float radiusAmplitude = 0.22f;
         [SerializeField] private float flickerSpeed = 6.5f;
+        [SerializeField] private bool isAlwaysLitFire = false;
 
         private Light2D _light;
         private float _baseIntensity;
         private float _baseOuterRadius;
         private float _seed;
+        private float _timeScale = 1f;
 
-        public void Configure(float intAmp, float radAmp, float speed)
+        public bool IsAlwaysLitFire => isAlwaysLitFire;
+
+        public void Configure(float intAmp, float radAmp, float speed, bool alwaysLitFire = false)
         {
             intensityAmplitude = intAmp;
             radiusAmplitude = radAmp;
             flickerSpeed = speed;
+            isAlwaysLitFire = alwaysLitFire;
+        }
+
+        public void SetTimeOfDayScale(float scale)
+        {
+            _timeScale = isAlwaysLitFire ? 1f : Mathf.Max(0f, scale);
         }
 
         private void Awake()
@@ -42,8 +52,9 @@ namespace ThungLungVanMoc.Systems
                        + Mathf.Sin(t * 2.17f + 1.3f) * 0.30f
                        + Mathf.Sin(t * 3.83f + 2.7f) * 0.15f;
 
-            _light.intensity = Mathf.Max(0f, _baseIntensity + wave * intensityAmplitude);
-            _light.pointLightOuterRadius = Mathf.Max(0.2f, _baseOuterRadius + wave * radiusAmplitude);
+            float s = isAlwaysLitFire ? 1f : _timeScale;
+            _light.intensity = Mathf.Max(0f, (_baseIntensity + wave * intensityAmplitude) * s);
+            _light.pointLightOuterRadius = Mathf.Max(0.2f, _baseOuterRadius * Mathf.Lerp(0.82f, 1.18f, Mathf.Clamp01(s * 0.65f)) + wave * radiusAmplitude);
         }
     }
 }

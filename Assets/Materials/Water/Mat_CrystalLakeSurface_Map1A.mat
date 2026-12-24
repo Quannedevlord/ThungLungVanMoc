@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mat_CrystalLakeSurface_Map1A
+  m_Shader: {fileID: 4800000, guid: 9bd94699abbb6434a9aabe6a9edd82c0, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _AlphaTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CausticStrength: 0.36
+    - _DeepAlpha: 0.47
+    - _EnableExternalAlpha: 0
+    - _EnableMoonDisc: 1
+    - _FlowSpeed: 0.62
+    - _FoamStrength: 0.62
+    - _MoonRadius: 0.88
+    - _MoonlightStrength: 1.25
+    - _NightAlphaBoost: 0.18
+    - _NightAmount: 0
+    - _PixelScale: 32
+    - _ShallowAlpha: 0.31
+    - _ShimmerStrength: 0.56
+    - _ZWrite: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DeepColor: {r: 0.1, g: 0.48, b: 0.72, a: 1}
+    - _FlowDir: {r: 0, g: 0, b: 0, a: 0}
+    - _MoonCenter: {r: -24.75, g: 6.05, b: 0, a: 0}
+    - _MoonColor: {r: 0.94, g: 0.96999997, b: 1, a: 1}
+    - _MoonGlowColor: {r: 0.6399999, g: 0.82, b: 1, a: 1}
+    - _NightDeepColor: {r: 0.04, g: 0.089999996, b: 0.21999997, a: 1}
+    - _NightShallowColor: {r: 0.09999997, g: 0.21999997, b: 0.41999996, a: 1}
+    - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
+    - _ShallowColor: {r: 0.24, g: 0.78, b: 0.88, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

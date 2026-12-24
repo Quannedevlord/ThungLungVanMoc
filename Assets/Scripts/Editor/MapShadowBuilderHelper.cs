@@ -101,9 +101,10 @@ namespace ThungLungVanMoc.EditorTools
         private static readonly string[] SkipPrefixes =
         {
             "crops_", "rubble_", "teleport_dais_", "void_roots_", "prop_journal_",
-            "waterfall_", "lake_", "dark_pond_", "bridge_", "stair_", "river_",
+            "waterfall_", "lake_", "spirit_lake_", "spirit_pond_", "criver_", "fish_", "dark_pond_", "bridge_", "stair_", "river_",
             "shrine_pebble_", "twigs_", "portal_", "altar_sword_glow", "wisp_",
-            "reeds_", "mushroom_", "shadow_", "fx_", "sunbeam_", "canopy_", "void_fog_"
+            "reeds_", "mushroom_", "shadow_", "fx_", "sunbeam_", "canopy_", "void_fog_",
+            "wood_pier_dock_", "forge_hearth_flame_"
         };
 
         private static readonly Dictionary<string, Texture2D> ReadableTexCache = new Dictionary<string, Texture2D>(StringComparer.Ordinal);
@@ -247,7 +248,10 @@ namespace ThungLungVanMoc.EditorTools
                 if (preset.HasNorthCliffPlateau)
                 {
                     float wy = sr.transform.position.y;
-                    if (wy >= 8.7f && wy <= 10.7f && sr.sortingLayerName == "Y_Sorted")
+                    bool onNorthLip = preset.Id == "Map1A"
+                        ? (wy >= 17.4f && wy <= 19.6f)
+                        : (wy >= 8.7f && wy <= 10.7f);
+                    if (onNorthLip && sr.sortingLayerName == "Y_Sorted")
                     {
                         shadowLayer = "Props_Low";
                         shadowOrder = 3;
@@ -276,7 +280,8 @@ namespace ThungLungVanMoc.EditorTools
                 bool isGroundHugger = spLower.StartsWith("bush_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("rock_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("boulder_", StringComparison.Ordinal) ||
-                                      spLower.StartsWith("fern_", StringComparison.Ordinal);
+                                      spLower.StartsWith("fern_", StringComparison.Ordinal) ||
+                                      spLower.StartsWith("flowerbed_", StringComparison.Ordinal);
                 Material sourceMat = useFoliageSway ? GetOrCreateFoliageSwayMaterial() : GetOrCreateCleanLitMaterial();
                 bool stripBakedOval = ShouldStripBakedOval(spLower);
                 shadow.Configure(controller.castShadowMaterial, groundOffset, shadowLayer, shadowOrder, opacity,
@@ -318,6 +323,7 @@ namespace ThungLungVanMoc.EditorTools
                 spriteLower.StartsWith("twigs_", StringComparison.Ordinal) ||
                 spriteLower.StartsWith("altar_sword_glow", StringComparison.Ordinal) ||
                 spriteLower.StartsWith("aren_", StringComparison.Ordinal) ||
+                spriteLower.StartsWith("npc_", StringComparison.Ordinal) ||
                 spriteLower.StartsWith("equip_", StringComparison.Ordinal))
             {
                 return false;
@@ -370,7 +376,10 @@ namespace ThungLungVanMoc.EditorTools
             string lower = spriteName.ToLowerInvariant();
             if (lower.StartsWith("fence_", StringComparison.Ordinal) || lower.StartsWith("cliff_fence_", StringComparison.Ordinal))
                 return 0.88f;
-            if (lower.StartsWith("bush_", StringComparison.Ordinal) || lower.StartsWith("reeds_", StringComparison.Ordinal) || lower.StartsWith("fern_", StringComparison.Ordinal))
+            if (lower.StartsWith("bush_", StringComparison.Ordinal) ||
+                lower.StartsWith("reeds_", StringComparison.Ordinal) ||
+                lower.StartsWith("fern_", StringComparison.Ordinal) ||
+                lower.StartsWith("flowerbed_", StringComparison.Ordinal))
                 return 0.72f;
             if (lower.StartsWith("rock_", StringComparison.Ordinal) || lower.StartsWith("boulder_", StringComparison.Ordinal))
                 return 0.76f;

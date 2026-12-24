@@ -8,6 +8,7 @@ Shader "ThungLungVanMoc/2D/WarmGlowHalo"
         _FlickerSpeed ("Flicker Speed", Range(0.0, 16.0)) = 2.6
         _FlickerAmount ("Flicker Amount", Range(0.0, 0.5)) = 0.14
         _FalloffPower ("Softness Falloff Power", Range(1.2, 4.5)) = 2.4
+        _IgnoreTimeBoost ("Always Full Intensity (1=Fire)", Float) = 0.0
     }
 
     SubShader
@@ -48,12 +49,15 @@ Shader "ThungLungVanMoc/2D/WarmGlowHalo"
                 half4 color : COLOR;
             };
 
+            float _GlobalLanternHaloScale;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _GlowColor;
                 float _Intensity;
                 float _FlickerSpeed;
                 float _FlickerAmount;
                 float _FalloffPower;
+                float _IgnoreTimeBoost;
             CBUFFER_END
 
             Varyings Vert(Attributes input)
@@ -82,7 +86,8 @@ Shader "ThungLungVanMoc/2D/WarmGlowHalo"
                     + sin(_Time.y * _FlickerSpeed + phase) * _FlickerAmount
                     + sin(_Time.y * (_FlickerSpeed * 2.31) + phase * 1.7) * (_FlickerAmount * 0.45);
 
-                half3 rgb = _GlowColor.rgb * input.color.rgb * (half)(falloff * _Intensity * pulse * input.color.a);
+                float todScale = (_IgnoreTimeBoost > 0.5 || _GlobalLanternHaloScale <= 0.001) ? 1.0 : _GlobalLanternHaloScale;
+                half3 rgb = _GlowColor.rgb * input.color.rgb * (half)(falloff * _Intensity * todScale * pulse * input.color.a);
                 return half4(rgb, 0.0);
             }
             ENDHLSL

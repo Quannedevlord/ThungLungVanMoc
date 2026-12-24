@@ -17,6 +17,7 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
         _FlowSpeed("Flow Speed", Range(0.0, 5.0)) = 1.0
         _PixelScale("Logical Pixels Per Unit", Float) = 32.0
         _ShimmerStrength("Shimmer Strength", Range(0.0, 1.0)) = 0.55
+        _CrystalBedStrength("Crystal Riverbed Visibility", Range(0.0, 1.0)) = 0.78
         _LakeCenter("Lake Ripple Center (XY)", Vector) = (12.5, -10.5, 0, 0)
     }
 
@@ -67,12 +68,17 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
 
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Lit2DCommon.hlsl"
 
+            float _GlobalNightAmount;
+            float _GlobalSunsetAmount;
+            float _GlobalMorningAmount;
+
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
                 float _FlowMode;
                 float _FlowSpeed;
                 float _PixelScale;
                 float _ShimmerStrength;
+                float _CrystalBedStrength;
                 float4 _LakeCenter;
             CBUFFER_END
 
@@ -83,51 +89,119 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                 return frac(p.x * p.y);
             }
 
-            half3 ApplyPixelWaterFlow(half3 rgb, float2 posWS)
+            half3 ApplyPixelWaterFlow(half3 rgb, float2 posWS, out half nightEmission)
             {
-                // Strict water hue mask: grass banks (G>B), cliffs (R>=B), pink lotus (R>B), rocks stay 100% frozen!
-                bool isWater = (rgb.b > rgb.r + 0.06) && (rgb.b >= rgb.g * 0.90) && (rgb.b > 0.34);
-                bool isFoam = (rgb.r > 0.80) && (rgb.g > 0.88) && (rgb.b > 0.91) && (rgb.b >= rgb.r);
+                nightEmission = 0.0h;
+                // Convert Linear GPU sample to sRGB BEFORE hue check so 100% of water & crystal aqua pixels match accurately!
+                float3 srgb = pow(max((float3)rgb, 1e-5), 1.0 / 2.2);
+                // Strict water hue mask: grass banks (G>B), cliffs (R>=B), pink lotus (R>B), grey boulders stay 100% frozen!
+                bool isWater = (srgb.b > srgb.r + 0.06) && (srgb.b >= srgb.g * 0.88) && (srgb.b > 0.30);
+                bool isFoam = (srgb.r > 0.78) && (srgb.g > 0.86) && (srgb.b > 0.90) && (srgb.b >= srgb.r - 0.02);
                 if (!isWater && !isFoam)
                     return rgb;
 
-                // Snap to logical 32px/unit art grid so animated highlights feel authentic pixel art
+                // Snap to logical 32px/unit art grid so riverbed pebbles, caustics, and sparkles match SpiritLake_West_Crystal!
                 float px = max(_PixelScale, 8.0);
                 float2 wp = floor(posWS * px) / px;
                 float t = _Time.y * _FlowSpeed;
+                float night = saturate(_GlobalNightAmount);
+                float sunset = saturate(_GlobalSunsetAmount) * (1.0 - night * 0.7);
+                float morning = saturate(_GlobalMorningAmount) * (1.0 - night);
 
                 half3 outRgb = rgb;
+                bool isWaterfall = (_FlowMode >= 1.5 && _FlowMode < 2.5);
+
+                if (isWater && isWaterfall)
+                {
+                    // Aerated crystal waterfall cascade synchronized to CrystalLakeSurface across Sang / Trua / Chieu / Toi!
+                    float luma = dot(srgb, float3(0.299, 0.587, 0.114));
+                    float shade = saturate((luma - 0.32) / 0.55);
+                    half3 dayFall = lerp(half3(0.11, 0.44, 0.64), half3(0.36, 0.84, 0.92), shade);
+                    dayFall = lerp(dayFall, half3(0.38, 0.86, 0.90), morning * 0.18);
+                    half3 sunsetFall = lerp(half3(0.42, 0.36, 0.52), half3(0.94, 0.64, 0.38), shade);
+                    dayFall = lerp(dayFall, sunsetFall, sunset * 0.52);
+                    half3 nightFall = lerp(half3(0.14, 0.26, 0.50), half3(0.34, 0.54, 0.84), shade);
+                    outRgb = lerp(dayFall, nightFall, night);
+                }
+                else if (isWater && _CrystalBedStrength > 0.01)
+                {
+                    float luma = dot(srgb, float3(0.299, 0.587, 0.114));
+                    float depth = saturate(1.0 - smoothstep(0.24, 0.72, luma));
+
+                    // Synthesize 32px pixel-art submerged riverbed (warm sand rim -> mossy gravel & smooth river pebbles!)
+                    float2 bedCell = floor(wp * 16.0);
+                    float bNoise = Hash21(bedCell);
+                    float2 stoneCell = floor(wp * 5.5);
+                    float2 stoneLoc = frac(wp * 5.5) - 0.5;
+                    float stoneSeed = Hash21(stoneCell + 19.7);
+                    float stoneShape = step(0.62, stoneSeed) * smoothstep(0.32, 0.12, length(stoneLoc * float2(1.0, 1.3)));
+
+                    half3 sandCol = half3(0.46, 0.33, 0.17);
+                    half3 siltCol = half3(0.15, 0.21, 0.17);
+                    half3 deepBed = half3(0.06, 0.13, 0.16);
+                    half3 bedRgb = lerp(sandCol, lerp(siltCol, deepBed, smoothstep(0.35, 0.95, depth)), smoothstep(0.05, 0.65, depth));
+                    bedRgb *= (0.86 + 0.28 * bNoise);
+                    half3 pebbleCol = lerp(half3(0.26, 0.28, 0.27), half3(0.42, 0.40, 0.34), step(0.80, stoneSeed));
+                    bedRgb = lerp(bedRgb, pebbleCol, stoneShape * 0.68);
+                    bedRgb = lerp(bedRgb, bedRgb * half3(0.34, 0.46, 0.72), night);
+
+                    // Translucent crystal water overlay matching SpiritLake_West_Crystal!
+                    half3 dayWater = lerp(half3(0.24, 0.78, 0.88), half3(0.10, 0.48, 0.72), depth);
+                    dayWater = lerp(dayWater, half3(0.34, 0.80, 0.86), morning * 0.24);
+                    dayWater = lerp(dayWater, lerp(half3(0.86, 0.52, 0.30), half3(0.38, 0.34, 0.52), depth), sunset * 0.58);
+                    half3 nightWater = lerp(half3(0.10, 0.22, 0.42), half3(0.04, 0.09, 0.22), depth);
+                    half3 waterTint = lerp(dayWater, nightWater, night);
+
+                    float waterAlpha = lerp(0.34, 0.54, depth) + night * 0.14;
+                    half3 crystalRgb = lerp(bedRgb, waterTint, saturate(waterAlpha));
+
+                    float c1 = sin(wp.x * 5.2 + wp.y * 3.8 + t * 2.1) * sin(wp.x * 3.6 - wp.y * 5.4 - t * 1.6);
+                    float caustic = smoothstep(0.46, 0.90, abs(c1)) * (1.0 - night * 0.82);
+                    half3 cTint = lerp(half3(0.26, 0.46, 0.48), half3(0.92, 0.56, 0.24), sunset * 0.7);
+                    crystalRgb += cTint * (caustic * 0.32);
+
+                    outRgb = lerp(outRgb, crystalRgb, _CrystalBedStrength);
+                }
+                else if (isFoam)
+                {
+                    outRgb = lerp(outRgb, half3(1.0, 0.86, 0.72), sunset * 0.35);
+                    outRgb = lerp(outRgb, half3(0.58, 0.74, 0.96), night * 0.65);
+                }
+
+                // Delicate 1-2px diamond sparkles (no chunky squares!)
+                float glintFreq = 3.2;
+                float2 gCell = floor(wp * glintFreq);
+                float2 gLoc = frac(wp * glintFreq) - 0.5;
+                float gSeed = Hash21(gCell + 7.1);
+                float gDot = smoothstep(0.14, 0.03, abs(gLoc.x) + abs(gLoc.y));
+                float gPulse = 0.5 + 0.5 * sin(t * 3.8 + gSeed * 39.0);
+                float spark = step(0.82, gSeed) * smoothstep(0.52, 0.98, gPulse) * gDot;
+
+                half3 highlightCol = lerp(half3(0.94, 0.99, 1.0), half3(1.0, 0.82, 0.52), sunset * 0.78);
+                highlightCol = lerp(highlightCol, half3(0.84, 0.93, 1.0), night);
 
                 if (_FlowMode < 0.5)
                 {
-                    // Horizontal river flowing West -> East (+X)
                     float u = wp.x - t * 1.45;
-                    float v = wp.y;
-                    float wave1 = sin(u * 6.5 + v * 9.0);
-                    float wave2 = sin((wp.x - t * 2.15) * 11.0 - v * 7.0);
+                    float wave1 = sin(u * 6.5 + wp.y * 9.0);
+                    float wave2 = sin((wp.x - t * 2.15) * 11.0 - wp.y * 7.0);
                     float band = (wave1 * 0.6 + wave2 * 0.4);
-                    // Crisp horizontal traveling specular flecks
-                    float2 cell = floor(float2((wp.x - t * 1.75) * 8.0, wp.y * 16.0));
-                    float glint = step(0.968, Hash21(cell));
-                    outRgb += half3(-0.02, 0.05, 0.08) * (band * _ShimmerStrength);
-                    outRgb = lerp(outRgb, half3(0.92, 0.98, 1.0), glint * 0.72 * _ShimmerStrength);
+                    outRgb += half3(0.02, 0.06, 0.08) * (band * _ShimmerStrength * (1.0 - night * 0.5));
+                    outRgb = lerp(outRgb, highlightCol, (smoothstep(0.58, 0.95, band) * 0.28 + spark * 0.82) * _ShimmerStrength);
+                    nightEmission = (smoothstep(0.45, 0.95, band) * 0.14 + spark * 0.55) * night;
                 }
                 else if (_FlowMode < 1.5)
                 {
-                    // Vertical stream flowing North -> South (-Y)
                     float u = wp.y + t * 1.55;
-                    float v = wp.x;
-                    float wave1 = sin(u * 6.5 + v * 9.0);
-                    float wave2 = sin((wp.y + t * 2.25) * 11.0 - v * 7.0);
+                    float wave1 = sin(u * 6.5 + wp.x * 9.0);
+                    float wave2 = sin((wp.y + t * 2.25) * 11.0 - wp.x * 7.0);
                     float band = (wave1 * 0.6 + wave2 * 0.4);
-                    float2 cell = floor(float2(wp.x * 16.0, (wp.y + t * 1.85) * 8.0));
-                    float glint = step(0.968, Hash21(cell));
-                    outRgb += half3(-0.02, 0.05, 0.08) * (band * _ShimmerStrength);
-                    outRgb = lerp(outRgb, half3(0.92, 0.98, 1.0), glint * 0.72 * _ShimmerStrength);
+                    outRgb += half3(0.02, 0.06, 0.08) * (band * _ShimmerStrength * (1.0 - night * 0.5));
+                    outRgb = lerp(outRgb, highlightCol, (smoothstep(0.58, 0.95, band) * 0.28 + spark * 0.82) * _ShimmerStrength);
+                    nightEmission = (smoothstep(0.45, 0.95, band) * 0.14 + spark * 0.55) * night;
                 }
                 else if (_FlowMode < 2.5)
                 {
-                    // Fast cascading waterfall plunging downward (-Y)
                     float yScroll = wp.y + t * 2.6;
                     float xStreak = sin(wp.x * 26.0) * 0.5 + 0.5;
                     float tumble = sin(yScroll * 16.0 + xStreak * 4.5);
@@ -135,24 +209,26 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                     float foamPulse = 0.5 + 0.5 * sin(yScroll * 20.0 + wp.x * 14.0);
                     if (isFoam)
                     {
-                        outRgb = lerp(half3(0.76, 0.92, 0.96), half3(0.98, 1.0, 1.0), foamPulse);
+                        half3 fLo = lerp(half3(0.76, 0.92, 0.96), half3(0.46, 0.62, 0.86), night);
+                        half3 fHi = lerp(half3(0.98, 1.0, 1.0), half3(0.84, 0.92, 1.0), night);
+                        outRgb = lerp(fLo, fHi, foamPulse);
+                        nightEmission = 0.22 * foamPulse * night;
                     }
                     else
                     {
-                        outRgb = lerp(outRgb, half3(0.93, 0.98, 1.0), streakMask * 0.65 * _ShimmerStrength);
-                        outRgb += half3(0.0, 0.04, 0.06) * (tumble * 0.45 * _ShimmerStrength);
+                        outRgb = lerp(outRgb, highlightCol, streakMask * 0.58 * _ShimmerStrength);
+                        outRgb += half3(0.0, 0.04, 0.06) * (tumble * 0.40 * _ShimmerStrength);
+                        nightEmission = streakMask * 0.18 * night;
                     }
                 }
                 else
                 {
-                    // Calm lilypad pond: expanding concentric ripples + soft sunlit sparkles
                     float d = length(wp - _LakeCenter.xy);
                     float ring = sin(d * 10.0 - t * 2.8);
-                    float crest = smoothstep(0.65, 0.98, ring) * (1.0 - saturate(d / 1.45));
-                    float2 cell = floor(wp * 10.0 + float2(floor(t * 2.0) * 0.0, 0.0));
-                    float twinkle = step(0.978, Hash21(cell + floor(t * 1.4)));
-                    outRgb += half3(0.06, 0.12, 0.13) * (crest * _ShimmerStrength);
-                    outRgb = lerp(outRgb, half3(0.94, 0.99, 1.0), twinkle * 0.62 * _ShimmerStrength);
+                    float crest = smoothstep(0.58, 0.98, ring) * (1.0 - saturate(d / 1.45));
+                    outRgb += half3(0.06, 0.12, 0.14) * (crest * _ShimmerStrength);
+                    outRgb = lerp(outRgb, highlightCol, (crest * 0.42 + spark * 0.78) * _ShimmerStrength);
+                    nightEmission = (crest * 0.28 + spark * 0.65) * night;
                 }
 
                 return saturate(outRgb);
@@ -173,7 +249,8 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
             half4 LitFragment(Varyings input) : SV_Target
             {
                 half4 main = input.color * SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);
-                main.rgb = ApplyPixelWaterFlow(main.rgb, input.flowWS);
+                half nightEmit;
+                main.rgb = ApplyPixelWaterFlow(main.rgb, input.flowWS, nightEmit);
 
                 const half4 mask = SAMPLE_TEXTURE2D(_MaskTex, sampler_MaskTex, input.uv);
                 const half3 normalTS = UnpackNormal(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, input.uv));
@@ -189,7 +266,9 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                 surfaceData.normalWS = input.normalWS;
             #endif
 
-                return CombinedShapeLightShared(surfaceData, inputData);
+                half4 lit = CombinedShapeLightShared(surfaceData, inputData);
+                lit.rgb = saturate(lit.rgb + half3(0.62, 0.80, 1.0) * nightEmit);
+                return lit;
             }
             ENDHLSL
         }
@@ -228,6 +307,7 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                 float _FlowSpeed;
                 float _PixelScale;
                 float _ShimmerStrength;
+                float _CrystalBedStrength;
                 float4 _LakeCenter;
             CBUFFER_END
 
@@ -286,6 +366,7 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                 float _FlowSpeed;
                 float _PixelScale;
                 float _ShimmerStrength;
+                float _CrystalBedStrength;
                 float4 _LakeCenter;
             CBUFFER_END
 
@@ -311,8 +392,9 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
             half4 UnlitFragment(Varyings input) : SV_Target
             {
                 half4 col = CommonUnlitFragment(input, input.color);
-                bool isWater = (col.b > col.r + 0.06) && (col.b >= col.g * 0.90) && (col.b > 0.34);
-                bool isFoam = (col.r > 0.80) && (col.g > 0.88) && (col.b > 0.91) && (col.b >= col.r);
+                float3 srgb = pow(max((float3)col.rgb, 1e-5), 1.0 / 2.2);
+                bool isWater = (srgb.b > srgb.r + 0.06) && (srgb.b >= srgb.g * 0.88) && (srgb.b > 0.30);
+                bool isFoam = (srgb.r > 0.78) && (srgb.g > 0.86) && (srgb.b > 0.90) && (srgb.b >= srgb.r - 0.02);
                 if (isWater || isFoam)
                 {
                     float px = max(_PixelScale, 8.0);

@@ -1455,10 +1455,10 @@ namespace ThungLungVanMoc.EditorTools
             Transform triggers = CreateGroup(parent, "Combat_Triggers");
             CreateTriggerZone(triggers, "Boss_Arena_Trigger", new Vector3(0.5f, -1.1f, 0f), new Vector2(10.0f, 2.4f));
 
-            // 4. Portal_To_Map1C (exact preserved return wiring -> Map1CReturnSpawnAnchor centers Aren on Map 1C dais)
+            // 4. Portal_To_Map1C (tightened trigger, explicit [E] exit, offset Spawn_FromMap1D -> zero ping-pong loop!)
             Transform portals = CreateGroup(parent, "Scene_Portals");
-            GameObject portalTo1C = CreateTriggerZone(portals, "Portal_To_Map1C", SouthDaisPos, new Vector2(2.8f, 2.8f));
-            portalTo1C.AddComponent<ScenePortalTrigger>().Configure("Map1C_TempleGate", "Spawn_FromSouth");
+            GameObject portalTo1C = CreateTriggerZone(portals, "Portal_To_Map1C", SouthDaisPos, new Vector2(1.8f, 1.4f));
+            portalTo1C.AddComponent<ScenePortalTrigger>().Configure("Map1C_TempleGate", "Spawn_FromMap1D", requireSword: false, useInteractPrompt: true, promptLabel: "[E] Về Cổng Đền");
         }
 
         #endregion

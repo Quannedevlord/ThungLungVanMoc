@@ -1694,10 +1694,17 @@ namespace ThungLungVanMoc.EditorTools
         private static void BuildInteractablesAndSpawns(Transform parent)
         {
             Transform spawns = CreateGroup(parent, "Player_Spawns");
-            CreateMarker(spawns, "Spawn_FromSouth", new Vector3(0.5f, -10.8f, 0f));
-            // Return spawn dead-center on the Teleport Pedestal (cooldown guard prevents bounce-back to Map 1D!)
-            GameObject spawnFrom1D = CreateMarker(spawns, "Spawn_FromMap1D", TeleportDaisCenterPos);
+            CreateMarker(spawns, "Spawn_FromSouth", new Vector3(0.5f, -9.8f, 0f));
+            // Return spawn offset clearly outside TeleportPedestalInteractable's 1.65 radius
+            GameObject spawnFrom1D = CreateMarker(spawns, "Spawn_FromMap1D", new Vector3(0.5f, -3.15f, 0f));
             spawnFrom1D.AddComponent<Map1CReturnSpawnAnchor>();
+            CreateMarker(spawns, "Spawn_Checkpoint_Map1C", new Vector3(2.15f, -4.20f, 0f));
+
+            GameObject cp1C = new GameObject("Checkpoint_cp_map1c_preboss");
+            cp1C.transform.SetParent(parent, false);
+            cp1C.transform.position = new Vector3(2.15f, -3.65f, 0f);
+            cp1C.AddComponent<CheckpointInteractable>().Configure(
+                CheckpointManager.PreBossCheckpointId, "Cổng Đền (Trước Boss)", "Map1C_TempleGate", "Spawn_Checkpoint_Map1C", 1.65f, true);
 
             Transform bossSpawns = CreateGroup(parent, "Boss_Spawns");
             GameObject bossMarkerObj = CreateMarker(bossSpawns, "Boss_Guardian_Spawn", GuardianStatueFootPos);

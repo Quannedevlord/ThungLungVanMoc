@@ -1617,6 +1617,13 @@ namespace ThungLungVanMoc.EditorTools
             CreateMarker(spawns, "Spawn_FromSouth", new Vector3(0.0f, -24.2f, 0f));
             CreateMarker(spawns, "Spawn_FromMap1B", new Vector3(26.5f, 0.0f, 0f));
             CreateMarker(spawns, "Spawn_FromMap1C", new Vector3(0.0f, 18.2f, 0f));
+            CreateMarker(spawns, "Spawn_Checkpoint_Map1A", new Vector3(-2.4f, -3.75f, 0f));
+
+            GameObject cp1A = new GameObject("Checkpoint_cp_map1a_village");
+            cp1A.transform.SetParent(parent, false);
+            cp1A.transform.position = new Vector3(-2.4f, -3.2f, 0f);
+            cp1A.AddComponent<CheckpointInteractable>().Configure(
+                CheckpointManager.VillageCheckpointId, "Làng Mộc Khê", "Map1A_MocKhe", "Spawn_Checkpoint_Map1A", 1.65f, false);
 
             // Dat nhan vat Aren tai root scene (Quang Truong Dai Phun Nuoc, KHONG gan model cam kiem luc nay)
             GameObject arenPrefab = ArenSetupEditor.EnsurePlayerPrefab();

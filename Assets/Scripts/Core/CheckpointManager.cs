@@ -1,0 +1,385 @@
+using System;
+using System.Collections.Generic;
+using ThungLungVanMoc.Player;
+using ThungLungVanMoc.UI;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace ThungLungVanMoc.Systems
+{
+    [Serializable]
+    public sealed class CheckpointDefinition
+    {
+        public string checkpointId;
+        public string displayName;
+        public string sceneName;
+        public string spawnMarkerName;
+        public Vector3 worldPosition;
+        public Vector3 spawnWorldPosition;
+        public bool unlockedByDefault;
+        public bool isPreBossCheckpoint;
+    }
+
+    /// <summary>
+    /// Quan ly danh sach Checkpoint chuan toan game, trang thai dang dung tai Checkpoint (ActiveStandingCheckpoint),
+    /// tu dong dat Checkpoint neu scene chua bake san, hoi sinh quai thuong tai cho (khong hoi sinh Boss da bi ha),
+    /// va thuc thi luat dich chuyen NGHIEM NGAT (chi cho phep khi dang dung tren Checkpoint da kich hoat).
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class CheckpointManager : MonoBehaviour
+    {
+        public const string VillageCheckpointId = "cp_map1a_village";
+        public const string GladeCheckpointId = "cp_map1b_glade";
+        public const string PreBossCheckpointId = "cp_map1c_preboss";
+
+        public static readonly CheckpointDefinition[] Definitions =
+        {
+            new CheckpointDefinition
+            {
+                checkpointId = VillageCheckpointId,
+                displayName = "Làng Mộc Khê",
+                sceneName = "Map1A_MocKhe",
+                spawnMarkerName = "Spawn_Checkpoint_Map1A",
+                worldPosition = new Vector3(-2.4f, -3.2f, 0f),
+                spawnWorldPosition = new Vector3(-2.4f, -3.75f, 0f),
+                unlockedByDefault = true,
+                isPreBossCheckpoint = false
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = GladeCheckpointId,
+                displayName = "Kiếm Tràng",
+                sceneName = "Map1B_SwordGlade",
+                spawnMarkerName = "Spawn_Checkpoint_Map1B",
+                worldPosition = new Vector3(-12.2f, -1.5f, 0f),
+                spawnWorldPosition = new Vector3(-12.2f, -2.05f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = false
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = PreBossCheckpointId,
+                displayName = "Cổng Đền (Trước Boss)",
+                sceneName = "Map1C_TempleGate",
+                spawnMarkerName = "Spawn_Checkpoint_Map1C",
+                worldPosition = new Vector3(2.15f, -3.65f, 0f),
+                spawnWorldPosition = new Vector3(2.15f, -4.20f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = true
+            }
+        };
+
+        private static CheckpointManager _instance;
+        private static readonly List<RpgEnemyController> _sceneEnemies = new List<RpgEnemyController>();
+        private static readonly List<CheckpointInteractable> _sceneCheckpoints = new List<CheckpointInteractable>();
+
+        public static CheckpointManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    GameObject go = new GameObject("[CheckpointManager]");
+                    _instance = go.AddComponent<CheckpointManager>();
+                    DontDestroyOnLoad(go);
+                }
+                return _instance;
+            }
+        }
+
+        public static bool HasInstance => _instance != null;
+        public static IReadOnlyList<CheckpointInteractable> SceneCheckpoints => _sceneCheckpoints;
+
+        /// <summary>
+        /// Chi khac null khi Aren dang dung ben trong pham vi cua mot Checkpoint DA KICH HOAT.
+        /// Dung de khoa luat "Chi duoc dich chuyen khi dang dung tai Checkpoint".
+        /// </summary>
+        public CheckpointInteractable ActiveStandingCheckpoint { get; private set; }
+
+        public bool IsStandingAtUnlockedCheckpoint => ActiveStandingCheckpoint != null;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            _instance = null;
+            _sceneEnemies.Clear();
+            _sceneCheckpoints.Clear();
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void AutoBootstrap()
+        {
+            if (_instance != null) return;
+            CheckpointManager existing = FindFirstObjectByType<CheckpointManager>();
+            if (existing != null)
+            {
+                _instance = existing;
+                DontDestroyOnLoad(existing.gameObject);
+            }
+            else
+            {
+                _ = Instance;
+            }
+        }
+
+        private void Awake()
+        {
+            if (_instance != null && _instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            _instance = this;
+            if (transform.parent != null) transform.SetParent(null, worldPositionStays: true);
+            DontDestroyOnLoad(gameObject);
+        }
+
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+            EnsureSceneCheckpointPresent(SceneManager.GetActiveScene().name);
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+        }
+
+        private void Update()
+        {
+            RefreshStandingCheckpoint();
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            ActiveStandingCheckpoint = null;
+            _sceneEnemies.RemoveAll(e => e == null);
+            _sceneCheckpoints.RemoveAll(c => c == null);
+            EnsureSceneCheckpointPresent(scene.name);
+        }
+
+        public static void RegisterEnemy(RpgEnemyController enemy)
+        {
+            if (enemy != null && !_sceneEnemies.Contains(enemy))
+                _sceneEnemies.Add(enemy);
+        }
+
+        public static void UnregisterEnemy(RpgEnemyController enemy)
+        {
+            if (enemy != null) _sceneEnemies.Remove(enemy);
+        }
+
+        public static void RegisterCheckpoint(CheckpointInteractable cp)
+        {
+            if (cp != null && !_sceneCheckpoints.Contains(cp))
+                _sceneCheckpoints.Add(cp);
+        }
+
+        public static void UnregisterCheckpoint(CheckpointInteractable cp)
+        {
+            if (cp != null) _sceneCheckpoints.Remove(cp);
+        }
+
+        public static CheckpointDefinition GetDefinition(string checkpointId)
+        {
+            if (string.IsNullOrEmpty(checkpointId)) return null;
+            for (int i = 0; i < Definitions.Length; i++)
+            {
+                if (Definitions[i].checkpointId == checkpointId) return Definitions[i];
+            }
+            return null;
+        }
+
+        public static string GetMapDisplayName(string sceneName)
+        {
+            return sceneName switch
+            {
+                "Map1A_MocKhe" => "Làng Mộc Khê",
+                "Map1B_SwordGlade" => "Kiếm Tràng",
+                "Map1C_TempleGate" => "Cổng Đền",
+                "Map1D_BossArena" => "Đấu Trường Hộ Vệ",
+                _ => sceneName
+            };
+        }
+
+        public static CheckpointDefinition ResolveDeathRespawnTarget(string currentSceneName, PlayerProgressState stats)
+        {
+            // RULE: Dying inside Map1D_BossArena NEVER respawns back inside the boss room!
+            if (string.Equals(currentSceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
+            {
+                return GetDefinition(PreBossCheckpointId) ?? Definitions[0];
+            }
+
+            if (stats != null && !string.IsNullOrEmpty(stats.LastCheckpointId))
+            {
+                CheckpointDefinition last = GetDefinition(stats.LastCheckpointId);
+                if (last != null) return last;
+            }
+
+            return GetDefinition(VillageCheckpointId) ?? Definitions[0];
+        }
+
+        public static bool IsSafeToManualSave()
+        {
+            if (Instance.ActiveStandingCheckpoint != null) return true;
+            string scene = SceneManager.GetActiveScene().name;
+            if (string.Equals(scene, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
+            {
+                return PlayerProgressState.HasInstance && PlayerProgressState.Instance.IsBossDefeated("boss_guardian_map1d");
+            }
+            return true;
+        }
+
+        public void EnsureSceneCheckpointPresent(string sceneName)
+        {
+            if (string.IsNullOrEmpty(sceneName)) return;
+
+            for (int i = 0; i < Definitions.Length; i++)
+            {
+                CheckpointDefinition def = Definitions[i];
+                if (!string.Equals(def.sceneName, sceneName, StringComparison.OrdinalIgnoreCase)) continue;
+
+                CheckpointInteractable existing = FindExistingCheckpoint(def.checkpointId);
+                if (existing != null)
+                {
+                    EnsureSpawnMarker(def.spawnMarkerName, def.spawnWorldPosition);
+                    existing.RefreshVisualState();
+                    continue;
+                }
+
+                // Runtime fallback so Checkpoints work immediately without overwriting open scenes
+                GameObject cpObj = new GameObject($"Checkpoint_{def.checkpointId}");
+                cpObj.transform.position = def.worldPosition;
+                CheckpointInteractable cp = cpObj.AddComponent<CheckpointInteractable>();
+                cp.Configure(def.checkpointId, def.displayName, def.sceneName, def.spawnMarkerName, 1.65f, def.isPreBossCheckpoint);
+                EnsureSpawnMarker(def.spawnMarkerName, def.spawnWorldPosition);
+            }
+        }
+
+        private static CheckpointInteractable FindExistingCheckpoint(string checkpointId)
+        {
+            CheckpointInteractable[] all = FindObjectsByType<CheckpointInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i] != null && all[i].CheckpointId == checkpointId) return all[i];
+            }
+            return null;
+        }
+
+        private static void EnsureSpawnMarker(string markerName, Vector3 worldPos)
+        {
+            if (string.IsNullOrEmpty(markerName)) return;
+            GameObject existing = GameObject.Find(markerName);
+            if (existing != null) return;
+            GameObject marker = new GameObject(markerName);
+            marker.transform.position = worldPos;
+        }
+
+        public void RefreshStandingCheckpoint()
+        {
+            ArenPlayerController player = ArenPlayerController.Instance;
+            if (player == null || player.IsDead)
+            {
+                ActiveStandingCheckpoint = null;
+                return;
+            }
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            Vector2 pPos = player.transform.position;
+            CheckpointInteractable best = null;
+            float bestDist = float.MaxValue;
+
+            for (int i = 0; i < _sceneCheckpoints.Count; i++)
+            {
+                CheckpointInteractable cp = _sceneCheckpoints[i];
+                if (cp == null || !cp.isActiveAndEnabled) continue;
+                if (!stats.IsCheckpointUnlocked(cp.CheckpointId)) continue;
+
+                float dist = Vector2.Distance(pPos, cp.transform.position);
+                if (dist <= cp.InteractRadius + 0.35f && dist < bestDist)
+                {
+                    bestDist = dist;
+                    best = cp;
+                }
+            }
+
+            ActiveStandingCheckpoint = best;
+        }
+
+        public void RestAtCheckpoint(CheckpointInteractable cp)
+        {
+            if (cp == null) return;
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            stats.UnlockCheckpoint(cp.CheckpointId, setAsLast: true);
+            stats.RestoreFull();
+            RespawnRegularEnemiesInActiveScene();
+
+            bool saved = SaveSystem.Save(stats);
+            RefreshStandingCheckpoint();
+
+            string toast = saved
+                ? $"Đã lưu & hồi phục tại {cp.DisplayName}"
+                : $"Đã hồi phục tại {cp.DisplayName}";
+            EscMenuHud.ShowToast(toast);
+            EscMenuHud.OpenToTab(EscMenuHud.TabWorldMap);
+        }
+
+        public void RespawnRegularEnemiesInActiveScene()
+        {
+            _sceneEnemies.RemoveAll(e => e == null);
+            for (int i = 0; i < _sceneEnemies.Count; i++)
+            {
+                RpgEnemyController enemy = _sceneEnemies[i];
+                if (enemy == null) continue;
+                if (enemy.IsBoss)
+                {
+                    // NEVER respawn a boss that has already been defeated
+                    if (PlayerProgressState.Instance.IsBossDefeated(enemy.BossId))
+                    {
+                        enemy.gameObject.SetActive(false);
+                    }
+                    continue;
+                }
+                enemy.RespawnAtHome();
+            }
+        }
+
+        public bool TryTeleportToCheckpoint(string checkpointId)
+        {
+            if (ActiveStandingCheckpoint == null)
+            {
+                EscMenuHud.ShowToast("Chỉ có thể dịch chuyển khi đang đứng tại Checkpoint.");
+                return false;
+            }
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            if (!stats.IsCheckpointUnlocked(checkpointId))
+            {
+                EscMenuHud.ShowToast("Điểm dịch chuyển này chưa được mở khóa.");
+                return false;
+            }
+
+            CheckpointDefinition target = GetDefinition(checkpointId);
+            if (target == null) return false;
+
+            if (ActiveStandingCheckpoint.CheckpointId == target.checkpointId &&
+                string.Equals(SceneManager.GetActiveScene().name, target.sceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                EscMenuHud.CloseMenu();
+                return true;
+            }
+
+            EscMenuHud.CloseMenu();
+            Time.timeScale = 1f;
+            Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            stats.SetLastCheckpoint(target.checkpointId);
+            stats.RestoreFull();
+            stats.PendingSpawnMarker = target.spawnMarkerName;
+            SaveSystem.Save(stats);
+            EscMenuHud.TriggerTransitionFade(0.42f);
+            SceneManager.LoadScene(target.sceneName);
+            return true;
+        }
+    }
+}

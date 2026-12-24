@@ -206,12 +206,12 @@ namespace ThungLungVanMoc.EditorTools
             res.particlesMaterial        = particlesMat;
             EditorUtility.SetDirty(res);
 
-            // 4. Safely update Player_Aren.prefab (dedicated scabbard_full/scabbard_empty, Sprint 6f, snappy Dash, NO somersault!)
+            // 4. Safely update Player_Aren.prefab (dedicated scabbard_full/scabbard_empty, Sprint 6f, 4-frame Dodge Roll)
             UpdatePlayerArenPrefab(scabFull, scabEmpty, poseSweep, poseThrust, poseFollow);
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[ArenSetup] Configured Player_Aren.prefab with aren_scabbard.png (scabbard_full/scabbard_empty), Sprint 6f, snappy Dash & 3-hit lunge combo!");
+            Debug.Log("[ArenSetup] Configured Player_Aren.prefab with aren_scabbard.png (scabbard_full/scabbard_empty), Sprint 6f, 4-frame Dodge Roll & 3-hit lunge combo!");
         }
 
         private static void UpdatePlayerArenPrefab(Sprite poseSheathed, Sprite poseEmptyScab, Sprite poseSweep, Sprite poseThrust, Sprite poseFollow)
@@ -304,21 +304,21 @@ namespace ThungLungVanMoc.EditorTools
                 vis.downIdle4   = LoadStrip(smoothMap, "down",  "idle",   4);
                 vis.downRun6    = LoadStrip(smoothMap, "down",  "run",    6);
                 vis.downSprint6 = LoadStrip(srMap,     "down",  "sprint", 6);
-                vis.downRoll4   = Array.Empty<Sprite>();
+                vis.downRoll4   = LoadStrip(srMap,     "down",  "roll",   4);
                 vis.downAttack4 = LoadStrip(smoothMap, "down",  "attack", 4);
                 vis.downDash2   = LoadStrip(smoothMap, "down",  "dash",   2);
 
                 vis.rightIdle4   = LoadStrip(smoothMap, "right", "idle",   4);
                 vis.rightRun6    = LoadStrip(smoothMap, "right", "run",    6);
                 vis.rightSprint6 = LoadStrip(srMap,     "right", "sprint", 6);
-                vis.rightRoll4   = Array.Empty<Sprite>();
+                vis.rightRoll4   = LoadStrip(srMap,     "right", "roll",   4);
                 vis.rightAttack4 = LoadStrip(smoothMap, "right", "attack", 4);
                 vis.rightDash2   = LoadStrip(smoothMap, "right", "dash",   2);
 
                 vis.upIdle4   = LoadStrip(smoothMap, "up", "idle",   4);
                 vis.upRun6    = LoadStrip(smoothMap, "up", "run",    6);
                 vis.upSprint6 = LoadStrip(srMap,     "up", "sprint", 6);
-                vis.upRoll4   = Array.Empty<Sprite>();
+                vis.upRoll4   = LoadStrip(srMap,     "up", "roll",   4);
                 vis.upAttack4 = LoadStrip(smoothMap, "up", "attack", 4);
                 vis.upDash2   = LoadStrip(smoothMap, "up", "dash",   2);
 

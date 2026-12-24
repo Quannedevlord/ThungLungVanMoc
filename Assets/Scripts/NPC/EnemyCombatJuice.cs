@@ -21,6 +21,7 @@ namespace ThungLungVanMoc.CombatFeel
         private bool _initialized;
         private bool _isFlashing;
         private bool _isDying;
+        private bool _destroyOnDeathComplete = true;
         private float _deathElapsed;
         private float _deathDuration;
         private bool _deathIsBoss;
@@ -41,18 +42,19 @@ namespace ThungLungVanMoc.CombatFeel
             juice.ApplyHit(sr, damage, knockbackImpulse, isBoss, isHeavyOrCrit);
         }
 
-        public static void TriggerDeathBeat(MonoBehaviour owner, SpriteRenderer sr, bool isBoss, float duration = 0.30f)
+        public static void TriggerDeathBeat(MonoBehaviour owner, SpriteRenderer sr, bool isBoss, float duration = 0.30f, bool destroyOnComplete = true)
         {
             if (owner == null || sr == null) return;
             EnemyCombatJuice juice = owner.GetComponent<EnemyCombatJuice>();
             if (juice == null) juice = owner.gameObject.AddComponent<EnemyCombatJuice>();
-            juice.StartDeathBeat(sr, isBoss, Mathf.Clamp(duration, 0.20f, 0.45f));
+            juice.StartDeathBeat(sr, isBoss, Mathf.Clamp(duration, 0.20f, 0.45f), destroyOnComplete);
         }
 
-        private void StartDeathBeat(SpriteRenderer sr, bool isBoss, float duration)
+        private void StartDeathBeat(SpriteRenderer sr, bool isBoss, float duration, bool destroyOnComplete)
         {
             InitIfNeeded(sr);
             _isDying = true;
+            _destroyOnDeathComplete = destroyOnComplete;
             _deathElapsed = 0f;
             _deathDuration = duration;
             _deathIsBoss = isBoss;
@@ -134,7 +136,22 @@ namespace ThungLungVanMoc.CombatFeel
                 if (t >= 1f)
                 {
                     RestoreMaterialSafely();
-                    Destroy(gameObject);
+                    _isDying = false;
+                    if (_destroyOnDeathComplete)
+                    {
+                        Destroy(gameObject);
+                    }
+                    else
+                    {
+                        transform.localScale = _baseScale;
+                        if (_sr != null)
+                        {
+                            Color resetCol = _sr.color;
+                            resetCol.a = 1f;
+                            _sr.color = resetCol;
+                        }
+                        gameObject.SetActive(false);
+                    }
                 }
                 return;
             }

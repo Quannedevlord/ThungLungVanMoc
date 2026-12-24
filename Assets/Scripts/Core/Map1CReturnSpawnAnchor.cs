@@ -5,10 +5,9 @@ using UnityEngine.SceneManagement;
 namespace ThungLungVanMoc.Systems
 {
     /// <summary>
-    /// Map 1C-only return-spawn helper (avoids modifying Map1D_BossArena or ArenPlayerController).
-    /// Because Map1D's Portal_To_Map1C currently sends targetSpawnMarker = "Spawn_FromSouth",
-    /// this anchor intercepts returns from Map1D_BossArena and places Aren cleanly at Spawn_FromMap1D
-    /// (right below the Teleport Pedestal, safely outside its trigger radius and on-camera).
+    /// Map 1C return-spawn helper: places Aren cleanly OUTSIDE the central Teleport Pedestal trigger
+    /// (offset ~2.65 units south of dais center, ~1.0 unit clear outside its 1.65 radius) when returning
+    /// from Map1D_BossArena via the exit portal, while respecting Checkpoint spawns on death/teleport.
     /// Execution order -50 ensures repositioning runs after SceneLoaded and BEFORE CameraFollow2D.Start().
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -16,7 +15,10 @@ namespace ThungLungVanMoc.Systems
     public class Map1CReturnSpawnAnchor : MonoBehaviour
     {
         private const string Map1DSceneName = "Map1D_BossArena";
+        private static readonly Vector3 SafeReturnOffsetPos = new Vector3(0.5f, -3.15f, 0f);
+
         private static bool _returningFromMap1D;
+        private static bool _suppressNextRedirect;
         private static string _lastUnloadedScene;
         private static bool _hooked;
 
@@ -24,6 +26,7 @@ namespace ThungLungVanMoc.Systems
         private static void ResetStaticState()
         {
             _returningFromMap1D = false;
+            _suppressNextRedirect = false;
             _lastUnloadedScene = null;
             _hooked = false;
         }
@@ -40,7 +43,7 @@ namespace ThungLungVanMoc.Systems
         private static void HandleSceneUnloaded(Scene unloaded)
         {
             _lastUnloadedScene = unloaded.name;
-            if (unloaded.name == Map1DSceneName)
+            if (unloaded.name == Map1DSceneName && !_suppressNextRedirect)
             {
                 _returningFromMap1D = true;
             }
@@ -52,19 +55,41 @@ namespace ThungLungVanMoc.Systems
 
         public static void MarkEnteringMap1D()
         {
+            _suppressNextRedirect = false;
             _returningFromMap1D = true;
+        }
+
+        public static void ClearReturnRedirect()
+        {
+            _returningFromMap1D = false;
+            _suppressNextRedirect = true;
         }
 
         private void Start()
         {
+            if (_suppressNextRedirect)
+            {
+                _suppressNextRedirect = false;
+                _returningFromMap1D = false;
+                return;
+            }
+
             bool shouldRedirect = _returningFromMap1D || _lastUnloadedScene == Map1DSceneName;
             _returningFromMap1D = false;
 
             if (!shouldRedirect) return;
             if (ArenPlayerController.Instance == null) return;
 
+            // Ensure Aren lands clearly outside TeleportPedestalInteractable's 1.65 radius
+            Vector3 targetPos = transform.position;
+            TeleportPedestalInteractable pedestal = Object.FindFirstObjectByType<TeleportPedestalInteractable>();
+            if (pedestal != null && Vector2.Distance(targetPos, pedestal.transform.position) < 2.2f)
+            {
+                targetPos = SafeReturnOffsetPos;
+            }
+
             Transform playerTf = ArenPlayerController.Instance.transform;
-            playerTf.position = transform.position;
+            playerTf.position = targetPos;
 
             Rigidbody2D rb = ArenPlayerController.Instance.GetComponent<Rigidbody2D>();
             if (rb != null)
@@ -73,7 +98,6 @@ namespace ThungLungVanMoc.Systems
             }
 
             Physics2D.SyncTransforms();
-            TeleportPedestalInteractable pedestal = Object.FindFirstObjectByType<TeleportPedestalInteractable>();
             if (pedestal != null)
             {
                 pedestal.RefreshPlayerOverlap();

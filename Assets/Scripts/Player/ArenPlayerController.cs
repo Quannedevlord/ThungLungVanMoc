@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -32,13 +33,14 @@ namespace ThungLungVanMoc.Player
         [SerializeField] private float baseSprintFps = 13.5f;
         [SerializeField] private float idleFps = 5.8f;
 
-        [Header("Snappy Dash — Space (NO Somersault!)")]
+        [Header("Dodge Roll (Space)")]
         [SerializeField] private Key dashKey = Key.Space;
-        [SerializeField] private float dashSpeed = 9.4f;
-        [SerializeField] private float dashDuration = 0.22f;
+        [SerializeField] private float dashSpeed = 7.2f;
+        [SerializeField] private float dashDuration = 0.30f;
         [SerializeField] private float dashCooldown = 0.55f;
-        [SerializeField] private float dashIFrames = 0.20f;
-        [SerializeField, Range(0.80f, 0.96f)] private float dashBodyAlpha = 0.88f;
+        [SerializeField] private float dashIFrames = 0.24f;
+        [SerializeField, Range(0.80f, 1.0f)] private float dashBodyAlpha = 1.0f;
+        [SerializeField] private bool spawnRollAfterimages = false;
 
         [Header("3-Hit Melee Combo & Micro-Lunge")]
         [SerializeField] private float attackDuration = 0.28f;
@@ -48,9 +50,14 @@ namespace ThungLungVanMoc.Player
         [SerializeField] private float comboStepWindow = 1.50f;
         [SerializeField] private float hurtIFrames = 0.60f;
         [SerializeField] private float attackRange = 1.15f;
-        [SerializeField] private int attackDamage = 25;
+        [SerializeField] private int attackDamage = 15;
+        [SerializeField, Range(0f, 1f)] private float baseCritChance = 0.06f;
         [SerializeField] private float attackKnockback = 5.5f;
         [SerializeField] private float interactRadius = 1.35f;
+
+        [Header("Death & Respawn")]
+        [SerializeField] private float deathLockDuration = 0.80f;
+        [SerializeField] private string fallbackRespawnScene = "Map1A_MocKhe";
 
         [Header("Ancient Sword Unlock Visuals (Chi bat sau khi nhat kiem o Map 1B)")]
         [SerializeField] private Sprite ancientSwordSprite;
@@ -106,6 +113,17 @@ namespace ThungLungVanMoc.Player
         private float _invulnTimer;
         private Vector2 _knockbackVelocity;
         private readonly HashSet<Collider2D> _hitThisSwing = new HashSet<Collider2D>();
+
+        // Death / Respawn state
+        private bool _isDead;
+        private bool _isRespawning;
+        private float _deathTimer;
+        private string _lastSpawnMarkerName;
+        private Vector3 _sceneStartPos;
+        private bool _useRespawnWorldPos;
+        private Vector3 _respawnWorldPos;
+
+        public bool IsDead => _isDead;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticInstance()
@@ -196,11 +214,32 @@ namespace ThungLungVanMoc.Player
         {
             SyncSwordVisual();
             MoveToPendingSpawnIfNeeded();
+            _sceneStartPos = transform.position;
             RefreshBodyShadow();
         }
 
         private void Update()
         {
+            if (_isDead)
+            {
+                if (_isRespawning) return;
+                _deathTimer -= Time.deltaTime;
+                if (_deathTimer <= 0f)
+                {
+                    CompleteRespawn();
+                }
+                return;
+            }
+
+            // Suppress all combat, rolling, movement & interact inputs while unified ESC menu is open
+            if (EscMenuHud.IsMenuOpen)
+            {
+                _moveInput = Vector2.zero;
+                _isSprinting = false;
+                _queuedNextAttack = false;
+                return;
+            }
+
             if (_dashCooldownTimer > 0f) _dashCooldownTimer -= Time.deltaTime;
             if (_invulnTimer > 0f)
             {
@@ -236,9 +275,27 @@ namespace ThungLungVanMoc.Player
             _moveInput = _moveAction.ReadValue<Vector2>();
             if (_moveInput.sqrMagnitude > 1f) _moveInput.Normalize();
 
-            // Hold Left Shift or Right Shift to Sprint (smoothly switches to dedicated sprint_* animation!)
+            // Hold Left Shift or Right Shift to Sprint (FREE inside Map1A_MocKhe; drains stamina in combat scenes!)
             bool shiftHeld = _sprintAction != null && _sprintAction.IsPressed();
-            _isSprinting = shiftHeld && _moveInput.sqrMagnitude > 0.01f && _state != AnimState.Attack && _state != AnimState.Roll;
+            bool wantsSprint = shiftHeld && _moveInput.sqrMagnitude > 0.01f && _state != AnimState.Attack && _state != AnimState.Roll;
+            if (wantsSprint)
+            {
+                string activeSceneName = SceneManager.GetActiveScene().name;
+                bool isVillageFreeSprint = string.Equals(activeSceneName, "Map1A_MocKhe", System.StringComparison.OrdinalIgnoreCase);
+                if (isVillageFreeSprint)
+                {
+                    _isSprinting = true;
+                }
+                else
+                {
+                    PlayerProgressState stats = PlayerProgressState.Instance;
+                    _isSprinting = !stats.IsExhausted && stats.ConsumeStaminaContinuous(stats.SprintStaminaPerSec * Time.deltaTime);
+                }
+            }
+            else
+            {
+                _isSprinting = false;
+            }
             float targetMult = _isSprinting ? Mathf.Max(1f, sprintSpeedMultiplier) : 1.0f;
             _currentSpeedMult = (_state == AnimState.Attack || _state == AnimState.Roll)
                 ? 1.0f
@@ -260,11 +317,19 @@ namespace ThungLungVanMoc.Player
                 TryInteractNearest();
             }
 
-            // Dodge Roll (configurable rollKey = Space by default) with clean cancel out of attack Follow-Through!
+            // Dodge Roll (configurable dashKey = Space by default) gated by Stamina & with clean cancel out of attack Follow-Through!
             bool canCancelAttack = _state == AnimState.Attack && _visuals != null && _visuals.CurrentSwingPhase == ArenChibiVisuals.SwingPhase.FollowThrough;
             if (_dashAction.WasPressedThisFrame() && !_isRolling && _dashCooldownTimer <= 0f && (_state != AnimState.Attack || canCancelAttack))
             {
-                StartRoll();
+                PlayerProgressState stats = PlayerProgressState.Instance;
+                if (!stats.IsExhausted && stats.TryConsumeStamina(stats.RollStaminaCost))
+                {
+                    StartRoll();
+                }
+                else if (stats.IsExhausted)
+                {
+                    stats.NotifyStaminaDenied();
+                }
             }
 
             if (_attackAction.WasPressedThisFrame() && PlayerProgressState.Instance.HasSword && !_isRolling)
@@ -284,6 +349,14 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
+            if (_isDead || EscMenuHud.IsMenuOpen)
+            {
+                _smoothedVelocity = Vector2.zero;
+                _knockbackVelocity = Vector2.zero;
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
             float fdt = Time.fixedDeltaTime;
 
             // Collision-safe forward micro-lunge for Hit 1/2/3 (Unity 6 ContactFilter2D.noFilter — 0 warnings!)
@@ -322,7 +395,7 @@ namespace ThungLungVanMoc.Player
             {
                 case AnimState.Roll:
                 {
-                    // Snappy Dash (uses sprint_* leaning pose, NOT somersault) + ease-out tail in final 25% + ContactFilter2D.noFilter!
+                    // 4-frame Dodge Roll (ease-out tail in final 25% matches frame 3 recovery) + ContactFilter2D.noFilter!
                     float norm = Mathf.Clamp01(_rollElapsed / Mathf.Max(0.05f, dashDuration));
                     float ease = norm > 0.75f ? Mathf.Lerp(1f, 0.35f, (norm - 0.75f) / 0.25f) : 1f;
                     float currentDashSpeed = dashSpeed * ease;
@@ -369,15 +442,81 @@ namespace ThungLungVanMoc.Player
 
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
-            if (_isInvulnerable || _isRolling || _invulnTimer > 0f) return;
+            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f) return;
 
-            PlayerProgressState.Instance.ApplyDamage(damage);
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            int reducedDamage = damage > 0
+                ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - stats.DamageReductionPercent)))
+                : 0;
+            stats.ApplyDamage(reducedDamage);
+
+            if (stats.CurrentHp <= 0)
+            {
+                TriggerDeath();
+                return;
+            }
+
             _isInvulnerable = true;
             _invulnTimer = hurtIFrames;
             _hitFlashTimer = 0.065f;
             _knockbackVelocity = knockbackImpulse;
             SetBodyTint(new Color(1f, 0.72f, 0.72f, 1f));
             _visuals?.TriggerDamageFlash();
+        }
+
+        private void TriggerDeath()
+        {
+            if (_isDead) return;
+            _isDead = true;
+            _isRespawning = false;
+            _deathTimer = Mathf.Max(0.2f, deathLockDuration);
+            Time.timeScale = 1f;
+
+            _visuals?.CancelActiveAttackForRoll();
+            ResetTransientStates();
+            _state = AnimState.Idle;
+            _comboSwingIndex = 0;
+            _comboResetTimer = 0f;
+            _attackHitTriggered = false;
+            _queuedNextAttack = false;
+            _smoothedVelocity = Vector2.zero;
+            _knockbackVelocity = Vector2.zero;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+
+            SetBodyTint(new Color(0.82f, 0.36f, 0.36f, 1f));
+            _visuals?.SetVisualAlpha(0.75f);
+            _visuals?.TriggerDamageFlash();
+        }
+
+        private void CompleteRespawn()
+        {
+            if (_isRespawning) return;
+            _isRespawning = true;
+            Time.timeScale = 1f;
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            stats.ResetAfterDeath();
+
+            string activeScene = SceneManager.GetActiveScene().name;
+            CheckpointDefinition targetCp = CheckpointManager.ResolveDeathRespawnTarget(activeScene, stats);
+            string targetScene;
+            if (targetCp != null)
+            {
+                targetScene = targetCp.sceneName;
+                stats.PendingSpawnMarker = targetCp.spawnMarkerName;
+                _useRespawnWorldPos = false;
+            }
+            else
+            {
+                targetScene = fallbackRespawnScene;
+                stats.PendingSpawnMarker = "Spawn_Checkpoint_Map1A";
+                _useRespawnWorldPos = false;
+            }
+
+            // Never let Map1CReturnSpawnAnchor override a Checkpoint death respawn
+            Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            EscMenuHud.TriggerTransitionFade(0.45f);
+            SceneManager.LoadScene(targetScene);
         }
 
         public void ConfigureUnlockRewardSprites(Sprite swordSprite, Sprite slashFxSprite)
@@ -430,11 +569,15 @@ namespace ThungLungVanMoc.Player
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            _isDead = false;
+            _isRespawning = false;
+            _deathTimer = 0f;
             _comboSwingIndex = 0;
             _comboResetTimer = 0f;
             ResetTransientStates();
             if (_state == AnimState.Roll || _state == AnimState.Attack) _state = AnimState.Idle;
             MoveToPendingSpawnIfNeeded();
+            _sceneStartPos = transform.position;
             SyncSwordVisual();
             RefreshBodyShadow();
         }
@@ -444,6 +587,7 @@ namespace ThungLungVanMoc.Player
             string spawnName = PlayerProgressState.Instance.PendingSpawnMarker;
             if (!string.IsNullOrEmpty(spawnName))
             {
+                _lastSpawnMarkerName = spawnName;
                 GameObject marker = GameObject.Find(spawnName);
                 if (marker != null)
                 {
@@ -452,6 +596,14 @@ namespace ThungLungVanMoc.Player
                     _smoothedVelocity = Vector2.zero;
                 }
                 PlayerProgressState.Instance.PendingSpawnMarker = null;
+                _useRespawnWorldPos = false;
+            }
+            else if (_useRespawnWorldPos)
+            {
+                transform.position = _respawnWorldPos;
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+                _smoothedVelocity = Vector2.zero;
+                _useRespawnWorldPos = false;
             }
         }
 
@@ -629,20 +781,23 @@ namespace ThungLungVanMoc.Player
             {
                 _stateTimer -= dt;
                 _rollElapsed += dt;
-                // Cycle athletic leaning sprint_* pose (NO somersault ball!)
+                // Map normalized roll duration across 4 dedicated Dodge Roll frames (roll_0..roll_3)
                 float norm = Mathf.Clamp01(_rollElapsed / Mathf.Max(0.05f, dashDuration));
-                _animSubIndex = Mathf.Clamp(Mathf.FloorToInt(norm * 6f), 0, 5);
+                _animSubIndex = Mathf.Clamp(Mathf.FloorToInt(norm * 4f), 0, 3);
 
-                // Emit exactly 3 crisp fading pixel afterimages (alpha 0.48 -> 0.28 -> 0.12)
-                _rollAfterimageTimer -= dt;
-                if (_dashAfterimagesSpawned < 3 && _rollAfterimageTimer <= 0f)
+                // Optional afterimages (disabled by default so the tucked roll silhouette stays crisp)
+                if (spawnRollAfterimages)
                 {
-                    float[] alphas = { 0.48f, 0.28f, 0.12f };
-                    Color tint = Color.Lerp(new Color(0.45f, 0.72f, 0.80f, 1f), new Color(0.86f, 0.98f, 1f, 1f), _dashAfterimagesSpawned * 0.35f);
-                    tint.a = alphas[_dashAfterimagesSpawned];
-                    _visuals?.SpawnDashAfterimage(tint, 0.22f);
-                    _dashAfterimagesSpawned++;
-                    _rollAfterimageTimer = 0.055f;
+                    _rollAfterimageTimer -= dt;
+                    if (_dashAfterimagesSpawned < 3 && _rollAfterimageTimer <= 0f)
+                    {
+                        float[] alphas = { 0.48f, 0.28f, 0.12f };
+                        Color tint = Color.Lerp(new Color(0.45f, 0.72f, 0.80f, 1f), new Color(0.86f, 0.98f, 1f, 1f), _dashAfterimagesSpawned * 0.35f);
+                        tint.a = alphas[_dashAfterimagesSpawned];
+                        _visuals?.SpawnDashAfterimage(tint, 0.22f);
+                        _dashAfterimagesSpawned++;
+                        _rollAfterimageTimer = 0.055f;
+                    }
                 }
 
                 if (_stateTimer <= 0f)
@@ -720,10 +875,11 @@ namespace ThungLungVanMoc.Player
                 }
             }
 
-            // State 4 = Sprint (also used for Space Dash — athletic leaning pose, NEVER a ball roll!)
+            // State 4 = Sprint (6f), State 5 = Dodge Roll (4f: roll_0..roll_3)
             int stateCode = _state == AnimState.Walk ? 1
                           : _state == AnimState.Attack ? 3
-                          : (_state == AnimState.Sprint || _state == AnimState.Roll) ? 4
+                          : _state == AnimState.Sprint ? 4
+                          : _state == AnimState.Roll ? 5
                           : 0;
             if (!smoothActive)
             {
@@ -805,10 +961,15 @@ namespace ThungLungVanMoc.Player
                 {
                     Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
                     if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
-                    bool isCritOrHeavy = isThrustFinisher || Random.value < 0.16f;
+                    PlayerProgressState stats = PlayerProgressState.Instance;
+                    float totalBaseDmg = stats.ComputeBaseAttack(attackDamage);
+                    float critChance = stats.GetEffectiveCritChance(baseCritChance);
+                    bool isCrit = Random.value < critChance;
+                    bool isCritOrHeavy = isThrustFinisher || isCrit;
                     int dmg = isThrustFinisher
-                        ? Mathf.RoundToInt(attackDamage * 1.45f)
-                        : (isCritOrHeavy ? Mathf.RoundToInt(attackDamage * 1.32f) : attackDamage);
+                        ? Mathf.RoundToInt(totalBaseDmg * 1.45f)
+                        : (isCrit ? Mathf.RoundToInt(totalBaseDmg * 1.32f) : Mathf.RoundToInt(totalBaseDmg));
+                    dmg = Mathf.Max(1, dmg);
                     float kb = isThrustFinisher ? attackKnockback * 1.45f : attackKnockback;
                     enemy.TakeDamage(dmg, kbDir * kb, isCritOrHeavy);
                 }

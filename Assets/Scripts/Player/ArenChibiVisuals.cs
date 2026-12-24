@@ -79,12 +79,12 @@ namespace ThungLungVanMoc.CombatFeel
         [Range(0.75f, 1.15f)] public float backCarryScale = 0.96f;
 
         [Header("3-Hit Melee Timing (Windup -> Snap Active -> Follow-Through Hold)")]
-        [Range(0.04f, 0.11f)] public float hit1Windup = 0.065f;
-        [Range(0.04f, 0.11f)] public float hit2Windup = 0.060f;
-        [Range(0.05f, 0.12f)] public float hit3Windup = 0.075f;
+        [Range(0.04f, 0.16f)] public float hit1Windup = 0.090f;
+        [Range(0.04f, 0.16f)] public float hit2Windup = 0.085f;
+        [Range(0.05f, 0.18f)] public float hit3Windup = 0.110f;
         [Range(0.04f, 0.09f)] public float snapActiveDuration = 0.062f;
-        [Range(0.10f, 0.24f)] public float followThroughHoldDuration = 0.155f;
-        [Range(0.00f, 0.06f)] public float hit3ExtraHold = 0.025f;
+        [Range(0.10f, 0.32f)] public float followThroughHoldDuration = 0.220f;
+        [Range(0.00f, 0.10f)] public float hit3ExtraHold = 0.045f;
         [Range(0.15f, 0.80f)] public float resheathDelay = 0.36f;
         [Range(0.05f, 0.24f)] public float resheathBlendDuration = 0.11f;
         [Range(0.75f, 1.50f)] public float slashRadius = 1.04f;
@@ -128,11 +128,21 @@ namespace ThungLungVanMoc.CombatFeel
         public bool HasDedicatedRollSprites => downRoll4 != null && downRoll4.Length >= 4 && downRoll4[0] != null;
         public Vector2 LockedSwingDirection => _swingAimDir;
 
+        private void ComputeScaledSwingTimings(int comboStep, out float windup, out float snap, out float hold)
+        {
+            float speedMult = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AttackSpeedMultiplier : 1f;
+            float div = Mathf.Max(0.5f, speedMult);
+            float rawW = comboStep == 0 ? hit1Windup : (comboStep == 1 ? hit2Windup : hit3Windup);
+            float rawH = followThroughHoldDuration + (comboStep == 2 ? hit3ExtraHold : 0f);
+            windup = Mathf.Max(0.03f, rawW / div);
+            snap = Mathf.Max(0.03f, snapActiveDuration);
+            hold = Mathf.Max(0.03f, rawH / div);
+        }
+
         public float GetTotalAttackDuration(int comboStep)
         {
-            float w = comboStep == 0 ? hit1Windup : (comboStep == 1 ? hit2Windup : hit3Windup);
-            float h = followThroughHoldDuration + (comboStep == 2 ? hit3ExtraHold : 0f);
-            return w + snapActiveDuration + h;
+            ComputeScaledSwingTimings(comboStep, out float w, out float s, out float h);
+            return w + s + h;
         }
 
         public int ResolveClassicAttackSubFrame()
@@ -869,9 +879,7 @@ namespace ThungLungVanMoc.CombatFeel
         {
             _swingAimDir = attackDir.sqrMagnitude > 0.01f ? attackDir.normalized : Vector2.down;
             _comboStep = Mathf.Clamp(comboStep, 0, 2);
-            _activeWindup = _comboStep == 0 ? hit1Windup : (_comboStep == 1 ? hit2Windup : hit3Windup);
-            _activeSnap   = snapActiveDuration;
-            _activeHold   = followThroughHoldDuration + (_comboStep == 2 ? hit3ExtraHold : 0f);
+            ComputeScaledSwingTimings(_comboStep, out _activeWindup, out _activeSnap, out _activeHold);
             _swingElapsed = 0f;
             _swingPhase   = SwingPhase.Windup;
             _isSwinging   = true;

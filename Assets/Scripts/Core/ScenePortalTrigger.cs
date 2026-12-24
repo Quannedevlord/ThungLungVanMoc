@@ -1,4 +1,5 @@
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,47 +7,191 @@ namespace ThungLungVanMoc.Systems
 {
     /// <summary>
     /// Trigger chuyen scene khi nhan vat Aren di qua cac cong giua Map 1A <-> 1B <-> 1C <-> 1D.
+    /// - Ho tro requireInteract ([E] thay vi tu cham la bay) de ngan ping-pong o cong thoat Map1D <-> Map1C.
+    /// - Global cooldown 1.0s sau moi lan load scene + bat buoc roi khoi trigger truoc khi kich hoat lai.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
-    public class ScenePortalTrigger : MonoBehaviour
+    public class ScenePortalTrigger : MonoBehaviour, IPlayerInteractable
     {
+        private const float GlobalSceneLoadCooldown = 1.0f;
+        private static float _globalReadyTime;
+        private static bool _hooked;
+
         [SerializeField] private string targetSceneName;
         [SerializeField] private string targetSpawnMarker;
         [SerializeField] private bool requireSwordUnlocked;
+        [SerializeField] private bool requireInteract;
+        [SerializeField] private string interactPrompt = "[E] Rời khỏi đây";
 
-        private float _activeTime;
+        private Collider2D _col;
         private bool _triggered;
+        private bool _requireExitBeforeTrigger;
+        private bool _playerInRange;
+        private GUIStyle _promptStyle;
 
-        public void Configure(string sceneName, string spawnMarkerName, bool requireSword = false)
+        public string TargetSceneName => targetSceneName;
+        public string TargetSpawnMarker => targetSpawnMarker;
+        public bool RequireInteract => requireInteract;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            _globalReadyTime = 0f;
+            _hooked = false;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void HookSceneEvents()
+        {
+            if (_hooked) return;
+            _hooked = true;
+            SceneManager.sceneLoaded -= HandleAnySceneLoaded;
+            SceneManager.sceneLoaded += HandleAnySceneLoaded;
+        }
+
+        private static void HandleAnySceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            _globalReadyTime = Time.unscaledTime + GlobalSceneLoadCooldown;
+        }
+
+        public void Configure(string sceneName, string spawnMarkerName, bool requireSword = false, bool useInteractPrompt = false, string promptLabel = null)
         {
             targetSceneName = sceneName;
             targetSpawnMarker = spawnMarkerName;
             requireSwordUnlocked = requireSword;
+            requireInteract = useInteractPrompt;
+            if (!string.IsNullOrEmpty(promptLabel)) interactPrompt = promptLabel;
         }
 
         private void Awake()
         {
-            Collider2D col = GetComponent<Collider2D>();
-            if (col != null) col.isTrigger = true;
-            _activeTime = Time.unscaledTime + 0.55f;
+            _col = GetComponent<Collider2D>();
+            if (_col != null) _col.isTrigger = true;
+            _globalReadyTime = Mathf.Max(_globalReadyTime, Time.unscaledTime + GlobalSceneLoadCooldown);
+
+            // Runtime safety guard for existing Map1D_BossArena scene:
+            // Convert Portal_To_Map1C to explicit [E] exit, tighten oversized 2.8x2.8 box, and target Spawn_FromMap1D.
+            string sceneName = SceneManager.GetActiveScene().name;
+            if (string.Equals(sceneName, "Map1D_BossArena", System.StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(targetSceneName, "Map1C_TempleGate", System.StringComparison.OrdinalIgnoreCase))
+            {
+                requireInteract = true;
+                targetSpawnMarker = "Spawn_FromMap1D";
+                if (string.IsNullOrEmpty(interactPrompt) || interactPrompt == "[E] Rời khỏi đây")
+                    interactPrompt = "[E] Về Cổng Đền";
+                if (_col is BoxCollider2D box && (box.size.x > 1.9f || box.size.y > 1.5f))
+                {
+                    box.size = new Vector2(Mathf.Min(box.size.x, 1.8f), Mathf.Min(box.size.y, 1.4f));
+                }
+            }
+        }
+
+        private void Start()
+        {
+            // If Aren spawned overlapping this trigger collider, require exiting first before touch-trigger fires
+            if (!requireInteract && _col != null && ArenPlayerController.Instance != null)
+            {
+                Physics2D.SyncTransforms();
+                if (_col.OverlapPoint(ArenPlayerController.Instance.transform.position))
+                {
+                    _requireExitBeforeTrigger = true;
+                }
+            }
+        }
+
+        public bool CanInteract(ArenPlayerController player)
+        {
+            if (!requireInteract || _triggered || EscMenuHud.IsMenuOpen) return false;
+            if (Time.unscaledTime < _globalReadyTime) return false;
+            if (string.IsNullOrEmpty(targetSceneName)) return false;
+            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword) return false;
+            return true;
+        }
+
+        public string GetInteractPrompt() => string.IsNullOrEmpty(interactPrompt) ? "[E] Chuyển khu vực" : interactPrompt;
+
+        public void Interact(ArenPlayerController player)
+        {
+            if (!CanInteract(player)) return;
+            TriggerTransition();
         }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (_triggered || Time.unscaledTime < _activeTime) return;
+            ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
+            if (player == null) return;
+
+            _playerInRange = true;
+            if (requireInteract) return;
+            if (_requireExitBeforeTrigger || _triggered || EscMenuHud.IsMenuOpen) return;
+            if (Time.unscaledTime < _globalReadyTime) return;
+            if (string.IsNullOrEmpty(targetSceneName)) return;
+            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword) return;
+
+            TriggerTransition();
+        }
+
+        private void OnTriggerStay2D(Collider2D other)
+        {
+            if (requireInteract || _triggered || _requireExitBeforeTrigger || EscMenuHud.IsMenuOpen) return;
+            if (Time.unscaledTime < _globalReadyTime) return;
             if (string.IsNullOrEmpty(targetSceneName)) return;
 
             ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
             if (player == null) return;
+            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword) return;
 
-            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword)
+            TriggerTransition();
+        }
+
+        private void OnTriggerExit2D(Collider2D other)
+        {
+            ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
+            if (player == null) return;
+
+            _playerInRange = false;
+            _requireExitBeforeTrigger = false;
+        }
+
+        private void TriggerTransition()
+        {
+            if (_triggered) return;
+            _triggered = true;
+            _globalReadyTime = Time.unscaledTime + GlobalSceneLoadCooldown;
+
+            if (string.Equals(targetSceneName, "Map1C_TempleGate", System.StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(SceneManager.GetActiveScene().name, "Map1D_BossArena", System.StringComparison.OrdinalIgnoreCase))
             {
-                return;
+                Map1CReturnSpawnAnchor.MarkEnteringMap1D();
+            }
+            else
+            {
+                Map1CReturnSpawnAnchor.ClearReturnRedirect();
             }
 
-            _triggered = true;
             PlayerProgressState.Instance.PendingSpawnMarker = targetSpawnMarker;
             SceneManager.LoadScene(targetSceneName);
+        }
+
+        private void OnGUI()
+        {
+            if (!Application.isPlaying || !requireInteract || !_playerInRange || _triggered || EscMenuHud.IsMenuOpen) return;
+            if (Time.unscaledTime < _globalReadyTime) return;
+
+            if (_promptStyle == null)
+            {
+                _promptStyle = new GUIStyle(GUI.skin.box)
+                {
+                    fontSize = 15,
+                    fontStyle = FontStyle.Bold,
+                    alignment = TextAnchor.MiddleCenter
+                };
+                _promptStyle.normal.textColor = new Color(1f, 0.96f, 0.78f, 1f);
+            }
+
+            float w = 236f;
+            float h = 34f;
+            GUI.Box(new Rect((Screen.width - w) * 0.5f, Screen.height - 76f, w, h), GetInteractPrompt(), _promptStyle);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -21,7 +22,7 @@ namespace ThungLungVanMoc.Systems
         public string targetSceneName = "Map1D_BossArena";
         public string targetSpawnMarker = "Spawn_FromMap1C";
         [SerializeField] private float teleportDelaySeconds = 0.28f;
-        [SerializeField] private float spawnCooldownSeconds = 0.55f;
+        [SerializeField] private float spawnCooldownSeconds = 1.0f;
         [SerializeField] private string promptText = "[E] Kích hoạt Trận Đồ";
 
         [Header("Visual Feedback References")]
@@ -127,7 +128,7 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !_isTeleporting && Time.unscaledTime >= _interactReadyTime && !string.IsNullOrEmpty(targetSceneName);
+            !_isTeleporting && !EscMenuHud.IsMenuOpen && Time.unscaledTime >= _interactReadyTime && !string.IsNullOrEmpty(targetSceneName);
 
         public string GetInteractPrompt() => promptText;
 
@@ -164,7 +165,7 @@ namespace ThungLungVanMoc.Systems
 
         public void Interact(ArenPlayerController player)
         {
-            if (_isTeleporting || Time.unscaledTime < _interactReadyTime || string.IsNullOrEmpty(targetSceneName)) return;
+            if (_isTeleporting || EscMenuHud.IsMenuOpen || Time.unscaledTime < _interactReadyTime || string.IsNullOrEmpty(targetSceneName)) return;
             StartCoroutine(ActivateAndLoadRoutine());
         }
 
@@ -256,7 +257,7 @@ namespace ThungLungVanMoc.Systems
                 GUI.color = prev;
             }
 
-            if (!_playerInRange || _isTeleporting) return;
+            if (!_playerInRange || _isTeleporting || EscMenuHud.IsMenuOpen) return;
 
             if (_promptStyle == null)
             {

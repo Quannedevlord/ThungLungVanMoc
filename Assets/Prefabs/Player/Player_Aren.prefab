@@ -328,6 +328,7 @@ MonoBehaviour:
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
+  isGroundHuggerShadow: 0
   shadowRenderer: {fileID: 3340517936869865338}
 --- !u!1 &2499463532084920862
 GameObject:

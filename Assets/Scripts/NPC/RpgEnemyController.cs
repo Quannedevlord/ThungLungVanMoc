@@ -196,6 +196,7 @@ namespace ThungLungVanMoc.Systems
                 _shadow.RefreshProperties(false);
             }
             // Crisp 0.30s death beat (white flash -> dust burst -> shrink & fade -> Destroy) instead of 1-frame vanish!
+            GameAudioManager.Instance?.PlayEnemyDeath(gameObject.name, isBoss);
             EnemyCombatJuice.TriggerDeathBeat(this, _sr, isBoss, 0.30f);
             enabled = false;
         }

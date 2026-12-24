@@ -378,6 +378,7 @@ namespace ThungLungVanMoc.Player
             _knockbackVelocity = knockbackImpulse;
             SetBodyTint(new Color(1f, 0.72f, 0.72f, 1f));
             _visuals?.TriggerDamageFlash();
+            GameAudioManager.Instance?.PlayArenHurt();
         }
 
         public void ConfigureUnlockRewardSprites(Sprite swordSprite, Sprite slashFxSprite)
@@ -560,6 +561,7 @@ namespace ThungLungVanMoc.Player
             _lungeRemainingDist = 0f;
             _lungeTimer = 0f;
             _visuals?.TriggerDashStart(_rollDir);
+            GameAudioManager.Instance?.PlayDash();
         }
 
         private void StartAttack()
@@ -712,6 +714,7 @@ namespace ThungLungVanMoc.Player
                         _lastDustSubIndex = _animSubIndex;
                         Vector2 dustDir = _rb != null && _rb.linearVelocity.sqrMagnitude > 0.1f ? _rb.linearVelocity.normalized : _facingVector;
                         _visuals?.TriggerFootstepDust(dustDir, count: _state == AnimState.Sprint ? 3 : 2, sizeMult: _state == AnimState.Sprint ? 0.62f : 0.50f);
+                        GameAudioManager.Instance?.PlayFootstep(_state == AnimState.Sprint);
                     }
                 }
                 else
@@ -746,6 +749,7 @@ namespace ThungLungVanMoc.Player
                 {
                     _attackHitTriggered = true;
                     TriggerAttackMicroLunge();
+                    GameAudioManager.Instance?.PlaySlash(_activeComboStep);
                     PerformSwordSweepHit();
                 }
             }
@@ -811,6 +815,7 @@ namespace ThungLungVanMoc.Player
                         : (isCritOrHeavy ? Mathf.RoundToInt(attackDamage * 1.32f) : attackDamage);
                     float kb = isThrustFinisher ? attackKnockback * 1.45f : attackKnockback;
                     enemy.TakeDamage(dmg, kbDir * kb, isCritOrHeavy);
+                    GameAudioManager.Instance?.PlayCombatHit(isCritOrHeavy);
                 }
             }
         }

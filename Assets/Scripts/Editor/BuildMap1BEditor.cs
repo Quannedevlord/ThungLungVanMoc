@@ -155,10 +155,11 @@ namespace ThungLungVanMoc.EditorTools
                 EditorUtility.DisplayProgressBar("Build Map 1B (Sword Glade)", "Adding mystic cyan aura, cloud rays, falling leaves & pollen wisps...", 0.96f);
                 BuildAtmosphereFX(grp06.transform);
 
-                // Global 4-period Day/Night Time-of-Day system (persists cleanly across Map 1A <-> Map 1B!)
+                // Global 4-period Day/Night Time-of-Day system + Chapter 1 Audio System
                 GameObject timeSysGo = new GameObject("Game_TimeOfDay_System");
                 timeSysGo.AddComponent<GameTimeOfDayManager>();
                 timeSysGo.AddComponent<TimeOfDayHud>();
+                Chapter1AudioSetupEditor.AttachAudioSystemToActiveScene();
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);

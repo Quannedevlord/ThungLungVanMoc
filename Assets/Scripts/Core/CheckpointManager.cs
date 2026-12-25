@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using ThungLungVanMoc.Player;
 using ThungLungVanMoc.UI;
@@ -21,10 +22,13 @@ namespace ThungLungVanMoc.Systems
     }
 
     /// <summary>
-    /// Quan ly danh sach Checkpoint chuan toan game, trang thai dang dung tai Checkpoint (ActiveStandingCheckpoint),
-    /// tu dong dat Checkpoint neu scene chua bake san, hoi sinh quai thuong tai cho (khong hoi sinh Boss da bi ha),
-    /// va thuc thi luat dich chuyen NGHIEM NGAT (chi cho phep khi dang dung tren Checkpoint da kich hoat).
+    /// Authoritative Checkpoint manager:
+    /// - Runs before ArenPlayerController ([DefaultExecutionOrder(-60)])
+    /// - Owns PendingCheckpointId handoff via post-load coroutine so teleport/respawn ALWAYS places Aren
+    ///   right next to the campfire stone ring (zero sceneLoaded race), resets velocity, and snaps CameraFollow2D.
+    /// - Enforces strict live proximity gate for teleportation and respawns regular enemies on rest.
     /// </summary>
+    [DefaultExecutionOrder(-60)]
     [DisallowMultipleComponent]
     public sealed class CheckpointManager : MonoBehaviour
     {
@@ -41,7 +45,7 @@ namespace ThungLungVanMoc.Systems
                 sceneName = "Map1A_MocKhe",
                 spawnMarkerName = "Spawn_Checkpoint_Map1A",
                 worldPosition = new Vector3(-2.4f, -3.2f, 0f),
-                spawnWorldPosition = new Vector3(-2.4f, -3.75f, 0f),
+                spawnWorldPosition = new Vector3(-2.4f, -4.02f, 0f),
                 unlockedByDefault = true,
                 isPreBossCheckpoint = false
             },
@@ -51,19 +55,19 @@ namespace ThungLungVanMoc.Systems
                 displayName = "Kiếm Tràng",
                 sceneName = "Map1B_SwordGlade",
                 spawnMarkerName = "Spawn_Checkpoint_Map1B",
-                worldPosition = new Vector3(-12.2f, -1.5f, 0f),
-                spawnWorldPosition = new Vector3(-12.2f, -2.05f, 0f),
+                worldPosition = new Vector3(-10.8f, -1.95f, 0f),
+                spawnWorldPosition = new Vector3(-10.8f, -2.77f, 0f),
                 unlockedByDefault = false,
                 isPreBossCheckpoint = false
             },
             new CheckpointDefinition
             {
                 checkpointId = PreBossCheckpointId,
-                displayName = "Cổng Đền (Trước Boss)",
+                displayName = "Cổng Đền",
                 sceneName = "Map1C_TempleGate",
                 spawnMarkerName = "Spawn_Checkpoint_Map1C",
                 worldPosition = new Vector3(2.15f, -3.65f, 0f),
-                spawnWorldPosition = new Vector3(2.15f, -4.20f, 0f),
+                spawnWorldPosition = new Vector3(2.15f, -4.47f, 0f),
                 unlockedByDefault = false,
                 isPreBossCheckpoint = true
             }
@@ -72,6 +76,8 @@ namespace ThungLungVanMoc.Systems
         private static CheckpointManager _instance;
         private static readonly List<RpgEnemyController> _sceneEnemies = new List<RpgEnemyController>();
         private static readonly List<CheckpointInteractable> _sceneCheckpoints = new List<CheckpointInteractable>();
+
+        private Coroutine _pendingSpawnRoutine;
 
         public static CheckpointManager Instance
         {
@@ -91,11 +97,10 @@ namespace ThungLungVanMoc.Systems
         public static IReadOnlyList<CheckpointInteractable> SceneCheckpoints => _sceneCheckpoints;
 
         /// <summary>
-        /// Chi khac null khi Aren dang dung ben trong pham vi cua mot Checkpoint DA KICH HOAT.
-        /// Dung de khoa luat "Chi duoc dich chuyen khi dang dung tai Checkpoint".
+        /// Non-null only when Aren is LIVE inside the radius of an unlocked checkpoint.
         /// </summary>
         public CheckpointInteractable ActiveStandingCheckpoint { get; private set; }
-
+        public bool IsPlayerNearActiveCheckpoint => ActiveStandingCheckpoint != null;
         public bool IsStandingAtUnlockedCheckpoint => ActiveStandingCheckpoint != null;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -143,6 +148,7 @@ namespace ThungLungVanMoc.Systems
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
+            if (_pendingSpawnRoutine != null) { StopCoroutine(_pendingSpawnRoutine); _pendingSpawnRoutine = null; }
         }
 
         private void Update()
@@ -156,6 +162,80 @@ namespace ThungLungVanMoc.Systems
             _sceneEnemies.RemoveAll(e => e == null);
             _sceneCheckpoints.RemoveAll(c => c == null);
             EnsureSceneCheckpointPresent(scene.name);
+
+            if (!PlayerProgressState.HasInstance) return;
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            CheckpointDefinition target = null;
+            if (!string.IsNullOrEmpty(stats.PendingCheckpointId))
+            {
+                CheckpointDefinition byId = GetDefinition(stats.PendingCheckpointId);
+                if (byId != null && string.Equals(byId.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
+                    target = byId;
+            }
+            else if (!string.IsNullOrEmpty(stats.PendingSpawnMarker))
+            {
+                CheckpointDefinition byMarker = FindDefinitionBySpawnMarker(stats.PendingSpawnMarker);
+                if (byMarker != null && string.Equals(byMarker.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
+                {
+                    target = byMarker;
+                    stats.PendingCheckpointId = byMarker.checkpointId;
+                }
+            }
+
+            if (target != null)
+            {
+                if (_pendingSpawnRoutine != null) StopCoroutine(_pendingSpawnRoutine);
+                // Place immediately AND re-confirm after Start() completes so no script can overwrite player position.
+                PlacePlayerAtCheckpoint(target);
+                _pendingSpawnRoutine = StartCoroutine(ApplyPendingCheckpointSpawnRoutine(target));
+            }
+        }
+
+        private IEnumerator ApplyPendingCheckpointSpawnRoutine(CheckpointDefinition def)
+        {
+            yield return null;
+            if (def != null && string.Equals(SceneManager.GetActiveScene().name, def.sceneName, StringComparison.OrdinalIgnoreCase))
+            {
+                PlacePlayerAtCheckpoint(def);
+                RefreshStandingCheckpoint();
+                if (EscMenuHud.IsMenuOpen) EscMenuHud.CloseMenu(playCloseSfx: false);
+                Time.timeScale = 1f;
+            }
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.PendingCheckpointId == def.checkpointId)
+            {
+                PlayerProgressState.Instance.PendingCheckpointId = null;
+                if (PlayerProgressState.Instance.PendingSpawnMarker == def.spawnMarkerName)
+                    PlayerProgressState.Instance.PendingSpawnMarker = null;
+            }
+            _pendingSpawnRoutine = null;
+        }
+
+        private static void PlacePlayerAtCheckpoint(CheckpointDefinition def)
+        {
+            if (def == null) return;
+            ArenPlayerController player = ArenPlayerController.Instance ?? FindFirstObjectByType<ArenPlayerController>();
+            if (player == null) return;
+
+            CheckpointInteractable cp = FindExistingCheckpoint(def.checkpointId);
+            Vector3 targetPos = cp != null ? cp.SpawnWorldPosition : def.spawnWorldPosition;
+
+            player.transform.position = targetPos;
+            player.ResetMovementVelocity();
+            Physics2D.SyncTransforms();
+
+            CameraFollow2D camFollow = Camera.main != null
+                ? Camera.main.GetComponent<CameraFollow2D>()
+                : FindFirstObjectByType<CameraFollow2D>();
+            if (camFollow != null)
+            {
+                camFollow.SnapToTargetImmediate();
+            }
+            else if (Camera.main != null)
+            {
+                Vector3 cpos = Camera.main.transform.position;
+                Camera.main.transform.position = new Vector3(targetPos.x, targetPos.y, cpos.z);
+            }
         }
 
         public static void RegisterEnemy(RpgEnemyController enemy)
@@ -184,27 +264,30 @@ namespace ThungLungVanMoc.Systems
         {
             if (string.IsNullOrEmpty(checkpointId)) return null;
             for (int i = 0; i < Definitions.Length; i++)
-            {
                 if (Definitions[i].checkpointId == checkpointId) return Definitions[i];
-            }
             return null;
         }
 
-        public static string GetMapDisplayName(string sceneName)
+        public static CheckpointDefinition FindDefinitionBySpawnMarker(string markerName)
         {
-            return sceneName switch
-            {
-                "Map1A_MocKhe" => "Làng Mộc Khê",
-                "Map1B_SwordGlade" => "Kiếm Tràng",
-                "Map1C_TempleGate" => "Cổng Đền",
-                "Map1D_BossArena" => "Đấu Trường Hộ Vệ",
-                _ => sceneName
-            };
+            if (string.IsNullOrEmpty(markerName)) return null;
+            for (int i = 0; i < Definitions.Length; i++)
+                if (Definitions[i].spawnMarkerName == markerName) return Definitions[i];
+            return null;
         }
+
+        public static string GetMapDisplayName(string sceneName) => sceneName switch
+        {
+            "Map1A_MocKhe" => "Làng Mộc Khê",
+            "Map1B_SwordGlade" => "Kiếm Tràng",
+            "Map1C_TempleGate" => "Cổng Đền",
+            "Map1D_BossArena" => "Đấu Trường Hộ Vệ",
+            _ => sceneName
+        };
 
         public static CheckpointDefinition ResolveDeathRespawnTarget(string currentSceneName, PlayerProgressState stats)
         {
-            // RULE: Dying inside Map1D_BossArena NEVER respawns back inside the boss room!
+            // RULE: Dying inside Map1D_BossArena ALWAYS forces respawn outside at cp_map1c_preboss
             if (string.Equals(currentSceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
             {
                 return GetDefinition(PreBossCheckpointId) ?? Definitions[0];
@@ -224,16 +307,13 @@ namespace ThungLungVanMoc.Systems
             if (Instance.ActiveStandingCheckpoint != null) return true;
             string scene = SceneManager.GetActiveScene().name;
             if (string.Equals(scene, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
-            {
                 return PlayerProgressState.HasInstance && PlayerProgressState.Instance.IsBossDefeated("boss_guardian_map1d");
-            }
             return true;
         }
 
         public void EnsureSceneCheckpointPresent(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return;
-
             for (int i = 0; i < Definitions.Length; i++)
             {
                 CheckpointDefinition def = Definitions[i];
@@ -242,17 +322,16 @@ namespace ThungLungVanMoc.Systems
                 CheckpointInteractable existing = FindExistingCheckpoint(def.checkpointId);
                 if (existing != null)
                 {
-                    EnsureSpawnMarker(def.spawnMarkerName, def.spawnWorldPosition);
+                    EnsureSpawnMarker(def.spawnMarkerName, existing.SpawnWorldPosition);
                     existing.RefreshVisualState();
                     continue;
                 }
 
-                // Runtime fallback so Checkpoints work immediately without overwriting open scenes
                 GameObject cpObj = new GameObject($"Checkpoint_{def.checkpointId}");
                 cpObj.transform.position = def.worldPosition;
                 CheckpointInteractable cp = cpObj.AddComponent<CheckpointInteractable>();
                 cp.Configure(def.checkpointId, def.displayName, def.sceneName, def.spawnMarkerName, 1.65f, def.isPreBossCheckpoint);
-                EnsureSpawnMarker(def.spawnMarkerName, def.spawnWorldPosition);
+                EnsureSpawnMarker(def.spawnMarkerName, cp.SpawnWorldPosition);
             }
         }
 
@@ -260,9 +339,7 @@ namespace ThungLungVanMoc.Systems
         {
             CheckpointInteractable[] all = FindObjectsByType<CheckpointInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             for (int i = 0; i < all.Length; i++)
-            {
                 if (all[i] != null && all[i].CheckpointId == checkpointId) return all[i];
-            }
             return null;
         }
 
@@ -270,7 +347,7 @@ namespace ThungLungVanMoc.Systems
         {
             if (string.IsNullOrEmpty(markerName)) return;
             GameObject existing = GameObject.Find(markerName);
-            if (existing != null) return;
+            if (existing != null) { existing.transform.position = worldPos; return; }
             GameObject marker = new GameObject(markerName);
             marker.transform.position = worldPos;
         }
@@ -296,7 +373,7 @@ namespace ThungLungVanMoc.Systems
                 if (!stats.IsCheckpointUnlocked(cp.CheckpointId)) continue;
 
                 float dist = Vector2.Distance(pPos, cp.transform.position);
-                if (dist <= cp.InteractRadius + 0.35f && dist < bestDist)
+                if ((cp.IsPlayerInsideTrigger || dist <= cp.InteractRadius + 0.35f) && dist <= cp.InteractRadius + 0.55f && dist < bestDist)
                 {
                     bestDist = dist;
                     best = cp;
@@ -304,6 +381,19 @@ namespace ThungLungVanMoc.Systems
             }
 
             ActiveStandingCheckpoint = best;
+        }
+
+        public void ResetForFreshSave()
+        {
+            if (_pendingSpawnRoutine != null)
+            {
+                StopCoroutine(_pendingSpawnRoutine);
+                _pendingSpawnRoutine = null;
+            }
+            ActiveStandingCheckpoint = null;
+            Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            for (int i = 0; i < _sceneCheckpoints.Count; i++)
+                if (_sceneCheckpoints[i] != null) _sceneCheckpoints[i].RefreshVisualState();
         }
 
         public void RestAtCheckpoint(CheckpointInteractable cp)
@@ -315,14 +405,13 @@ namespace ThungLungVanMoc.Systems
             stats.RestoreFull();
             RespawnRegularEnemiesInActiveScene();
 
+            // ONLY authoritative save trigger in gameplay: resting/activating [E] at a campfire checkpoint
             bool saved = SaveSystem.Save(stats);
             RefreshStandingCheckpoint();
 
-            string toast = saved
-                ? $"Đã lưu & hồi phục tại {cp.DisplayName}"
-                : $"Đã hồi phục tại {cp.DisplayName}";
-            EscMenuHud.ShowToast(toast);
-            EscMenuHud.OpenToTab(EscMenuHud.TabWorldMap);
+            GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Campfire_Save);
+            EscMenuHud.ShowToast(saved ? "Đã tự động lưu tại Lửa Trại!" : $"Đã hồi phục tại {cp.DisplayName}", 2.2f);
+            EscMenuHud.OpenToTab(EscMenuTab.Map);
         }
 
         public void RespawnRegularEnemiesInActiveScene()
@@ -334,11 +423,8 @@ namespace ThungLungVanMoc.Systems
                 if (enemy == null) continue;
                 if (enemy.IsBoss)
                 {
-                    // NEVER respawn a boss that has already been defeated
                     if (PlayerProgressState.Instance.IsBossDefeated(enemy.BossId))
-                    {
                         enemy.gameObject.SetActive(false);
-                    }
                     continue;
                 }
                 enemy.RespawnAtHome();
@@ -347,16 +433,17 @@ namespace ThungLungVanMoc.Systems
 
         public bool TryTeleportToCheckpoint(string checkpointId)
         {
-            if (ActiveStandingCheckpoint == null)
+            RefreshStandingCheckpoint();
+            if (!IsPlayerNearActiveCheckpoint)
             {
-                EscMenuHud.ShowToast("Chỉ có thể dịch chuyển khi đang đứng tại Checkpoint.");
+                EscMenuHud.ShowToast("Chỉ có thể dịch chuyển khi đang đứng cạnh lửa trại (Checkpoint).");
                 return false;
             }
 
             PlayerProgressState stats = PlayerProgressState.Instance;
             if (!stats.IsCheckpointUnlocked(checkpointId))
             {
-                EscMenuHud.ShowToast("Điểm dịch chuyển này chưa được mở khóa.");
+                EscMenuHud.ShowToast("Lửa trại này chưa được thắp sáng.");
                 return false;
             }
 
@@ -370,13 +457,15 @@ namespace ThungLungVanMoc.Systems
                 return true;
             }
 
+            EscMenuHud.HideToastImmediate();
             EscMenuHud.CloseMenu();
             Time.timeScale = 1f;
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
             stats.SetLastCheckpoint(target.checkpointId);
             stats.RestoreFull();
+            stats.PendingCheckpointId = target.checkpointId;
             stats.PendingSpawnMarker = target.spawnMarkerName;
-            SaveSystem.Save(stats);
+            GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Teleport);
             EscMenuHud.TriggerTransitionFade(0.42f);
             SceneManager.LoadScene(target.sceneName);
             return true;

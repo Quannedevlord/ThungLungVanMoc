@@ -26,6 +26,11 @@ MonoBehaviour:
   sfxHitEnemy2: {fileID: 8300000, guid: 121b828b5e0cddf46a24ec3bb373c51a, type: 3}
   sfxHitHeavy: {fileID: 8300000, guid: b972bc77acf9a5446a3aa71110057397, type: 3}
   sfxArenHurt: {fileID: 8300000, guid: 395b79ae7ab28504ab3e37441f48b7c4, type: 3}
+  sfxSkillWhirlwind: {fileID: 8300000, guid: 5d8b512b105f2394f803ba6de9ea811d, type: 3}
+  sfxSkillLeapSlam: {fileID: 8300000, guid: a9dcc561f12a385438689617f4603100, type: 3}
+  sfxSkillGuardCast: {fileID: 8300000, guid: 7d1e70774ff7b0d46b9f077146b23c0d, type: 3}
+  sfxSkillGuardBlock: {fileID: 8300000, guid: 8397387fcaf7d86488832557802b80a4, type: 3}
+  sfxSkillSwordWave: {fileID: 8300000, guid: d9b120374021837469f3fc7735cd3be3, type: 3}
   sfxEnemyDeathDissolve: {fileID: 8300000, guid: efd81aa4d9bfb7a438c6c80409bb1050, type: 3}
   sfxEnemyDeathWolf: {fileID: 8300000, guid: b94fe442a6d1bb541ad8dad02346d1fc, type: 3}
   sfxEnemyDeathWisp: {fileID: 8300000, guid: b60786ec978f09a4d8ec75df66240044, type: 3}
@@ -38,3 +43,14 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c085fb98fa48c4440b85e16a92df1e62, type: 3}
   - {fileID: 8300000, guid: e11b011aa8fcd254ba6213131890b281, type: 3}
   - {fileID: 8300000, guid: d5ce2dab1c49e4a43b61b34b863ac2ef, type: 3}
+  sfxUiMenuOpen: {fileID: 8300000, guid: d3009ca33b573464fb6becd003dc89e0, type: 3}
+  sfxUiMenuClose: {fileID: 8300000, guid: 3e44b6a8b4298c14bb3cebf148e89179, type: 3}
+  sfxUiTabSwitch: {fileID: 8300000, guid: 454e4bd5698882d439af1f43d4b0d5f9, type: 3}
+  sfxUiClick: {fileID: 8300000, guid: cf50fccfe5364c04e8c84e2c5273b364, type: 3}
+  sfxUiSkillUpgrade: {fileID: 8300000, guid: 4878415eaae847146ace1e7c5e1a4fef, type: 3}
+  sfxUiSkillRefund: {fileID: 8300000, guid: cd11b66111c767a49a685029f10915f7, type: 3}
+  sfxUiSkillEquip: {fileID: 8300000, guid: 179aae442d4124f41b804eca99aedf8d, type: 3}
+  sfxUiSliderTick: {fileID: 8300000, guid: 5771c4bf30fc24b4ca25c6cd5a141d47, type: 3}
+  sfxUiError: {fileID: 8300000, guid: 4bfdde144cd81cf44827e6e0cb0d1545, type: 3}
+  sfxUiCampfireSave: {fileID: 8300000, guid: 902158143d2138243b4317ff9f412917, type: 3}
+  sfxUiTeleport: {fileID: 8300000, guid: 89ad6f2639d378f40bae41eb7ea077b0, type: 3}

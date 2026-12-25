@@ -32,13 +32,13 @@ Material:
     - _EdgeFadeBot: 0.82
     - _EdgeFadeTop: 0.12
     - _EdgeFadeX: 0.08
-    - _ShadowIntensity: 0.51325405
+    - _ShadowIntensity: 0.578
     - _TexAlphaMax: 0.28
     - _UseTextureAlpha: 1
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.2556442, g: 0.2021779, b: 0.29260737, a: 1}
+    - _ShadowColor: {r: 0.1, g: 0.2, b: 0.24, a: 1}
     - _SpriteUVRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

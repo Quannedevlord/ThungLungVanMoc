@@ -55,6 +55,11 @@ namespace ThungLungVanMoc.EditorTools
             lib.sfxHitEnemy2    = LoadClip($"{SfxFolder}/Combat/SFX_Combat_Hit_Enemy_2.wav");
             lib.sfxHitHeavy     = LoadClip($"{SfxFolder}/Combat/SFX_Combat_Hit_Heavy.wav");
             lib.sfxArenHurt     = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Hurt.wav");
+            lib.sfxSkillWhirlwind  = LoadClip($"{SfxFolder}/Combat/SFX_Skill_Whirlwind.wav");
+            lib.sfxSkillLeapSlam   = LoadClip($"{SfxFolder}/Combat/SFX_Skill_Leap_Slam.wav");
+            lib.sfxSkillGuardCast  = LoadClip($"{SfxFolder}/Combat/SFX_Skill_Guard_Cast.wav");
+            lib.sfxSkillGuardBlock = LoadClip($"{SfxFolder}/Combat/SFX_Skill_Guard_Block.wav");
+            lib.sfxSkillSwordWave  = LoadClip($"{SfxFolder}/Combat/SFX_Skill_Sword_Wave.wav");
 
             // Enemy Death SFX
             lib.sfxEnemyDeathDissolve = LoadClip($"{SfxFolder}/Enemy/SFX_Enemy_Death_Dissolve.wav");
@@ -75,6 +80,19 @@ namespace ThungLungVanMoc.EditorTools
                 LoadClip($"{SfxFolder}/Movement/SFX_Aren_Footstep_Sprint_2.wav"),
                 LoadClip($"{SfxFolder}/Movement/SFX_Aren_Footstep_Sprint_3.wav"),
             };
+
+            // Cozy Menu & UI SFX
+            lib.sfxUiMenuOpen     = LoadClip($"{SfxFolder}/UI/SFX_UI_Menu_Open.wav");
+            lib.sfxUiMenuClose    = LoadClip($"{SfxFolder}/UI/SFX_UI_Menu_Close.wav");
+            lib.sfxUiTabSwitch    = LoadClip($"{SfxFolder}/UI/SFX_UI_Tab_Switch.wav");
+            lib.sfxUiClick        = LoadClip($"{SfxFolder}/UI/SFX_UI_Click.wav");
+            lib.sfxUiSkillUpgrade = LoadClip($"{SfxFolder}/UI/SFX_UI_Skill_Upgrade.wav");
+            lib.sfxUiSkillRefund  = LoadClip($"{SfxFolder}/UI/SFX_UI_Skill_Refund.wav");
+            lib.sfxUiSkillEquip   = LoadClip($"{SfxFolder}/UI/SFX_UI_Skill_Equip.wav");
+            lib.sfxUiSliderTick   = LoadClip($"{SfxFolder}/UI/SFX_UI_Slider_Tick.wav");
+            lib.sfxUiError        = LoadClip($"{SfxFolder}/UI/SFX_UI_Error.wav");
+            lib.sfxUiCampfireSave = LoadClip($"{SfxFolder}/UI/SFX_UI_Campfire_Save.wav");
+            lib.sfxUiTeleport     = LoadClip($"{SfxFolder}/UI/SFX_UI_Teleport.wav");
 
             EditorUtility.SetDirty(lib);
             return lib;

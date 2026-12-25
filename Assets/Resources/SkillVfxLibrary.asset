@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 832298b363cab574cb5a7e9c44209eb2, type: 3}
+  m_Name: SkillVfxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.CombatFeel.SkillVfxLibrary
+  piercingLanceFrames:
+  - {fileID: 21300000, guid: 3959cb03319a7a045b8ba0532ba38485, type: 3}
+  - {fileID: 21300000, guid: 18e9e3312319a7e428beee337201f018, type: 3}
+  whirlwindRingFrames:
+  - {fileID: 21300000, guid: 59a92c4664ef6df4bbdadf36042d2f9d, type: 3}
+  - {fileID: 21300000, guid: 3ab05cae9667fd349835af38d8a276ea, type: 3}
+  - {fileID: 21300000, guid: 84666d92dccd6d244a16c6700246deff, type: 3}
+  leapSlashArc: {fileID: 21300000, guid: 59f371b4b2293f04ca5bba5c6513b94c, type: 3}
+  leapImpactFrames:
+  - {fileID: 21300000, guid: a22ddd554c1af224a82a1cc665f7e748, type: 3}
+  - {fileID: 21300000, guid: 6661baba249e1ad4cbdb302e1890966c, type: 3}
+  - {fileID: 21300000, guid: fa6cfa1c8632e4544ac5bf71044f63cd, type: 3}
+  guardAuraFrames:
+  - {fileID: 21300000, guid: 8dd8112e3ac9cd5498e38cb625c633ef, type: 3}
+  - {fileID: 21300000, guid: 5086dbf2f223ef849a58d1265c6213cc, type: 3}
+  guardAbsorb: {fileID: 21300000, guid: e921711757967db4385253c29c26716e, type: 3}
+  swordWaveFrames:
+  - {fileID: 21300000, guid: 704485307f003c54ea17a8b61b750495, type: 3}
+  - {fileID: 21300000, guid: 32fe441255face2488420af916ce8cca, type: 3}
+  - {fileID: 21300000, guid: 4d4d1eecf29a96d43a373003666f6584, type: 3}
+  swordWaveImpact: {fileID: 21300000, guid: c7a6d06ca9a3a0a4a938b0cb8c98cc9d, type: 3}
+  critSpark: {fileID: 21300000, guid: ccac7ab6445e6a84d8cc45e9ad5a0b5b, type: 3}
+  lifestealSpark: {fileID: 21300000, guid: 496fa70be2bf0c7469d128e4e1fc56cc, type: 3}

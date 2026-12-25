@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80913a875f0cc314b9808e1d97588263, type: 3}
+  m_Name: UiThemeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.UI.UiThemeConfig
+  ui_panel_main_wood: {fileID: 21300000, guid: 2b90ab719c5f2d746a51eab80626ff82, type: 3}
+  ui_panel_parchment: {fileID: 21300000, guid: 486ab79e53cb97a479e324caf8d65f25, type: 3}
+  ui_desc_icon_frame: {fileID: 21300000, guid: 3f1d51aaca1e838458a2917feeac7d70, type: 3}
+  ui_tab_normal: {fileID: 21300000, guid: 5ff94f2c17a8b3743aa8a4b86beedf02, type: 3}
+  ui_tab_active: {fileID: 21300000, guid: 14af92b0039c71746ab1df2e37aebab1, type: 3}
+  ui_tab_icon_character: {fileID: 21300000, guid: fef70101f419bea458fd7dbe8c0a5e33, type: 3}
+  ui_tab_icon_skills: {fileID: 21300000, guid: 65a2df59a9a67324da23cb6102c3aa6a, type: 3}
+  ui_tab_icon_inventory: {fileID: 21300000, guid: 9c5015f1c8f90a144b21123eec3d8adb, type: 3}
+  ui_tab_icon_quests: {fileID: 21300000, guid: 95072cfe5b1ab91488019cdd2e594332, type: 3}
+  ui_tab_icon_map: {fileID: 21300000, guid: fcc0658102813bb489e5928b2986c7e2, type: 3}
+  ui_tab_icon_system: {fileID: 21300000, guid: cc1a61bba85dca649bc3bd007d2ceb19, type: 3}
+  ui_slot_square_normal: {fileID: 21300000, guid: 9db9654ac3045a04aa2e1ffa8ec5ec8c, type: 3}
+  ui_slot_square_active: {fileID: 21300000, guid: 7b9dba52d9a095941912594d4aa48815, type: 3}
+  ui_slot_circle_normal: {fileID: 21300000, guid: ad77fbe14809ca04c99556c5f62e3f3c, type: 3}
+  ui_slot_icon_helmet: {fileID: 21300000, guid: e3eee141c95ad2040b9fbec9dad2b262, type: 3}
+  ui_slot_icon_mask: {fileID: 21300000, guid: 39d98980d51ad964a8a9578e7cd13b62, type: 3}
+  ui_slot_icon_armor: {fileID: 21300000, guid: 60d54d2f5e001e64e8493337e1adebde, type: 3}
+  ui_slot_icon_boots: {fileID: 21300000, guid: 37909c8621d065d4ba2ec9eddd92aa45, type: 3}
+  ui_slot_icon_accessory: {fileID: 21300000, guid: 19069d0f6376b874d86274d574ab6e7e, type: 3}
+  skill_active_piercing_dash: {fileID: 21300000, guid: 900633de2967e4d4ea6e0beb01cf4a22, type: 3}
+  skill_active_whirlwind: {fileID: 21300000, guid: e23c9ba94c1910a4ea00304126c239f3, type: 3}
+  skill_active_leap_slash: {fileID: 21300000, guid: 1736e361e8d475f48b9c61727e188f4d, type: 3}
+  skill_active_guard: {fileID: 21300000, guid: 8c31fc9588d06ac45919ca61710aa34b, type: 3}
+  skill_active_sword_wave: {fileID: 21300000, guid: 75dd7c98fe7d9d1489edf9b1fb1c9a3a, type: 3}
+  talent_passive_strength: {fileID: 21300000, guid: ef1e6e37c4c35384da9b24ceb0805c4c, type: 3}
+  talent_passive_precision: {fileID: 21300000, guid: 032a28ffa9a73934e9ef85510fd45d62, type: 3}
+  talent_passive_agility: {fileID: 21300000, guid: 9d82cd8b650621a4f98650f8c66f40c9, type: 3}
+  talent_passive_serenity: {fileID: 21300000, guid: 8f1e8aaad137f364187c829cb7366348, type: 3}
+  talent_passive_fortitude: {fileID: 21300000, guid: 625a13fcd1b63b8438f9b4bd567f8de8, type: 3}
+  talent_passive_bloodblade: {fileID: 21300000, guid: 3a95ecbe081f99d49b5cd26008fa617f, type: 3}
+  ui_filter_all: {fileID: 21300000, guid: c9ac9740172341a438d05c0c3b277303, type: 3}
+  ui_filter_helmet: {fileID: 21300000, guid: 55bf09155b03fb149a17733eb259efa1, type: 3}
+  ui_filter_mask: {fileID: 21300000, guid: 661e2998ce7dac84ba2ecb95d8e15b2b, type: 3}
+  ui_filter_armor: {fileID: 21300000, guid: 9ccd2a86dbbefd946b4bea03fa3508bf, type: 3}
+  ui_filter_boots: {fileID: 21300000, guid: 3d0613dcf14783c46acb615b80367ae3, type: 3}
+  ui_filter_accessory: {fileID: 21300000, guid: 6172235c99780b84e97fea27662d56b8, type: 3}
+  ui_filter_consumable: {fileID: 21300000, guid: b2f6cb8fa9f50c446b56c7220764b1ba, type: 3}
+  ui_filter_key: {fileID: 21300000, guid: cb684e0470e627c40acd4fc7f8d1ee06, type: 3}
+  ui_filter_material: {fileID: 21300000, guid: 55bf5980e530ed04487077efd37be51c, type: 3}
+  portrait_aren: {fileID: 21300000, guid: 4b9ed750dcd86574eb2b2649a955da49, type: 3}
+  ui_char_header_plate: {fileID: 21300000, guid: 6498381da9539aa4aa6c7a2b9923234d, type: 3}
+  ui_char_stat_box: {fileID: 21300000, guid: af78a0c974c9bb6499c0b6961b5cf5a9, type: 3}
+  ui_char_emblem: {fileID: 21300000, guid: 7093a10964a452a4c9b82322d38dd676, type: 3}
+  ui_char_sticker_valley: {fileID: 21300000, guid: ca812b64f85d16647b2568695bdc5676, type: 3}
+  ui_quest_icon_main: {fileID: 21300000, guid: d9e25192cf2a9684d9a3b48118177661, type: 3}
+  ui_quest_icon_side: {fileID: 21300000, guid: 00a4306e1e4e9de4891366df161666e5, type: 3}
+  ui_quest_star_filled: {fileID: 21300000, guid: 14f10b9dcb82b2945a1b1071498c92b1, type: 3}
+  ui_quest_star_empty: {fileID: 21300000, guid: 57f45b1526f9e064e8fd3b905fd4d2c3, type: 3}
+  ui_quest_check_empty: {fileID: 21300000, guid: 551a9ad1775ab4747a57a2fea16226f2, type: 3}
+  ui_quest_check_done: {fileID: 21300000, guid: 6352905178ab7924ebfaa576209eadc0, type: 3}
+  ui_quest_icon_reward: {fileID: 21300000, guid: 27f8ff80bd1d3ee4bb43f1a67fa87d70, type: 3}
+  ui_sys_icon_display: {fileID: 21300000, guid: 40b08dd8cfe673044b0a42b5fdfee6ef, type: 3}
+  ui_sys_icon_audio: {fileID: 21300000, guid: 8c4729f6b35c9f14eabf71d3bf5b78e9, type: 3}
+  ui_sys_icon_controls: {fileID: 21300000, guid: 635e40c57ec2bf44db4425060abc63a3, type: 3}
+  ui_sys_icon_exit: {fileID: 21300000, guid: dd3ba676d2ce0454db0b1da9bfcc88cf, type: 3}
+  ui_sys_header_ribbon: {fileID: 21300000, guid: e2ecab4b1898d9646a9afaf6d17bd866, type: 3}
+  ui_sys_arrow_left: {fileID: 21300000, guid: 8e2de40dd32aa124ba888b06aeb3506d, type: 3}
+  ui_sys_slider_track: {fileID: 21300000, guid: 4e210dc1aab530747bc55807b93d0ff1, type: 3}
+  ui_sys_slider_fill: {fileID: 21300000, guid: dd74cf65e10c16746b88129a4b13cf36, type: 3}
+  world_map_ch1: {fileID: 21300000, guid: b032e8c9eddb06f4da6b65f46c5afe1d, type: 3}
+  ui_minimap_pin_player: {fileID: 21300000, guid: 00908d6b7b14ed94588ee5ab193aef20, type: 3}
+  ui_minimap_pin_checkpoint: {fileID: 21300000, guid: 0db7294bf7a9a5c4e9592767f9498250, type: 3}
+  ui_minimap_pin_boss: {fileID: 21300000, guid: 3a5c5c23711273543bcbd422c8134732, type: 3}
+  ui_minimap_pin_quest: {fileID: 21300000, guid: a91e0018cc141024c9ad7f316942bf1b, type: 3}
+  pixel_campfire_lit: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
+  campfire_flame_material: {fileID: 2100000, guid: f3702237bcfef454fab41146931aec6e, type: 2}
+  campfire_glow_material: {fileID: 2100000, guid: d4b8c191f2e7fd7419a26dfeefc96a8d, type: 2}
+  campfire_embers_material: {fileID: 2100000, guid: f2845233aec374847937c9d769201938, type: 2}
+  campfire_smoke_material: {fileID: 2100000, guid: e6821c66b30f3a540a38898a0610c252, type: 2}
+  checkpoint_inactive: {fileID: 0}
+  checkpoint_active: {fileID: 0}
+  ui_stat_hp: {fileID: 0}
+  ui_stat_stamina: {fileID: 0}
+  ui_stat_atk: {fileID: 0}
+  ui_stat_crit: {fileID: 0}
+  ui_map_pin_village: {fileID: 0}
+  ui_map_pin_locked: {fileID: 0}

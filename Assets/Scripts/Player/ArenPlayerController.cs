@@ -3,6 +3,7 @@ using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
 using ThungLungVanMoc.UI;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
@@ -20,6 +21,7 @@ namespace ThungLungVanMoc.Player
     public class ArenPlayerController : MonoBehaviour
     {
         public static ArenPlayerController Instance { get; private set; }
+        public static event System.Action<int, string> OnActiveSkillRequested;
 
         private enum AnimState { Idle, Walk, Sprint, Roll, Attack }
 
@@ -67,6 +69,7 @@ namespace ThungLungVanMoc.Player
         private ArenHybridEquipment _equipment;
         private ProjectedSpriteShadow _bodyShadow;
         private ArenChibiVisuals _visuals;
+        private ArenSkillController _skills;
         private int _comboSwingIndex;
         private int _activeComboStep;
         private float _comboResetTimer;
@@ -79,6 +82,9 @@ namespace ThungLungVanMoc.Player
         private InputAction _attackAction;
         private InputAction _interactAction;
         private InputAction _dashAction;
+        private InputAction _skillQAction;
+        private InputAction _skillRAction;
+        private InputAction _skillCAction;
 
         private Vector2 _moveInput;
         private bool _isSprinting;
@@ -113,6 +119,7 @@ namespace ThungLungVanMoc.Player
         private float _invulnTimer;
         private Vector2 _knockbackVelocity;
         private readonly HashSet<Collider2D> _hitThisSwing = new HashSet<Collider2D>();
+        private readonly HashSet<int> _hitTargetIdsThisSwing = new HashSet<int>();
 
         // Death / Respawn state
         private bool _isDead;
@@ -124,11 +131,16 @@ namespace ThungLungVanMoc.Player
         private Vector3 _respawnWorldPos;
 
         public bool IsDead => _isDead;
+        public bool IsRolling => _isRolling;
+        public bool IsHurtStunned => _hitFlashTimer > 0.01f && _knockbackVelocity.sqrMagnitude > 2.0f;
+        public int BaseAttackDamage => attackDamage;
+        public ArenSkillController Skills => _skills;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticInstance()
         {
             Instance = null;
+            OnActiveSkillRequested = null;
         }
 
         private void Awake()
@@ -154,6 +166,11 @@ namespace ThungLungVanMoc.Player
             if (_visuals == null)
             {
                 _visuals = gameObject.AddComponent<ArenChibiVisuals>();
+            }
+            _skills = GetComponent<ArenSkillController>();
+            if (_skills == null)
+            {
+                _skills = gameObject.AddComponent<ArenSkillController>();
             }
 
             _rb.bodyType = RigidbodyType2D.Dynamic;
@@ -317,9 +334,19 @@ namespace ThungLungVanMoc.Player
                 TryInteractNearest();
             }
 
+            // Active Skill Hotkeys: Q (Slot 0), R (Slot 1), C (Slot 2) — ignored while ESC menu is open
+            if (!_isRolling)
+            {
+                if (_skillQAction != null && _skillQAction.WasPressedThisFrame()) TryTriggerActiveSkillSlot(0);
+                else if (_skillRAction != null && _skillRAction.WasPressedThisFrame()) TryTriggerActiveSkillSlot(1);
+                else if (_skillCAction != null && _skillCAction.WasPressedThisFrame()) TryTriggerActiveSkillSlot(2);
+            }
+
+            bool skillBlocksActions = _skills != null && _skills.IsBlockingBasicAttackOrRoll;
+
             // Dodge Roll (configurable dashKey = Space by default) gated by Stamina & with clean cancel out of attack Follow-Through!
             bool canCancelAttack = _state == AnimState.Attack && _visuals != null && _visuals.CurrentSwingPhase == ArenChibiVisuals.SwingPhase.FollowThrough;
-            if (_dashAction.WasPressedThisFrame() && !_isRolling && _dashCooldownTimer <= 0f && (_state != AnimState.Attack || canCancelAttack))
+            if (_dashAction.WasPressedThisFrame() && !_isRolling && !skillBlocksActions && _dashCooldownTimer <= 0f && (_state != AnimState.Attack || canCancelAttack))
             {
                 PlayerProgressState stats = PlayerProgressState.Instance;
                 if (!stats.IsExhausted && stats.TryConsumeStamina(stats.RollStaminaCost))
@@ -332,7 +359,13 @@ namespace ThungLungVanMoc.Player
                 }
             }
 
-            if (_attackAction.WasPressedThisFrame() && PlayerProgressState.Instance.HasSword && !_isRolling)
+            bool clickOverUi = Mouse.current != null
+                && Mouse.current.leftButton.wasPressedThisFrame
+                && (Keyboard.current == null || !Keyboard.current.jKey.wasPressedThisFrame)
+                && EventSystem.current != null
+                && EventSystem.current.IsPointerOverGameObject();
+
+            if (_attackAction.WasPressedThisFrame() && !clickOverUi && !skillBlocksActions && PlayerProgressState.Instance.HasSword && !_isRolling)
             {
                 if (_state != AnimState.Attack)
                 {
@@ -390,6 +423,14 @@ namespace ThungLungVanMoc.Player
                 }
             }
 
+            if (_skills != null && _skills.IsBlockingMovement)
+            {
+                _smoothedVelocity = Vector2.zero;
+                _knockbackVelocity = Vector2.zero;
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+                return;
+            }
+
             Vector2 desiredVelocity;
             switch (_state)
             {
@@ -425,7 +466,9 @@ namespace ThungLungVanMoc.Player
                     break;
                 default:
                 {
-                    float activeMaxSpeed = moveSpeed * _currentSpeedMult;
+                    float talentMoveMult = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.MoveSpeedMultiplier : 1f;
+                    float skillMoveMult = _skills != null ? _skills.MoveSpeedMultiplierDuringSkill : 1f;
+                    float activeMaxSpeed = moveSpeed * _currentSpeedMult * talentMoveMult * skillMoveMult;
                     Vector2 target = _moveInput * activeMaxSpeed;
                     bool accelerating = target.sqrMagnitude > _smoothedVelocity.sqrMagnitude && _moveInput.sqrMagnitude > 0.01f;
                     float rampTime = Mathf.Max(0.03f, accelerating ? accelTime : decelTime);
@@ -443,12 +486,21 @@ namespace ThungLungVanMoc.Player
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
             if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f) return;
+            if (_skills != null && _skills.HasSkillIFrames) return;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
+            float guardDr = _skills != null ? _skills.ActiveGuardDamageReduction : 0f;
+            float totalDr = stats.GetEffectiveDamageReduction(guardDr);
             int reducedDamage = damage > 0
-                ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - stats.DamageReductionPercent)))
+                ? Mathf.Max(1, Mathf.RoundToInt(damage * (1f - totalDr)))
                 : 0;
             stats.ApplyDamage(reducedDamage);
+
+            bool guardBlocked = _skills != null && _skills.IsGuardActive;
+            if (guardBlocked)
+            {
+                _skills.OnGuardAbsorbedHit();
+            }
 
             if (stats.CurrentHp <= 0)
             {
@@ -459,10 +511,13 @@ namespace ThungLungVanMoc.Player
             _isInvulnerable = true;
             _invulnTimer = hurtIFrames;
             _hitFlashTimer = 0.065f;
-            _knockbackVelocity = knockbackImpulse;
-            SetBodyTint(new Color(1f, 0.72f, 0.72f, 1f));
-            _visuals?.TriggerDamageFlash();
-            GameAudioManager.Instance?.PlayArenHurt();
+            _knockbackVelocity = (_skills != null && _skills.HasKnockbackImmunity) ? Vector2.zero : knockbackImpulse;
+            SetBodyTint(guardBlocked ? new Color(1f, 0.92f, 0.65f, 1f) : new Color(1f, 0.72f, 0.72f, 1f));
+            if (!guardBlocked)
+            {
+                _visuals?.TriggerDamageFlash();
+                GameAudioManager.Instance?.PlayArenHurt();
+            }
         }
 
         private void TriggerDeath()
@@ -474,6 +529,7 @@ namespace ThungLungVanMoc.Player
             Time.timeScale = 1f;
 
             _visuals?.CancelActiveAttackForRoll();
+            _skills?.ClearAllSkillState(resetCooldowns: true);
             ResetTransientStates();
             _state = AnimState.Idle;
             _comboSwingIndex = 0;
@@ -504,12 +560,14 @@ namespace ThungLungVanMoc.Player
             if (targetCp != null)
             {
                 targetScene = targetCp.sceneName;
+                stats.PendingCheckpointId = targetCp.checkpointId;
                 stats.PendingSpawnMarker = targetCp.spawnMarkerName;
                 _useRespawnWorldPos = false;
             }
             else
             {
                 targetScene = fallbackRespawnScene;
+                stats.PendingCheckpointId = CheckpointManager.VillageCheckpointId;
                 stats.PendingSpawnMarker = "Spawn_Checkpoint_Map1A";
                 _useRespawnWorldPos = false;
             }
@@ -583,8 +641,86 @@ namespace ThungLungVanMoc.Player
             RefreshBodyShadow();
         }
 
+        public void TeleportToFreshStartPosition(Vector3 worldPos)
+        {
+            _skills?.ClearAllSkillState(resetCooldowns: true);
+            _useRespawnWorldPos = true;
+            _respawnWorldPos = worldPos;
+            transform.position = worldPos;
+            ResetMovementVelocity();
+        }
+
+        public void CancelBasicAttackForSkill()
+        {
+            if (_state == AnimState.Attack)
+            {
+                _visuals?.CancelActiveAttackForRoll();
+                _state = AnimState.Idle;
+                _stateTimer = 0f;
+                _queuedNextAttack = false;
+                _attackHitTriggered = false;
+                _lungeRemainingDist = 0f;
+                _lungeTimer = 0f;
+            }
+        }
+
+        public void SetFacingFromDirection(Vector2 dir)
+        {
+            if (dir.sqrMagnitude > 0.01f) UpdateFacingFromVector(dir, forceSnap: true);
+        }
+
+        public Vector2 ResolveAimDirection()
+        {
+            if (Mouse.current != null && Camera.main != null)
+            {
+                Vector2 mouseScreen = Mouse.current.position.ReadValue();
+                if (mouseScreen.x >= 0f && mouseScreen.x <= Screen.width &&
+                    mouseScreen.y >= 0f && mouseScreen.y <= Screen.height)
+                {
+                    Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(new Vector3(mouseScreen.x, mouseScreen.y, -Camera.main.transform.position.z));
+                    Vector2 delta = (Vector2)mouseWorld - ((Vector2)transform.position + new Vector2(0f, 0.30f));
+                    if (delta.sqrMagnitude > 0.04f) return delta.normalized;
+                }
+            }
+            if (_moveInput.sqrMagnitude > 0.05f) return _moveInput.normalized;
+            return _facingVector.sqrMagnitude > 0.01f ? _facingVector.normalized : Vector2.down;
+        }
+
+        public void TryTriggerActiveSkillSlot(int slotIndex)
+        {
+            if (_isDead || EscMenuHud.IsMenuOpen || slotIndex < 0 || slotIndex >= 3) return;
+            if (_skills != null)
+            {
+                if (_skills.TryCastSlot(slotIndex))
+                {
+                    PlayerProgressState stats = PlayerProgressState.Instance;
+                    string id = (stats != null && stats.EquippedActiveSkillIds != null && slotIndex < stats.EquippedActiveSkillIds.Length)
+                        ? stats.EquippedActiveSkillIds[slotIndex]
+                        : string.Empty;
+                    OnActiveSkillRequested?.Invoke(slotIndex, id);
+                }
+            }
+        }
+
+        public void ResetMovementVelocity()
+        {
+            _smoothedVelocity = Vector2.zero;
+            _knockbackVelocity = Vector2.zero;
+            _prevMoveDir = Vector2.zero;
+            _lungeRemainingDist = 0f;
+            _lungeTimer = 0f;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+        }
+
         private void MoveToPendingSpawnIfNeeded()
         {
+            if (PlayerProgressState.HasInstance && !string.IsNullOrEmpty(PlayerProgressState.Instance.PendingCheckpointId))
+            {
+                // CheckpointManager owns exact campfire teleport/respawn placement (survives sceneLoaded race).
+                _useRespawnWorldPos = false;
+                return;
+            }
+
             string spawnName = PlayerProgressState.Instance.PendingSpawnMarker;
             if (!string.IsNullOrEmpty(spawnName))
             {
@@ -593,17 +729,19 @@ namespace ThungLungVanMoc.Player
                 if (marker != null)
                 {
                     transform.position = marker.transform.position;
-                    if (_rb != null) _rb.linearVelocity = Vector2.zero;
-                    _smoothedVelocity = Vector2.zero;
+                    ResetMovementVelocity();
+                    PlayerProgressState.Instance.PendingSpawnMarker = null;
                 }
-                PlayerProgressState.Instance.PendingSpawnMarker = null;
+                else if (CheckpointManager.FindDefinitionBySpawnMarker(spawnName) == null)
+                {
+                    PlayerProgressState.Instance.PendingSpawnMarker = null;
+                }
                 _useRespawnWorldPos = false;
             }
             else if (_useRespawnWorldPos)
             {
                 transform.position = _respawnWorldPos;
-                if (_rb != null) _rb.linearVelocity = Vector2.zero;
-                _smoothedVelocity = Vector2.zero;
+                ResetMovementVelocity();
                 _useRespawnWorldPos = false;
             }
         }
@@ -725,6 +863,7 @@ namespace ThungLungVanMoc.Player
             _attackHitTriggered = false;
             _queuedNextAttack = false;
             _hitThisSwing.Clear();
+            _hitTargetIdsThisSwing.Clear();
 
             _currentAttackDir = ResolveCursorOrFacingDir();
             UpdateFacingFromVector(_currentAttackDir, forceSnap: true);
@@ -960,23 +1099,23 @@ namespace ThungLungVanMoc.Player
                 Collider2D col = hits[i];
                 if (col == null || col.gameObject == gameObject || !_hitThisSwing.Add(col)) continue;
 
-                RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
-                if (enemy != null)
+                float mult = isThrustFinisher ? 1.45f : 1.0f;
+                float kb = isThrustFinisher ? attackKnockback * 1.45f : attackKnockback;
+                if (_skills != null)
                 {
-                    Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
-                    if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
-                    PlayerProgressState stats = PlayerProgressState.Instance;
-                    float totalBaseDmg = stats.ComputeBaseAttack(attackDamage);
-                    float critChance = stats.GetEffectiveCritChance(baseCritChance);
-                    bool isCrit = Random.value < critChance;
-                    bool isCritOrHeavy = isThrustFinisher || isCrit;
-                    int dmg = isThrustFinisher
-                        ? Mathf.RoundToInt(totalBaseDmg * 1.45f)
-                        : (isCrit ? Mathf.RoundToInt(totalBaseDmg * 1.32f) : Mathf.RoundToInt(totalBaseDmg));
-                    dmg = Mathf.Max(1, dmg);
-                    float kb = isThrustFinisher ? attackKnockback * 1.45f : attackKnockback;
-                    enemy.TakeDamage(dmg, kbDir * kb, isCritOrHeavy);
-                    GameAudioManager.Instance?.PlayCombatHit(isCritOrHeavy);
+                    _skills.TryDamageColliderOnce(col, _hitTargetIdsThisSwing, mult, dir, kb, forceHeavyFeedback: isThrustFinisher);
+                }
+                else
+                {
+                    RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
+                    if (enemy != null)
+                    {
+                        Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)transform.position).normalized;
+                        if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
+                        int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
+                        enemy.TakeDamage(dmg, kbDir * kb, isThrustFinisher || isCrit);
+                        GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                    }
                 }
             }
         }
@@ -1055,6 +1194,14 @@ namespace ThungLungVanMoc.Player
             string keyName = dashKey.ToString();
             _dashAction.AddBinding($"<Keyboard>/{keyName.ToLowerInvariant()}");
             _dashAction.AddBinding("<Gamepad>/buttonEast");
+
+            // Active Skill Hotkeys (Q / R / C — zero gameplay conflicts!)
+            _skillQAction = new InputAction("SkillSlot0_Q", InputActionType.Button);
+            _skillQAction.AddBinding("<Keyboard>/q");
+            _skillRAction = new InputAction("SkillSlot1_R", InputActionType.Button);
+            _skillRAction.AddBinding("<Keyboard>/r");
+            _skillCAction = new InputAction("SkillSlot2_C", InputActionType.Button);
+            _skillCAction.AddBinding("<Keyboard>/c");
         }
 
         private void EnableInputActions(bool enable)
@@ -1066,6 +1213,9 @@ namespace ThungLungVanMoc.Player
                 _attackAction?.Enable();
                 _interactAction?.Enable();
                 _dashAction?.Enable();
+                _skillQAction?.Enable();
+                _skillRAction?.Enable();
+                _skillCAction?.Enable();
             }
             else
             {
@@ -1074,6 +1224,9 @@ namespace ThungLungVanMoc.Player
                 _attackAction?.Disable();
                 _interactAction?.Disable();
                 _dashAction?.Disable();
+                _skillQAction?.Disable();
+                _skillRAction?.Disable();
+                _skillCAction?.Disable();
             }
         }
     }

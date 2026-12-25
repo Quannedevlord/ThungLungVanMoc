@@ -2,10 +2,25 @@ using UnityEngine;
 
 namespace ThungLungVanMoc.Systems
 {
+    public enum UiSfxId
+    {
+        Menu_Open = 0,
+        Menu_Close = 1,
+        Tab_Switch = 2,
+        Click = 3,
+        Skill_Upgrade = 4,
+        Skill_Refund = 5,
+        Skill_Equip = 6,
+        Slider_Tick = 7,
+        Error = 8,
+        Campfire_Save = 9,
+        Teleport = 10
+    }
+
     /// <summary>
     /// Centralized Chapter 1 BGM &amp; SFX clip registry loaded by GameAudioManager.
     /// Stored at Assets/Resources/Chapter1AudioLibrary.asset so any scene (Map 1A..1D) plays
-    /// its matching music and combat/movement SFX immediately on Play.
+    /// its matching music, combat/movement SFX, and cozy handcrafted UI SFX immediately on Play.
     /// </summary>
     [CreateAssetMenu(menuName = "ThungLungVanMoc/Audio/Chapter 1 Audio Library", fileName = "Chapter1AudioLibrary")]
     public class Chapter1AudioLibrary : ScriptableObject
@@ -27,6 +42,11 @@ namespace ThungLungVanMoc.Systems
         public AudioClip sfxHitEnemy2;
         public AudioClip sfxHitHeavy;
         public AudioClip sfxArenHurt;
+        public AudioClip sfxSkillWhirlwind;
+        public AudioClip sfxSkillLeapSlam;
+        public AudioClip sfxSkillGuardCast;
+        public AudioClip sfxSkillGuardBlock;
+        public AudioClip sfxSkillSwordWave;
 
         [Header("Enemy Death SFX")]
         public AudioClip sfxEnemyDeathDissolve;
@@ -37,5 +57,34 @@ namespace ThungLungVanMoc.Systems
         public AudioClip sfxDash;
         public AudioClip[] sfxFootstepWalk;
         public AudioClip[] sfxFootstepSprint;
+
+        [Header("UI & Menu SFX")]
+        public AudioClip sfxUiMenuOpen;
+        public AudioClip sfxUiMenuClose;
+        public AudioClip sfxUiTabSwitch;
+        public AudioClip sfxUiClick;
+        public AudioClip sfxUiSkillUpgrade;
+        public AudioClip sfxUiSkillRefund;
+        public AudioClip sfxUiSkillEquip;
+        public AudioClip sfxUiSliderTick;
+        public AudioClip sfxUiError;
+        public AudioClip sfxUiCampfireSave;
+        public AudioClip sfxUiTeleport;
+
+        public AudioClip GetUiClip(UiSfxId id) => id switch
+        {
+            UiSfxId.Menu_Open => sfxUiMenuOpen,
+            UiSfxId.Menu_Close => sfxUiMenuClose,
+            UiSfxId.Tab_Switch => sfxUiTabSwitch,
+            UiSfxId.Click => sfxUiClick,
+            UiSfxId.Skill_Upgrade => sfxUiSkillUpgrade,
+            UiSfxId.Skill_Refund => sfxUiSkillRefund,
+            UiSfxId.Skill_Equip => sfxUiSkillEquip,
+            UiSfxId.Slider_Tick => sfxUiSliderTick,
+            UiSfxId.Error => sfxUiError,
+            UiSfxId.Campfire_Save => sfxUiCampfireSave,
+            UiSfxId.Teleport => sfxUiTeleport,
+            _ => null
+        };
     }
 }

@@ -64,7 +64,7 @@ namespace ThungLungVanMoc.UI
         private void RefreshDisplay(bool force)
         {
             GameTimeOfDayManager mgr = GameTimeOfDayManager.Instance;
-            bool visible = mgr != null && mgr.IsActiveOnCurrentScene;
+            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && !EscMenuHud.IsMenuOpen;
             if (_panelRoot.activeSelf != visible)
                 _panelRoot.SetActive(visible);
             if (!visible) return;

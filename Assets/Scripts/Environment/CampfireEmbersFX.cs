@@ -36,6 +36,35 @@ namespace ThungLungVanMoc.Systems
         private ParticleItem[] _items;
         private float _emberTimer;
         private float _smokeTimer;
+        private bool _emitting = true;
+
+        public void SetSmokeSystem(ParticleSystem ps)
+        {
+            smokeSystem = ps;
+            if (smokeSystem != null && _items != null)
+                ConfigureSystem(smokeSystem, _items.Length);
+        }
+
+        public void SetEmitting(bool emitting)
+        {
+            if (_emitting == emitting) return;
+            _emitting = emitting;
+            if (!_emitting)
+            {
+                if (_items != null)
+                {
+                    for (int i = 0; i < _items.Length; i++) _items[i].Active = false;
+                }
+                if (_ps != null) _ps.Clear();
+                if (smokeSystem != null) smokeSystem.Clear();
+            }
+            else if (_items != null)
+            {
+                for (int i = 0; i < 4; i++) Spawn(isSmoke: false, randomAge: true);
+                for (int i = 0; i < 3; i++) Spawn(isSmoke: true, randomAge: true);
+                PushParticles();
+            }
+        }
 
         private void Awake()
         {
@@ -53,9 +82,12 @@ namespace ThungLungVanMoc.Systems
                 ConfigureSystem(smokeSystem, _items.Length);
 
             // Prewarm so fire already looks alive on the very first frame!
-            for (int i = 0; i < 6; i++) Spawn(isSmoke: false, randomAge: true);
-            for (int i = 0; i < 4; i++) Spawn(isSmoke: true, randomAge: true);
-            PushParticles();
+            if (_emitting)
+            {
+                for (int i = 0; i < 6; i++) Spawn(isSmoke: false, randomAge: true);
+                for (int i = 0; i < 4; i++) Spawn(isSmoke: true, randomAge: true);
+                PushParticles();
+            }
         }
 
         private static void ConfigureSystem(ParticleSystem ps, int cap)
@@ -75,6 +107,7 @@ namespace ThungLungVanMoc.Systems
 
         private void Update()
         {
+            if (!_emitting) return;
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
 

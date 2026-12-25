@@ -142,8 +142,10 @@ namespace ThungLungVanMoc.Systems
             if (tagged != null) _target = tagged.transform;
         }
 
-        private void SnapToTargetImmediate()
+        public void SnapToTargetImmediate()
         {
+            if (_cam == null) _cam = GetComponent<Camera>();
+            if (_target == null) ResolveTarget();
             if (_target == null) return;
             transform.position = ComputeClampedTargetPos(_target.position);
         }

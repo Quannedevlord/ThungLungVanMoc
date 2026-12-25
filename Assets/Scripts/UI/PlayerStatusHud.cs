@@ -1,21 +1,43 @@
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.Systems;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace ThungLungVanMoc.UI
 {
     /// <summary>
-    /// Minimal medieval-fantasy pixel-styled player status HUD in the top-left corner,
-    /// matching TimeOfDayHud's iron &amp; oak plaque palette, pixel borders, and font.
-    /// Self-bootstraps via RuntimeInitializeOnLoadMethod (no manual Canvas setup needed)
-    /// and persists across scene loads without duplicates.
-    /// Displays: Level ("Lv X" / "Lv 30 MAX"), HP bar (red), Stamina bar (green/yellow + denied/exhaust flash),
-    /// and thin EXP bar (blue -> full gold "MAX" at level cap).
+    /// Cozy matte walnut &amp; antique-bronze top-left player status HUD:
+    /// - Level ("Lv X" / "Lv 30 MAX"), HP bar (red), Stamina bar (green/yellow + denied flash), EXP bar (blue -> gold MAX)
+    /// - Compact [1][2][3] Equipped Active Skill Bar bound live to PlayerProgressState.EquippedActiveSkillIds[0..2]
+    /// - Radial360 cooldown sweep, centered fixed-width countdown text, ready pop (1.0->1.1->1.0), unavailable shake/dim
+    /// - Raycast-safe: clicking skill slots blocks ArenPlayerController sword swings via EventSystem.IsPointerOverGameObject().
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PlayerStatusHud : MonoBehaviour
     {
+        private sealed class SkillSlotUi
+        {
+            public RectTransform root;
+            public Image bgFrame;
+            public Image icon;
+            public Image cooldownSweep;
+            public Text cooldownText;
+            public Image keycapBg;
+            public Text keycapText;
+            public Button button;
+            public string boundSkillId;
+            public Vector2 basePos;
+            public float remaining;
+            public float duration;
+            public bool wasCoolingDown;
+            public float popTimer;
+            public float unavailableTimer;
+        }
+
+        private static readonly string[] SkillHotkeyLabels = { "Q", "R", "C" };
+
         private static PlayerStatusHud _instance;
+        public static PlayerStatusHud Instance => _instance;
 
         private Canvas _canvas;
         private Text _levelText;
@@ -28,8 +50,14 @@ namespace ThungLungVanMoc.UI
         private Image _staminaFillImg;
         private Image _expFillImg;
 
+        private readonly SkillSlotUi[] _skillSlots = new SkillSlotUi[3];
+        private UiThemeConfig _theme;
+
         private Sprite _plaqueSprite;
         private Sprite _trackSprite;
+        private Sprite _slotFrameSprite;
+        private Sprite _keycapSprite;
+        private Sprite _solidWhiteSprite;
 
         private float _staminaFlashTimer;
         private int _lastLevel = -1;
@@ -39,15 +67,15 @@ namespace ThungLungVanMoc.UI
         private int _lastExp = -1;
         private int _lastExpNeeded = -1;
 
-        private static readonly Color HpColor = new Color(0.84f, 0.22f, 0.25f, 1f);
-        private static readonly Color StaminaHealthyColor = new Color(0.28f, 0.78f, 0.42f, 1f);
-        private static readonly Color StaminaLowColor = new Color(0.91f, 0.73f, 0.27f, 1f);
-        private static readonly Color StaminaExhaustColor = new Color(0.86f, 0.34f, 0.18f, 1f);
-        private static readonly Color StaminaDeniedFlashColor = new Color(1.00f, 0.22f, 0.18f, 1f);
-        private static readonly Color ExpColor = new Color(0.26f, 0.66f, 0.96f, 1f);
-        private static readonly Color ExpMaxGoldColor = new Color(0.97f, 0.79f, 0.28f, 1f);
-        private static readonly Color LevelNormalColor = new Color(0.98f, 0.94f, 0.82f, 1f);
-        private static readonly Color LevelMaxColor = new Color(1.00f, 0.85f, 0.38f, 1f);
+        private static readonly Color HpColor = new Color(0.82f, 0.23f, 0.23f, 1f);
+        private static readonly Color StaminaHealthyColor = new Color(0.30f, 0.74f, 0.42f, 1f);
+        private static readonly Color StaminaLowColor = new Color(0.90f, 0.72f, 0.28f, 1f);
+        private static readonly Color StaminaExhaustColor = new Color(0.85f, 0.34f, 0.19f, 1f);
+        private static readonly Color StaminaDeniedFlashColor = new Color(1.00f, 0.24f, 0.19f, 1f);
+        private static readonly Color ExpColor = new Color(0.28f, 0.64f, 0.92f, 1f);
+        private static readonly Color ExpMaxGoldColor = new Color(0.95f, 0.76f, 0.24f, 1f);
+        private static readonly Color LevelNormalColor = new Color(0.96f, 0.91f, 0.79f, 1f);
+        private static readonly Color LevelMaxColor = new Color(0.99f, 0.84f, 0.36f, 1f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticInstance()
@@ -89,10 +117,12 @@ namespace ThungLungVanMoc.UI
         private void Start()
         {
             if (!Application.isPlaying) return;
+            _theme = UiThemeConfig.LoadOptional();
             BuildHudCanvas();
             PlayerProgressState.Instance.OnStaminaDenied += HandleStaminaDenied;
             PlayerProgressState.Instance.OnStatsChanged += HandleStatsChanged;
             RefreshDisplay(force: true);
+            RefreshEquippedSkills();
         }
 
         private void OnDestroy()
@@ -106,15 +136,93 @@ namespace ThungLungVanMoc.UI
             if (_instance == this) _instance = null;
             DestroyRuntimeSprite(_plaqueSprite);
             DestroyRuntimeSprite(_trackSprite);
+            DestroyRuntimeSprite(_slotFrameSprite);
+            DestroyRuntimeSprite(_keycapSprite);
+            DestroyRuntimeSprite(_solidWhiteSprite);
         }
 
         private void LateUpdate()
         {
             if (!Application.isPlaying || _canvas == null) return;
+
+            bool showHud = !EscMenuHud.IsMenuOpen;
+            if (_canvas.enabled != showHud) _canvas.enabled = showHud;
+            if (!showHud) return;
+
             if (_staminaFlashTimer > 0f)
                 _staminaFlashTimer = Mathf.Max(0f, _staminaFlashTimer - Time.unscaledDeltaTime);
+
             RefreshDisplay(force: false);
+            TickSkillSlotFeedback(Time.deltaTime);
         }
+
+        #region Public Skill Bar API
+
+        public void SetSkillCooldown(int slotIndex, float remaining, float duration)
+        {
+            if (slotIndex < 0 || slotIndex >= _skillSlots.Length) return;
+            SkillSlotUi slot = _skillSlots[slotIndex];
+            if (slot == null) return;
+
+            float safeDur = Mathf.Max(0.01f, duration);
+            float safeRem = Mathf.Max(0f, remaining);
+            slot.duration = safeDur;
+            slot.remaining = safeRem;
+            if (safeRem > 0f)
+            {
+                slot.wasCoolingDown = true;
+            }
+            else if (slot.wasCoolingDown)
+            {
+                slot.wasCoolingDown = false;
+                slot.popTimer = 0.18f;
+            }
+            ApplySlotCooldownVisual(slot);
+        }
+
+        public void RefreshEquippedSkills()
+        {
+            if (_theme == null) _theme = UiThemeConfig.LoadOptional();
+            PlayerProgressState stats = PlayerProgressState.HasInstance ? PlayerProgressState.Instance : null;
+            for (int i = 0; i < _skillSlots.Length; i++)
+            {
+                SkillSlotUi slot = _skillSlots[i];
+                if (slot == null) continue;
+                string skillId = (stats != null && stats.EquippedActiveSkillIds != null && i < stats.EquippedActiveSkillIds.Length)
+                    ? stats.EquippedActiveSkillIds[i]
+                    : string.Empty;
+                slot.boundSkillId = skillId;
+
+                Sprite iconSp = (!string.IsNullOrEmpty(skillId) && _theme != null) ? _theme.GetSkillIcon(skillId) : null;
+                if (slot.icon != null)
+                {
+                    slot.icon.sprite = iconSp;
+                    slot.icon.enabled = iconSp != null;
+                    slot.icon.color = Color.white;
+                }
+                if (slot.bgFrame != null)
+                {
+                    slot.bgFrame.color = iconSp != null ? Color.white : new Color(0.86f, 0.80f, 0.74f, 0.90f);
+                }
+                ApplySlotCooldownVisual(slot);
+            }
+        }
+
+        public bool IsSkillCoolingDown(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= _skillSlots.Length) return false;
+            return _skillSlots[slotIndex] != null && _skillSlots[slotIndex].remaining > 0.01f;
+        }
+
+        public void FlashSkillUnavailable(int slotIndex)
+        {
+            if (slotIndex < 0 || slotIndex >= _skillSlots.Length) return;
+            SkillSlotUi slot = _skillSlots[slotIndex];
+            if (slot == null) return;
+            slot.unavailableTimer = 0.24f;
+        }
+
+        #endregion
 
         private void HandleStaminaDenied()
         {
@@ -124,6 +232,78 @@ namespace ThungLungVanMoc.UI
         private void HandleStatsChanged()
         {
             RefreshDisplay(force: false);
+            RefreshEquippedSkills();
+        }
+
+        private void TickSkillSlotFeedback(float dt)
+        {
+            for (int i = 0; i < _skillSlots.Length; i++)
+            {
+                SkillSlotUi slot = _skillSlots[i];
+                if (slot == null || slot.root == null) continue;
+
+                if (slot.remaining > 0f)
+                {
+                    slot.remaining = Mathf.Max(0f, slot.remaining - dt);
+                    if (slot.remaining <= 0f && slot.wasCoolingDown)
+                    {
+                        slot.wasCoolingDown = false;
+                        slot.popTimer = 0.18f;
+                    }
+                    ApplySlotCooldownVisual(slot);
+                }
+
+                // Ready pop (1.0 -> 1.1 -> 1.0 over 0.18s)
+                if (slot.popTimer > 0f)
+                {
+                    slot.popTimer = Mathf.Max(0f, slot.popTimer - Time.unscaledDeltaTime);
+                    float t = 1f - (slot.popTimer / 0.18f);
+                    float s = t < 0.5f ? Mathf.Lerp(1.0f, 1.12f, t * 2f) : Mathf.Lerp(1.12f, 1.0f, (t - 0.5f) * 2f);
+                    slot.root.localScale = new Vector3(s, s, 1f);
+                }
+                else
+                {
+                    slot.root.localScale = Vector3.one;
+                }
+
+                // Unavailable shake + brief dim
+                if (slot.unavailableTimer > 0f)
+                {
+                    slot.unavailableTimer = Mathf.Max(0f, slot.unavailableTimer - Time.unscaledDeltaTime);
+                    float p = slot.unavailableTimer / 0.24f;
+                    float ox = Mathf.Sin(p * Mathf.PI * 5f) * 4.5f * p;
+                    slot.root.anchoredPosition = slot.basePos + new Vector2(ox, 0f);
+                    if (slot.icon != null && slot.icon.enabled)
+                        slot.icon.color = Color.Lerp(Color.white, new Color(0.75f, 0.42f, 0.36f, 0.85f), p);
+                }
+                else
+                {
+                    slot.root.anchoredPosition = slot.basePos;
+                    if (slot.icon != null && slot.icon.enabled)
+                        slot.icon.color = slot.remaining > 0f ? new Color(0.78f, 0.76f, 0.72f, 1f) : Color.white;
+                }
+            }
+        }
+
+        private static void ApplySlotCooldownVisual(SkillSlotUi slot)
+        {
+            if (slot == null) return;
+            bool cooling = slot.remaining > 0.001f && !string.IsNullOrEmpty(slot.boundSkillId);
+            if (slot.cooldownSweep != null)
+            {
+                slot.cooldownSweep.enabled = cooling;
+                slot.cooldownSweep.fillAmount = cooling ? Mathf.Clamp01(slot.remaining / Mathf.Max(0.01f, slot.duration)) : 0f;
+            }
+            if (slot.cooldownText != null)
+            {
+                slot.cooldownText.enabled = cooling;
+                if (cooling)
+                {
+                    slot.cooldownText.text = slot.remaining >= 10f
+                        ? Mathf.CeilToInt(slot.remaining).ToString()
+                        : slot.remaining.ToString("0.0");
+                }
+            }
         }
 
         private void RefreshDisplay(bool force)
@@ -215,44 +395,43 @@ namespace ThungLungVanMoc.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            _plaqueSprite = BuildMedievalPlaqueSprite();
+            // Required ONLY so clicking the [1][2][3] skill bar slots registers in EventSystem and blocks sword swings!
+            canvasGo.AddComponent<GraphicRaycaster>();
+
+            _plaqueSprite = BuildMatteWalnutPlaqueSprite();
             _trackSprite = BuildBarTrackSprite();
+            _slotFrameSprite = BuildRecessedSkillSlotSprite();
+            _keycapSprite = BuildKeycapPillSprite();
+            _solidWhiteSprite = BuildSolidWhiteSprite();
             Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
 
-            // Top-left medieval iron & oak badge (matching TimeOfDayHud style; strictly clear of top-right clock)
-            GameObject panel = new GameObject("PlayerStatus_Badge");
+            // Top-left matte walnut plaque
+            GameObject panel = new GameObject("PlayerStatus_Badge", typeof(RectTransform));
             panel.transform.SetParent(canvasGo.transform, false);
-            RectTransform prt = panel.AddComponent<RectTransform>();
+            RectTransform prt = (RectTransform)panel.transform;
             prt.anchorMin = new Vector2(0f, 1f);
             prt.anchorMax = new Vector2(0f, 1f);
             prt.pivot = new Vector2(0f, 1f);
             prt.anchoredPosition = new Vector2(24f, -20f);
-            prt.sizeDelta = new Vector2(296f, 88f);
+            prt.sizeDelta = new Vector2(298f, 90f);
 
             Image frameImg = panel.AddComponent<Image>();
             frameImg.sprite = _plaqueSprite;
-            frameImg.type = Image.Type.Simple;
+            frameImg.type = Image.Type.Sliced;
             frameImg.color = Color.white;
+            frameImg.raycastTarget = false;
 
-            // Level Label ("Lv X" / "Lv 30 MAX")
             _levelText = CreateLabel(panel.transform, "Level_Label", font, 20, FontStyle.Bold,
-                new Vector2(16f, -9f), new Vector2(150f, 24f), TextAnchor.MiddleLeft, LevelNormalColor);
-
-            // HP Readout Label on top-right of plaque header
+                new Vector2(16f, -10f), new Vector2(150f, 24f), TextAnchor.MiddleLeft, LevelNormalColor);
             _hpText = CreateLabel(panel.transform, "HP_Text", font, 16, FontStyle.Bold,
-                new Vector2(152f, -10f), new Vector2(128f, 22f), TextAnchor.MiddleRight, new Color(0.97f, 0.90f, 0.88f, 1f));
+                new Vector2(152f, -11f), new Vector2(130f, 22f), TextAnchor.MiddleRight, new Color(0.96f, 0.89f, 0.82f, 1f));
 
-            // 1. HP Bar (red)
-            _hpFillRt = CreateBar(panel.transform, "HP_Bar", new Vector2(16f, -36f), new Vector2(264f, 18f), HpColor, out _hpFillImg);
-
-            // 2. Stamina Bar (thinner, green/yellow)
-            _staminaFillRt = CreateBar(panel.transform, "Stamina_Bar", new Vector2(16f, -58f), new Vector2(264f, 11f), StaminaHealthyColor, out _staminaFillImg);
-
-            // 3. EXP Bar (thin blue bar underneath; gold + MAX at cap)
-            _expFillRt = CreateBar(panel.transform, "EXP_Bar", new Vector2(16f, -73f), new Vector2(264f, 7f), ExpColor, out _expFillImg);
+            _hpFillRt = CreateBar(panel.transform, "HP_Bar", new Vector2(16f, -38f), new Vector2(266f, 18f), HpColor, out _hpFillImg);
+            _staminaFillRt = CreateBar(panel.transform, "Stamina_Bar", new Vector2(16f, -60f), new Vector2(266f, 11f), StaminaHealthyColor, out _staminaFillImg);
+            _expFillRt = CreateBar(panel.transform, "EXP_Bar", new Vector2(16f, -75f), new Vector2(266f, 7f), ExpColor, out _expFillImg);
 
             _expMaxText = CreateLabel(panel.transform, "EXP_Max_Label", font, 11, FontStyle.Bold,
-                new Vector2(236f, -71f), new Vector2(44f, 11f), TextAnchor.MiddleRight, new Color(0.18f, 0.12f, 0.04f, 0.95f));
+                new Vector2(236f, -73f), new Vector2(46f, 11f), TextAnchor.MiddleRight, new Color(0.20f, 0.13f, 0.05f, 0.96f));
             _expMaxText.text = "MAX";
             Outline maxOl = _expMaxText.GetComponent<Outline>();
             if (maxOl != null)
@@ -261,14 +440,154 @@ namespace ThungLungVanMoc.UI
                 maxOl.effectDistance = new Vector2(0.8f, -0.8f);
             }
             _expMaxText.gameObject.SetActive(false);
+
+            // Compact [1][2][3] Equipped Active Skill Bar tucked cleanly below HP/Stamina/EXP plaque
+            BuildEquippedSkillBar(canvasGo.transform, font);
+        }
+
+        private void BuildEquippedSkillBar(Transform canvasRoot, Font font)
+        {
+            const float slotSize = 62f;
+            const float gap = 14f;
+            const float startX = 28f;
+            const float startY = -124f;
+
+            for (int i = 0; i < 3; i++)
+            {
+                int slotIndex = i;
+                Vector2 pos = new Vector2(startX + i * (slotSize + gap), startY);
+
+                GameObject slotGo = new GameObject($"SkillSlot_{i + 1}", typeof(RectTransform));
+                slotGo.transform.SetParent(canvasRoot, false);
+                RectTransform srt = (RectTransform)slotGo.transform;
+                srt.anchorMin = new Vector2(0f, 1f);
+                srt.anchorMax = new Vector2(0f, 1f);
+                srt.pivot = new Vector2(0.5f, 0.5f);
+                srt.sizeDelta = new Vector2(slotSize, slotSize);
+                Vector2 centeredBase = new Vector2(pos.x + slotSize * 0.5f, pos.y - slotSize * 0.5f);
+                srt.anchoredPosition = centeredBase;
+
+                Image bg = slotGo.AddComponent<Image>();
+                bg.sprite = _slotFrameSprite;
+                bg.type = Image.Type.Sliced;
+                bg.raycastTarget = true;
+
+                Button btn = slotGo.AddComponent<Button>();
+                btn.transition = Selectable.Transition.None;
+                btn.onClick.AddListener(() =>
+                {
+                    if (ArenPlayerController.Instance != null)
+                        ArenPlayerController.Instance.TryTriggerActiveSkillSlot(slotIndex);
+                    else
+                    {
+                        FlashSkillUnavailable(slotIndex);
+                        GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Error);
+                    }
+                });
+
+                // Skill Icon inside recessed matte cocoa border
+                GameObject iconGo = new GameObject("Icon", typeof(RectTransform));
+                iconGo.transform.SetParent(slotGo.transform, false);
+                RectTransform irt = (RectTransform)iconGo.transform;
+                irt.anchorMin = Vector2.zero;
+                irt.anchorMax = Vector2.one;
+                irt.offsetMin = new Vector2(6f, 6f);
+                irt.offsetMax = new Vector2(-6f, -6f);
+                Image iconImg = iconGo.AddComponent<Image>();
+                iconImg.preserveAspect = true;
+                iconImg.raycastTarget = false;
+                iconImg.enabled = false;
+
+                // Crisp Radial360 cooldown sweep (Top, Clockwise, alpha ~0.68)
+                GameObject sweepGo = new GameObject("CooldownSweep", typeof(RectTransform));
+                sweepGo.transform.SetParent(slotGo.transform, false);
+                RectTransform swrt = (RectTransform)sweepGo.transform;
+                swrt.anchorMin = Vector2.zero;
+                swrt.anchorMax = Vector2.one;
+                swrt.offsetMin = new Vector2(5f, 5f);
+                swrt.offsetMax = new Vector2(-5f, -5f);
+                Image sweepImg = sweepGo.AddComponent<Image>();
+                sweepImg.sprite = _solidWhiteSprite;
+                sweepImg.type = Image.Type.Filled;
+                sweepImg.fillMethod = Image.FillMethod.Radial360;
+                sweepImg.fillOrigin = (int)Image.Origin360.Top;
+                sweepImg.fillClockwise = true;
+                sweepImg.fillAmount = 0f;
+                sweepImg.color = new Color(0.06f, 0.04f, 0.03f, 0.68f);
+                sweepImg.raycastTarget = false;
+                sweepImg.enabled = false;
+
+                // Centered fixed-width countdown text ("2.4", "0.6")
+                GameObject cdTxtGo = new GameObject("CooldownText", typeof(RectTransform));
+                cdTxtGo.transform.SetParent(slotGo.transform, false);
+                RectTransform cdrt = (RectTransform)cdTxtGo.transform;
+                cdrt.anchorMin = Vector2.zero;
+                cdrt.anchorMax = Vector2.one;
+                cdrt.offsetMin = Vector2.zero;
+                cdrt.offsetMax = Vector2.zero;
+                Text cdTxt = cdTxtGo.AddComponent<Text>();
+                cdTxt.font = font;
+                cdTxt.fontSize = 19;
+                cdTxt.fontStyle = FontStyle.Bold;
+                cdTxt.alignment = TextAnchor.MiddleCenter;
+                cdTxt.color = new Color(0.99f, 0.94f, 0.80f, 1f);
+                cdTxt.raycastTarget = false;
+                cdTxt.enabled = false;
+                Outline cdOl = cdTxtGo.AddComponent<Outline>();
+                cdOl.effectColor = new Color(0.06f, 0.03f, 0.02f, 0.95f);
+                cdOl.effectDistance = new Vector2(1.4f, -1.4f);
+
+                // Keycap pill ("1", "2", "3") tucked on bottom edge
+                GameObject kcGo = new GameObject("Keycap", typeof(RectTransform));
+                kcGo.transform.SetParent(slotGo.transform, false);
+                RectTransform kcrt = (RectTransform)kcGo.transform;
+                kcrt.anchorMin = new Vector2(0.5f, 0f);
+                kcrt.anchorMax = new Vector2(0.5f, 0f);
+                kcrt.pivot = new Vector2(0.5f, 0.5f);
+                kcrt.anchoredPosition = new Vector2(0f, -4f);
+                kcrt.sizeDelta = new Vector2(24f, 19f);
+                Image kcImg = kcGo.AddComponent<Image>();
+                kcImg.sprite = _keycapSprite;
+                kcImg.type = Image.Type.Sliced;
+                kcImg.raycastTarget = false;
+
+                GameObject kcTxtGo = new GameObject("Key", typeof(RectTransform));
+                kcTxtGo.transform.SetParent(kcGo.transform, false);
+                RectTransform kctrt = (RectTransform)kcTxtGo.transform;
+                kctrt.anchorMin = Vector2.zero;
+                kctrt.anchorMax = Vector2.one;
+                kctrt.offsetMin = Vector2.zero;
+                kctrt.offsetMax = Vector2.zero;
+                Text kcTxt = kcTxtGo.AddComponent<Text>();
+                kcTxt.font = font;
+                kcTxt.fontSize = 12;
+                kcTxt.fontStyle = FontStyle.Bold;
+                kcTxt.alignment = TextAnchor.MiddleCenter;
+                kcTxt.color = new Color(0.98f, 0.92f, 0.76f, 1f);
+                kcTxt.text = SkillHotkeyLabels[i];
+                kcTxt.raycastTarget = false;
+
+                _skillSlots[i] = new SkillSlotUi
+                {
+                    root = srt,
+                    bgFrame = bg,
+                    icon = iconImg,
+                    cooldownSweep = sweepImg,
+                    cooldownText = cdTxt,
+                    keycapBg = kcImg,
+                    keycapText = kcTxt,
+                    button = btn,
+                    basePos = centeredBase
+                };
+            }
         }
 
         private RectTransform CreateBar(
             Transform parent, string name, Vector2 topLeftPos, Vector2 size, Color fillColor, out Image fillImg)
         {
-            GameObject trackGo = new GameObject(name + "_Track");
+            GameObject trackGo = new GameObject(name + "_Track", typeof(RectTransform));
             trackGo.transform.SetParent(parent, false);
-            RectTransform trt = trackGo.AddComponent<RectTransform>();
+            RectTransform trt = (RectTransform)trackGo.transform;
             trt.anchorMin = new Vector2(0f, 1f);
             trt.anchorMax = new Vector2(0f, 1f);
             trt.pivot = new Vector2(0f, 1f);
@@ -277,19 +596,21 @@ namespace ThungLungVanMoc.UI
 
             Image trackImg = trackGo.AddComponent<Image>();
             trackImg.sprite = _trackSprite;
+            trackImg.type = Image.Type.Sliced;
             trackImg.color = Color.white;
+            trackImg.raycastTarget = false;
 
-            GameObject fillArea = new GameObject("FillArea");
+            GameObject fillArea = new GameObject("FillArea", typeof(RectTransform));
             fillArea.transform.SetParent(trackGo.transform, false);
-            RectTransform areaRt = fillArea.AddComponent<RectTransform>();
+            RectTransform areaRt = (RectTransform)fillArea.transform;
             areaRt.anchorMin = Vector2.zero;
             areaRt.anchorMax = Vector2.one;
             areaRt.offsetMin = new Vector2(2f, 2f);
             areaRt.offsetMax = new Vector2(-2f, -2f);
 
-            GameObject fillGo = new GameObject("Fill");
+            GameObject fillGo = new GameObject("Fill", typeof(RectTransform));
             fillGo.transform.SetParent(fillArea.transform, false);
-            RectTransform fillRt = fillGo.AddComponent<RectTransform>();
+            RectTransform fillRt = (RectTransform)fillGo.transform;
             fillRt.anchorMin = Vector2.zero;
             fillRt.anchorMax = Vector2.one;
             fillRt.offsetMin = Vector2.zero;
@@ -297,6 +618,7 @@ namespace ThungLungVanMoc.UI
 
             fillImg = fillGo.AddComponent<Image>();
             fillImg.color = fillColor;
+            fillImg.raycastTarget = false;
             return fillRt;
         }
 
@@ -304,9 +626,9 @@ namespace ThungLungVanMoc.UI
             Transform parent, string name, Font font, int fontSize, FontStyle style,
             Vector2 anchoredPos, Vector2 size, TextAnchor align, Color color)
         {
-            GameObject go = new GameObject(name);
+            GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
-            RectTransform rt = go.AddComponent<RectTransform>();
+            RectTransform rt = (RectTransform)go.transform;
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(0f, 1f);
             rt.pivot = new Vector2(0f, 1f);
@@ -319,79 +641,112 @@ namespace ThungLungVanMoc.UI
             t.fontStyle = style;
             t.alignment = align;
             t.color = color;
+            t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
 
             Outline ol = go.AddComponent<Outline>();
-            ol.effectColor = new Color(0.08f, 0.06f, 0.10f, 0.90f);
-            ol.effectDistance = new Vector2(1.4f, -1.4f);
+            ol.effectColor = new Color(0.08f, 0.05f, 0.03f, 0.92f);
+            ol.effectDistance = new Vector2(1.3f, -1.3f);
             return t;
         }
 
-        private static Sprite BuildMedievalPlaqueSprite()
+        private static Sprite BuildMatteWalnutPlaqueSprite()
         {
-            const int w = 74, h = 22;
-            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
-            tex.filterMode = FilterMode.Point;
-            tex.wrapMode = TextureWrapMode.Clamp;
-
+            const int s = 28;
             Color32 clear = new Color32(0, 0, 0, 0);
-            Color32 outWood = new Color32(34, 21, 12, 248);     // deep espresso wood outline
-            Color32 trimHi = new Color32(199, 154, 75, 250);    // warm antique gold/bronze (#C79A4B)
-            Color32 trimSh = new Color32(125, 91, 52, 248);     // warm tan bronze (#7D5B34)
-            Color32 rivet = new Color32(255, 211, 105, 255);    // amber gold corner rivet (#FFD369)
-            Color32 bgTop = new Color32(78, 51, 30, 232);       // warm chestnut wood (#4E331E)
-            Color32 bgBot = new Color32(58, 38, 22, 238);       // dark chestnut wood (#3A2616)
+            Color32 ink = new Color32(36, 22, 13, 250);       // #24160D
+            Color32 rimHi = new Color32(174, 135, 72, 252);   // matte antique bronze
+            Color32 rimSh = new Color32(104, 76, 42, 252);
+            Color32 bgTop = new Color32(74, 49, 30, 242);     // matte walnut
+            Color32 bgBot = new Color32(54, 35, 21, 246);
 
-            for (int y = 0; y < h; y++)
-            {
-                for (int x = 0; x < w; x++)
-                {
-                    bool cornerCut = (x == 0 || x == w - 1) && (y == 0 || y == h - 1);
-                    if (cornerCut) { tex.SetPixel(x, y, clear); continue; }
+            return MakeSlicedBox(s, clear, ink, rimHi, rimSh, bgTop, bgBot, 7, cornerCut: 3);
+        }
 
-                    bool isOuter = x == 0 || x == w - 1 || y == 0 || y == h - 1
-                                || ((x == 1 || x == w - 2) && (y == 1 || y == h - 2));
-                    if (isOuter) { tex.SetPixel(x, y, outWood); continue; }
+        private static Sprite BuildRecessedSkillSlotSprite()
+        {
+            const int s = 24;
+            Color32 clear = new Color32(0, 0, 0, 0);
+            Color32 ink = new Color32(30, 18, 11, 252);
+            Color32 rimHi = new Color32(166, 128, 66, 250);   // calm antique bronze rim
+            Color32 rimSh = new Color32(94, 68, 36, 250);
+            Color32 bgTop = new Color32(36, 23, 14, 238);     // calm recessed dark cocoa
+            Color32 bgBot = new Color32(46, 30, 18, 240);
 
-                    bool isTrim = x == 1 || x == w - 2 || y == 1 || y == h - 2;
-                    if (isTrim)
-                    {
-                        bool isCornerRivet = (x <= 2 || x >= w - 3) && (y <= 2 || y >= h - 3);
-                        tex.SetPixel(x, y, isCornerRivet ? rivet : (y >= h - 2 || x == 1 ? trimHi : trimSh));
-                        continue;
-                    }
+            return MakeSlicedBox(s, clear, ink, rimHi, rimSh, bgTop, bgBot, 6, cornerCut: 3);
+        }
 
-                    tex.SetPixel(x, y, y > h / 2 ? bgTop : bgBot);
-                }
-            }
+        private static Sprite BuildKeycapPillSprite()
+        {
+            const int s = 16;
+            Color32 clear = new Color32(0, 0, 0, 0);
+            Color32 ink = new Color32(28, 17, 10, 255);
+            Color32 rimHi = new Color32(176, 138, 72, 255);
+            Color32 rimSh = new Color32(110, 82, 44, 255);
+            Color32 bgTop = new Color32(46, 30, 18, 252);
+            Color32 bgBot = new Color32(34, 21, 12, 252);
 
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
+            return MakeSlicedBox(s, clear, ink, rimHi, rimSh, bgTop, bgBot, 5, cornerCut: 2);
         }
 
         private static Sprite BuildBarTrackSprite()
         {
-            const int w = 16, h = 8;
-            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            const int s = 12;
+            Color32 clear = new Color32(0, 0, 0, 0);
+            Color32 ink = new Color32(26, 16, 9, 250);
+            Color32 rim = new Color32(62, 42, 26, 245);
+            Color32 bgTop = new Color32(30, 19, 11, 242);
+            Color32 bgBot = new Color32(42, 27, 16, 242);
+
+            return MakeSlicedBox(s, clear, ink, rim, rim, bgTop, bgBot, 3, cornerCut: 0);
+        }
+
+        private static Sprite MakeSlicedBox(
+            int s, Color32 clear, Color32 ink, Color32 rimHi, Color32 rimSh, Color32 bgTop, Color32 bgBot,
+            int borderPx, int cornerCut)
+        {
+            Texture2D tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
             tex.filterMode = FilterMode.Point;
             tex.wrapMode = TextureWrapMode.Clamp;
 
-            Color32 border = new Color32(28, 17, 10, 248);
-            Color32 bgTop = new Color32(34, 22, 13, 240);
-            Color32 bgBot = new Color32(43, 28, 17, 240);
-
-            for (int y = 0; y < h; y++)
+            for (int y = 0; y < s; y++)
             {
-                for (int x = 0; x < w; x++)
+                for (int x = 0; x < s; x++)
                 {
-                    bool isBorder = x == 0 || x == w - 1 || y == 0 || y == h - 1;
-                    tex.SetPixel(x, y, isBorder ? border : (y >= h / 2 ? bgTop : bgBot));
+                    int dx = Mathf.Min(x, s - 1 - x);
+                    int dy = Mathf.Min(y, s - 1 - y);
+                    if (cornerCut > 0 && dx + dy < cornerCut) { tex.SetPixel(x, y, clear); continue; }
+                    if (cornerCut > 0 && dx + dy == cornerCut) { tex.SetPixel(x, y, ink); continue; }
+
+                    int d = Mathf.Min(dx, dy);
+                    if (d <= 1) { tex.SetPixel(x, y, ink); continue; }
+                    if (d == 2 || d == 3)
+                    {
+                        bool topOrLeft = (y >= s - 4) || (x <= 3);
+                        tex.SetPixel(x, y, d == 2 ? (topOrLeft ? rimHi : rimSh) : (topOrLeft ? bgBot : bgTop));
+                        continue;
+                    }
+
+                    float t = (float)y / Mathf.Max(1, s - 1);
+                    tex.SetPixel(x, y, Color32.Lerp(bgBot, bgTop, t));
                 }
             }
-
             tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
+            Vector4 b = new Vector4(borderPx, borderPx, borderPx, borderPx);
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, b);
+        }
+
+        private static Sprite BuildSolidWhiteSprite()
+        {
+            Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            tex.SetPixels32(new[]
+            {
+                new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255),
+                new Color32(255, 255, 255, 255), new Color32(255, 255, 255, 255)
+            });
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 16f);
         }
 
         private static void DestroyRuntimeSprite(Sprite sp)

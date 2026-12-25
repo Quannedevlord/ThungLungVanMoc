@@ -97,6 +97,8 @@ namespace ThungLungVanMoc.CombatFeel
         private bool _appliedSmooth;
         private float _bobPhase;
         private bool _isSprintingVisual;
+        private float _skillVisualHeightY;
+        private float _skillVisualTiltZ;
 
         // 3-Hit Normal Combo State Machine (0 = Horizontal Sweep, 1 = Reverse Return Slash, 2 = Forward Thrust Lunge)
         private bool _isSwinging;
@@ -312,6 +314,28 @@ namespace ThungLungVanMoc.CombatFeel
             SyncSwordVisibility();
         }
 
+        public void SetSkillVisualOffset(float localYOffset, float tiltZDegrees)
+        {
+            _skillVisualHeightY = Mathf.Max(0f, localYOffset);
+            _skillVisualTiltZ = tiltZDegrees;
+            ApplySkillVisualOffsetNow();
+        }
+
+        private void ApplySkillVisualOffsetNow()
+        {
+            if (IsSmoothActive && smoothVisualRoot != null)
+            {
+                smoothVisualRoot.localPosition = new Vector3(0f, _skillVisualHeightY, 0f);
+                smoothVisualRoot.localRotation = Quaternion.Euler(0f, 0f, _skillVisualTiltZ);
+            }
+            else if (_bodyPartsTransform != null)
+            {
+                Vector3 pos = _bodyPartsTransform.localPosition;
+                _bodyPartsTransform.localPosition = new Vector3(pos.x, pos.y + _skillVisualHeightY, pos.z);
+                _bodyPartsTransform.localRotation = Quaternion.Euler(0f, 0f, _skillVisualTiltZ);
+            }
+        }
+
         private void ResetBodyPartsTransform()
         {
             if (_bodyPartsTransform != null)
@@ -319,6 +343,11 @@ namespace ThungLungVanMoc.CombatFeel
                 _bodyPartsTransform.localPosition = Vector3.zero;
                 _bodyPartsTransform.localRotation = Quaternion.identity;
                 _bodyPartsTransform.localScale = Vector3.one;
+            }
+            if (smoothVisualRoot != null)
+            {
+                smoothVisualRoot.localPosition = Vector3.zero;
+                smoothVisualRoot.localRotation = Quaternion.identity;
             }
         }
 
@@ -423,6 +452,7 @@ namespace ThungLungVanMoc.CombatFeel
                 }
 
                 ResetBodyPartsTransform();
+                ApplySkillVisualOffsetNow();
                 _bobPhase = 0f;
 
                 if (contactShadowSR != null)
@@ -430,7 +460,8 @@ namespace ThungLungVanMoc.CombatFeel
                     contactShadowSR.transform.localPosition = new Vector3(0f, 0.04f, 0f);
                     bool airbornePassing = isMoving && (animSubIndex == 2 || animSubIndex == 5);
                     float shScale = stateCode == 5 ? 1.56f : (airbornePassing ? 1.72f : (_isSprintingVisual ? 1.96f : 1.88f));
-                    contactShadowSR.transform.localScale = new Vector3(shScale, 1.70f, 1f);
+                    float jumpShrink = Mathf.Clamp(1f - _skillVisualHeightY * 0.42f, 0.56f, 1f);
+                    contactShadowSR.transform.localScale = new Vector3(shScale * jumpShrink, 1.70f * jumpShrink, 1f);
                 }
             }
             else
@@ -869,6 +900,8 @@ namespace ThungLungVanMoc.CombatFeel
             _snapVfxSpawned = true;
             _drawnHoldTimer = 0f;
             _resheathBlend = 0f;
+            _skillVisualHeightY = 0f;
+            _skillVisualTiltZ = 0f;
             if (backScabbardSR != null) backScabbardSR.enabled = false;
             if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
             if (_legacyEquipment != null && _legacyEquipment.weaponSR != null) _legacyEquipment.weaponSR.enabled = false;

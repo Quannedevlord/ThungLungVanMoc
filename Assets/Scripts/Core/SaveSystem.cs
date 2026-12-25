@@ -7,30 +7,47 @@ using UnityEngine;
 namespace ThungLungVanMoc.Systems
 {
     [Serializable]
+    public sealed class SkillRankSaveEntry
+    {
+        public string skillId;
+        public int rank;
+
+        public SkillRankSaveEntry() { }
+        public SkillRankSaveEntry(string id, int r) { skillId = id; rank = r; }
+    }
+
+    [Serializable]
     public sealed class GameSaveData
     {
-        public int version = 1;
+        public int version = 2;
         public bool hasSword;
         public int level = 1;
         public int currentExp;
         public int unspentSkillPoints;
+        public int unspentTalentPoints;
         public int currentHP = 100;
         public string lastCheckpointId = CheckpointManager.VillageCheckpointId;
         public List<string> unlockedCheckpointIds = new List<string>();
         public List<string> defeatedBossIds = new List<string>();
         public string lastSavedIsoUtc = string.Empty;
 
-        // Future-ready defaults for Step 3 (Skills) & Step 5 (Inventory)
+        // Phase 1 dual skill/talent ranks & 3+3 equipped loadouts (Phase 2 combat execution reads these!)
+        public List<SkillRankSaveEntry> skillRanks = new List<SkillRankSaveEntry>();
         public List<string> equippedActiveSkillIds = new List<string>();
-        public List<string> equippedPassiveSkillIds = new List<string>();
-        public List<string> unlockedSkillIds = new List<string>();
+        public List<string> equippedPassiveTalentIds = new List<string>();
+        public List<string> equippedPassiveSkillIds = new List<string>(); // legacy alias kept safe
+
+        // Default-empty QuestSystem state
+        public List<QuestEntryData> acceptedQuests = new List<QuestEntryData>();
+
+        // Future-ready Step 5 inventory defaults
         public List<string> inventoryItemIds = new List<string>();
         public int gold;
     }
 
     /// <summary>
     /// He thong Luu / Tai tien trinh bang JSON (JsonUtility) tai Application.persistentDataPath/save_slot0.json.
-    /// Tu dong tai khi vao game, luu an toan khi nghi tai Checkpoint, nhan Kiem Co, len cap, diet Boss, hoac dich chuyen.
+    /// Tu dong tuong thich nguoc voi file save v1 (tu dong cap diem thien phu neu chua co).
     /// </summary>
     public static class SaveSystem
     {
@@ -47,14 +64,8 @@ namespace ThungLungVanMoc.Systems
 
         public static bool HasSaveFile()
         {
-            try
-            {
-                return File.Exists(SavePath);
-            }
-            catch
-            {
-                return false;
-            }
+            try { return File.Exists(SavePath); }
+            catch { return false; }
         }
 
         public static bool Save(PlayerProgressState state)
@@ -63,6 +74,12 @@ namespace ThungLungVanMoc.Systems
             try
             {
                 GameSaveData data = state.ExportSaveData();
+                data.version = 2;
+                if (QuestSystem.HasInstance)
+                {
+                    data.acceptedQuests = QuestSystem.Instance.ExportQuests();
+                }
+
                 DateTime now = DateTime.UtcNow;
                 data.lastSavedIsoUtc = now.ToString("o");
 
@@ -101,19 +118,17 @@ namespace ThungLungVanMoc.Systems
 
                 if (data.unlockedCheckpointIds == null) data.unlockedCheckpointIds = new List<string>();
                 if (data.defeatedBossIds == null) data.defeatedBossIds = new List<string>();
+                if (data.skillRanks == null) data.skillRanks = new List<SkillRankSaveEntry>();
                 if (data.equippedActiveSkillIds == null) data.equippedActiveSkillIds = new List<string>();
+                if (data.equippedPassiveTalentIds == null) data.equippedPassiveTalentIds = new List<string>();
                 if (data.equippedPassiveSkillIds == null) data.equippedPassiveSkillIds = new List<string>();
-                if (data.unlockedSkillIds == null) data.unlockedSkillIds = new List<string>();
+                if (data.acceptedQuests == null) data.acceptedQuests = new List<QuestEntryData>();
                 if (data.inventoryItemIds == null) data.inventoryItemIds = new List<string>();
 
                 if (!string.IsNullOrEmpty(data.lastSavedIsoUtc) && DateTime.TryParse(data.lastSavedIsoUtc, out DateTime parsed))
-                {
                     LastSavedDisplay = parsed.ToLocalTime().ToString("HH:mm:ss dd/MM/yyyy");
-                }
                 else
-                {
                     LastSavedDisplay = File.GetLastWriteTime(SavePath).ToString("HH:mm:ss dd/MM/yyyy");
-                }
 
                 return data;
             }
@@ -133,13 +148,15 @@ namespace ThungLungVanMoc.Systems
             return true;
         }
 
-        public static bool DeleteSave()
+        public static bool DeleteCurrentSave()
         {
             try
             {
                 if (File.Exists(SavePath)) File.Delete(SavePath);
                 string tmp = SavePath + ".tmp";
                 if (File.Exists(tmp)) File.Delete(tmp);
+                string bak = SavePath + ".bak";
+                if (File.Exists(bak)) File.Delete(bak);
                 LastSavedDisplay = "Chưa lưu";
                 return true;
             }
@@ -149,5 +166,7 @@ namespace ThungLungVanMoc.Systems
                 return false;
             }
         }
+
+        public static bool DeleteSave() => DeleteCurrentSave();
     }
 }

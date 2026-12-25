@@ -1291,11 +1291,11 @@ namespace ThungLungVanMoc.EditorTools
         {
             Transform spawns = CreateGroup(parent, "Player_Spawns");
             CreateMarker(spawns, "Spawn_FromMap1A", new Vector3(-14.6f, -1.5f, 0f));
-            CreateMarker(spawns, "Spawn_Checkpoint_Map1B", new Vector3(-12.2f, -2.05f, 0f));
+            CreateMarker(spawns, "Spawn_Checkpoint_Map1B", new Vector3(-10.8f, -2.77f, 0f));
 
             GameObject cp1B = new GameObject("Checkpoint_cp_map1b_glade");
             cp1B.transform.SetParent(parent, false);
-            cp1B.transform.position = new Vector3(-12.2f, -1.5f, 0f);
+            cp1B.transform.position = new Vector3(-10.8f, -1.95f, 0f);
             cp1B.AddComponent<CheckpointInteractable>().Configure(
                 CheckpointManager.GladeCheckpointId, "Kiếm Tràng", "Map1B_SwordGlade", "Spawn_Checkpoint_Map1B", 1.65f, false);
 

@@ -32,6 +32,10 @@ namespace ThungLungVanMoc.Systems
         private AudioSource _bgmActive;
         private AudioSource _bgmFadeOut;
         private AudioSource[] _sfxPool;
+        private AudioSource _uiSfxSource;
+        private AudioClip[] _runtimeUiFallbackClips;
+        private float _lastSliderTickUnscaled = -10f;
+        private float _lastUiClickUnscaled = -10f;
         private int _sfxPoolCursor;
 
         private AudioClip _currentTargetClip;
@@ -47,9 +51,39 @@ namespace ThungLungVanMoc.Systems
         private int _lastSprintFootstepIdx = -1;
         private int _lastEnemyHitIdx = -1;
 
+        private const string PrefMasterVol = "Audio_MasterVol";
+        private const string PrefBgmVol = "Audio_BgmVol";
+        private const string PrefSfxVol = "Audio_SfxVol";
+
         public Chapter1AudioLibrary Library => audioLibrary;
         public string ActiveBgmClipName => _currentTargetClip != null ? _currentTargetClip.name : "None";
         public bool IsBgmPlaying => _bgmActive != null && _bgmActive.isPlaying;
+        public float MasterVolume => masterVolume;
+        public float BgmVolume => bgmVolume;
+        public float SfxVolume => sfxVolume;
+
+        public void SetMasterVolume(float value)
+        {
+            masterVolume = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(PrefMasterVol, masterVolume);
+            PlayerPrefs.Save();
+            if (_bgmActive != null && _bgmActive.isPlaying && !_isFading) _bgmActive.volume = EffectiveBgmGain;
+        }
+
+        public void SetBgmVolume(float value)
+        {
+            bgmVolume = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(PrefBgmVol, bgmVolume);
+            PlayerPrefs.Save();
+            if (_bgmActive != null && _bgmActive.isPlaying && !_isFading) _bgmActive.volume = EffectiveBgmGain;
+        }
+
+        public void SetSfxVolume(float value)
+        {
+            sfxVolume = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(PrefSfxVol, sfxVolume);
+            PlayerPrefs.Save();
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -83,6 +117,10 @@ namespace ThungLungVanMoc.Systems
                 DontDestroyOnLoad(gameObject);
             }
 
+            if (PlayerPrefs.HasKey(PrefMasterVol)) masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(PrefMasterVol, masterVolume));
+            if (PlayerPrefs.HasKey(PrefBgmVol)) bgmVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(PrefBgmVol, bgmVolume));
+            if (PlayerPrefs.HasKey(PrefSfxVol)) sfxVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(PrefSfxVol, sfxVolume));
+
             EnsureLibraryLoaded();
             EnsureAudioSources();
         }
@@ -105,6 +143,12 @@ namespace ThungLungVanMoc.Systems
 
         private void OnDestroy()
         {
+            if (_runtimeUiFallbackClips != null)
+            {
+                for (int i = 0; i < _runtimeUiFallbackClips.Length; i++)
+                    if (_runtimeUiFallbackClips[i] != null) Destroy(_runtimeUiFallbackClips[i]);
+                _runtimeUiFallbackClips = null;
+            }
             if (Instance == this) Instance = null;
         }
 
@@ -134,6 +178,13 @@ namespace ThungLungVanMoc.Systems
                 {
                     _sfxPool[i] = CreateDeck($"SFX_Voice_{i}", loop: false, priority: 128);
                 }
+            }
+            if (_uiSfxSource == null)
+            {
+                _uiSfxSource = CreateDeck("UI_SFX_Voice", loop: false, priority: 64);
+                _uiSfxSource.ignoreListenerPause = true;
+                _uiSfxSource.spatialBlend = 0f;
+                _uiSfxSource.volume = 1f;
             }
         }
 
@@ -330,6 +381,39 @@ namespace ThungLungVanMoc.Systems
             PlaySfxClip(audioLibrary.sfxArenHurt, 0.90f, 0.95f, 1.05f);
         }
 
+        public void PlaySkillSfx(string skillId, bool isSecondaryImpact = false)
+        {
+            EnsureLibraryLoaded();
+            if (audioLibrary == null) return;
+
+            switch (skillId)
+            {
+                case "skill_piercing_dash":
+                    PlaySfxClip(audioLibrary.sfxDash != null ? audioLibrary.sfxDash : audioLibrary.sfxSlash3Heavy, 0.92f, 1.06f, 1.14f);
+                    if (audioLibrary.sfxSlash3Heavy != null)
+                        PlaySfxClip(audioLibrary.sfxSlash3Heavy, 0.72f, 1.04f, 1.12f);
+                    break;
+                case "skill_whirlwind":
+                    PlaySfxClip(audioLibrary.sfxSkillWhirlwind != null ? audioLibrary.sfxSkillWhirlwind : audioLibrary.sfxSlash2, 0.94f, 0.95f, 1.05f);
+                    break;
+                case "skill_leap_slash":
+                    if (isSecondaryImpact)
+                        PlaySfxClip(audioLibrary.sfxSkillLeapSlam != null ? audioLibrary.sfxSkillLeapSlam : audioLibrary.sfxHitHeavy, 0.98f, 0.94f, 1.04f);
+                    else
+                        PlaySfxClip(audioLibrary.sfxDash != null ? audioLibrary.sfxDash : audioLibrary.sfxSlash1, 0.76f, 1.10f, 1.18f);
+                    break;
+                case "skill_guard":
+                    if (isSecondaryImpact)
+                        PlaySfxClip(audioLibrary.sfxSkillGuardBlock != null ? audioLibrary.sfxSkillGuardBlock : audioLibrary.sfxSwordDraw, 0.92f, 0.96f, 1.06f);
+                    else
+                        PlaySfxClip(audioLibrary.sfxSkillGuardCast != null ? audioLibrary.sfxSkillGuardCast : audioLibrary.sfxSwordDraw, 0.92f, 0.97f, 1.03f);
+                    break;
+                case "skill_sword_wave":
+                    PlaySfxClip(audioLibrary.sfxSkillSwordWave != null ? audioLibrary.sfxSkillSwordWave : audioLibrary.sfxSlash3Heavy, 0.94f, 0.96f, 1.04f);
+                    break;
+            }
+        }
+
         public void PlayEnemyDeath(string enemyName, bool isBoss)
         {
             if (audioLibrary == null) return;
@@ -345,6 +429,129 @@ namespace ThungLungVanMoc.Systems
             float minPitch = isBoss ? 0.78f : 0.94f;
             float maxPitch = isBoss ? 0.86f : 1.06f;
             PlaySfxClip(clip, isBoss ? 1.0f : 0.86f, minPitch, maxPitch);
+        }
+
+        public void PlayUiSfx(UiSfxId id)
+        {
+            float now = Time.unscaledTime;
+            if (id == UiSfxId.Slider_Tick)
+            {
+                if (now - _lastSliderTickUnscaled < 0.06f) return;
+                _lastSliderTickUnscaled = now;
+            }
+            else if (id == UiSfxId.Click)
+            {
+                if (now - _lastUiClickUnscaled < 0.03f) return;
+                _lastUiClickUnscaled = now;
+            }
+
+            EnsureLibraryLoaded();
+            EnsureAudioSources();
+            if (_uiSfxSource == null) return;
+
+            AudioClip clip = audioLibrary != null ? audioLibrary.GetUiClip(id) : null;
+            if (clip == null) clip = GetOrBuildRuntimeUiClip(id);
+            if (clip == null) return;
+
+            float baseGain = id switch
+            {
+                UiSfxId.Slider_Tick => 0.85f,
+                UiSfxId.Click => 0.92f,
+                UiSfxId.Tab_Switch => 0.94f,
+                UiSfxId.Campfire_Save => 1.00f,
+                UiSfxId.Teleport => 1.00f,
+                _ => 0.96f
+            };
+
+            // Gentle perceptual curve (pow 1.35) lets crisp UI taps sit clearly above squared-curve BGM while respecting Master x SFX!
+            float uiMix = Mathf.Pow(Mathf.Clamp01(masterVolume) * Mathf.Clamp01(sfxVolume), 1.35f);
+            float finalVol = Mathf.Clamp01(baseGain * uiMix);
+            if (finalVol <= 0.001f) return;
+
+            _uiSfxSource.ignoreListenerPause = true;
+            _uiSfxSource.pitch = id == UiSfxId.Slider_Tick
+                ? UnityEngine.Random.Range(0.97f, 1.03f)
+                : UnityEngine.Random.Range(0.985f, 1.015f);
+            _uiSfxSource.volume = 1f;
+            _uiSfxSource.PlayOneShot(clip, finalVol);
+        }
+
+        private AudioClip GetOrBuildRuntimeUiClip(UiSfxId id)
+        {
+            int idx = (int)id;
+            if (_runtimeUiFallbackClips == null) _runtimeUiFallbackClips = new AudioClip[11];
+            if (idx < 0 || idx >= _runtimeUiFallbackClips.Length) return null;
+            if (_runtimeUiFallbackClips[idx] != null) return _runtimeUiFallbackClips[idx];
+
+            const int sr = 44100;
+            float dur = id switch
+            {
+                UiSfxId.Menu_Open => 0.18f,
+                UiSfxId.Menu_Close => 0.14f,
+                UiSfxId.Tab_Switch => 0.10f,
+                UiSfxId.Click => 0.06f,
+                UiSfxId.Skill_Upgrade => 0.26f,
+                UiSfxId.Skill_Refund => 0.20f,
+                UiSfxId.Skill_Equip => 0.12f,
+                UiSfxId.Slider_Tick => 0.04f,
+                UiSfxId.Error => 0.16f,
+                UiSfxId.Campfire_Save => 0.45f,
+                UiSfxId.Teleport => 0.35f,
+                _ => 0.08f
+            };
+            float[] buf = new float[Mathf.Max(64, Mathf.RoundToInt(dur * sr))];
+
+            void AddWood(float t0, float freq, float amp, float dec)
+            {
+                int s0 = Mathf.FloorToInt(t0 * sr);
+                int len = Mathf.Min(buf.Length - s0, Mathf.FloorToInt(dec * 5f * sr));
+                for (int i = 0; i < len; i++)
+                {
+                    float t = i / (float)sr;
+                    float env = Mathf.Exp(-t / dec) * (1f - Mathf.Exp(-t / 0.002f));
+                    float f = freq * (1f + 0.12f * Mathf.Exp(-t / 0.012f));
+                    float w = Mathf.Sin(6.283185f * f * t) * 0.72f + Mathf.Sin(6.283185f * f * 2.15f * t) * 0.24f;
+                    buf[s0 + i] += w * env * amp;
+                }
+            }
+            void AddChime(float t0, float freq, float amp, float dec)
+            {
+                int s0 = Mathf.FloorToInt(t0 * sr);
+                int len = Mathf.Min(buf.Length - s0, Mathf.FloorToInt(dec * 4.8f * sr));
+                for (int i = 0; i < len; i++)
+                {
+                    float t = i / (float)sr;
+                    float env = Mathf.Exp(-t / dec) * (1f - Mathf.Exp(-t / 0.006f));
+                    float w = Mathf.Sin(6.283185f * freq * t) * 0.72f + Mathf.Sin(6.283185f * freq * 2f * t) * 0.22f;
+                    buf[s0 + i] += w * env * amp;
+                }
+            }
+
+            switch (id)
+            {
+                case UiSfxId.Menu_Open:     AddWood(0f, 240f, 0.48f, 0.025f); AddWood(0.03f, 360f, 0.34f, 0.022f); break;
+                case UiSfxId.Menu_Close:    AddWood(0f, 240f, 0.32f, 0.018f); AddWood(0.03f, 165f, 0.50f, 0.028f); break;
+                case UiSfxId.Tab_Switch:    AddWood(0f, 320f, 0.38f, 0.016f); break;
+                case UiSfxId.Click:         AddWood(0f, 430f, 0.44f, 0.011f); break;
+                case UiSfxId.Skill_Upgrade: AddChime(0.004f, 587.33f, 0.44f, 0.065f); AddChime(0.072f, 880f, 0.52f, 0.08f); break;
+                case UiSfxId.Skill_Refund:  AddChime(0.004f, 440f, 0.40f, 0.052f); AddChime(0.064f, 329.63f, 0.46f, 0.068f); break;
+                case UiSfxId.Skill_Equip:   AddWood(0f, 290f, 0.42f, 0.016f); AddChime(0.014f, 740f, 0.34f, 0.028f); break;
+                case UiSfxId.Slider_Tick:   AddWood(0f, 520f, 0.34f, 0.008f); break;
+                case UiSfxId.Error:         AddWood(0f, 165f, 0.46f, 0.022f); AddWood(0.068f, 132f, 0.50f, 0.028f); break;
+                case UiSfxId.Campfire_Save: AddChime(0.01f, 392f, 0.38f, 0.12f); AddChime(0.075f, 493.88f, 0.36f, 0.13f); AddChime(0.145f, 587.33f, 0.44f, 0.15f); break;
+                case UiSfxId.Teleport:      AddChime(0.02f, 523.25f, 0.30f, 0.09f); AddChime(0.09f, 659.25f, 0.34f, 0.10f); AddChime(0.15f, 783.99f, 0.38f, 0.11f); break;
+            }
+
+            // Normalize runtime fallback buffer to ~-2.5 dBFS (0.75) so fallback SFX are equally crisp
+            float peak = 0.0001f;
+            for (int i = 0; i < buf.Length; i++) peak = Mathf.Max(peak, Mathf.Abs(buf[i]));
+            float norm = 0.75f / peak;
+            for (int i = 0; i < buf.Length; i++) buf[i] = Mathf.Clamp(buf[i] * norm, -0.95f, 0.95f);
+
+            AudioClip clip = AudioClip.Create($"UI_Fallback_{id}", buf.Length, 1, sr, false);
+            clip.SetData(buf, 0);
+            _runtimeUiFallbackClips[idx] = clip;
+            return clip;
         }
 
         private void PlaySfxClip(AudioClip clip, float baseVolume, float pitchMin, float pitchMax)

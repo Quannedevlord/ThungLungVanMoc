@@ -30,6 +30,36 @@ MonoBehaviour:
   sfxEnemyDeathWolf: {fileID: 8300000, guid: b94fe442a6d1bb541ad8dad02346d1fc, type: 3}
   sfxEnemyDeathWisp: {fileID: 8300000, guid: b60786ec978f09a4d8ec75df66240044, type: 3}
   sfxDash: {fileID: 8300000, guid: 73c8e1133cd8ba4468122db9ea949d9b, type: 3}
+  sfxStepGrassWalk:
+  - {fileID: 8300000, guid: 71925ffbea76e6844bc8e2d26784afe9, type: 3}
+  - {fileID: 8300000, guid: d5513f9794f8da94b88f32be3738beb7, type: 3}
+  - {fileID: 8300000, guid: 8d253237761d7c44794a41ae16692da6, type: 3}
+  - {fileID: 8300000, guid: 344b10e6cef5b8341837a69ac202454b, type: 3}
+  sfxStepGrassSprint:
+  - {fileID: 8300000, guid: a20bee10c2355c94b81a339b368ad578, type: 3}
+  - {fileID: 8300000, guid: 969533dd007f3e640b113fe0dc31d542, type: 3}
+  - {fileID: 8300000, guid: af377e7c8f5d6294f8ad65e27d49a98e, type: 3}
+  - {fileID: 8300000, guid: 6559df5c00a4d0e4d98f5f7e755b3738, type: 3}
+  sfxStepStoneWalk:
+  - {fileID: 8300000, guid: a34e8be4109f73449997fc316b54d43b, type: 3}
+  - {fileID: 8300000, guid: 5154b9a4c8a08d24a88107da635bc739, type: 3}
+  - {fileID: 8300000, guid: 321c401c7adcd714eace789b55a6cced, type: 3}
+  - {fileID: 8300000, guid: 0b603d7de8c685e4091e83f2221a38c6, type: 3}
+  sfxStepStoneSprint:
+  - {fileID: 8300000, guid: 9a6bf24ea5c3b3c4fa7cbda85f13f9cc, type: 3}
+  - {fileID: 8300000, guid: e2c103347993f36439f42f4a72677d06, type: 3}
+  - {fileID: 8300000, guid: d0300d87d3ecbb545bdb1f6c3e7a916b, type: 3}
+  - {fileID: 8300000, guid: 90cd4fe0f1d32a04da4e0e3501a973fe, type: 3}
+  sfxStepWoodWalk:
+  - {fileID: 8300000, guid: 653cdbfa30a19d74592a410736356fda, type: 3}
+  - {fileID: 8300000, guid: 1f6f1f6722f20434fbf9c05b6de59b92, type: 3}
+  - {fileID: 8300000, guid: e8cf003219c8b954589bf581cc02ced9, type: 3}
+  - {fileID: 8300000, guid: ac9928f569ed58248b925465fbc56ae8, type: 3}
+  sfxStepWoodSprint:
+  - {fileID: 8300000, guid: 35a0a57bba645544c970b49bc9603c49, type: 3}
+  - {fileID: 8300000, guid: f0388c882c7b1c14f8fc34d3e2a65cd0, type: 3}
+  - {fileID: 8300000, guid: f69b52c434f6b2a4cb1d6832574bff9b, type: 3}
+  - {fileID: 8300000, guid: 23874c84a441b1c4ab31ade12efbb9a8, type: 3}
   sfxFootstepWalk:
   - {fileID: 8300000, guid: 1f147b940eb5fe147bf79524684081c4, type: 3}
   - {fileID: 8300000, guid: 1f833e53a81663643ac6f467f757e8e7, type: 3}

@@ -1,4 +1,5 @@
 using System;
+using ThungLungVanMoc.Systems;
 using UnityEngine;
 
 namespace ThungLungVanMoc.Player
@@ -38,6 +39,8 @@ namespace ThungLungVanMoc.Player
         public Sprite UnlockedWeaponSprite { get; private set; }
         public Sprite UnlockedSlashFxSprite { get; private set; }
         public string PendingSpawnMarker { get; set; }
+        public bool HasPendingSpawnPosition { get; set; }
+        public Vector2 PendingSpawnPosition { get; set; }
         public int CurrentHp { get; private set; } = 100;
         public int MaxHp { get; private set; } = 100;
         public int DefeatedMonsters { get; private set; }
@@ -74,6 +77,34 @@ namespace ThungLungVanMoc.Player
                 Debug.Log("[PlayerProgressState] Aren da nhan duoc Kiem Co! Mo khoa chien dau & model cam kiem.");
             }
             OnSwordAcquired?.Invoke();
+            GameSaveSystem.SaveCurrentProgress();
+        }
+
+        public void ResetForNewGame()
+        {
+            HasSword = false;
+            UnlockedWeaponSprite = null;
+            UnlockedSlashFxSprite = null;
+            PendingSpawnMarker = null;
+            HasPendingSpawnPosition = false;
+            PendingSpawnPosition = Vector2.zero;
+            MaxHp = 100;
+            CurrentHp = 100;
+            DefeatedMonsters = 0;
+            OnStatsChanged?.Invoke();
+        }
+
+        public void RestoreFromSave(bool hasSword, int currentHp, int maxHp, int defeatedMonsters, Vector2 pos, bool hasPos)
+        {
+            HasSword = hasSword;
+            MaxHp = Mathf.Max(1, maxHp);
+            CurrentHp = Mathf.Clamp(currentHp, 1, MaxHp);
+            DefeatedMonsters = Mathf.Max(0, defeatedMonsters);
+            PendingSpawnMarker = null;
+            HasPendingSpawnPosition = hasPos;
+            PendingSpawnPosition = pos;
+            OnStatsChanged?.Invoke();
+            if (HasSword) OnSwordAcquired?.Invoke();
         }
 
         public void ApplyDamage(int amount)

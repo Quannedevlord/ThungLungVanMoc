@@ -61,8 +61,15 @@ namespace ThungLungVanMoc.EditorTools
             lib.sfxEnemyDeathWolf     = LoadClip($"{SfxFolder}/Enemy/SFX_Enemy_Death_Wolf.wav");
             lib.sfxEnemyDeathWisp     = LoadClip($"{SfxFolder}/Enemy/SFX_Enemy_Death_Wisp.wav");
 
-            // Movement SFX
+            // Movement & Surface-Aware Footstep SFX (Grass, Stone, Wood x Walk/Sprint x 4 takes)
             lib.sfxDash = LoadClip($"{SfxFolder}/Movement/SFX_Aren_Dash.wav");
+            lib.sfxStepGrassWalk   = LoadFootstepSet("Grass", "Walk", 4);
+            lib.sfxStepGrassSprint = LoadFootstepSet("Grass", "Sprint", 4);
+            lib.sfxStepStoneWalk   = LoadFootstepSet("Stone", "Walk", 4);
+            lib.sfxStepStoneSprint = LoadFootstepSet("Stone", "Sprint", 4);
+            lib.sfxStepWoodWalk    = LoadFootstepSet("Wood", "Walk", 4);
+            lib.sfxStepWoodSprint  = LoadFootstepSet("Wood", "Sprint", 4);
+
             lib.sfxFootstepWalk = new[]
             {
                 LoadClip($"{SfxFolder}/Movement/SFX_Aren_Footstep_Walk_1.wav"),
@@ -78,6 +85,16 @@ namespace ThungLungVanMoc.EditorTools
 
             EditorUtility.SetDirty(lib);
             return lib;
+        }
+
+        private static AudioClip[] LoadFootstepSet(string surface, string gait, int count)
+        {
+            AudioClip[] arr = new AudioClip[count];
+            for (int i = 0; i < count; i++)
+            {
+                arr[i] = LoadClip($"{SfxFolder}/Movement/Footsteps/{surface}/SFX_Aren_Step_{surface}_{gait}_{i + 1}.wav");
+            }
+            return arr;
         }
 
         public static GameObject AttachAudioSystemToActiveScene()

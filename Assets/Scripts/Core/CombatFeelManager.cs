@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ThungLungVanMoc.Systems;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -403,8 +404,10 @@ namespace ThungLungVanMoc.CombatFeel
 
         public void TriggerCameraShake(Vector2 direction, float intensity = 0.09f, float duration = 0.11f)
         {
+            float mult = GameSettingsManager.ScreenShakeMultiplier;
+            if (mult <= 0.001f) return;
             _shakeDir = direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.right;
-            _shakeIntensity = Mathf.Max(_shakeIntensity * 0.45f, intensity);
+            _shakeIntensity = Mathf.Max(_shakeIntensity * 0.45f, intensity * mult);
             _shakeDuration = Mathf.Max(0.05f, duration);
             _shakeTimer = _shakeDuration;
         }
@@ -433,6 +436,8 @@ namespace ThungLungVanMoc.CombatFeel
             _comboAnchorWorldPos = target != null
                 ? target.position + new Vector3(0f, _comboAnchorHeightOffset, 0f)
                 : worldPos + new Vector3(0f, 0.45f, 0f);
+
+            if (!GameSettingsManager.ShowDamageNumbers) return;
 
             // Spawn small faded individual hit number (offset left/right so it never covers the bold running total!)
             float side = (_comboCount % 2 == 0) ? 1f : -1f;
@@ -467,7 +472,7 @@ namespace ThungLungVanMoc.CombatFeel
                 ? new Color(1.0f, 0.92f, 0.56f, 1f)
                 : new Color(0.92f, 0.95f, 0.98f, 1f);
 
-            WorldOutlinedText created = BuildOutlinedText(root, txt, fontSize: isCrit ? 28 : 24, charSize: 0.036f, col, sortingOrder: 21, outlineOffset: 0.018f);
+            WorldOutlinedText created = BuildOutlinedText(root, txt, fontSize: isCrit ? 30 : 26, charSize: 0.048f, col, sortingOrder: 21, outlineOffset: 0.020f);
 
             _popups.Add(new DamagePopupItem
             {
@@ -489,14 +494,14 @@ namespace ThungLungVanMoc.CombatFeel
             {
                 GameObject totalGo = new GameObject("VFX_CumulativeComboTotal");
                 DontDestroyOnLoad(totalGo);
-                _totalDisplay = BuildOutlinedText(totalGo, "", fontSize: 44, charSize: 0.042f, new Color(1.0f, 0.96f, 0.72f, 1f), sortingOrder: 24, outlineOffset: 0.024f);
+                _totalDisplay = BuildOutlinedText(totalGo, "", fontSize: 48, charSize: 0.056f, new Color(1.0f, 0.96f, 0.72f, 1f), sortingOrder: 24, outlineOffset: 0.026f);
             }
 
             if (_hitsBannerDisplay == null || _hitsBannerDisplay.go == null)
             {
                 GameObject bannerGo = new GameObject("VFX_ComboHitsPopup");
                 DontDestroyOnLoad(bannerGo);
-                _hitsBannerDisplay = BuildOutlinedText(bannerGo, "", fontSize: 28, charSize: 0.034f, new Color(0.54f, 0.97f, 0.94f, 1f), sortingOrder: 25, outlineOffset: 0.020f);
+                _hitsBannerDisplay = BuildOutlinedText(bannerGo, "", fontSize: 32, charSize: 0.046f, new Color(0.54f, 0.97f, 0.94f, 1f), sortingOrder: 25, outlineOffset: 0.022f);
             }
 
             _totalDisplay.go.SetActive(true);
@@ -585,8 +590,9 @@ namespace ThungLungVanMoc.CombatFeel
             mainTm.characterSize = charSize;
             mainTm.anchor = TextAnchor.MiddleCenter;
             mainTm.alignment = TextAlignment.Center;
-            mainTm.fontStyle = FontStyle.Bold;
+            mainTm.fontStyle = FontStyle.Normal;
             mainTm.color = mainColor;
+            GameFontProvider.ApplyToTextMesh(mainTm);
 
             MeshRenderer mainMr = root.GetComponent<MeshRenderer>();
             if (mainMr != null)
@@ -617,8 +623,9 @@ namespace ThungLungVanMoc.CombatFeel
                 otm.characterSize = charSize;
                 otm.anchor = TextAnchor.MiddleCenter;
                 otm.alignment = TextAlignment.Center;
-                otm.fontStyle = FontStyle.Bold;
+                otm.fontStyle = FontStyle.Normal;
                 otm.color = dark;
+                GameFontProvider.ApplyToTextMesh(otm);
 
                 MeshRenderer omr = o.GetComponent<MeshRenderer>();
                 if (omr != null)

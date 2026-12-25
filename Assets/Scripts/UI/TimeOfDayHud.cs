@@ -64,7 +64,7 @@ namespace ThungLungVanMoc.UI
         private void RefreshDisplay(bool force)
         {
             GameTimeOfDayManager mgr = GameTimeOfDayManager.Instance;
-            bool visible = mgr != null && mgr.IsActiveOnCurrentScene;
+            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && GameSettingsManager.ShowClockHud;
             if (_panelRoot.activeSelf != visible)
                 _panelRoot.SetActive(visible);
             if (!visible) return;
@@ -141,24 +141,25 @@ namespace ThungLungVanMoc.UI
             _iconImage = iconGo.AddComponent<Image>();
             _iconImage.preserveAspect = true;
 
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = GameFontProvider.PrimaryFont;
 
             // Vietnamese Period Title ("Sáng", "Trưa", "Chiều", "Tối")
-            _periodText = CreateLabel(_panelRoot.transform, "Period_Label", font, 24, FontStyle.Bold,
-                new Vector2(68f, -10f), new Vector2(105f, 32f), TextAnchor.MiddleLeft, Color.white);
+            _periodText = CreateLabel(_panelRoot.transform, "Period_Label", font, 26, FontStyle.Normal,
+                new Vector2(66f, -9f), new Vector2(108f, 32f), TextAnchor.MiddleLeft, Color.white, 1.8f, 4.5f);
 
             // HH:MM Clock
-            _clockText = CreateLabel(_panelRoot.transform, "Clock_Label", font, 22, FontStyle.Bold,
-                new Vector2(166f, -10f), new Vector2(74f, 32f), TextAnchor.MiddleRight, new Color(0.95f, 0.92f, 0.84f, 1f));
+            _clockText = CreateLabel(_panelRoot.transform, "Clock_Label", font, 24, FontStyle.Normal,
+                new Vector2(164f, -9f), new Vector2(76f, 32f), TextAnchor.MiddleRight, new Color(0.95f, 0.92f, 0.84f, 1f), 1.6f, 3.0f);
 
             // Subtle hotkey hint line
-            _hintText = CreateLabel(_panelRoot.transform, "Hint_Label", font, 13, FontStyle.Normal,
-                new Vector2(68f, -43f), new Vector2(172f, 20f), TextAnchor.MiddleLeft, new Color(0.76f, 0.74f, 0.70f, 0.88f));
+            _hintText = CreateLabel(_panelRoot.transform, "Hint_Label", font, 15, FontStyle.Normal,
+                new Vector2(66f, -43f), new Vector2(178f, 20f), TextAnchor.MiddleLeft, new Color(0.84f, 0.82f, 0.78f, 0.94f), 0.9f, 2.5f);
         }
 
         private static Text CreateLabel(
             Transform parent, string name, Font font, int fontSize, FontStyle style,
-            Vector2 anchoredPos, Vector2 size, TextAnchor align, Color color)
+            Vector2 anchoredPos, Vector2 size, TextAnchor align, Color color,
+            float charSpacing = 1.4f, float wordSpacing = 3.5f)
         {
             GameObject go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -178,9 +179,12 @@ namespace ThungLungVanMoc.UI
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
 
-            Outline ol = go.AddComponent<Outline>();
-            ol.effectColor = new Color(0.08f, 0.06f, 0.10f, 0.90f);
-            ol.effectDistance = new Vector2(1.4f, -1.4f);
+            PixelTextSpacing sp = go.AddComponent<PixelTextSpacing>();
+            sp.Configure(charSpacing, wordSpacing);
+
+            Shadow sh = go.AddComponent<Shadow>();
+            sh.effectColor = new Color(0.06f, 0.04f, 0.09f, 0.92f);
+            sh.effectDistance = new Vector2(1.5f, -1.5f);
             return t;
         }
 

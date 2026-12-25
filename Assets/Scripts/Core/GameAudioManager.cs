@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 namespace ThungLungVanMoc.Systems
 {
@@ -23,6 +25,11 @@ namespace ThungLungVanMoc.Systems
         [Range(0f, 1f)] [SerializeField] private float masterVolume = 1.0f;
         [Range(0f, 1f)] [SerializeField] private float bgmVolume = 0.72f;
         [Range(0f, 1f)] [SerializeField] private float sfxVolume = 0.90f;
+        private bool _isMuted;
+
+        private AudioClip _uiHoverClip;
+        private AudioClip _uiClickClip;
+        private AudioClip _uiBackClip;
 
         [Header("Crossfade Timings")]
         [SerializeField] private float sceneCrossfadeSeconds = 1.35f;
@@ -43,13 +50,22 @@ namespace ThungLungVanMoc.Systems
         private string _activeSceneName;
         private bool _lastMap1ANightState;
         private float _lastFootstepTime = -10f;
-        private int _lastWalkFootstepIdx = -1;
-        private int _lastSprintFootstepIdx = -1;
+        private int _lastGrassFootstepIdx = -1;
+        private int _lastStoneFootstepIdx = -1;
+        private int _lastWoodFootstepIdx = -1;
         private int _lastEnemyHitIdx = -1;
+
+        // Cached per-scene walkable surface zones (zero allocations during gameplay!)
+        private Tilemap _plazaStoneTilemap;
+        private readonly List<Rect> _woodZones = new List<Rect>(8);
+        private readonly List<Rect> _stoneZones = new List<Rect>(12);
+        private bool _defaultStoneScene;
 
         public Chapter1AudioLibrary Library => audioLibrary;
         public string ActiveBgmClipName => _currentTargetClip != null ? _currentTargetClip.name : "None";
         public bool IsBgmPlaying => _bgmActive != null && _bgmActive.isPlaying;
+        public FootstepSurface LastFootstepSurface { get; private set; } = FootstepSurface.Grass;
+        public string LastPlayedSfxName { get; private set; } = "None";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -62,10 +78,27 @@ namespace ThungLungVanMoc.Systems
             if (library != null) audioLibrary = library;
         }
 
-        private float EffectiveBgmGain => Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
+        public float MasterVolume => masterVolume;
+        public float BgmVolume => bgmVolume;
+        public float SfxVolume => sfxVolume;
+        public bool IsMuted => _isMuted;
+
+        public void ApplySettingsMix(float master, float bgm, float sfx, bool muted)
+        {
+            masterVolume = Mathf.Clamp01(master);
+            bgmVolume = Mathf.Clamp01(bgm);
+            sfxVolume = Mathf.Clamp01(sfx);
+            _isMuted = muted;
+            if (!_isFading && _bgmActive != null && _bgmActive.isPlaying)
+            {
+                _bgmActive.volume = EffectiveBgmGain;
+            }
+        }
+
+        private float EffectiveBgmGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
                                         * Mathf.Clamp01(bgmVolume) * Mathf.Clamp01(bgmVolume);
 
-        private float EffectiveSfxGain => Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
+        private float EffectiveSfxGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
                                         * Mathf.Clamp01(sfxVolume) * Mathf.Clamp01(sfxVolume);
 
         private void Awake()
@@ -85,6 +118,9 @@ namespace ThungLungVanMoc.Systems
 
             EnsureLibraryLoaded();
             EnsureAudioSources();
+            GameSettingsManager.EnsureInitialized();
+            ApplySettingsMix(GameSettingsManager.MasterVolume, GameSettingsManager.BgmVolume,
+                GameSettingsManager.SfxVolume, GameSettingsManager.MasterMuted);
         }
 
         private void OnEnable()
@@ -94,7 +130,9 @@ namespace ThungLungVanMoc.Systems
             {
                 EnsureLibraryLoaded();
                 EnsureAudioSources();
-                ApplyMusicForScene(SceneManager.GetActiveScene().name, initialStart: true);
+                string activeScene = SceneManager.GetActiveScene().name;
+                CacheSceneFootstepSurfaces(activeScene);
+                ApplyMusicForScene(activeScene, initialStart: true);
             }
         }
 
@@ -155,7 +193,92 @@ namespace ThungLungVanMoc.Systems
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            CacheSceneFootstepSurfaces(scene.name);
             ApplyMusicForScene(scene.name, initialStart: false);
+        }
+
+        /// <summary>
+        /// Scans current scene once on load to cache exact Wood (bridges/piers/wood stairs) and
+        /// Stone (cobble plazas, stone bridges/stairs, shrine dais, temple courtyard, boss arena) footprints.
+        /// </summary>
+        public void CacheSceneFootstepSurfaces(string sceneName)
+        {
+            _plazaStoneTilemap = null;
+            _woodZones.Clear();
+            _stoneZones.Clear();
+            _defaultStoneScene = string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase);
+
+            GameObject plazaObj = GameObject.Find("Tilemap_Plaza");
+            if (plazaObj != null)
+            {
+                _plazaStoneTilemap = plazaObj.GetComponent<Tilemap>();
+            }
+
+            SpriteRenderer[] srs = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < srs.Length; i++)
+            {
+                SpriteRenderer sr = srs[i];
+                if (sr == null || sr.sprite == null) continue;
+                string goLower = sr.gameObject.name.ToLowerInvariant();
+                string spLower = sr.sprite.name.ToLowerInvariant();
+                if (goLower.StartsWith("_castshadow", StringComparison.Ordinal)) continue;
+
+                // Wood decks: wooden bridges, lakeside wooden pier, wooden stairs
+                if (goLower.Contains("pier_spiritlake") || spLower.Contains("wood_pier"))
+                {
+                    // Tightly match walkable wooden plank deck (excluding underwater pilings below & posts above)
+                    Bounds b = sr.bounds;
+                    _woodZones.Add(Rect.MinMaxRect(b.min.x + 0.16f, b.min.y + 0.50f, b.max.x - 0.10f, b.max.y - 0.60f));
+                    continue;
+                }
+                if (spLower.Contains("bridge_wood") || spLower.Contains("stair_wood") ||
+                    goLower.Contains("bridge_wood") || goLower.Contains("stair_wood"))
+                {
+                    Bounds b = sr.bounds;
+                    _woodZones.Add(Rect.MinMaxRect(b.min.x + 0.08f, b.min.y + 0.06f, b.max.x - 0.08f, b.max.y - 0.06f));
+                    continue;
+                }
+
+                // Stone decks: stone bridges, stone stairs, Map 1B octagonal shrine dais, Map 1C temple courtyard & teleport dais
+                if (spLower.Contains("bridge_stone") || spLower.Contains("stair_stone") ||
+                    goLower.Contains("bridge_stone") || goLower.Contains("stair_stone") ||
+                    spLower.Contains("shrine_dais") || goLower.Contains("shrine_dais") ||
+                    goLower.Contains("courtyard_plaza") || spLower.Contains("courtyard_plaza") ||
+                    spLower.Contains("teleport_dais") || spLower.Contains("dais_1c_teleport"))
+                {
+                    Bounds b = sr.bounds;
+                    float inset = spLower.Contains("shrine_dais") ? 0.30f : 0.10f;
+                    _stoneZones.Add(Rect.MinMaxRect(b.min.x + inset, b.min.y + inset, b.max.x - inset, b.max.y - inset));
+                }
+            }
+        }
+
+        public FootstepSurface ResolveFootstepSurface(Vector2 worldPos)
+        {
+            // 1. Wood bridges, wooden pier, wood stairs sit above ground/water -> highest priority
+            for (int i = 0; i < _woodZones.Count; i++)
+            {
+                if (_woodZones[i].Contains(worldPos))
+                    return FootstepSurface.Wood;
+            }
+
+            // 2. Cobble Plaza Tilemap (Central Plaza + East Market Plaza on Map 1A)
+            if (_plazaStoneTilemap != null)
+            {
+                Vector3Int cell = _plazaStoneTilemap.WorldToCell(new Vector3(worldPos.x, worldPos.y, 0f));
+                if (_plazaStoneTilemap.HasTile(cell))
+                    return FootstepSurface.Stone;
+            }
+
+            // 3. Stone bridges, stone stairs, shrine dais, temple courtyard
+            for (int i = 0; i < _stoneZones.Count; i++)
+            {
+                if (_stoneZones[i].Contains(worldPos))
+                    return FootstepSurface.Stone;
+            }
+
+            // 4. Full-stone maps (Map 1D floating temple arena) vs grassy outdoor maps
+            return _defaultStoneScene ? FootstepSurface.Stone : FootstepSurface.Grass;
         }
 
         private void Update()
@@ -221,6 +344,8 @@ namespace ThungLungVanMoc.Systems
         {
             if (audioLibrary == null || string.IsNullOrEmpty(sceneName)) return null;
 
+            if (string.Equals(sceneName, "MainMenu", StringComparison.OrdinalIgnoreCase))
+                return audioLibrary.bgmMap1ADay;
             if (string.Equals(sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase))
             {
                 bool isNight = GameTimeOfDayManager.Instance != null &&
@@ -269,17 +394,56 @@ namespace ThungLungVanMoc.Systems
 
         public void PlayFootstep(bool isSprint)
         {
+            PlayFootstepForSurface(isSprint, FootstepSurface.Grass);
+        }
+
+        public void PlayFootstep(bool isSprint, Vector2 worldPos)
+        {
+            FootstepSurface surface = ResolveFootstepSurface(worldPos);
+            PlayFootstepForSurface(isSprint, surface);
+        }
+
+        public void PlayFootstepForSurface(bool isSprint, FootstepSurface surface)
+        {
             if (audioLibrary == null) return;
-            float minGap = isSprint ? 0.14f : 0.20f;
+            float minGap = isSprint ? 0.135f : 0.195f;
             if (Time.time - _lastFootstepTime < minGap) return;
             _lastFootstepTime = Time.time;
 
-            AudioClip[] pool = isSprint ? audioLibrary.sfxFootstepSprint : audioLibrary.sfxFootstepWalk;
+            LastFootstepSurface = surface;
+            AudioClip[] pool;
+            float vol;
+            switch (surface)
+            {
+                case FootstepSurface.Stone:
+                    pool = isSprint ? audioLibrary.sfxStepStoneSprint : audioLibrary.sfxStepStoneWalk;
+                    vol = isSprint ? 0.62f : 0.46f;
+                    break;
+                case FootstepSurface.Wood:
+                    pool = isSprint ? audioLibrary.sfxStepWoodSprint : audioLibrary.sfxStepWoodWalk;
+                    vol = isSprint ? 0.68f : 0.52f;
+                    break;
+                default:
+                    pool = isSprint ? audioLibrary.sfxStepGrassSprint : audioLibrary.sfxStepGrassWalk;
+                    vol = isSprint ? 0.64f : 0.48f;
+                    break;
+            }
+
+            if (pool == null || pool.Length == 0)
+            {
+                pool = isSprint ? audioLibrary.sfxFootstepSprint : audioLibrary.sfxFootstepWalk;
+            }
             if (pool == null || pool.Length == 0) return;
 
-            ref int lastIdx = ref (isSprint ? ref _lastSprintFootstepIdx : ref _lastWalkFootstepIdx);
-            AudioClip clip = PickNonRepeating(pool, ref lastIdx);
-            PlaySfxClip(clip, isSprint ? 0.56f : 0.42f, 0.94f, 1.06f);
+            AudioClip clip;
+            if (surface == FootstepSurface.Stone)
+                clip = PickNonRepeating(pool, ref _lastStoneFootstepIdx);
+            else if (surface == FootstepSurface.Wood)
+                clip = PickNonRepeating(pool, ref _lastWoodFootstepIdx);
+            else
+                clip = PickNonRepeating(pool, ref _lastGrassFootstepIdx);
+
+            PlaySfxClip(clip, vol, 0.94f, 1.06f);
         }
 
         public void PlayDash()
@@ -347,6 +511,51 @@ namespace ThungLungVanMoc.Systems
             PlaySfxClip(clip, isBoss ? 1.0f : 0.86f, minPitch, maxPitch);
         }
 
+        public void PlayUiHover()
+        {
+            EnsureUiClips();
+            PlaySfxClip(_uiHoverClip, 0.34f, 0.97f, 1.03f);
+        }
+
+        public void PlayUiClick()
+        {
+            EnsureUiClips();
+            PlaySfxClip(_uiClickClip, 0.48f, 0.98f, 1.02f);
+        }
+
+        public void PlayUiBack()
+        {
+            EnsureUiClips();
+            PlaySfxClip(_uiBackClip, 0.44f, 0.96f, 1.02f);
+        }
+
+        private void EnsureUiClips()
+        {
+            if (_uiHoverClip == null) _uiHoverClip = BuildToneClip("UI_Hover", 0.048f, 640f, 760f, 0.28f);
+            if (_uiClickClip == null) _uiClickClip = BuildToneClip("UI_Click", 0.085f, 520f, 780f, 0.42f);
+            if (_uiBackClip == null) _uiBackClip = BuildToneClip("UI_Back", 0.095f, 440f, 290f, 0.38f);
+        }
+
+        private static AudioClip BuildToneClip(string clipName, float duration, float startHz, float endHz, float peakAmp)
+        {
+            const int sampleRate = 22050;
+            int count = Mathf.Max(64, Mathf.RoundToInt(sampleRate * duration));
+            float[] data = new float[count];
+            float phase = 0f;
+            for (int i = 0; i < count; i++)
+            {
+                float t = i / (float)count;
+                float env = Mathf.Min(1f, t * 28f) * Mathf.Pow(1f - t, 2.2f);
+                float freq = Mathf.Lerp(startHz, endHz, t);
+                phase += (2f * Mathf.PI * freq) / sampleRate;
+                float s = Mathf.Sin(phase) * 0.72f + Mathf.Sin(phase * 2.0f) * 0.22f + Mathf.Sin(phase * 3.0f) * 0.06f;
+                data[i] = s * env * peakAmp;
+            }
+            AudioClip clip = AudioClip.Create(clipName, count, 1, sampleRate, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
         private void PlaySfxClip(AudioClip clip, float baseVolume, float pitchMin, float pitchMax)
         {
             if (clip == null) return;
@@ -354,6 +563,7 @@ namespace ThungLungVanMoc.Systems
             float finalVol = Mathf.Clamp01(baseVolume * UnityEngine.Random.Range(0.94f, 1.04f)) * EffectiveSfxGain;
             if (finalVol <= 0.001f) return;
 
+            LastPlayedSfxName = clip.name;
             AudioSource src = NextSfxSource();
             src.pitch = UnityEngine.Random.Range(pitchMin, pitchMax);
             src.volume = finalVol;

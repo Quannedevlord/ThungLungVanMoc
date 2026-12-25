@@ -26,6 +26,7 @@ namespace ThungLungVanMoc.EditorTools
         private const string TilesFolder64 = "Assets/Tilemaps/MocKheVillage64";
         private const string PineExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_pine_extras_64px.png";
         private const string HubExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_town_hub_extras_64px.png";
+        private const string GrandFountainPath = "Assets/Sprites/Environment/Chapter1/map1a_grand_fountain_64px.png";
         private const string VillageNpcsPath = "Assets/Sprites/Characters/NPCs/map1a_village_npcs_64px.png";
         private const string SpiritLakePath = "Assets/Sprites/Environment/Chapter1/map1a_spirit_lake_64px.png";
         private const string SePondPath = "Assets/Sprites/Environment/Chapter1/map1a_spirit_pond_se_64px.png";
@@ -58,6 +59,7 @@ namespace ThungLungVanMoc.EditorTools
                 EditorUtility.DisplayProgressBar("Build Map 1A (Moc Khe)", "Loading 64px village sprites & subtle FX...", 0.1f);
                 EnsurePineExtrasSliced();
                 EnsureHubExtrasSliced();
+                EnsureGrandFountainSliced();
                 EnsureVillageNpcsSliced();
                 EnsureSpiritLakeSliced();
                 EnsureSePondSliced();
@@ -76,6 +78,7 @@ namespace ThungLungVanMoc.EditorTools
                     PixelArtSetupTool.RunSetupAll();
                     EnsurePineExtrasSliced();
                 EnsureHubExtrasSliced();
+                EnsureGrandFountainSliced();
                 EnsureVillageNpcsSliced();
                 EnsureSpiritLakeSliced();
                 EnsureSePondSliced();
@@ -806,9 +809,25 @@ namespace ThungLungVanMoc.EditorTools
             // =========================================================================
             Transform plaza = CreateGroup(parent, "Central_Plaza_And_Promenade");
 
-            // Dai phun nuoc da trung tam (animated water flow!)
-            PlaceSprite(plaza, "Fountain_Plaza_Center", "fountain_plaza_stone_2x2",
-                new Vector3(0.0f, -0.5f, 0f), "Y_Sorted", 0, true, new Vector2(1.52f, 0.82f), new Vector2(0f, 0.56f));
+            // Dai phun nuoc da trung tam 4x4 (2x scale, 3 tang phun nuoc pha le + octagonal collider sat mep da!)
+            GameObject grandFountain = PlaceSprite(plaza, "Fountain_Plaza_Center", "fountain_plaza_grand_4x4",
+                new Vector3(0.0f, -1.65f, 0f), "Y_Sorted", 0, false);
+            if (grandFountain != null)
+            {
+                PolygonCollider2D fPoly = grandFountain.AddComponent<PolygonCollider2D>();
+                fPoly.isTrigger = false;
+                fPoly.points = new Vector2[]
+                {
+                    new Vector2( 0.72f, 1.78f),
+                    new Vector2( 1.67f, 1.32f),
+                    new Vector2( 1.67f, 0.71f),
+                    new Vector2( 0.72f, 0.25f),
+                    new Vector2(-0.72f, 0.25f),
+                    new Vector2(-1.67f, 0.71f),
+                    new Vector2(-1.67f, 1.32f),
+                    new Vector2(-0.72f, 1.78f),
+                };
+            }
 
             // Bang nhiem vu Hoi Quan noi bat goc Tay-Bac quang truong
             PlaceSprite(plaza, "Guild_Quest_Board", "guild_quest_board_2x2",
@@ -829,9 +848,9 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(plaza, "Bench_Plaza_NE", "bench_wood_plaza",
                 new Vector3(2.25f, 3.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceSprite(plaza, "Bench_Plaza_SW", "bench_wood_plaza",
-                new Vector3(-3.2f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
+                new Vector3(-3.65f, -2.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceSprite(plaza, "Bench_Plaza_SE", "bench_wood_plaza",
-                new Vector3(3.2f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
+                new Vector3(3.65f, -2.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
 
             // 4 den long goc quang truong & 2 co xanh chao cua Nam quang truong
             PlaceMedievalLantern(plaza, "LampBanner_Plaza_NW", new Vector3(-5.35f, 3.45f, 0f));
@@ -1645,7 +1664,7 @@ namespace ThungLungVanMoc.EditorTools
 
             // Cac diem tuong tac co san duoc giu nguyen hop dong
             CreateTriggerZone(npcs, "Interact_NoticeBoard", new Vector3(-4.2f, 2.65f, 0f), new Vector2(1.8f, 1.5f));
-            CreateTriggerZone(npcs, "Interact_VillageWell", new Vector3(0.0f, -0.5f, 0f), new Vector2(2.2f, 1.8f));
+            CreateTriggerZone(npcs, "Interact_VillageWell", new Vector3(0.0f, -0.55f, 0f), new Vector2(4.1f, 2.5f));
             CreateTriggerZone(npcs, "Trigger_VoidFog_PreSword_Hint", new Vector3(0.0f, 18.45f, 0f), new Vector2(3.2f, 1.1f));
 
             Transform enemySpawns = CreateGroup(parent, "EnemySpawns_SouthYard");
@@ -1753,11 +1772,13 @@ namespace ThungLungVanMoc.EditorTools
                             ch.localPosition = new Vector3(ch.localPosition.x, ch.localPosition.y - opaMinY, ch.localPosition.z);
                         }
 
-                        // Shift BoxCollider2D/CircleCollider2D offsets down so physics stays at exact same world bounds
+                        // Shift BoxCollider2D/CircleCollider2D/PolygonCollider2D offsets down so physics stays at exact same world bounds
                         foreach (BoxCollider2D bc in root.GetComponents<BoxCollider2D>())
                             bc.offset = new Vector2(bc.offset.x, bc.offset.y - opaMinY);
                         foreach (CircleCollider2D cc in root.GetComponents<CircleCollider2D>())
                             cc.offset = new Vector2(cc.offset.x, cc.offset.y - opaMinY);
+                        foreach (PolygonCollider2D pc in root.GetComponents<PolygonCollider2D>())
+                            pc.offset = new Vector2(pc.offset.x, pc.offset.y - opaMinY);
 
                         // Move root anchor UP to the exact visible wall/trunk ground contact line + add SortingGroup
                         // Multiply by lossyScale.y so scaled trees keep exact zero-drift world ground baselines.
@@ -2167,7 +2188,7 @@ namespace ThungLungVanMoc.EditorTools
             Material matRiverSurfH = CreateCrystalRiverSurfaceMaterial("Mat_CrystalRiverSurface_H", new Vector2(1.15f, 0.0f));
             Material matRiverSurfV = CreateCrystalRiverSurfaceMaterial("Mat_CrystalRiverSurface_V", new Vector2(0.0f, -1.20f));
             Material matFall = GetOrCreateWaterFlowMaterial("Mat_WaterFlow_Waterfall", 2f, 0.85f, 0.58f, Vector2.zero, 0.28f);
-            Material matFountain = GetOrCreateWaterFlowMaterial("Mat_WaterFlow_Fountain", 3f, 0.52f, 0.62f, new Vector2(0.0f, 0.25f), 0.58f);
+            Material matFountain = GetOrCreateWaterFlowMaterial("Mat_WaterFlow_Fountain", 4f, 0.72f, 0.68f, new Vector2(0.0f, -0.166f), 0.0f);
 
             if (gridGroup != null)
             {
@@ -2375,6 +2396,10 @@ namespace ThungLungVanMoc.EditorTools
             {
                 LoadSpritesFromSheet(HubExtrasPath, map);
             }
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(GrandFountainPath) != null)
+            {
+                LoadSpritesFromSheet(GrandFountainPath, map);
+            }
             if (AssetDatabase.LoadAssetAtPath<Texture2D>(VillageNpcsPath) != null)
             {
                 LoadSpritesFromSheet(VillageNpcsPath, map);
@@ -2431,6 +2456,14 @@ namespace ThungLungVanMoc.EditorTools
                 new SpriteRect { name = "tavern_table_set_2x1",     rect = new Rect(256f,  64f, 128f,  64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
                 new SpriteRect { name = "flowerbed_stone_2x1",      rect = new Rect(384f,  64f, 128f,  64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
                 new SpriteRect { name = "forge_hearth_flame_1x1",   rect = new Rect(512f,  64f,  64f,  64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+            });
+        }
+
+        private static void EnsureGrandFountainSliced()
+        {
+            EnsureMultiSheetSliced(GrandFountainPath, new List<SpriteRect>
+            {
+                new SpriteRect { name = "fountain_plaza_grand_4x4", rect = new Rect(0f, 0f, 256f, 256f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
             });
         }
 

@@ -233,6 +233,10 @@ namespace ThungLungVanMoc.Player
             MoveToPendingSpawnIfNeeded();
             _sceneStartPos = transform.position;
             RefreshBodyShadow();
+            if (GameSaveSystem.IsGameplayScene(SceneManager.GetActiveScene().name))
+            {
+                GameSaveSystem.SaveCurrentProgress();
+            }
         }
 
         private void Update()
@@ -628,6 +632,13 @@ namespace ThungLungVanMoc.Player
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            if (string.Equals(scene.name, "MainMenu", System.StringComparison.OrdinalIgnoreCase))
+            {
+                Instance = null;
+                Destroy(gameObject);
+                return;
+            }
+
             _isDead = false;
             _isRespawning = false;
             _deathTimer = 0f;
@@ -639,6 +650,10 @@ namespace ThungLungVanMoc.Player
             _sceneStartPos = transform.position;
             SyncSwordVisual();
             RefreshBodyShadow();
+            if (GameSaveSystem.IsGameplayScene(scene.name))
+            {
+                GameSaveSystem.SaveCurrentProgress(scene.name, transform.position);
+            }
         }
 
         public void TeleportToFreshStartPosition(Vector3 worldPos)
@@ -718,6 +733,16 @@ namespace ThungLungVanMoc.Player
             {
                 // CheckpointManager owns exact campfire teleport/respawn placement (survives sceneLoaded race).
                 _useRespawnWorldPos = false;
+                return;
+            }
+
+            if (PlayerProgressState.Instance.HasPendingSpawnPosition)
+            {
+                Vector2 savedPos = PlayerProgressState.Instance.PendingSpawnPosition;
+                transform.position = new Vector3(savedPos.x, savedPos.y, transform.position.z);
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+                _smoothedVelocity = Vector2.zero;
+                PlayerProgressState.Instance.HasPendingSpawnPosition = false;
                 return;
             }
 
@@ -1008,7 +1033,7 @@ namespace ThungLungVanMoc.Player
                         _lastDustSubIndex = _animSubIndex;
                         Vector2 dustDir = _rb != null && _rb.linearVelocity.sqrMagnitude > 0.1f ? _rb.linearVelocity.normalized : _facingVector;
                         _visuals?.TriggerFootstepDust(dustDir, count: _state == AnimState.Sprint ? 3 : 2, sizeMult: _state == AnimState.Sprint ? 0.62f : 0.50f);
-                        GameAudioManager.Instance?.PlayFootstep(_state == AnimState.Sprint);
+                        GameAudioManager.Instance?.PlayFootstep(_state == AnimState.Sprint, transform.position);
                     }
                 }
                 else

@@ -124,6 +124,8 @@ namespace ThungLungVanMoc.Player
         public string PendingCheckpointId { get; set; }
         public string CheckpointSceneName { get; set; }
         public string CheckpointSpawnMarker { get; set; }
+        public bool HasPendingSpawnPosition { get; set; }
+        public Vector2 PendingSpawnPosition { get; set; }
         public string LastCheckpointId => _lastCheckpointId;
         public IReadOnlyCollection<string> UnlockedCheckpointIds => _unlockedCheckpointIds;
         public IReadOnlyCollection<string> DefeatedBossIds => _defeatedBossIds;
@@ -455,6 +457,38 @@ namespace ThungLungVanMoc.Player
                 Debug.Log("[PlayerProgressState] Aren da nhan duoc Kiem Co! Mo khoa chien dau & model cam kiem.");
             }
             OnSwordAcquired?.Invoke();
+            GameSaveSystem.SaveCurrentProgress();
+        }
+
+        public void ResetForNewGame()
+        {
+            HasSword = false;
+            UnlockedWeaponSprite = null;
+            UnlockedSlashFxSprite = null;
+            PendingSpawnMarker = null;
+            HasPendingSpawnPosition = false;
+            PendingSpawnPosition = Vector2.zero;
+            baseMaxHP = 100;
+            RecalculateTalentModifiers();
+            _currentHp = MaxHP;
+            _currentStamina = MaxStamina;
+            _isExhausted = false;
+            DefeatedMonsters = 0;
+            OnStatsChanged?.Invoke();
+        }
+
+        public void RestoreFromSave(bool hasSword, int currentHp, int maxHp, int defeatedMonsters, Vector2 pos, bool hasPos)
+        {
+            HasSword = hasSword;
+            baseMaxHP = Mathf.Max(1, maxHp);
+            RecalculateTalentModifiers();
+            _currentHp = Mathf.Clamp(currentHp, 1, MaxHP);
+            DefeatedMonsters = Mathf.Max(0, defeatedMonsters);
+            PendingSpawnMarker = null;
+            HasPendingSpawnPosition = hasPos;
+            PendingSpawnPosition = pos;
+            OnStatsChanged?.Invoke();
+            if (HasSword) OnSwordAcquired?.Invoke();
         }
 
         public bool IsCheckpointUnlocked(string checkpointId) => !string.IsNullOrEmpty(checkpointId) && _unlockedCheckpointIds.Contains(checkpointId);

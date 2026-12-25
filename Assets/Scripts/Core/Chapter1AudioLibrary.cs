@@ -17,6 +17,13 @@ namespace ThungLungVanMoc.Systems
         Teleport = 10
     }
 
+    public enum FootstepSurface
+    {
+        Grass = 0,
+        Stone = 1,
+        Wood = 2
+    }
+
     /// <summary>
     /// Centralized Chapter 1 BGM &amp; SFX clip registry loaded by GameAudioManager.
     /// Stored at Assets/Resources/Chapter1AudioLibrary.asset so any scene (Map 1A..1D) plays
@@ -53,8 +60,16 @@ namespace ThungLungVanMoc.Systems
         public AudioClip sfxEnemyDeathWolf;
         public AudioClip sfxEnemyDeathWisp;
 
-        [Header("Movement SFX")]
+        [Header("Movement & Surface-Aware Footstep SFX")]
         public AudioClip sfxDash;
+        public AudioClip[] sfxStepGrassWalk;
+        public AudioClip[] sfxStepGrassSprint;
+        public AudioClip[] sfxStepStoneWalk;
+        public AudioClip[] sfxStepStoneSprint;
+        public AudioClip[] sfxStepWoodWalk;
+        public AudioClip[] sfxStepWoodSprint;
+
+        [Header("Legacy Fallback Footsteps")]
         public AudioClip[] sfxFootstepWalk;
         public AudioClip[] sfxFootstepSprint;
 

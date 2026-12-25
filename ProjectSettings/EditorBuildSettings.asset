@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 77e2b35677fdd944fadf0bed2596c4ef
+  - enabled: 1
     path: Assets/Scenes/Map1A_MocKhe.unity
     guid: cbf9f862666931447bff149dbd754096
   - enabled: 1

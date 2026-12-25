@@ -263,8 +263,9 @@ namespace ThungLungVanMoc.Systems
             {
                 _promptStyle = new GUIStyle(GUI.skin.box)
                 {
-                    fontSize = 15,
-                    fontStyle = FontStyle.Bold,
+                    font = ThungLungVanMoc.Systems.GameFontProvider.PrimaryFont,
+                    fontSize = 18,
+                    fontStyle = FontStyle.Normal,
                     alignment = TextAnchor.MiddleCenter
                 };
                 _promptStyle.normal.textColor = new Color(1f, 0.96f, 0.78f, 1f);

@@ -13,7 +13,7 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
         [HideInInspector] _EnableExternalAlpha("Enable External Alpha", Float) = 0
 
         [Header(Flowing Pixel Water)]
-        _FlowMode("Flow Mode (0=H, 1=V, 2=Waterfall, 3=Lake)", Float) = 0
+        _FlowMode("Flow Mode (0=H, 1=V, 2=Waterfall, 3=Lake, 4=GrandFountain)", Float) = 0
         _FlowSpeed("Flow Speed", Range(0.0, 5.0)) = 1.0
         _PixelScale("Logical Pixels Per Unit", Float) = 32.0
         _ShimmerStrength("Shimmer Strength", Range(0.0, 1.0)) = 0.55
@@ -110,8 +110,27 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
 
                 half3 outRgb = rgb;
                 bool isWaterfall = (_FlowMode >= 1.5 && _FlowMode < 2.5);
+                bool isGrandFountain = (_FlowMode >= 3.5);
 
-                if (isWater && isWaterfall)
+                if (isWater && isGrandFountain)
+                {
+                    // Clean crystal fountain water (preserves hand-crafted turquoise depth, zero muddy riverbed silt!)
+                    float luma = dot(srgb, float3(0.299, 0.587, 0.114));
+                    float shade = saturate((luma - 0.24) / 0.62);
+                    half3 dayFnt = lerp(half3(0.08, 0.36, 0.58), half3(0.36, 0.85, 0.94), shade);
+                    dayFnt = lerp(dayFnt, half3(0.40, 0.88, 0.92), morning * 0.20);
+                    half3 sunsetFnt = lerp(half3(0.34, 0.32, 0.52), half3(0.96, 0.64, 0.38), shade);
+                    dayFnt = lerp(dayFnt, sunsetFnt, sunset * 0.52);
+                    half3 nightFnt = lerp(half3(0.10, 0.22, 0.44), half3(0.34, 0.58, 0.88), shade);
+                    outRgb = lerp(dayFnt, nightFnt, night);
+
+                    // Subtle animated crystal caustics across the sunlit lower pool
+                    float c1 = sin(wp.x * 5.8 + wp.y * 4.4 + t * 2.2) * sin(wp.x * 4.1 - wp.y * 6.0 - t * 1.7);
+                    float caustic = smoothstep(0.50, 0.92, abs(c1)) * (1.0 - night * 0.78);
+                    half3 cTint = lerp(half3(0.24, 0.46, 0.50), half3(0.92, 0.56, 0.24), sunset * 0.72);
+                    outRgb += cTint * (caustic * 0.24);
+                }
+                else if (isWater && isWaterfall)
                 {
                     // Aerated crystal waterfall cascade synchronized to CrystalLakeSurface across Sang / Trua / Chieu / Toi!
                     float luma = dot(srgb, float3(0.299, 0.587, 0.114));
@@ -221,7 +240,7 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                         nightEmission = streakMask * 0.18 * night;
                     }
                 }
-                else
+                else if (_FlowMode < 3.5)
                 {
                     float d = length(wp - _LakeCenter.xy);
                     float ring = sin(d * 10.0 - t * 2.8);
@@ -229,6 +248,41 @@ Shader "ThungLungVanMoc/2D/Sprite-Lit-WaterFlow"
                     outRgb += half3(0.06, 0.12, 0.14) * (crest * _ShimmerStrength);
                     outRgb = lerp(outRgb, highlightCol, (crest * 0.42 + spark * 0.78) * _ShimmerStrength);
                     nightEmission = (crest * 0.28 + spark * 0.65) * night;
+                }
+                else
+                {
+                    // Mode 4: Grand 3-Tier Plaza Fountain — elliptical basin ripples + downward pouring waterfall streaks!
+                    float2 delta = wp - _LakeCenter.xy;
+                    float ellipDist = length(float2(delta.x, delta.y * 1.85));
+                    float fallBlend = smoothstep(0.18, 0.62, delta.y);
+
+                    // Elliptical outward ripples across the wide lower octagonal basin
+                    float ring = sin(ellipDist * 9.5 - t * 3.0);
+                    float crest = smoothstep(0.54, 0.96, ring) * (1.0 - saturate(ellipDist / 1.95));
+
+                    // Crisp downward cascading flow streaks on upper water arcs & overflow sheets
+                    float yScroll = wp.y + t * 2.55;
+                    float xStreak = sin(wp.x * 24.0) * 0.5 + 0.5;
+                    float tumble = sin(yScroll * 15.0 + xStreak * 4.2);
+                    float streakMask = smoothstep(0.28, 0.86, tumble * xStreak);
+                    float foamPulse = 0.5 + 0.5 * sin(yScroll * 18.0 + wp.x * 12.0);
+
+                    if (isFoam)
+                    {
+                        half3 fLo = lerp(half3(0.80, 0.94, 0.98), half3(0.50, 0.68, 0.90), night);
+                        half3 fHi = lerp(half3(0.99, 1.0, 1.0), half3(0.88, 0.95, 1.0), night);
+                        fHi = lerp(fHi, half3(1.0, 0.88, 0.72), sunset * 0.35);
+                        outRgb = lerp(fLo, fHi, foamPulse);
+                        nightEmission = (0.20 + 0.24 * foamPulse) * night;
+                    }
+                    else
+                    {
+                        float poolHl = (crest * 0.44 + spark * 0.78) * (1.0 - fallBlend * 0.55);
+                        float fallHl = (streakMask * 0.56 + spark * 0.45) * fallBlend;
+                        outRgb += half3(0.05, 0.11, 0.14) * ((crest * (1.0 - fallBlend) + tumble * 0.30 * fallBlend) * _ShimmerStrength);
+                        outRgb = lerp(outRgb, highlightCol, saturate(poolHl + fallHl) * _ShimmerStrength);
+                        nightEmission = (crest * 0.26 * (1.0 - fallBlend) + streakMask * 0.24 * fallBlend + spark * 0.58) * night;
+                    }
                 }
 
                 return saturate(outRgb);

@@ -266,6 +266,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 756376873}
 --- !u!212 &3797234
 SpriteRenderer:
@@ -475,6 +478,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1208671039}
 --- !u!212 &5698863
 SpriteRenderer:
@@ -682,6 +688,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 794022775}
 --- !u!212 &6123027
 SpriteRenderer:
@@ -827,11 +836,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.1875
-  shadowOpacity: 1
+  shadowOpacity: 0.88
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.35
   shadowRenderer: {fileID: 1499645862}
 --- !u!212 &11587614
 SpriteRenderer:
@@ -948,6 +960,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1601562914}
 --- !u!212 &12895589
 SpriteRenderer:
@@ -1064,6 +1079,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1723632878}
 --- !u!212 &13167763
 SpriteRenderer:
@@ -1329,6 +1347,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 881904535}
 --- !u!212 &21518959
 SpriteRenderer:
@@ -1440,11 +1461,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 637762899}
 --- !u!212 &23017984
 SpriteRenderer:
@@ -2110,6 +2134,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 225292248}
 --- !u!212 &32668882
 SpriteRenderer:
@@ -2317,6 +2344,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 333988812}
 --- !u!212 &38743377
 SpriteRenderer:
@@ -3046,6 +3076,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1209211009}
 --- !u!212 &53650114
 SpriteRenderer:
@@ -3191,8 +3224,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -3445,6 +3478,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 256096115}
 --- !u!212 &57576187
 SpriteRenderer:
@@ -3918,16 +3954,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ProjectedSpriteShadow
   shadowMaterial: {fileID: 2100000, guid: 2afb180565da9704fbab4dde0805fdb3, type: 2}
-  cleanSourceMaterial: {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
+  cleanSourceMaterial: {fileID: 0}
   stripBakedBaseShadow: 0
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
-  groundOffsetY: 0
-  shadowOpacity: 1
+  groundOffsetY: 0.0625
+  shadowOpacity: 0.5
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
-  isGroundHuggerShadow: 0
+  isGroundHuggerShadow: 1
+  maxShadowHeight01: 0.515
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.72
   shadowRenderer: {fileID: 231375260}
 --- !u!212 &69347588
 SpriteRenderer:
@@ -3955,7 +3994,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: f3702237bcfef454fab41146931aec6e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3978,7 +4017,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 422919608}
+  m_Sprite: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
   m_Color: {r: 0.9, g: 0.91, b: 0.95, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4503,6 +4542,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1410341654}
 --- !u!212 &84803293
 SpriteRenderer:
@@ -4850,6 +4892,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1725748640}
 --- !u!212 &85574354
 SpriteRenderer:
@@ -4966,6 +5011,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1243823509}
 --- !u!212 &90031967
 SpriteRenderer:
@@ -5277,6 +5325,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1571076732}
 --- !u!212 &94942631
 SpriteRenderer:
@@ -5422,8 +5473,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -5771,6 +5822,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1335422754}
 --- !u!61 &98855231
 BoxCollider2D:
@@ -6119,6 +6173,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1884437562}
 --- !u!212 &101162436
 SpriteRenderer:
@@ -6326,6 +6383,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 78976032}
 --- !u!212 &103141189
 SpriteRenderer:
@@ -6442,6 +6502,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1762851386}
 --- !u!212 &103526339
 SpriteRenderer:
@@ -6680,15 +6743,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ProjectedSpriteShadow
   shadowMaterial: {fileID: 2100000, guid: 2afb180565da9704fbab4dde0805fdb3, type: 2}
   cleanSourceMaterial: {fileID: 2100000, guid: f3702237bcfef454fab41146931aec6e, type: 2}
-  stripBakedBaseShadow: 1
+  stripBakedBaseShadow: 0
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.0625
-  shadowOpacity: 1
+  shadowOpacity: 0.5
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
-  isGroundHuggerShadow: 0
+  isGroundHuggerShadow: 1
+  maxShadowHeight01: 0.515
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.72
   shadowRenderer: {fileID: 589242122}
 --- !u!212 &107483580
 SpriteRenderer:
@@ -7072,6 +7138,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 711264248}
 --- !u!212 &115210797
 SpriteRenderer:
@@ -7691,6 +7760,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 139433354}
 --- !u!212 &121635133
 SpriteRenderer:
@@ -8299,6 +8371,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 774879023}
 --- !u!212 &134044552
 SpriteRenderer:
@@ -8882,7 +8957,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -9766,6 +9841,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 5760388}
 --- !u!212 &163490864
 SpriteRenderer:
@@ -10066,6 +10144,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 496003137}
 --- !u!212 &164889992
 SpriteRenderer:
@@ -10273,6 +10354,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1999989018}
 --- !u!212 &166683182
 SpriteRenderer:
@@ -10573,6 +10657,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1292692218}
 --- !u!212 &173443167
 SpriteRenderer:
@@ -10963,11 +11050,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1818715140}
 --- !u!212 &181351254
 SpriteRenderer:
@@ -11299,8 +11389,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -11737,6 +11827,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 205447702}
 --- !u!212 &199769884
 SpriteRenderer:
@@ -12130,6 +12223,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1761457496}
 --- !u!212 &206890898
 SpriteRenderer:
@@ -12337,6 +12433,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1357245651}
 --- !u!212 &209318529
 SpriteRenderer:
@@ -12453,6 +12552,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 501304997}
 --- !u!212 &209359454
 SpriteRenderer:
@@ -13496,6 +13598,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1035809661}
 --- !u!212 &221183050
 SpriteRenderer:
@@ -13703,6 +13808,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 765785680}
 --- !u!212 &224379316
 SpriteRenderer:
@@ -14157,8 +14265,8 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 422919608}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -14314,6 +14422,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1271742411}
 --- !u!212 &237891684
 SpriteRenderer:
@@ -14554,6 +14665,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 991691805}
 --- !u!212 &241299433
 SpriteRenderer:
@@ -14943,6 +15057,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 73716791}
 --- !u!212 &245247296
 SpriteRenderer:
@@ -15029,7 +15146,7 @@ Transform:
   m_GameObject: {fileID: 245556905}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalPosition: {x: 0, y: 1.23, z: 0}
   m_LocalScale: {x: 0.95, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16166,6 +16283,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 61735756}
 --- !u!212 &258729135
 SpriteRenderer:
@@ -16944,6 +17064,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 257713669}
 --- !u!212 &268450088
 SpriteRenderer:
@@ -17242,6 +17365,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 998366876}
 --- !u!212 &275343707
 SpriteRenderer:
@@ -17449,6 +17575,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 645984723}
 --- !u!212 &276627336
 SpriteRenderer:
@@ -17658,6 +17787,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 147036750}
 --- !u!212 &279784192
 SpriteRenderer:
@@ -17865,6 +17997,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1274848791}
 --- !u!212 &281803561
 SpriteRenderer:
@@ -17981,6 +18116,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1068331658}
 --- !u!212 &282636241
 SpriteRenderer:
@@ -18188,6 +18326,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 850307068}
 --- !u!212 &285069367
 SpriteRenderer:
@@ -18398,6 +18539,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1614646919}
 --- !u!212 &285838057
 SpriteRenderer:
@@ -18514,6 +18658,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2107382418}
 --- !u!212 &286740846
 SpriteRenderer:
@@ -18905,6 +19052,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2015906664}
 --- !u!212 &297572370
 SpriteRenderer:
@@ -19114,6 +19264,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1653480124}
 --- !u!61 &299023421
 BoxCollider2D:
@@ -19453,11 +19606,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 451067579}
 --- !u!212 &305120646
 SpriteRenderer:
@@ -19761,6 +19917,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 720896043}
 --- !u!212 &309109405
 SpriteRenderer:
@@ -55437,8 +55596,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -56227,8 +56386,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -56483,6 +56642,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 444339739}
 --- !u!212 &338073366
 SpriteRenderer:
@@ -56599,6 +56761,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 742739931}
 --- !u!212 &339511282
 SpriteRenderer:
@@ -56944,6 +57109,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2023790878}
 --- !u!212 &343872436
 SpriteRenderer:
@@ -57060,6 +57228,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 357754085}
 --- !u!212 &345020981
 SpriteRenderer:
@@ -57176,6 +57347,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 773680765}
 --- !u!212 &345162275
 SpriteRenderer:
@@ -57468,6 +57642,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1733886797}
 --- !u!212 &349769508
 SpriteRenderer:
@@ -57662,6 +57839,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2115723192}
 --- !u!212 &352473048
 SpriteRenderer:
@@ -57807,8 +57987,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -58154,6 +58334,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1605120655}
 --- !u!212 &358371831
 SpriteRenderer:
@@ -58265,11 +58448,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 496211870}
 --- !u!212 &358613729
 SpriteRenderer:
@@ -59119,6 +59305,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1091106033}
 --- !u!212 &370522280
 SpriteRenderer:
@@ -59510,6 +59699,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 905373301}
 --- !u!212 &375862932
 SpriteRenderer:
@@ -59717,6 +59909,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 85269902}
 --- !u!212 &380401316
 SpriteRenderer:
@@ -60207,6 +60402,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1421581397}
 --- !u!212 &384726218
 SpriteRenderer:
@@ -60416,6 +60614,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 318509353}
 --- !u!212 &388566449
 SpriteRenderer:
@@ -60623,6 +60824,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1266246518}
 --- !u!212 &389514739
 SpriteRenderer:
@@ -60832,6 +61036,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 700912462}
 --- !u!212 &393629314
 SpriteRenderer:
@@ -61085,6 +61292,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1735232005}
 --- !u!212 &397264233
 SpriteRenderer:
@@ -61614,6 +61824,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 242396818}
 --- !u!212 &402789314
 SpriteRenderer:
@@ -61821,6 +62034,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1678870173}
 --- !u!212 &407636270
 SpriteRenderer:
@@ -62387,6 +62603,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 365255125}
 --- !u!212 &419946785
 SpriteRenderer:
@@ -62503,6 +62722,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 504447164}
 --- !u!212 &420226958
 SpriteRenderer:
@@ -62619,6 +62841,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1542640933}
 --- !u!212 &421144617
 SpriteRenderer:
@@ -62735,6 +62960,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 440263934}
 --- !u!212 &421770920
 SpriteRenderer:
@@ -62888,216 +63116,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 0.22}
   m_EdgeRadius: 0
---- !u!213 &422919608
-Sprite:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Rect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 64
-    height: 64
-  m_Offset: {x: 0, y: -32}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 64
-  m_Pivot: {x: 0.5, y: 0}
-  m_Extrude: 0
-  m_IsPolygon: 0
-  m_PackingTag: 
-  m_RenderDataKey:
-    00000000000000000000000000000000: 0
-  m_AtlasTags: []
-  m_SpriteAtlas: {fileID: 0}
-  m_RD:
-    serializedVersion: 3
-    texture: {fileID: 692687134}
-    alphaTexture: {fileID: 0}
-    secondaryTextures: []
-    m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
-      indexCount: 6
-      topology: 0
-      baseVertex: 0
-      firstVertex: 0
-      vertexCount: 4
-      localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
-    m_IndexBuffer: 000001000200020001000300
-    m_VertexData:
-      serializedVersion: 3
-      m_VertexCount: 4
-      m_Channels:
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 3
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 1
-        offset: 0
-        format: 0
-        dimension: 2
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      m_DataSize: 80
-      _typelessdata: 000000bf0000803f000000000000003f0000803f00000000000000bf00000000000000000000003f00000000000000000000000000000000000000000000000000000000000000000000000000000000
-    m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 64
-      height: 64
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
-    settingsRaw: 0
-    uvTransform: {x: 64, y: 32, z: 64, w: 0}
-    downscaleMultiplier: 1
-  m_AtlasRD:
-    serializedVersion: 3
-    texture: {fileID: 692687134}
-    alphaTexture: {fileID: 0}
-    secondaryTextures: []
-    m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
-      indexCount: 6
-      topology: 0
-      baseVertex: 0
-      firstVertex: 0
-      vertexCount: 4
-      localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
-    m_IndexBuffer: 000001000200020001000300
-    m_VertexData:
-      serializedVersion: 3
-      m_VertexCount: 4
-      m_Channels:
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 3
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 1
-        offset: 0
-        format: 0
-        dimension: 2
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      m_DataSize: 80
-      _typelessdata: 000000bf0000803f000000000000003f0000803f00000000000000bf00000000000000000000003f00000000000000000000000000000000000000000000000000000000000000000000000000000000
-    m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 64
-      height: 64
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
-    settingsRaw: 0
-    uvTransform: {x: 64, y: 32, z: 64, w: 0}
-    downscaleMultiplier: 1
-  m_PhysicsShape: []
-  m_Bones: []
-  m_ScriptableObjects: []
-  m_SpriteID: 
 --- !u!1 &425737079
 GameObject:
   m_ObjectHideFlags: 0
@@ -63396,6 +63414,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1339080992}
 --- !u!212 &427382852
 SpriteRenderer:
@@ -63484,7 +63505,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.25, y: 3.08125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 12895587}
@@ -63631,7 +63652,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -63696,6 +63717,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 618106107}
 --- !u!212 &434547389
 SpriteRenderer:
@@ -63846,6 +63870,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2052003911}
 --- !u!212 &437397602
 SpriteRenderer:
@@ -63988,7 +64015,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -64224,8 +64251,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -64779,7 +64806,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -65520,6 +65547,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1440594325}
 --- !u!212 &473173739
 SpriteRenderer:
@@ -65636,6 +65666,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1851473483}
 --- !u!212 &479018795
 SpriteRenderer:
@@ -70679,6 +70712,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1019316431}
 --- !u!212 &482411287
 SpriteRenderer:
@@ -70873,6 +70909,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 416744658}
 --- !u!212 &484381565
 SpriteRenderer:
@@ -71173,6 +71212,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 818328659}
 --- !u!212 &489100061
 SpriteRenderer:
@@ -71793,7 +71835,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -72224,6 +72266,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1267676774}
 --- !u!212 &505137861
 SpriteRenderer:
@@ -72433,6 +72478,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1170055156}
 --- !u!212 &506423165
 SpriteRenderer:
@@ -72733,6 +72781,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1712319580}
 --- !u!212 &510130516
 SpriteRenderer:
@@ -73249,8 +73300,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -73749,8 +73800,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -73850,8 +73901,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -74197,6 +74248,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1245116769}
 --- !u!212 &546597311
 SpriteRenderer:
@@ -74499,6 +74553,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2061129665}
 --- !u!61 &550703331
 BoxCollider2D:
@@ -75252,6 +75309,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 162489691}
 --- !u!212 &557104913
 SpriteRenderer:
@@ -75828,6 +75888,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1234318575}
 --- !u!212 &574810852
 SpriteRenderer:
@@ -76449,6 +76512,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 97337782}
 --- !u!212 &582165505
 SpriteRenderer:
@@ -76643,6 +76709,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 889462628}
 --- !u!212 &584545779
 SpriteRenderer:
@@ -76759,6 +76828,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2103661282}
 --- !u!212 &588824900
 SpriteRenderer:
@@ -76901,7 +76973,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -77150,6 +77222,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1062296512}
 --- !u!212 &596297015
 SpriteRenderer:
@@ -77452,6 +77527,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 796207561}
 --- !u!212 &600423779
 SpriteRenderer:
@@ -77538,7 +77616,7 @@ Transform:
   m_GameObject: {fileID: 600732412}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 17.75, z: 0}
+  m_LocalPosition: {x: 0, y: 18.40625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -77752,6 +77830,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1945060077}
 --- !u!212 &603509785
 SpriteRenderer:
@@ -77990,8 +78071,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -78244,6 +78325,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1553217241}
 --- !u!212 &616344174
 SpriteRenderer:
@@ -78544,6 +78628,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1796939814}
 --- !u!212 &622011582
 SpriteRenderer:
@@ -78844,6 +78931,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2145874979}
 --- !u!212 &631039091
 SpriteRenderer:
@@ -79511,6 +79601,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1649852886}
 --- !u!212 &636538313
 SpriteRenderer:
@@ -79653,7 +79746,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -79995,6 +80088,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2036695139}
 --- !u!212 &646847743
 SpriteRenderer:
@@ -80111,6 +80207,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1277386881}
 --- !u!212 &647098882
 SpriteRenderer:
@@ -80227,6 +80326,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 396780843}
 --- !u!212 &647541630
 SpriteRenderer:
@@ -80434,6 +80536,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1202532695}
 --- !u!212 &653724861
 SpriteRenderer:
@@ -80550,6 +80655,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 741032941}
 --- !u!212 &654047458
 SpriteRenderer:
@@ -86100,8 +86208,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -86354,6 +86462,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1755543492}
 --- !u!212 &670988913
 SpriteRenderer:
@@ -86656,6 +86767,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1745465230}
 --- !u!212 &679640938
 SpriteRenderer:
@@ -86996,8 +87110,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -87194,52 +87308,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!28 &692687134
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 64
-  m_Height: 64
-  m_CompleteImageSize: 16384
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 1
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 1
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 0
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_LightmapFormat: 0
-  m_ColorSpace: 1
-  m_PlatformBlob: 
-  image data: 16384
-  _typelessdata: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff644b42ff644b42ff644b42ff644b42ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff644b42ff644b42ff644b42ff644b42ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff312526ff312526ff312526ff312526ff423f42ff423f42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff312526ff312526ff312526ff312526ff423f42ff423f42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff312526ff312526ff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff312526ff312526ff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff2e2b2eff2e2b2eff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff3a2c24ff3a2c24ff2e2b2eff2e2b2eff423f42ff423f42ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff2e2b2eff2e2b2eff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff3a2c24ff3a2c24ff2e2b2eff2e2b2eff423f42ff423f42ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff00000000000000000000000000000000292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff000000000000000000000000000000000000000000000000292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff000000000000000000000000000000000000000000000000292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1 &695437509
 GameObject:
   m_ObjectHideFlags: 0
@@ -87296,6 +87364,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 411845255}
 --- !u!212 &695437512
 SpriteRenderer:
@@ -87920,6 +87991,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1822630330}
 --- !u!61 &702576767
 BoxCollider2D:
@@ -88082,6 +88156,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 752481552}
 --- !u!212 &703640023
 SpriteRenderer:
@@ -88564,6 +88641,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 454472299}
 --- !u!212 &712000095
 SpriteRenderer:
@@ -88709,8 +88789,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -88965,6 +89045,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2010420986}
 --- !u!212 &717913825
 SpriteRenderer:
@@ -89174,6 +89257,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 665338445}
 --- !u!212 &719803523
 SpriteRenderer:
@@ -89381,6 +89467,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1478480246}
 --- !u!212 &722123625
 SpriteRenderer:
@@ -89546,6 +89635,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 613075831}
 --- !u!212 &727102742
 SpriteRenderer:
@@ -89755,6 +89847,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1607413837}
 --- !u!61 &728881891
 BoxCollider2D:
@@ -91106,6 +91201,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 271109152}
 --- !u!212 &740979872
 SpriteRenderer:
@@ -91430,7 +91528,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -91495,6 +91593,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1544612521}
 --- !u!212 &745876811
 SpriteRenderer:
@@ -91977,6 +92078,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 633746288}
 --- !u!212 &756267941
 SpriteRenderer:
@@ -92371,7 +92475,7 @@ Transform:
   m_GameObject: {fileID: 765012224}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1, z: 0}
+  m_LocalPosition: {x: 0, y: 1.28, z: 0}
   m_LocalScale: {x: 1.05, y: 0.95, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -92583,6 +92687,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 661751805}
 --- !u!212 &768054051
 SpriteRenderer:
@@ -93153,8 +93260,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -93810,6 +93917,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 189150658}
 --- !u!212 &788500795
 SpriteRenderer:
@@ -93926,6 +94036,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1035050309}
 --- !u!212 &793374476
 SpriteRenderer:
@@ -94042,6 +94155,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1010790590}
 --- !u!212 &793702681
 SpriteRenderer:
@@ -94249,6 +94365,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1909888908}
 --- !u!212 &795463545
 SpriteRenderer:
@@ -94456,6 +94575,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 299015535}
 --- !u!212 &796940752
 SpriteRenderer:
@@ -94958,7 +95080,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.2, y: -1.61875, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1388253726}
@@ -95079,6 +95201,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 460683589}
 --- !u!212 &800985628
 SpriteRenderer:
@@ -95195,6 +95320,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 141306649}
 --- !u!212 &802005924
 SpriteRenderer:
@@ -95313,6 +95441,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 303500064}
 --- !u!61 &802765236
 BoxCollider2D:
@@ -95568,6 +95699,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2096667697}
 --- !u!212 &807283849
 SpriteRenderer:
@@ -95834,7 +95968,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -96384,7 +96518,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -96631,6 +96765,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 972430890}
 --- !u!212 &828885020
 SpriteRenderer:
@@ -97919,6 +98056,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 493634302}
 --- !u!212 &846285671
 SpriteRenderer:
@@ -98371,8 +98511,8 @@ Transform:
   m_GameObject: {fileID: 851094264}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -19.05, y: 1.8, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -19.05, y: 1.8125, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 724113832}
@@ -98588,6 +98728,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2047155652}
 --- !u!61 &857442967
 BoxCollider2D:
@@ -98887,6 +99030,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 151222050}
 --- !u!212 &859458090
 SpriteRenderer:
@@ -98998,11 +99144,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 437564167}
 --- !u!212 &865207252
 SpriteRenderer:
@@ -99148,8 +99297,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -99357,6 +99506,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 652007129}
 --- !u!212 &866898790
 SpriteRenderer:
@@ -99473,6 +99625,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1659296091}
 --- !u!212 &867318646
 SpriteRenderer:
@@ -99589,6 +99744,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 341969160}
 --- !u!212 &867641899
 SpriteRenderer:
@@ -99953,7 +100111,7 @@ Transform:
   m_GameObject: {fileID: 873340521}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 17.84375, z: 0}
+  m_LocalPosition: {x: 0, y: 18.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -100122,6 +100280,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 122410833}
 --- !u!212 &875293738
 SpriteRenderer:
@@ -100979,7 +101140,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -109171,6 +109332,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1871653731}
 --- !u!212 &902874074
 SpriteRenderer:
@@ -109350,8 +109514,8 @@ Transform:
   m_GameObject: {fileID: 905373299}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.2, y: -1.65, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 3.2, y: -1.6374999, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124395556}
@@ -109925,6 +110089,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1110545637}
 --- !u!212 &912438908
 SpriteRenderer:
@@ -110309,11 +110476,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 2076855770}
 --- !u!212 &930381179
 SpriteRenderer:
@@ -110430,6 +110600,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1989657859}
 --- !u!212 &931305406
 SpriteRenderer:
@@ -110639,6 +110812,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1132220874}
 --- !u!212 &934047925
 SpriteRenderer:
@@ -111489,6 +111665,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1685710436}
 --- !u!212 &953805139
 SpriteRenderer:
@@ -111698,6 +111877,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 310692508}
 --- !u!212 &964766237
 SpriteRenderer:
@@ -111809,11 +111991,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1802303228}
 --- !u!212 &965385095
 SpriteRenderer:
@@ -112021,6 +112206,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 713764818}
 --- !u!212 &966327610
 SpriteRenderer:
@@ -112137,6 +112325,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2021675668}
 --- !u!212 &968929959
 SpriteRenderer:
@@ -112253,6 +112444,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2022896385}
 --- !u!212 &969452806
 SpriteRenderer:
@@ -112658,6 +112852,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1547672966}
 --- !u!212 &974834721
 SpriteRenderer:
@@ -112865,6 +113062,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1718189549}
 --- !u!212 &979990570
 SpriteRenderer:
@@ -113701,6 +113901,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 280677605}
 --- !u!212 &989715131
 SpriteRenderer:
@@ -113817,6 +114020,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 942548165}
 --- !u!212 &990437198
 SpriteRenderer:
@@ -114394,7 +114600,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -19.05, y: 1.83125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1867859462}
@@ -114654,6 +114860,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1005808271}
 --- !u!212 &1004537853
 SpriteRenderer:
@@ -115318,6 +115527,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1490759238}
 --- !u!212 &1020538110
 SpriteRenderer:
@@ -115434,6 +115646,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1423724869}
 --- !u!212 &1023276652
 SpriteRenderer:
@@ -115550,6 +115765,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1576886669}
 --- !u!212 &1026135587
 SpriteRenderer:
@@ -115761,6 +115979,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1273581896}
 --- !u!61 &1030342237
 BoxCollider2D:
@@ -116014,6 +116235,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 291120962}
 --- !u!212 &1031827153
 SpriteRenderer:
@@ -116434,8 +116658,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -116594,11 +116818,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 883000149}
 --- !u!212 &1038957215
 SpriteRenderer:
@@ -116835,8 +117062,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -118012,8 +118239,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -118204,8 +118431,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -118276,6 +118503,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2084408518}
 --- !u!212 &1053172285
 SpriteRenderer:
@@ -118392,6 +118622,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 798620256}
 --- !u!212 &1053758824
 SpriteRenderer:
@@ -118508,6 +118741,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1112318022}
 --- !u!212 &1058942147
 SpriteRenderer:
@@ -119377,6 +119613,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 913921996}
 --- !u!212 &1062141181
 SpriteRenderer:
@@ -119726,6 +119965,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 118940764}
 --- !u!61 &1065001035
 BoxCollider2D:
@@ -125150,6 +125392,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1498439203}
 --- !u!212 &1079272417
 SpriteRenderer:
@@ -125266,6 +125511,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 358656785}
 --- !u!212 &1080165243
 SpriteRenderer:
@@ -125473,6 +125721,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 397378310}
 --- !u!212 &1085728980
 SpriteRenderer:
@@ -126050,6 +126301,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 633621502}
 --- !u!212 &1100378957
 SpriteRenderer:
@@ -126990,6 +127244,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 746222001}
 --- !u!212 &1112889658
 SpriteRenderer:
@@ -127262,6 +127519,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 190903706}
 --- !u!212 &1115558176
 SpriteRenderer:
@@ -127409,6 +127669,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 251169240}
 --- !u!212 &1117769676
 SpriteRenderer:
@@ -127618,6 +127881,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1190219611}
 --- !u!212 &1122280653
 SpriteRenderer:
@@ -127734,6 +128000,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 266710138}
 --- !u!212 &1122739151
 SpriteRenderer:
@@ -127941,6 +128210,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1408999574}
 --- !u!212 &1124328149
 SpriteRenderer:
@@ -133865,6 +134137,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 669013205}
 --- !u!212 &1139391205
 SpriteRenderer:
@@ -134067,11 +134342,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1325225193}
 --- !u!212 &1140889248
 SpriteRenderer:
@@ -134188,6 +134466,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1482916169}
 --- !u!212 &1142143324
 SpriteRenderer:
@@ -134304,6 +134585,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1522449645}
 --- !u!212 &1142259435
 SpriteRenderer:
@@ -134919,11 +135203,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1777021531}
 --- !u!212 &1161567560
 SpriteRenderer:
@@ -135040,6 +135327,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2001435141}
 --- !u!212 &1165712503
 SpriteRenderer:
@@ -135156,6 +135446,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 982677906}
 --- !u!212 &1166506384
 SpriteRenderer:
@@ -135272,6 +135565,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 467464515}
 --- !u!212 &1167472470
 SpriteRenderer:
@@ -135474,11 +135770,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 743839564}
 --- !u!212 &1171732579
 SpriteRenderer:
@@ -135686,6 +135985,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 878577040}
 --- !u!212 &1172801909
 SpriteRenderer:
@@ -135802,6 +136104,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1488732531}
 --- !u!212 &1174639915
 SpriteRenderer:
@@ -135986,6 +136291,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1367961219}
 --- !u!212 &1182457502
 SpriteRenderer:
@@ -136423,6 +136731,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 229328832}
 --- !u!212 &1190521362
 SpriteRenderer:
@@ -136630,6 +136941,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1870045429}
 --- !u!212 &1195563831
 SpriteRenderer:
@@ -136808,7 +137122,7 @@ Transform:
   m_GameObject: {fileID: 1198140210}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.125, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -136831,12 +137145,15 @@ MonoBehaviour:
   stripBakedBaseShadow: 1
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
-  groundOffsetY: 0.125
+  groundOffsetY: 0.15625
   shadowOpacity: 1
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1650518859}
 --- !u!212 &1198140213
 SpriteRenderer:
@@ -136887,7 +137204,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 29659801, guid: dd7fe1a2e7acdba45a6cad353603e6e4, type: 3}
+  m_Sprite: {fileID: 271663869, guid: 945d37d9011aa7642a3efa670dcb0863, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -137228,6 +137545,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1138446775}
 --- !u!212 &1205717377
 SpriteRenderer:
@@ -137370,7 +137690,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -138445,6 +138765,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1891691525}
 --- !u!212 &1217618547
 SpriteRenderer:
@@ -138607,6 +138930,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 567516002}
 --- !u!212 &1226027262
 SpriteRenderer:
@@ -138859,6 +139185,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1251454311}
 --- !u!212 &1241139707
 SpriteRenderer:
@@ -139066,6 +139395,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 94682320}
 --- !u!212 &1243973437
 SpriteRenderer:
@@ -139152,8 +139484,8 @@ Transform:
   m_GameObject: {fileID: 1245116767}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.2, y: 15.25, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 3.2, y: 15.2625, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 775286751}
@@ -139364,6 +139696,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1215735939}
 --- !u!212 &1248337754
 SpriteRenderer:
@@ -139571,6 +139906,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1211100047}
 --- !u!212 &1252282371
 SpriteRenderer:
@@ -144943,8 +145281,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -145277,6 +145615,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 938027744}
 --- !u!212 &1267308490
 SpriteRenderer:
@@ -146012,11 +146353,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 434061164}
 --- !u!212 &1276266952
 SpriteRenderer:
@@ -146133,6 +146477,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 219684707}
 --- !u!212 &1277361941
 SpriteRenderer:
@@ -146369,8 +146716,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -146441,6 +146788,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1001802178}
 --- !u!212 &1278189617
 SpriteRenderer:
@@ -146741,6 +147091,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2023154854}
 --- !u!212 &1285245128
 SpriteRenderer:
@@ -147116,8 +147469,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -147188,6 +147541,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1561064188}
 --- !u!212 &1289709350
 SpriteRenderer:
@@ -147304,6 +147660,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1761900225}
 --- !u!212 &1289807736
 SpriteRenderer:
@@ -147788,6 +148147,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 251574176}
 --- !u!212 &1295167234
 SpriteRenderer:
@@ -147904,6 +148266,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 980649364}
 --- !u!212 &1297721413
 SpriteRenderer:
@@ -148098,6 +148463,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 691084369}
 --- !u!212 &1298664702
 SpriteRenderer:
@@ -148300,11 +148668,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 811141862}
 --- !u!212 &1300679830
 SpriteRenderer:
@@ -149019,6 +149390,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1853376095}
 --- !u!212 &1321492648
 SpriteRenderer:
@@ -149161,7 +149535,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -149226,6 +149600,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1679897001}
 --- !u!212 &1326855673
 SpriteRenderer:
@@ -149342,6 +149719,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1916988046}
 --- !u!212 &1329848743
 SpriteRenderer:
@@ -149458,6 +149838,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 242935961}
 --- !u!212 &1331712328
 SpriteRenderer:
@@ -155779,6 +156162,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 834727110}
 --- !u!212 &1364292781
 SpriteRenderer:
@@ -155895,6 +156281,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 951698092}
 --- !u!212 &1364870594
 SpriteRenderer:
@@ -156609,6 +156998,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 97265334}
 --- !u!212 &1374449909
 SpriteRenderer:
@@ -156725,6 +157117,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1485021375}
 --- !u!212 &1375387055
 SpriteRenderer:
@@ -156841,6 +157236,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2035788462}
 --- !u!212 &1379539365
 SpriteRenderer:
@@ -156952,11 +157350,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1553168530}
 --- !u!212 &1379896289
 SpriteRenderer:
@@ -157441,6 +157842,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 376311985}
 --- !u!212 &1387662276
 SpriteRenderer:
@@ -157741,6 +158145,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1403438166}
 --- !u!212 &1388253728
 SpriteRenderer:
@@ -157857,6 +158264,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1977647044}
 --- !u!212 &1388701356
 SpriteRenderer:
@@ -157973,6 +158383,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1624134112}
 --- !u!212 &1392960141
 SpriteRenderer:
@@ -158180,6 +158593,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1947381695}
 --- !u!212 &1394706047
 SpriteRenderer:
@@ -158675,6 +159091,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 916715170}
 --- !u!212 &1396931464
 SpriteRenderer:
@@ -158882,6 +159301,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1921436243}
 --- !u!212 &1397688236
 SpriteRenderer:
@@ -159169,6 +159591,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1832063756}
 --- !u!212 &1403165086
 SpriteRenderer:
@@ -159255,8 +159680,8 @@ Transform:
   m_GameObject: {fileID: 1403438164}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.2, y: -1.65, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -3.2, y: -1.6374999, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124395556}
@@ -159924,6 +160349,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 219333900}
 --- !u!212 &1413335446
 SpriteRenderer:
@@ -160131,6 +160559,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1703858161}
 --- !u!212 &1417107609
 SpriteRenderer:
@@ -160247,6 +160678,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 127370940}
 --- !u!212 &1420838802
 SpriteRenderer:
@@ -160574,8 +161008,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -161014,6 +161448,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 409966887}
 --- !u!212 &1427995782
 SpriteRenderer:
@@ -161130,6 +161567,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 243715505}
 --- !u!212 &1428746650
 SpriteRenderer:
@@ -161377,6 +161817,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 780876465}
 --- !u!212 &1438175783
 SpriteRenderer:
@@ -161750,11 +162193,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1206108749}
 --- !u!212 &1440922195
 SpriteRenderer:
@@ -161962,6 +162408,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 465474608}
 --- !u!212 &1445810918
 SpriteRenderer:
@@ -162139,8 +162588,8 @@ Transform:
   m_GameObject: {fileID: 1450959911}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.950001, y: -3.6625, z: 0}
-  m_LocalScale: {x: 1, y: -0.84, z: 1}
+  m_LocalPosition: {x: 4.950001, y: -3.673, z: 0}
+  m_LocalScale: {x: 0.6, y: -0.504, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1584138857}
@@ -162260,6 +162709,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 710478305}
 --- !u!212 &1452630131
 SpriteRenderer:
@@ -165773,11 +166225,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 144968164}
 --- !u!212 &1462735436
 SpriteRenderer:
@@ -165894,6 +166349,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 600732414}
 --- !u!212 &1466570664
 SpriteRenderer:
@@ -166101,6 +166559,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1125463649}
 --- !u!212 &1471596331
 SpriteRenderer:
@@ -166217,6 +166678,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 406559045}
 --- !u!212 &1473503835
 SpriteRenderer:
@@ -166886,6 +167350,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1318971145}
 --- !u!212 &1482851064
 SpriteRenderer:
@@ -167370,6 +167837,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 248740886}
 --- !u!212 &1485160203
 SpriteRenderer:
@@ -167486,6 +167956,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 838474405}
 --- !u!212 &1485396603
 SpriteRenderer:
@@ -168199,6 +168672,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1696686580}
 --- !u!212 &1493008925
 SpriteRenderer:
@@ -168344,8 +168820,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -168814,7 +169290,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1928829645, guid: dd7fe1a2e7acdba45a6cad353603e6e4, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.88}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -168879,6 +169355,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1299908354}
 --- !u!212 &1499838845
 SpriteRenderer:
@@ -169061,7 +169540,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.25, y: 3.08125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 867318644}
@@ -169728,6 +170207,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1853464928}
 --- !u!212 &1508173579
 SpriteRenderer:
@@ -169844,6 +170326,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1101268051}
 --- !u!212 &1510982026
 SpriteRenderer:
@@ -170239,6 +170724,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 670660712}
 --- !u!212 &1519547315
 SpriteRenderer:
@@ -170355,6 +170843,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 881961608}
 --- !u!212 &1522394662
 SpriteRenderer:
@@ -170746,6 +171237,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1976807237}
 --- !u!212 &1524266208
 SpriteRenderer:
@@ -171135,6 +171629,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1134341819}
 --- !u!212 &1526095702
 SpriteRenderer:
@@ -171481,6 +171978,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1584251459}
 --- !u!212 &1530004973
 SpriteRenderer:
@@ -172378,6 +172878,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 691339778}
 --- !u!212 &1544651477
 SpriteRenderer:
@@ -173013,7 +173516,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -173234,7 +173737,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.2, y: 15.28125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 546597309}
@@ -173598,7 +174101,7 @@ Transform:
   m_GameObject: {fileID: 1564323406}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.4, y: -3.2, z: 0}
+  m_LocalPosition: {x: 5.48, y: -10.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -173634,6 +174137,7 @@ MonoBehaviour:
   lightFlicker: {fileID: 254652446}
   embersFx: {fileID: 890010273}
   stoneRingCollider: {fileID: 1297879887}
+  campfireShadow: {fileID: 69347587}
   pixelCampfireScale: 1.12
 --- !u!1 &1564430195
 GameObject:
@@ -173875,6 +174379,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 825120392}
 --- !u!212 &1566692566
 SpriteRenderer:
@@ -174201,7 +174708,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -174448,6 +174955,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1944511811}
 --- !u!212 &1574809725
 SpriteRenderer:
@@ -174746,6 +175256,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 14017390}
 --- !u!212 &1579087423
 SpriteRenderer:
@@ -174891,8 +175404,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -174963,6 +175476,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1731424416}
 --- !u!212 &1582036237
 SpriteRenderer:
@@ -175414,6 +175930,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2019502468}
 --- !u!61 &1585820999
 BoxCollider2D:
@@ -175667,6 +176186,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2055112673}
 --- !u!212 &1591030855
 SpriteRenderer:
@@ -175812,8 +176334,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -176068,6 +176590,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 595610999}
 --- !u!212 &1599790190
 SpriteRenderer:
@@ -176184,6 +176709,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 29617882}
 --- !u!212 &1601291166
 SpriteRenderer:
@@ -176270,8 +176798,8 @@ Transform:
   m_GameObject: {fileID: 1601562912}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.25, y: 3.05, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 2.25, y: 3.0625, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124395556}
@@ -176666,6 +177194,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 541978555}
 --- !u!212 &1607676685
 SpriteRenderer:
@@ -176782,6 +177313,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1144916634}
 --- !u!212 &1609667723
 SpriteRenderer:
@@ -176898,6 +177432,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 881155378}
 --- !u!212 &1610221452
 SpriteRenderer:
@@ -177473,6 +178010,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 303559975}
 --- !u!212 &1625854142
 SpriteRenderer:
@@ -177895,8 +178435,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -180196,7 +180736,7 @@ Transform:
   m_GameObject: {fileID: 1650518857}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalPosition: {x: 0, y: -1.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -180251,7 +180791,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 4
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 29659801, guid: dd7fe1a2e7acdba45a6cad353603e6e4, type: 3}
+  m_Sprite: {fileID: 271663869, guid: 945d37d9011aa7642a3efa670dcb0863, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -180807,8 +181347,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -180849,8 +181389,8 @@ Transform:
   m_GameObject: {fileID: 1659296089}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.25, y: 3.05, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -2.25, y: 3.0625, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2124395556}
@@ -180970,6 +181510,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1304446174}
 --- !u!212 &1659725411
 SpriteRenderer:
@@ -181270,6 +181813,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1869747442}
 --- !u!212 &1666760850
 SpriteRenderer:
@@ -181386,6 +181932,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1287360911}
 --- !u!212 &1670149911
 SpriteRenderer:
@@ -181593,6 +182142,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1766618047}
 --- !u!212 &1671069001
 SpriteRenderer:
@@ -181711,6 +182263,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 213669981}
 --- !u!61 &1671179381
 BoxCollider2D:
@@ -182241,6 +182796,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1970730387}
 --- !u!212 &1680863977
 SpriteRenderer:
@@ -182450,6 +183008,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 114357451}
 --- !u!212 &1682893202
 SpriteRenderer:
@@ -182720,8 +183281,8 @@ Transform:
   m_GameObject: {fileID: 1692324111}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.2, y: 15.25, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -3.2, y: 15.2625, z: 0}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 775286751}
@@ -183211,6 +183772,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1992857346}
 --- !u!212 &1702576278
 SpriteRenderer:
@@ -183602,6 +184166,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1895656312}
 --- !u!212 &1711337821
 SpriteRenderer:
@@ -184207,7 +184774,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 17, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1, y: 1.34, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 775286751}
@@ -185683,6 +186250,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1670432611}
 --- !u!212 &1737263228
 SpriteRenderer:
@@ -185799,6 +186369,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1112109452}
 --- !u!212 &1739908412
 SpriteRenderer:
@@ -186251,8 +186824,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.12
@@ -186369,6 +186942,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1470593707}
 --- !u!212 &1751195914
 SpriteRenderer:
@@ -186485,6 +187061,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1760318582}
 --- !u!212 &1753050282
 SpriteRenderer:
@@ -187804,7 +188383,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -187869,6 +188448,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1049848348}
 --- !u!212 &1781047956
 SpriteRenderer:
@@ -188370,8 +188952,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -188650,7 +189232,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -188901,6 +189483,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 159810820}
 --- !u!212 &1813149331
 SpriteRenderer:
@@ -189017,6 +189602,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1759127574}
 --- !u!212 &1815455828
 SpriteRenderer:
@@ -189194,7 +189782,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -189671,8 +190259,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1831166546}
-  - component: {fileID: 1831166548}
   - component: {fileID: 1831166547}
+  - component: {fileID: 1831166548}
   m_Layer: 0
   m_Name: Fountain_Plaza_Center
   m_TagString: Untagged
@@ -189689,7 +190277,7 @@ Transform:
   m_GameObject: {fileID: 1831166545}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.375, z: 0}
+  m_LocalPosition: {x: 0, y: -0.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -189709,8 +190297,8 @@ SortingGroup:
   m_SortingOrder: 0
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
---- !u!61 &1831166548
-BoxCollider2D:
+--- !u!60 &1831166548
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -189743,18 +190331,27 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.435}
+  m_Offset: {x: 0, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0}
-    oldSize: {x: 2, y: 2}
-    newSize: {x: 2, y: 2}
-    adaptiveTilingThreshold: 0.5
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.52, y: 0.82}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.72, y: 1.78}
+      - {x: 1.67, y: 1.32}
+      - {x: 1.67, y: 0.71}
+      - {x: 0.72, y: 0.25}
+      - {x: -0.72, y: 0.25}
+      - {x: -1.67, y: 0.71}
+      - {x: -1.67, y: 1.32}
+      - {x: -0.72, y: 1.78}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1832063754
 GameObject:
   m_ObjectHideFlags: 0
@@ -189902,6 +190499,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 330084046}
 --- !u!212 &1832897267
 SpriteRenderer:
@@ -190610,7 +191210,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 3.2, y: -1.61875, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 375862930}
@@ -190731,6 +191331,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1481442684}
 --- !u!212 &1846804189
 SpriteRenderer:
@@ -191306,6 +191909,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 121435215}
 --- !u!212 &1856349924
 SpriteRenderer:
@@ -191653,6 +192259,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1414491526}
 --- !u!212 &1866023560
 SpriteRenderer:
@@ -191769,6 +192378,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 851094266}
 --- !u!212 &1867859464
 SpriteRenderer:
@@ -191855,7 +192467,7 @@ Transform:
   m_GameObject: {fileID: 1868144396}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.15, z: 0}
+  m_LocalPosition: {x: 0, y: 1.01, z: 0}
   m_LocalScale: {x: 1.05, y: 0.85, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -192526,6 +193138,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1947487598}
 --- !u!212 &1873481231
 SpriteRenderer:
@@ -192642,6 +193257,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2132314970}
 --- !u!212 &1874066676
 SpriteRenderer:
@@ -192851,6 +193469,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1352339961}
 --- !u!212 &1878426173
 SpriteRenderer:
@@ -193335,6 +193956,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1126708808}
 --- !u!212 &1888541749
 SpriteRenderer:
@@ -193451,6 +194075,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 372200087}
 --- !u!212 &1891508391
 SpriteRenderer:
@@ -193658,6 +194285,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1461866865}
 --- !u!212 &1893845070
 SpriteRenderer:
@@ -194262,8 +194892,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -195063,11 +195693,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 1569316549}
 --- !u!212 &1916995534
 SpriteRenderer:
@@ -195366,6 +195999,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 966311791}
 --- !u!212 &1919855258
 SpriteRenderer:
@@ -196035,6 +196671,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 140959959}
 --- !u!212 &1927522731
 SpriteRenderer:
@@ -196429,8 +197068,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -196503,6 +197142,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 354358084}
 --- !u!61 &1936569572
 BoxCollider2D:
@@ -197123,6 +197765,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 948978623}
 --- !u!212 &1948010310
 SpriteRenderer:
@@ -197516,6 +198161,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1505416200}
 --- !u!212 &1961519972
 SpriteRenderer:
@@ -197723,6 +198371,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 849675946}
 --- !u!212 &1965657202
 SpriteRenderer:
@@ -198086,6 +198737,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 554835541}
 --- !u!212 &1974615927
 SpriteRenderer:
@@ -198202,6 +198856,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1539920988}
 --- !u!212 &1974651922
 SpriteRenderer:
@@ -198409,6 +199066,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 116192795}
 --- !u!212 &1977393762
 SpriteRenderer:
@@ -198616,6 +199276,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1196897384}
 --- !u!212 &1983233336
 SpriteRenderer:
@@ -198823,6 +199486,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 164523631}
 --- !u!212 &1989538569
 SpriteRenderer:
@@ -199030,6 +199696,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1525761717}
 --- !u!212 &1989917007
 SpriteRenderer:
@@ -199146,6 +199815,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1692324113}
 --- !u!212 &1990018007
 SpriteRenderer:
@@ -199555,7 +200227,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.2, y: 15.28125, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1990018005}
@@ -200091,6 +200763,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 876936418}
 --- !u!212 &1999568438
 SpriteRenderer:
@@ -200489,6 +201164,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2117320437}
 --- !u!212 &2003770767
 SpriteRenderer:
@@ -200696,6 +201374,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 166433024}
 --- !u!212 &2007828422
 SpriteRenderer:
@@ -200812,6 +201493,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1525376532}
 --- !u!212 &2009904306
 SpriteRenderer:
@@ -201203,6 +201887,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1547960333}
 --- !u!212 &2017855181
 SpriteRenderer:
@@ -201594,6 +202281,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 442212049}
 --- !u!212 &2021781248
 SpriteRenderer:
@@ -202289,6 +202979,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1186564466}
 --- !u!212 &2026368818
 SpriteRenderer:
@@ -202587,6 +203280,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1573094799}
 --- !u!212 &2036733834
 SpriteRenderer:
@@ -202703,6 +203399,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1083557697}
 --- !u!212 &2037311855
 SpriteRenderer:
@@ -203122,6 +203821,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 167368502}
 --- !u!212 &2041499615
 SpriteRenderer:
@@ -203238,6 +203940,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1092881580}
 --- !u!212 &2043499640
 SpriteRenderer:
@@ -203354,6 +204059,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2069504317}
 --- !u!212 &2046193962
 SpriteRenderer:
@@ -203654,6 +204362,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1280096430}
 --- !u!212 &2049961261
 SpriteRenderer:
@@ -204227,6 +204938,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1425795200}
 --- !u!212 &2060311629
 SpriteRenderer:
@@ -204805,6 +205519,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1833792288}
 --- !u!212 &2064619501
 SpriteRenderer:
@@ -205196,6 +205913,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 842438645}
 --- !u!212 &2071768956
 SpriteRenderer:
@@ -205494,6 +206214,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 749932834}
 --- !u!212 &2074390369
 SpriteRenderer:
@@ -205636,7 +206359,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 52189039, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -205701,6 +206424,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 282896709}
 --- !u!212 &2079575319
 SpriteRenderer:
@@ -205910,6 +206636,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 909053878}
 --- !u!212 &2083583517
 SpriteRenderer:
@@ -206117,6 +206846,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 578179953}
 --- !u!212 &2085959781
 SpriteRenderer:
@@ -206402,6 +207134,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2136044395}
 --- !u!212 &2094877098
 SpriteRenderer:
@@ -206700,6 +207435,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 47048465}
 --- !u!212 &2098599528
 SpriteRenderer:
@@ -206816,6 +207554,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1963746586}
 --- !u!212 &2100171018
 SpriteRenderer:
@@ -206932,6 +207673,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 253936594}
 --- !u!212 &2100461911
 SpriteRenderer:
@@ -207094,6 +207838,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1718560948}
 --- !u!212 &2102020777
 SpriteRenderer:
@@ -207210,6 +207957,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 254892191}
 --- !u!212 &2103307070
 SpriteRenderer:
@@ -207755,6 +208505,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 157937381}
 --- !u!212 &2108540419
 SpriteRenderer:
@@ -207959,11 +208712,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.09375
-  shadowOpacity: 1
+  shadowOpacity: 0.78
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.42
   shadowRenderer: {fileID: 820038332}
 --- !u!212 &2112084039
 SpriteRenderer:
@@ -208444,6 +209200,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 844524929}
 --- !u!212 &2118664603
 SpriteRenderer:
@@ -209193,6 +209952,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1627883658}
 --- !u!212 &2128054829
 SpriteRenderer:
@@ -209309,6 +210071,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 633629794}
 --- !u!212 &2128352172
 SpriteRenderer:
@@ -209609,6 +210374,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 30931595}
 --- !u!212 &2133901099
 SpriteRenderer:
@@ -210002,6 +210770,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1216457219}
 --- !u!212 &2140973857
 SpriteRenderer:
@@ -210147,8 +210918,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.25
@@ -210219,6 +210990,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1904543657}
 --- !u!212 &2143441118
 SpriteRenderer:
@@ -210335,6 +211109,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1717995056}
 --- !u!212 &2143597639
 SpriteRenderer:

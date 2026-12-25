@@ -122,7 +122,8 @@ namespace ThungLungVanMoc.UI
 
         private void RefreshHud(bool force)
         {
-            bool visible = _activeBoss != null && !_activeBoss.IsDead && _activeBoss.gameObject.activeInHierarchy && !EscMenuHud.IsMenuOpen;
+            bool onMainMenu = string.Equals(SceneManager.GetActiveScene().name, "MainMenu", System.StringComparison.OrdinalIgnoreCase);
+            bool visible = !onMainMenu && _activeBoss != null && !_activeBoss.IsDead && _activeBoss.gameObject.activeInHierarchy && !EscMenuHud.IsMenuOpen;
             if (_panelRoot.activeSelf != visible) _panelRoot.SetActive(visible);
             if (!visible) return;
 
@@ -154,6 +155,7 @@ namespace ThungLungVanMoc.UI
 
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.pixelPerfect = true;
             _canvas.sortingOrder = 53;
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
@@ -163,7 +165,7 @@ namespace ThungLungVanMoc.UI
 
             _plaqueSprite = BuildPlaqueSprite();
             _trackSprite = BuildTrackSprite();
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = GameFontProvider.UiBoldFont;
 
             _panelRoot = new GameObject("BossHP_Panel");
             _panelRoot.transform.SetParent(canvasGo.transform, false);
@@ -228,18 +230,19 @@ namespace ThungLungVanMoc.UI
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
 
-            Text t = go.AddComponent<Text>();
+            CrispUiText t = go.AddComponent<CrispUiText>();
             t.font = font;
             t.fontSize = fontSize;
-            t.fontStyle = style;
+            bool isRoboto = font != null && font.name.IndexOf("Roboto", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            t.fontStyle = isRoboto ? FontStyle.Normal : style;
             t.alignment = align;
             t.color = color;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
 
-            Outline ol = go.AddComponent<Outline>();
-            ol.effectColor = new Color(0.08f, 0.05f, 0.12f, 0.92f);
-            ol.effectDistance = new Vector2(1.4f, -1.4f);
+            Shadow sh = go.AddComponent<Shadow>();
+            sh.effectColor = new Color(0.06f, 0.04f, 0.09f, 0.92f);
+            sh.effectDistance = new Vector2(1.3f, -1.3f);
             return t;
         }
 

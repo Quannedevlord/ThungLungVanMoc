@@ -134,6 +134,7 @@ namespace ThungLungVanMoc.Player
         public bool IsRolling => _isRolling;
         public bool IsHurtStunned => _hitFlashTimer > 0.01f && _knockbackVelocity.sqrMagnitude > 2.0f;
         public int BaseAttackDamage => attackDamage;
+        public float BaseCritChance => baseCritChance;
         public ArenSkillController Skills => _skills;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -141,6 +142,11 @@ namespace ThungLungVanMoc.Player
         {
             Instance = null;
             OnActiveSkillRequested = null;
+        }
+
+        public static void ClearInstanceReference(ArenPlayerController target)
+        {
+            if (Instance == target) Instance = null;
         }
 
         private void Awake()
@@ -209,6 +215,7 @@ namespace ThungLungVanMoc.Player
         private void OnDestroy()
         {
             ResetTransientStates();
+            if (Instance == this) Instance = null;
         }
 
         private void ResetTransientStates()

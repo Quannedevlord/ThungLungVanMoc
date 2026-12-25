@@ -97,6 +97,7 @@ namespace ThungLungVanMoc.UI
         private bool _suppressUiEvents;
         private bool _isTransitioning;
         private float _lastSfxPreviewTime = -10f;
+        private MainMenuVideoBackground _videoBg;
 
         private struct FloatingMote
         {
@@ -118,6 +119,7 @@ namespace ThungLungVanMoc.UI
         private void Start()
         {
             Time.timeScale = 1f;
+            _videoBg = GetComponentInChildren<MainMenuVideoBackground>(true);
             RefreshContinueButton();
             SyncSettingsUiFromManager();
             ShowMain(playSound: false);
@@ -180,7 +182,10 @@ namespace ThungLungVanMoc.UI
 
         public void RefreshContinueButton()
         {
-            bool hasSave = GameSaveSystem.TryLoadSave(out GameSaveSystem.SaveData save);
+            GameSaveData jsonSave = SaveSystem.Load();
+            bool hasPrefSave = GameSaveSystem.TryLoadSave(out GameSaveSystem.SaveData prefSave);
+            bool hasSave = jsonSave != null || hasPrefSave;
+
             if (continueButton != null)
             {
                 continueButton.interactable = hasSave;
@@ -190,10 +195,17 @@ namespace ThungLungVanMoc.UI
 
             if (continueSubLabel != null)
             {
-                if (hasSave && save != null)
+                if (jsonSave != null)
                 {
-                    string mapLabel = GameSaveSystem.GetMapDisplayName(save.sceneName);
-                    string swordTag = save.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
+                    CheckpointDefinition cp = CheckpointManager.GetDefinition(jsonSave.lastCheckpointId);
+                    string mapLabel = cp != null ? cp.displayName : "Làng Mộc Khê";
+                    string swordTag = jsonSave.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
+                    continueSubLabel.text = $"{mapLabel} · Lv {Mathf.Max(1, jsonSave.level)} · {swordTag}";
+                }
+                else if (hasPrefSave && prefSave != null)
+                {
+                    string mapLabel = GameSaveSystem.GetMapDisplayName(prefSave.sceneName);
+                    string swordTag = prefSave.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
                     continueSubLabel.text = $"{mapLabel} · {swordTag}";
                 }
                 else
@@ -641,8 +653,8 @@ namespace ThungLungVanMoc.UI
             float t = Time.unscaledTime;
             float udt = Time.unscaledDeltaTime;
 
-            // Subtle sunlit breathing zoom on BG game.png (keeps edges safely oversized)
-            if (backgroundArtRect != null)
+            // Subtle sunlit breathing zoom on static BG game.png (skipped when looping video BG is active)
+            if (backgroundArtRect != null && (_videoBg == null || !_videoBg.isActiveAndEnabled))
             {
                 float s = 1.022f + Mathf.Sin(t * 0.24f) * 0.008f;
                 backgroundArtRect.localScale = new Vector3(s, s, 1f);

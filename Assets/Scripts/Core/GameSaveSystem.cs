@@ -32,6 +32,7 @@ namespace ThungLungVanMoc.Systems
 
         public static bool HasSaveData()
         {
+            if (SaveSystem.HasSaveFile()) return true;
             if (!PlayerPrefs.HasKey(SaveKey)) return false;
             string raw = PlayerPrefs.GetString(SaveKey, string.Empty);
             if (string.IsNullOrWhiteSpace(raw)) return false;
@@ -131,18 +132,37 @@ namespace ThungLungVanMoc.Systems
             PlayerPrefs.Save();
         }
 
+        private static void DestroyExistingPlayerImmediateRef()
+        {
+            ArenPlayerController existing = ArenPlayerController.Instance;
+            if (existing != null)
+            {
+                ArenPlayerController.ClearInstanceReference(existing);
+                existing.gameObject.SetActive(false);
+                UnityEngine.Object.Destroy(existing.gameObject);
+            }
+        }
+
         public static void PrepareNewGameState()
         {
             DeleteSave();
-
-            if (ArenPlayerController.Instance != null)
-            {
-                UnityEngine.Object.Destroy(ArenPlayerController.Instance.gameObject);
-            }
+            SaveSystem.DeleteCurrentSave();
+            DestroyExistingPlayerImmediateRef();
+            Map1CReturnSpawnAnchor.ClearReturnRedirect();
 
             if (PlayerProgressState.HasInstance)
             {
                 PlayerProgressState.Instance.ResetForNewGame();
+            }
+
+            if (CheckpointManager.HasInstance)
+            {
+                CheckpointManager.Instance.ResetForFreshSave();
+            }
+
+            if (QuestSystem.HasInstance)
+            {
+                QuestSystem.Instance.ClearAllQuests();
             }
 
             if (GameTimeOfDayManager.Instance != null)
@@ -155,27 +175,57 @@ namespace ThungLungVanMoc.Systems
         public static bool PrepareContinueState(out string targetSceneName)
         {
             targetSceneName = FirstGameplayScene;
-            if (!TryLoadSave(out SaveData data)) return false;
+            bool hasJsonSave = SaveSystem.HasSaveFile();
+            bool hasPrefSave = TryLoadSave(out SaveData prefData);
+            if (!hasJsonSave && !hasPrefSave) return false;
 
-            targetSceneName = data.sceneName;
+            DestroyExistingPlayerImmediateRef();
+            Map1CReturnSpawnAnchor.ClearReturnRedirect();
 
-            if (ArenPlayerController.Instance != null)
+            if (hasJsonSave && SaveSystem.TryLoadInto(PlayerProgressState.Instance))
             {
-                UnityEngine.Object.Destroy(ArenPlayerController.Instance.gameObject);
+                PlayerProgressState ps = PlayerProgressState.Instance;
+                CheckpointDefinition cp = CheckpointManager.GetDefinition(ps.LastCheckpointId);
+                if (cp != null)
+                {
+                    targetSceneName = cp.sceneName;
+                    ps.PendingCheckpointId = cp.checkpointId;
+                    ps.PendingSpawnMarker = cp.spawnMarkerName;
+                    ps.HasPendingSpawnPosition = false;
+                }
+                else if (hasPrefSave && prefData != null)
+                {
+                    targetSceneName = prefData.sceneName;
+                    ps.PendingCheckpointId = null;
+                    ps.PendingSpawnMarker = null;
+                    ps.HasPendingSpawnPosition = prefData.hasSavedPosition;
+                    ps.PendingSpawnPosition = new Vector2(prefData.posX, prefData.posY);
+                }
+
+                if (GameTimeOfDayManager.Instance != null)
+                {
+                    GameTimeOfDayManager.Instance.SetPaused(false);
+                    if (hasPrefSave && prefData != null)
+                        GameTimeOfDayManager.Instance.SetTimeHours(prefData.timeHours);
+                }
+                return true;
             }
 
+            if (!hasPrefSave || prefData == null) return false;
+
+            targetSceneName = prefData.sceneName;
             PlayerProgressState.Instance.RestoreFromSave(
-                data.hasSword,
-                data.currentHp,
-                data.maxHp,
-                data.defeatedMonsters,
-                new Vector2(data.posX, data.posY),
-                data.hasSavedPosition);
+                prefData.hasSword,
+                prefData.currentHp,
+                prefData.maxHp,
+                prefData.defeatedMonsters,
+                new Vector2(prefData.posX, prefData.posY),
+                prefData.hasSavedPosition);
 
             if (GameTimeOfDayManager.Instance != null)
             {
                 GameTimeOfDayManager.Instance.SetPaused(false);
-                GameTimeOfDayManager.Instance.SetTimeHours(data.timeHours);
+                GameTimeOfDayManager.Instance.SetTimeHours(prefData.timeHours);
             }
 
             return true;

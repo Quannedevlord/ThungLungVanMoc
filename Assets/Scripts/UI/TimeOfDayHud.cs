@@ -107,6 +107,7 @@ namespace ThungLungVanMoc.UI
 
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.pixelPerfect = true;
             _canvas.sortingOrder = 50;
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
@@ -141,25 +142,27 @@ namespace ThungLungVanMoc.UI
             _iconImage = iconGo.AddComponent<Image>();
             _iconImage.preserveAspect = true;
 
-            Font font = GameFontProvider.PrimaryFont;
+            Font displayFont = GameFontProvider.DisplayFont;
+            Font uiBoldFont = GameFontProvider.UiBoldFont;
+            Font uiBodyFont = GameFontProvider.UiBodyFont;
 
-            // Vietnamese Period Title ("Sáng", "Trưa", "Chiều", "Tối")
-            _periodText = CreateLabel(_panelRoot.transform, "Period_Label", font, 26, FontStyle.Normal,
-                new Vector2(66f, -9f), new Vector2(108f, 32f), TextAnchor.MiddleLeft, Color.white, 1.8f, 4.5f);
+            // Vietnamese Period Title ("Sáng", "Trưa", "Chiều", "Tối") in crisp Roboto Black
+            _periodText = CreateLabel(_panelRoot.transform, "Period_Label", displayFont, 23, FontStyle.Normal,
+                new Vector2(66f, -9f), new Vector2(108f, 32f), TextAnchor.MiddleLeft, Color.white, 0f, 0f, usePixelSpacing: false);
 
-            // HH:MM Clock
-            _clockText = CreateLabel(_panelRoot.transform, "Clock_Label", font, 24, FontStyle.Normal,
-                new Vector2(164f, -9f), new Vector2(76f, 32f), TextAnchor.MiddleRight, new Color(0.95f, 0.92f, 0.84f, 1f), 1.6f, 3.0f);
+            // HH:MM Clock in razor-sharp Roboto Bold
+            _clockText = CreateLabel(_panelRoot.transform, "Clock_Label", uiBoldFont, 20, FontStyle.Normal,
+                new Vector2(162f, -9f), new Vector2(78f, 32f), TextAnchor.MiddleRight, new Color(0.97f, 0.94f, 0.86f, 1f), 0f, 0f, usePixelSpacing: false);
 
-            // Subtle hotkey hint line
-            _hintText = CreateLabel(_panelRoot.transform, "Hint_Label", font, 15, FontStyle.Normal,
-                new Vector2(66f, -43f), new Vector2(178f, 20f), TextAnchor.MiddleLeft, new Color(0.84f, 0.82f, 0.78f, 0.94f), 0.9f, 2.5f);
+            // Crisp readable hotkey hint line in Roboto Medium
+            _hintText = CreateLabel(_panelRoot.transform, "Hint_Label", uiBodyFont, 14, FontStyle.Normal,
+                new Vector2(66f, -43f), new Vector2(178f, 20f), TextAnchor.MiddleLeft, new Color(0.88f, 0.86f, 0.82f, 0.96f), 0f, 0f, usePixelSpacing: false);
         }
 
         private static Text CreateLabel(
             Transform parent, string name, Font font, int fontSize, FontStyle style,
             Vector2 anchoredPos, Vector2 size, TextAnchor align, Color color,
-            float charSpacing = 1.4f, float wordSpacing = 3.5f)
+            float charSpacing = 1.4f, float wordSpacing = 3.5f, bool usePixelSpacing = true)
         {
             GameObject go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -170,7 +173,7 @@ namespace ThungLungVanMoc.UI
             rt.anchoredPosition = anchoredPos;
             rt.sizeDelta = size;
 
-            Text t = go.AddComponent<Text>();
+            CrispUiText t = go.AddComponent<CrispUiText>();
             t.font = font;
             t.fontSize = fontSize;
             t.fontStyle = style;
@@ -179,12 +182,15 @@ namespace ThungLungVanMoc.UI
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
 
-            PixelTextSpacing sp = go.AddComponent<PixelTextSpacing>();
-            sp.Configure(charSpacing, wordSpacing);
+            if (usePixelSpacing && (charSpacing > 0.01f || wordSpacing > 0.01f))
+            {
+                PixelTextSpacing sp = go.AddComponent<PixelTextSpacing>();
+                sp.Configure(charSpacing, wordSpacing);
+            }
 
             Shadow sh = go.AddComponent<Shadow>();
-            sh.effectColor = new Color(0.06f, 0.04f, 0.09f, 0.92f);
-            sh.effectDistance = new Vector2(1.5f, -1.5f);
+            sh.effectColor = new Color(0.05f, 0.03f, 0.08f, 0.92f);
+            sh.effectDistance = new Vector2(1.3f, -1.3f);
             return t;
         }
 

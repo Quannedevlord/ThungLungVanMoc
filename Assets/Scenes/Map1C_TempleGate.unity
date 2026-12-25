@@ -387,7 +387,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -478,7 +478,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -599,11 +599,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.078125
-  shadowOpacity: 1
+  shadowOpacity: 0.62
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.62
   shadowRenderer: {fileID: 1301966853}
 --- !u!61 &18414968
 BoxCollider2D:
@@ -948,11 +951,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.078125
-  shadowOpacity: 1
+  shadowOpacity: 0.62
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.62
   shadowRenderer: {fileID: 379265598}
 --- !u!61 &24276972
 BoxCollider2D:
@@ -1117,7 +1123,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1207,6 +1213,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1659297215}
 --- !u!212 &30867384
 SpriteRenderer:
@@ -1462,6 +1471,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 805579030}
 --- !u!61 &38348075
 BoxCollider2D:
@@ -1535,7 +1547,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1626,7 +1638,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1717,6 +1729,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 765950307}
 --- !u!61 &41742257
 BoxCollider2D:
@@ -1790,7 +1805,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1881,7 +1896,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1924,6 +1939,7 @@ GameObject:
   m_Component:
   - component: {fileID: 51879524}
   - component: {fileID: 51879525}
+  - component: {fileID: 51879526}
   m_Layer: 0
   m_Name: Checkpoint_Shrine
   m_TagString: Untagged
@@ -1943,7 +1959,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.12, y: 1.12, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1804957722}
   m_Father: {fileID: 2054270306}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &51879525
@@ -1972,7 +1989,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: f3702237bcfef454fab41146931aec6e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1995,7 +2012,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 985131061}
+  m_Sprite: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
   m_Color: {r: 0.9, g: 0.91, b: 0.95, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2005,6 +2022,33 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &51879526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 51879523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c498311497393ba4080bf9bf86abd7dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ProjectedSpriteShadow
+  shadowMaterial: {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
+  cleanSourceMaterial: {fileID: 0}
+  stripBakedBaseShadow: 0
+  shadowSortingLayer: GroundDetail
+  shadowSortingOrder: 4
+  groundOffsetY: 0.0625
+  shadowOpacity: 0.78
+  useParallelWallOffset: 0
+  parallelWallOffset: {x: 0.26, y: -0.08}
+  isFoliageShadow: 0
+  isGroundHuggerShadow: 1
+  maxShadowHeight01: 0.515
+  excludeFirePixels: 1
+  fireLightAttenuation: 0
+  shadowRenderer: {fileID: 1804957723}
 --- !u!1 &53664847
 GameObject:
   m_ObjectHideFlags: 0
@@ -2063,7 +2107,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2154,7 +2198,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2245,7 +2289,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2427,6 +2471,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 567356642}
 --- !u!61 &73254480
 BoxCollider2D:
@@ -7518,6 +7565,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2087802331}
 --- !u!61 &79162399
 BoxCollider2D:
@@ -7591,7 +7641,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7682,6 +7732,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 987437564}
 --- !u!61 &79808638
 BoxCollider2D:
@@ -7755,7 +7808,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8038,7 +8091,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8129,6 +8182,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 66913446}
 --- !u!61 &109463996
 BoxCollider2D:
@@ -8202,7 +8258,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8292,6 +8348,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 343839186}
 --- !u!212 &127837857
 SpriteRenderer:
@@ -8319,7 +8378,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8410,6 +8469,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2145623471}
 --- !u!61 &132168512
 BoxCollider2D:
@@ -8483,7 +8545,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8573,6 +8635,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1973736676}
 --- !u!212 &137082006
 SpriteRenderer:
@@ -8600,7 +8665,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8691,6 +8756,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1261676064}
 --- !u!61 &140298268
 BoxCollider2D:
@@ -8764,7 +8832,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8854,6 +8922,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 750777690}
 --- !u!212 &142831130
 SpriteRenderer:
@@ -8881,7 +8952,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9072,6 +9143,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 242897268}
 --- !u!212 &155723849
 SpriteRenderer:
@@ -9099,7 +9173,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9190,6 +9264,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1295812375}
 --- !u!61 &157416840
 BoxCollider2D:
@@ -9263,7 +9340,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9480,6 +9557,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 594481121}
 --- !u!61 &166601409
 BoxCollider2D:
@@ -9553,7 +9633,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9952,7 +10032,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -10183,6 +10263,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 515966568}
 --- !u!61 &204153414
 BoxCollider2D:
@@ -10916,7 +10999,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11005,11 +11088,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.078125
-  shadowOpacity: 1
+  shadowOpacity: 0.62
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.62
   shadowRenderer: {fileID: 769786476}
 --- !u!61 &250560652
 BoxCollider2D:
@@ -11174,6 +11260,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2078430745}
 --- !u!61 &260987493
 BoxCollider2D:
@@ -11247,7 +11336,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11338,6 +11427,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1612401733}
 --- !u!61 &262503986
 BoxCollider2D:
@@ -11411,7 +11503,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11694,6 +11786,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 755100145}
 --- !u!61 &276798902
 BoxCollider2D:
@@ -11767,7 +11862,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -11948,6 +12043,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 680557754}
 --- !u!212 &281536657
 SpriteRenderer:
@@ -11975,7 +12073,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12066,6 +12164,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 398991046}
 --- !u!61 &281887549
 BoxCollider2D:
@@ -12139,7 +12240,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12320,6 +12421,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 485845543}
 --- !u!212 &287187908
 SpriteRenderer:
@@ -12347,7 +12451,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -12438,7 +12542,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17654,7 +17758,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17836,7 +17940,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17927,7 +18031,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18096,7 +18200,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23056,6 +23160,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 813102094}
 --- !u!212 &337854559
 SpriteRenderer:
@@ -23083,7 +23190,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23174,6 +23281,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1555819849}
 --- !u!61 &343677645
 BoxCollider2D:
@@ -23338,7 +23448,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -23429,6 +23539,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 221407745}
 --- !u!61 &353002782
 BoxCollider2D:
@@ -23809,6 +23922,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 312628630}
 --- !u!61 &373591639
 BoxCollider2D:
@@ -23882,7 +23998,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24051,6 +24167,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 946493468}
 --- !u!61 &378842758
 BoxCollider2D:
@@ -24124,7 +24243,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24239,7 +24358,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: be4da53503f265144ae6d5ed8737b1eb, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.62}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -24397,7 +24516,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24488,6 +24607,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1746141088}
 --- !u!61 &389358139
 BoxCollider2D:
@@ -24561,7 +24683,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24743,6 +24865,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1170405199}
 --- !u!61 &391463633
 BoxCollider2D:
@@ -24816,7 +24941,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -24907,6 +25032,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 553289962}
 --- !u!61 &398349489
 BoxCollider2D:
@@ -24980,7 +25108,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25071,7 +25199,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25162,6 +25290,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1166858081}
 --- !u!61 &403407456
 BoxCollider2D:
@@ -25235,7 +25366,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25404,7 +25535,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25573,7 +25704,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25664,6 +25795,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2065884977}
 --- !u!61 &418211738
 BoxCollider2D:
@@ -25919,7 +26053,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26010,6 +26144,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 76003464}
 --- !u!61 &448935795
 BoxCollider2D:
@@ -26173,6 +26310,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1335122247}
 --- !u!212 &449766155
 SpriteRenderer:
@@ -26200,7 +26340,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26291,7 +26431,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26382,6 +26522,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1978089454}
 --- !u!61 &462765388
 BoxCollider2D:
@@ -26455,7 +26598,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26546,7 +26689,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26636,6 +26779,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1418106151}
 --- !u!212 &474258926
 SpriteRenderer:
@@ -26663,7 +26809,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26754,7 +26900,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -26936,6 +27082,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 844857063}
 --- !u!61 &498538230
 BoxCollider2D:
@@ -27100,7 +27249,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27282,7 +27431,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27373,7 +27522,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -32482,6 +32631,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 415349774}
 --- !u!61 &524600551
 BoxCollider2D:
@@ -32555,7 +32707,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -32757,6 +32909,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1626536145}
 --- !u!212 &533827807
 SpriteRenderer:
@@ -32784,7 +32939,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33017,6 +33172,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 3325839}
 --- !u!61 &544185012
 BoxCollider2D:
@@ -33090,7 +33248,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33285,6 +33443,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 689641917}
 --- !u!61 &547666772
 BoxCollider2D:
@@ -33358,7 +33519,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -33449,7 +33610,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -43575,6 +43736,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1107969568}
 --- !u!212 &585790904
 SpriteRenderer:
@@ -43602,7 +43766,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -43725,7 +43889,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -43816,7 +43980,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -43907,6 +44071,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1782032934}
 --- !u!61 &598900437
 BoxCollider2D:
@@ -43980,7 +44147,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -44071,6 +44238,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1586884397}
 --- !u!61 &599126996
 BoxCollider2D:
@@ -44144,7 +44314,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -49071,7 +49241,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -49162,7 +49332,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -49253,6 +49423,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1585918843}
 --- !u!61 &606695171
 BoxCollider2D:
@@ -49326,7 +49499,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -49608,6 +49781,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 316145953}
 --- !u!212 &622271239
 SpriteRenderer:
@@ -49635,7 +49811,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -49726,6 +49902,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 277274058}
 --- !u!61 &622647916
 BoxCollider2D:
@@ -49890,6 +50069,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1693867049}
 --- !u!61 &629325962
 BoxCollider2D:
@@ -49963,7 +50145,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50054,6 +50236,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 66979201}
 --- !u!61 &643537792
 BoxCollider2D:
@@ -50218,6 +50403,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 916389275}
 --- !u!61 &644489790
 BoxCollider2D:
@@ -50291,7 +50479,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50419,6 +50607,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 719103986}
 --- !u!61 &645652996
 BoxCollider2D:
@@ -50492,7 +50683,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50583,7 +50774,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50674,7 +50865,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50765,7 +50956,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -50856,6 +51047,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1163565285}
 --- !u!61 &668262842
 BoxCollider2D:
@@ -50929,7 +51123,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51111,7 +51305,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51202,7 +51396,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51293,6 +51487,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 473840200}
 --- !u!61 &683766780
 BoxCollider2D:
@@ -51366,7 +51563,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51457,7 +51654,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51583,6 +51780,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1485071639}
 --- !u!61 &689788213
 BoxCollider2D:
@@ -51656,7 +51856,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51825,7 +52025,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -51916,7 +52116,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52007,6 +52207,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 869143478}
 --- !u!61 &714811661
 BoxCollider2D:
@@ -52080,7 +52283,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52262,6 +52465,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 411357279}
 --- !u!61 &717807552
 BoxCollider2D:
@@ -52335,7 +52541,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52426,7 +52632,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52673,7 +52879,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -52764,6 +52970,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1455089226}
 --- !u!61 &750784404
 BoxCollider2D:
@@ -52928,7 +53137,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -53018,6 +53227,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 773174879}
 --- !u!212 &755240009
 SpriteRenderer:
@@ -53045,7 +53257,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -53339,7 +53551,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -53430,7 +53642,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -58381,7 +58593,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: be4da53503f265144ae6d5ed8737b1eb, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.62}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -58448,7 +58660,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -58539,7 +58751,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -58799,7 +59011,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -58890,7 +59102,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -58980,6 +59192,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 513703745}
 --- !u!212 &805921158
 SpriteRenderer:
@@ -59007,7 +59222,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59189,7 +59404,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59371,7 +59586,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59553,6 +59768,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 53664849}
 --- !u!61 &820087327
 BoxCollider2D:
@@ -59626,7 +59844,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -59717,6 +59935,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 41030786}
 --- !u!61 &821431479
 BoxCollider2D:
@@ -59790,7 +60011,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -65021,6 +65242,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1729237288}
 --- !u!61 &855258412
 BoxCollider2D:
@@ -65367,7 +65591,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -65458,6 +65682,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 604940446}
 --- !u!61 &865356243
 BoxCollider2D:
@@ -65531,7 +65758,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -65734,7 +65961,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -65824,6 +66051,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 195609205}
 --- !u!212 &869892264
 SpriteRenderer:
@@ -65851,7 +66081,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -80814,7 +81044,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -80940,6 +81170,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1960393293}
 --- !u!61 &934171946
 BoxCollider2D:
@@ -81013,7 +81246,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81234,6 +81467,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1753796475}
 --- !u!61 &943194326
 BoxCollider2D:
@@ -81307,7 +81543,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -86234,7 +86470,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -86784,216 +87020,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!213 &985131061
-Sprite:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_Rect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 64
-    height: 64
-  m_Offset: {x: 0, y: -32}
-  m_Border: {x: 0, y: 0, z: 0, w: 0}
-  m_PixelsToUnits: 64
-  m_Pivot: {x: 0.5, y: 0}
-  m_Extrude: 0
-  m_IsPolygon: 0
-  m_PackingTag: 
-  m_RenderDataKey:
-    00000000000000000000000000000000: 0
-  m_AtlasTags: []
-  m_SpriteAtlas: {fileID: 0}
-  m_RD:
-    serializedVersion: 3
-    texture: {fileID: 996402838}
-    alphaTexture: {fileID: 0}
-    secondaryTextures: []
-    m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
-      indexCount: 6
-      topology: 0
-      baseVertex: 0
-      firstVertex: 0
-      vertexCount: 4
-      localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
-    m_IndexBuffer: 000001000200020001000300
-    m_VertexData:
-      serializedVersion: 3
-      m_VertexCount: 4
-      m_Channels:
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 3
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 1
-        offset: 0
-        format: 0
-        dimension: 2
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      m_DataSize: 80
-      _typelessdata: 000000bf0000803f000000000000003f0000803f00000000000000bf00000000000000000000003f00000000000000000000000000000000000000000000000000000000000000000000000000000000
-    m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 64
-      height: 64
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
-    settingsRaw: 0
-    uvTransform: {x: 64, y: 32, z: 64, w: 0}
-    downscaleMultiplier: 1
-  m_AtlasRD:
-    serializedVersion: 3
-    texture: {fileID: 996402838}
-    alphaTexture: {fileID: 0}
-    secondaryTextures: []
-    m_SubMeshes:
-    - serializedVersion: 2
-      firstByte: 0
-      indexCount: 6
-      topology: 0
-      baseVertex: 0
-      firstVertex: 0
-      vertexCount: 4
-      localAABB:
-        m_Center: {x: 0, y: 0, z: 0}
-        m_Extent: {x: 0, y: 0, z: 0}
-    m_IndexBuffer: 000001000200020001000300
-    m_VertexData:
-      serializedVersion: 3
-      m_VertexCount: 4
-      m_Channels:
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 3
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 1
-        offset: 0
-        format: 0
-        dimension: 2
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      - stream: 0
-        offset: 0
-        format: 0
-        dimension: 0
-      m_DataSize: 80
-      _typelessdata: 000000bf0000803f000000000000003f0000803f00000000000000bf00000000000000000000003f00000000000000000000000000000000000000000000000000000000000000000000000000000000
-    m_Bindpose: []
-    textureRect:
-      serializedVersion: 2
-      x: 0
-      y: 0
-      width: 64
-      height: 64
-    textureRectOffset: {x: 0, y: 0}
-    atlasRectOffset: {x: -1, y: -1}
-    settingsRaw: 0
-    uvTransform: {x: 64, y: 32, z: 64, w: 0}
-    downscaleMultiplier: 1
-  m_PhysicsShape: []
-  m_Bones: []
-  m_ScriptableObjects: []
-  m_SpriteID: 
 --- !u!1 &987437562
 GameObject:
   m_ObjectHideFlags: 0
@@ -87052,7 +87078,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87143,7 +87169,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87325,6 +87351,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1733666436}
 --- !u!61 &993198798
 BoxCollider2D:
@@ -87398,7 +87427,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -87519,52 +87548,6 @@ Transform:
   - {fileID: 337854557}
   m_Father: {fileID: 1032304642}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!28 &996402838
-Texture2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 4
-  m_Width: 64
-  m_Height: 64
-  m_CompleteImageSize: 16384
-  m_MipsStripped: 0
-  m_TextureFormat: 4
-  m_MipCount: 1
-  m_IsReadable: 1
-  m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 1
-  m_MipmapLimitGroupName: 
-  m_StreamingMipmaps: 0
-  m_StreamingMipmapsPriority: 0
-  m_VTOnly: 0
-  m_AlphaIsTransparency: 0
-  m_ImageCount: 1
-  m_TextureDimension: 2
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 0
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_LightmapFormat: 0
-  m_ColorSpace: 1
-  m_PlatformBlob: 
-  image data: 16384
-  _typelessdata: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff292730ff292730ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff644b42ff644b42ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff644b42ff644b42ff644b42ff644b42ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff644b42ff644b42ff644b42ff644b42ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff644b42ff644b42ff644b42ff644b42ff312526ff312526ff211a1fff211a1fff292730ff292730ff747277ff747277ff747277ff747277ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff312526ff312526ff312526ff312526ff423f42ff423f42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff747277ff747277ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff312526ff312526ff312526ff312526ff423f42ff423f42ff2e2b2eff2e2b2eff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ff312526ff312526ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff747277ff747277ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff312526ff312526ff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff312526ff312526ff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff423f42ff423f42ff3a2c24ff3a2c24ff2e2b2eff2e2b2eff312526ff312526ff312526ff312526ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff2e2b2eff2e2b2eff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff3a2c24ff3a2c24ff2e2b2eff2e2b2eff423f42ff423f42ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff2e2b2eff2e2b2eff3a2c24ff3a2c24ff423f42ff423f42ff3a2c24ff3a2c24fff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff3a2c24ff3a2c24ff2e2b2eff2e2b2eff423f42ff423f42ff292730ff292730ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ffb2b0b0ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff2e2b2eff2e2b2eff423f42ff423f42ff2e2b2eff2e2b2efff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff2e2b2eff2e2b2eff3a2c24ff3a2c24ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff00000000000000000000000000000000292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff292730ff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff000000000000000000000000000000000000000000000000292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff0000000000000000000000000000000000000000000000000000000000000000f1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbfff1f1dbff000000000000000000000000000000000000000000000000292730ff292730ff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff211a1fff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1 &999094776
 GameObject:
   m_ObjectHideFlags: 0
@@ -92550,6 +92533,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 219068933}
 --- !u!61 &999544643
 BoxCollider2D:
@@ -92714,6 +92700,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 695311035}
 --- !u!61 &1007974588
 BoxCollider2D:
@@ -92787,7 +92776,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93014,6 +93003,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 427073009}
 --- !u!61 &1014327341
 BoxCollider2D:
@@ -93087,7 +93079,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93269,6 +93261,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1743551853}
 --- !u!61 &1015406517
 BoxCollider2D:
@@ -93469,6 +93464,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 902949066}
 --- !u!61 &1042493624
 BoxCollider2D:
@@ -93633,7 +93631,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -93950,7 +93948,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -94040,6 +94038,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 799093955}
 --- !u!212 &1109021857
 SpriteRenderer:
@@ -94067,7 +94068,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -94289,6 +94290,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1805295030}
 --- !u!212 &1116427634
 SpriteRenderer:
@@ -94406,6 +94410,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2046915275}
 --- !u!212 &1116865450
 SpriteRenderer:
@@ -94433,7 +94440,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -94559,6 +94566,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 666025984}
 --- !u!61 &1117601827
 BoxCollider2D:
@@ -94632,7 +94642,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -94892,6 +94902,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 646711228}
 --- !u!61 &1130925405
 BoxCollider2D:
@@ -94965,7 +94978,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95055,6 +95068,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1249375510}
 --- !u!212 &1146645929
 SpriteRenderer:
@@ -95082,7 +95098,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95210,6 +95226,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 987437646}
 --- !u!61 &1151446456
 BoxCollider2D:
@@ -95283,7 +95302,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95405,6 +95424,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 420663809}
 --- !u!61 &1163123771
 BoxCollider2D:
@@ -95569,7 +95591,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95761,7 +95783,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95852,6 +95874,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 914470471}
 --- !u!61 &1168359136
 BoxCollider2D:
@@ -96107,7 +96132,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96198,7 +96223,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96289,6 +96314,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1066377153}
 --- !u!61 &1176312232
 BoxCollider2D:
@@ -96362,7 +96390,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -96453,6 +96481,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 807263564}
 --- !u!61 &1186063046
 BoxCollider2D:
@@ -96526,7 +96557,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101453,6 +101484,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2054797382}
 --- !u!61 &1190427776
 BoxCollider2D:
@@ -101526,7 +101560,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101617,7 +101651,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101707,6 +101741,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2000100413}
 --- !u!212 &1194895709
 SpriteRenderer:
@@ -101734,7 +101771,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -101916,7 +101953,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -102131,6 +102168,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1072671294}
 --- !u!1 &1216849042
 GameObject:
@@ -102190,7 +102230,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -102372,7 +102412,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -102463,6 +102503,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 177143646}
 --- !u!61 &1224909817
 BoxCollider2D:
@@ -102705,6 +102748,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2009376988}
 --- !u!61 &1245192934
 BoxCollider2D:
@@ -102778,7 +102824,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103051,7 +103097,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103142,7 +103188,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108068,6 +108114,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1216849044}
 --- !u!212 &1257744036
 SpriteRenderer:
@@ -108095,7 +108144,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108186,7 +108235,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108277,7 +108326,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108459,6 +108508,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 783465794}
 --- !u!61 &1271695135
 BoxCollider2D:
@@ -108532,7 +108584,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108842,7 +108894,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -108932,6 +108984,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1298219063}
 --- !u!212 &1294384683
 SpriteRenderer:
@@ -108959,7 +109014,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -109049,6 +109104,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 717547276}
 --- !u!212 &1294805920
 SpriteRenderer:
@@ -109167,7 +109225,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -109258,6 +109316,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 107541829}
 --- !u!61 &1296294086
 BoxCollider2D:
@@ -109331,7 +109392,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -109422,7 +109483,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -109537,7 +109598,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: be4da53503f265144ae6d5ed8737b1eb, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.62}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -114721,6 +114782,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1817886439}
 --- !u!61 &1313604832
 BoxCollider2D:
@@ -114794,7 +114858,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -115012,7 +115076,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -115236,7 +115300,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120163,6 +120227,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1361856421}
 --- !u!61 &1371497121
 BoxCollider2D:
@@ -120236,7 +120303,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120418,6 +120485,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 323417585}
 --- !u!61 &1378659301
 BoxCollider2D:
@@ -120491,7 +120561,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120811,6 +120881,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 662162241}
 --- !u!61 &1415013797
 BoxCollider2D:
@@ -120884,7 +120957,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -120975,7 +121048,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121066,7 +121139,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121215,7 +121288,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121306,7 +121379,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121603,7 +121676,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: be4da53503f265144ae6d5ed8737b1eb, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.62}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -121670,6 +121743,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1805729672}
 --- !u!61 &1434992808
 BoxCollider2D:
@@ -121743,7 +121819,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -121833,6 +121909,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2001656468}
 --- !u!212 &1441640529
 SpriteRenderer:
@@ -121951,7 +122030,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132118,6 +132197,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1191207958}
 --- !u!212 &1471047377
 SpriteRenderer:
@@ -132145,7 +132227,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132236,6 +132318,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1580795401}
 --- !u!61 &1471216140
 BoxCollider2D:
@@ -132309,7 +132394,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132539,7 +132624,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132630,6 +132715,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 452755617}
 --- !u!61 &1484810169
 BoxCollider2D:
@@ -132703,7 +132791,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132794,7 +132882,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -132884,6 +132972,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 711413312}
 --- !u!212 &1488959421
 SpriteRenderer:
@@ -132911,7 +133002,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133002,6 +133093,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 523572195}
 --- !u!61 &1498521508
 BoxCollider2D:
@@ -133165,6 +133259,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 202269130}
 --- !u!212 &1509383042
 SpriteRenderer:
@@ -133283,7 +133380,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133374,6 +133471,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1667077659}
 --- !u!61 &1510415733
 BoxCollider2D:
@@ -133447,7 +133547,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133537,6 +133637,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 761867021}
 --- !u!212 &1515995820
 SpriteRenderer:
@@ -133564,7 +133667,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133733,6 +133836,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1628898335}
 --- !u!61 &1518060338
 BoxCollider2D:
@@ -133806,7 +133912,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -133897,6 +134003,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 812904008}
 --- !u!61 &1526086062
 BoxCollider2D:
@@ -134145,6 +134254,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 511942288}
 --- !u!61 &1539438359
 BoxCollider2D:
@@ -134218,7 +134330,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -134309,6 +134421,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1269041621}
 --- !u!61 &1552354488
 BoxCollider2D:
@@ -134382,7 +134497,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -134746,7 +134861,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -134837,7 +134952,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -134928,7 +135043,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -135110,6 +135225,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2044584352}
 --- !u!61 &1591679679
 BoxCollider2D:
@@ -135183,7 +135301,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -135274,6 +135392,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 680111931}
 --- !u!61 &1594174444
 BoxCollider2D:
@@ -135347,7 +135468,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -140312,6 +140433,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1168813062}
 --- !u!212 &1606344278
 SpriteRenderer:
@@ -140567,6 +140691,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1200014743}
 --- !u!212 &1611129675
 SpriteRenderer:
@@ -140776,7 +140903,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -140867,7 +140994,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -140958,7 +141085,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -141049,6 +141176,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1742812720}
 --- !u!61 &1634361989
 BoxCollider2D:
@@ -141122,7 +141252,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -141290,6 +141420,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 863822128}
 --- !u!212 &1637962720
 SpriteRenderer:
@@ -141317,7 +141450,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156072,6 +156205,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1808736285}
 --- !u!61 &1653291341
 BoxCollider2D:
@@ -156145,7 +156281,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156638,7 +156774,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156812,6 +156948,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1556033642}
 --- !u!212 &1670825323
 SpriteRenderer:
@@ -157021,6 +157160,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1217102906}
 --- !u!61 &1679537730
 BoxCollider2D:
@@ -157216,6 +157358,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1201326615}
 --- !u!61 &1692874663
 BoxCollider2D:
@@ -157289,7 +157434,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -157380,7 +157525,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -157741,7 +157886,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -157832,6 +157977,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1427689561}
 --- !u!61 &1720634719
 BoxCollider2D:
@@ -157905,7 +158053,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158178,7 +158326,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158269,7 +158417,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158451,7 +158599,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158541,6 +158689,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 51353734}
 --- !u!212 &1750801542
 SpriteRenderer:
@@ -158568,7 +158719,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158750,7 +158901,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158842,6 +158993,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1962874661}
 --- !u!212 &1757153311
 SpriteRenderer:
@@ -158869,7 +159023,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -158960,6 +159114,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1374501616}
 --- !u!61 &1761531045
 BoxCollider2D:
@@ -159353,6 +159510,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1218260565}
 --- !u!61 &1769137142
 BoxCollider2D:
@@ -159426,7 +159586,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -159517,6 +159677,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1952980754}
 --- !u!61 &1773856165
 BoxCollider2D:
@@ -159590,7 +159753,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -164550,7 +164713,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -164639,11 +164802,14 @@ MonoBehaviour:
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
   groundOffsetY: 0.078125
-  shadowOpacity: 1
+  shadowOpacity: 0.62
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 1
+  fireLightAttenuation: 0.62
   shadowRenderer: {fileID: 1433510694}
 --- !u!61 &1782261755
 BoxCollider2D:
@@ -169735,6 +169901,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 509940185}
 --- !u!61 &1790702238
 BoxCollider2D:
@@ -169932,6 +170101,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1804957721
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1804957722}
+  - component: {fileID: 1804957723}
+  m_Layer: 0
+  m_Name: _CastShadow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1804957722
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804957721}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 51879524}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &1804957723
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804957721}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 646211231
+  m_SortingLayer: 2
+  m_SortingOrder: 4
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 388007838, guid: 4c122e67dca8afe4e993d9d9ea3c7c6e, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.78}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1805295028
 GameObject:
   m_ObjectHideFlags: 0
@@ -170081,7 +170341,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170172,7 +170432,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170263,7 +170523,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170354,7 +170614,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170786,6 +171046,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1825084549}
 --- !u!61 &1853088631
 BoxCollider2D:
@@ -170859,7 +171122,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -170950,6 +171213,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 29138002}
 --- !u!61 &1856603059
 BoxCollider2D:
@@ -171023,7 +171289,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -171114,6 +171380,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 288347623}
 --- !u!61 &1866252619
 BoxCollider2D:
@@ -171187,7 +171456,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -171278,6 +171547,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1873548835}
 --- !u!61 &1869974333
 BoxCollider2D:
@@ -171351,7 +171623,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176278,7 +176550,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176368,6 +176640,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1247474020}
 --- !u!212 &1878887927
 SpriteRenderer:
@@ -176395,7 +176670,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176486,6 +176761,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 604929968}
 --- !u!61 &1881363823
 BoxCollider2D:
@@ -176559,7 +176837,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176650,6 +176928,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1420870575}
 --- !u!61 &1883278101
 BoxCollider2D:
@@ -176723,7 +177004,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176813,6 +177094,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 7173696}
 --- !u!212 &1901849694
 SpriteRenderer:
@@ -176840,7 +177124,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -176931,6 +177215,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 509063387}
 --- !u!61 &1913561500
 BoxCollider2D:
@@ -177004,7 +177291,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -177173,6 +177460,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 388537499}
 --- !u!61 &1918508440
 BoxCollider2D:
@@ -177246,7 +177536,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182173,7 +182463,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182355,7 +182645,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182446,7 +182736,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182537,7 +182827,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182627,6 +182917,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1510288246}
 --- !u!212 &1965636389
 SpriteRenderer:
@@ -182654,7 +182947,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182846,7 +183139,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -182936,6 +183229,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 1
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1717409199}
 --- !u!212 &1973010125
 SpriteRenderer:
@@ -182963,7 +183259,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -183054,7 +183350,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -183145,7 +183441,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188072,6 +188368,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 591077039}
 --- !u!61 &1988258060
 BoxCollider2D:
@@ -188145,7 +188444,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188236,6 +188535,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1484674526}
 --- !u!61 &1991952613
 BoxCollider2D:
@@ -188309,7 +188611,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188400,6 +188702,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1441730618}
 --- !u!61 &1995011351
 BoxCollider2D:
@@ -188473,7 +188778,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188564,6 +188869,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1427755430}
 --- !u!61 &1997396010
 BoxCollider2D:
@@ -188637,7 +188945,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -188728,7 +189036,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189001,7 +189309,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189183,7 +189491,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189375,7 +189683,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189470,6 +189778,7 @@ MonoBehaviour:
   lightFlicker: {fileID: 1351166332}
   embersFx: {fileID: 1455091077}
   stoneRingCollider: {fileID: 413871894}
+  campfireShadow: {fileID: 51879526}
   pixelCampfireScale: 1.12
 --- !u!1 &2054797380
 GameObject:
@@ -189529,7 +189838,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -189906,6 +190215,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 297401801}
 --- !u!61 &2069582508
 BoxCollider2D:
@@ -189979,7 +190291,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190069,6 +190381,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 615935245}
 --- !u!212 &2071254905
 SpriteRenderer:
@@ -190186,6 +190501,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 58719730}
 --- !u!212 &2077279308
 SpriteRenderer:
@@ -190213,7 +190531,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190304,7 +190622,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190395,7 +190713,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190485,6 +190803,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 2133942898}
 --- !u!212 &2088329251
 SpriteRenderer:
@@ -190512,7 +190833,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -190787,6 +191108,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1285866135}
 --- !u!61 &2094035264
 BoxCollider2D:
@@ -190860,7 +191184,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -191076,6 +191400,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 675803939}
 --- !u!212 &2100028755
 SpriteRenderer:
@@ -191517,6 +191844,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1173210910}
 --- !u!61 &2115499909
 BoxCollider2D:
@@ -191590,7 +191920,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -191681,6 +192011,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1971589105}
 --- !u!61 &2116031625
 BoxCollider2D:
@@ -191754,7 +192087,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -191845,6 +192178,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 1
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1965264153}
 --- !u!61 &2133524955
 BoxCollider2D:
@@ -191918,7 +192254,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -192009,7 +192345,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: bb8ecdc9f9519744291d6df5f9203446, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -192191,6 +192527,9 @@ MonoBehaviour:
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
   isGroundHuggerShadow: 0
+  maxShadowHeight01: 1
+  excludeFirePixels: 0
+  fireLightAttenuation: 0
   shadowRenderer: {fileID: 1752383083}
 --- !u!61 &2139971516
 BoxCollider2D:
@@ -192438,7 +192777,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 57a840d094c1a28489407824a47429e2, type: 2}
+  - {fileID: 2100000, guid: 34066d446c5778348b0987eee6f6382c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

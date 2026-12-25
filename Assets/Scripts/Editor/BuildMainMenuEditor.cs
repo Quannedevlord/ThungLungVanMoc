@@ -9,6 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 namespace ThungLungVanMoc.EditorTools
 {
@@ -23,6 +24,7 @@ namespace ThungLungVanMoc.EditorTools
     {
         private const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string BgPath = "Assets/Sprites/Environment/Backgrounds/BG game.png";
+        private const string BgVideoPath = "Assets/Video/ThungLungVanMoc_MainMenu_Loop.mp4";
         private const string UiAtlasPath = "Assets/Sprites/UI/MainMenu/ui_medieval_menu_atlas.png";
         private const string ScrimPath = "Assets/Sprites/UI/MainMenu/ui_left_scrim_grad.png";
 
@@ -35,7 +37,9 @@ namespace ThungLungVanMoc.EditorTools
         private static readonly Color ColKeyBg = new Color(0.22f, 0.18f, 0.28f, 0.94f);
 
         private static Dictionary<string, Sprite> _uiSprites;
-        private static Font _uiFont;
+        private static Font _displayFont;
+        private static Font _uiBoldFont;
+        private static Font _uiBodyFont;
 
         [MenuItem("ThungLungVanMoc/0. Build Main Menu Scene", priority = 0)]
         public static void BuildMainMenuScene()
@@ -46,7 +50,9 @@ namespace ThungLungVanMoc.EditorTools
             EnsureScrimTextureAsset();
             EnsureUiAtlasSliced();
             _uiSprites = LoadSheetSprites(UiAtlasPath);
-            _uiFont = GameFontSetupEditor.EnsureFontConfigured() ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _displayFont = GameFontSetupEditor.EnsureFontConfigured() ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _uiBoldFont = AssetDatabase.LoadAssetAtPath<Font>(GameFontSetupEditor.UiBoldFontPath) ?? _displayFont;
+            _uiBodyFont = AssetDatabase.LoadAssetAtPath<Font>(GameFontSetupEditor.UiBodyFontPath) ?? _uiBoldFont;
 
             Sprite bgSprite = LoadFirstSprite(BgPath);
             Sprite scrimSprite = LoadFirstSprite(ScrimPath);
@@ -83,6 +89,7 @@ namespace ThungLungVanMoc.EditorTools
             GameObject canvasGo = new GameObject("MainMenuCanvas");
             Canvas canvas = canvasGo.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.pixelPerfect = true;
             canvas.sortingOrder = 10;
 
             UnityEngine.UI.CanvasScaler scaler = canvasGo.AddComponent<UnityEngine.UI.CanvasScaler>();
@@ -110,6 +117,30 @@ namespace ThungLungVanMoc.EditorTools
             UnityEngine.UI.AspectRatioFitter arf = bgArtGo.AddComponent<UnityEngine.UI.AspectRatioFitter>();
             arf.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent;
             arf.aspectRatio = bgSprite.rect.width / Mathf.Max(1f, bgSprite.rect.height);
+
+            // Looping Main Menu Video Background (plays seamlessly over static fallback art, audio muted so GameAudioManager owns BGM)
+            VideoClip bgVideoClip = AssetDatabase.LoadAssetAtPath<VideoClip>(BgVideoPath);
+            if (bgVideoClip != null)
+            {
+                GameObject bgVidGo = new GameObject("BackgroundVideo");
+                bgVidGo.transform.SetParent(bgRoot, false);
+                RectTransform bgVidRt = bgVidGo.AddComponent<RectTransform>();
+                StretchRect(bgVidRt);
+                UnityEngine.UI.RawImage vidRaw = bgVidGo.AddComponent<UnityEngine.UI.RawImage>();
+                vidRaw.color = new Color(1f, 1f, 1f, 0f);
+                vidRaw.raycastTarget = false;
+                UnityEngine.UI.AspectRatioFitter vidArf = bgVidGo.AddComponent<UnityEngine.UI.AspectRatioFitter>();
+                vidArf.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent;
+                vidArf.aspectRatio = bgVideoClip.height > 0 ? (float)bgVideoClip.width / bgVideoClip.height : (16f / 9f);
+                VideoPlayer vp = bgVidGo.AddComponent<VideoPlayer>();
+                vp.playOnAwake = false;
+                vp.isLooping = true;
+                vp.clip = bgVideoClip;
+                vp.audioOutputMode = VideoAudioOutputMode.None;
+                vp.renderMode = VideoRenderMode.RenderTexture;
+                MainMenuVideoBackground vidCtrl = bgVidGo.AddComponent<MainMenuVideoBackground>();
+                vidCtrl.Configure(bgVideoClip, vidRaw, vidArf, vp);
+            }
 
             // Soft left-side atmospheric scrim so title & buttons pop cleanly over bright sky without dimming the Great Oak
             GameObject scrimGo = new GameObject("LeftReadabilityScrim");
@@ -161,10 +192,10 @@ namespace ThungLungVanMoc.EditorTools
             SetTopLeftRect(chapterTag.rectTransform, 4f, 0f, 520f, 32f);
 
             UnityEngine.UI.Text titleText = CreateText(titleBlock.transform, "GameTitle",
-                "THUNG LŨNG\nVẠN MỘC", 74, FontStyle.Normal, ColIvory, TextAnchor.UpperLeft,
-                outlineDist: 3.0f, shadowDist: 5.0f);
-            titleText.lineSpacing = 0.96f;
-            SetTopLeftRect(titleText.rectTransform, 0f, 32f, 580f, 156f);
+                "THUNG LŨNG\nVẠN MỘC", 70, FontStyle.Bold, ColIvory, TextAnchor.UpperLeft,
+                outlineDist: 2.2f, shadowDist: 4.0f);
+            titleText.lineSpacing = 1.02f;
+            SetTopLeftRect(titleText.rectTransform, 0f, 32f, 580f, 160f);
 
             GameObject ornGo = new GameObject("TitleOrnament");
             ornGo.transform.SetParent(titleBlock.transform, false);
@@ -1138,55 +1169,38 @@ namespace ThungLungVanMoc.EditorTools
             go.transform.SetParent(parent, false);
             go.AddComponent<RectTransform>();
 
-            UnityEngine.UI.Text txt = go.AddComponent<UnityEngine.UI.Text>();
-            txt.font = _uiFont;
+            CrispUiText txt = go.AddComponent<CrispUiText>();
+            bool useDisplayHeavy = fontSize >= 28 || name == "GameTitle" || name == "SettingsTitle" || name == "ConfirmTitle";
+            bool wantsBold = (style & FontStyle.Bold) != 0;
+
+            Font chosenFont = useDisplayHeavy
+                ? _displayFont
+                : (wantsBold ? _uiBoldFont : _uiBodyFont);
+            bool isRobotoFont = chosenFont != null && chosenFont.name.IndexOf("Roboto", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            txt.font = chosenFont;
             txt.text = content;
-            bool isCustomPixelFont = _uiFont != null && _uiFont.name.IndexOf("dearpix", StringComparison.OrdinalIgnoreCase) >= 0;
-            int finalSize = (isCustomPixelFont && fontSize <= 42) ? (fontSize + 3) : fontSize;
-            txt.fontSize = finalSize;
-            txt.fontStyle = isCustomPixelFont ? FontStyle.Normal : style;
+            txt.fontSize = fontSize;
+            txt.fontStyle = isRobotoFont ? ((style & FontStyle.Italic) != 0 ? FontStyle.Italic : FontStyle.Normal) : style;
             txt.color = color;
             txt.alignment = align;
             txt.horizontalOverflow = HorizontalWrapMode.Overflow;
             txt.verticalOverflow = VerticalWrapMode.Overflow;
             txt.raycastTarget = false;
 
-            if (isCustomPixelFont)
-            {
-                // Add generous letter & word spacing BEFORE Shadow/Outline so glyphs breathe cleanly and never stick together!
-                PixelTextSpacing sp = go.AddComponent<PixelTextSpacing>();
-                if (finalSize >= 56) sp.Configure(4.5f, 11.0f);
-                else if (finalSize >= 28) sp.Configure(2.4f, 7.5f);
-                else if (finalSize >= 22) sp.Configure(1.7f, 5.0f);
-                else if (name == "Description" || name == "TipText" || name == "ConfirmBody") sp.Configure(0.65f, 2.2f);
-                else sp.Configure(1.2f, 3.6f);
-
-                // Keep crisp Outline only on giant display headings; use crisp drop Shadow on body/button text so borders never collide!
-                if (finalSize >= 56 && outlineDist > 0.01f)
-                {
-                    UnityEngine.UI.Outline ol = go.AddComponent<UnityEngine.UI.Outline>();
-                    ol.effectColor = ColInk;
-                    ol.effectDistance = new Vector2(2.4f, -2.4f);
-                }
-                float shD = finalSize >= 56 ? 4.5f : (finalSize >= 28 ? 2.0f : 1.4f);
-                UnityEngine.UI.Shadow sh = go.AddComponent<UnityEngine.UI.Shadow>();
-                sh.effectColor = new Color(0.05f, 0.03f, 0.08f, 0.92f);
-                sh.effectDistance = new Vector2(shD, -shD);
-                return txt;
-            }
-
-            if (outlineDist > 0.01f)
+            // Giant main title gets a crisp dark outline + deep shadow to pop cleanly over sunlit sky clouds
+            if (fontSize >= 56 && outlineDist > 0.01f)
             {
                 UnityEngine.UI.Outline ol = go.AddComponent<UnityEngine.UI.Outline>();
                 ol.effectColor = ColInk;
                 ol.effectDistance = new Vector2(outlineDist, -outlineDist);
             }
-            if (shadowDist > 0.01f)
-            {
-                UnityEngine.UI.Shadow sh = go.AddComponent<UnityEngine.UI.Shadow>();
-                sh.effectColor = new Color(0.05f, 0.03f, 0.07f, 0.85f);
-                sh.effectDistance = new Vector2(shadowDist, -shadowDist);
-            }
+
+            // Crisp drop shadow (no muddy 4-way outline on body/button text)
+            float shDist = shadowDist > 0.01f ? shadowDist : (fontSize >= 28 ? 1.8f : (fontSize >= 22 ? 1.4f : 1.15f));
+            UnityEngine.UI.Shadow uiShadow = go.AddComponent<UnityEngine.UI.Shadow>();
+            uiShadow.effectColor = new Color(0.04f, 0.02f, 0.06f, 0.88f);
+            uiShadow.effectDistance = new Vector2(shDist, -shDist);
             return txt;
         }
 

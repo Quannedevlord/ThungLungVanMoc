@@ -33,10 +33,13 @@ Material:
     - _BaseSoftness: 0.02
     - _DappledScale: 3.8
     - _DappledStrength: 0.86
+    - _ExcludeFirePixels: 0
+    - _FireLightAtten: 0
     - _GlobalFlipSign: 1
     - _GroundOffset: 0
     - _IsFoliage: 0
     - _IsGroundHugger: 0
+    - _MaxShadowHeight01: 1
     - _PadWorld: 0.24
     - _ShadowIntensity: 0.8
     - _ShadowScaleY: -0.29760265

@@ -109,7 +109,6 @@ namespace ThungLungVanMoc.Player
         private float _currentStamina;
         private bool _isExhausted;
         private float _staminaRegenDelayTimer;
-        private bool _suppressAutoSave;
         private string _lastCheckpointId = CheckpointManager.VillageCheckpointId;
         private readonly HashSet<string> _unlockedCheckpointIds = new HashSet<string>();
         private readonly HashSet<string> _defeatedBossIds = new HashSet<string>();
@@ -462,29 +461,20 @@ namespace ThungLungVanMoc.Player
 
         public void ResetForNewGame()
         {
-            HasSword = false;
-            UnlockedWeaponSprite = null;
-            UnlockedSlashFxSprite = null;
-            PendingSpawnMarker = null;
+            baseMaxHP = 100;
             HasPendingSpawnPosition = false;
             PendingSpawnPosition = Vector2.zero;
-            baseMaxHP = 100;
-            RecalculateTalentModifiers();
-            _currentHp = MaxHP;
-            _currentStamina = MaxStamina;
-            _isExhausted = false;
-            DefeatedMonsters = 0;
-            OnStatsChanged?.Invoke();
+            ResetForFreshSave();
         }
 
         public void RestoreFromSave(bool hasSword, int currentHp, int maxHp, int defeatedMonsters, Vector2 pos, bool hasPos)
         {
             HasSword = hasSword;
-            baseMaxHP = Mathf.Max(1, maxHp);
             RecalculateTalentModifiers();
             _currentHp = Mathf.Clamp(currentHp, 1, MaxHP);
             DefeatedMonsters = Mathf.Max(0, defeatedMonsters);
             PendingSpawnMarker = null;
+            PendingCheckpointId = null;
             HasPendingSpawnPosition = hasPos;
             PendingSpawnPosition = pos;
             OnStatsChanged?.Invoke();
@@ -564,7 +554,6 @@ namespace ThungLungVanMoc.Player
         public void ApplyLoadedSaveData(GameSaveData data)
         {
             if (data == null) return;
-            _suppressAutoSave = true;
 
             HasSword = data.hasSword;
             _level = Mathf.Clamp(data.level, 1, MaxLevel);
@@ -647,14 +636,12 @@ namespace ThungLungVanMoc.Player
                 QuestSystem.Instance.ClearAllQuests();
             }
 
-            _suppressAutoSave = false;
             OnStatsChanged?.Invoke();
             if (HasSword) OnSwordAcquired?.Invoke();
         }
 
         public void ResetForFreshSave()
         {
-            _suppressAutoSave = true;
             HasSword = false;
             UnlockedWeaponSprite = null;
             UnlockedSlashFxSprite = null;
@@ -683,7 +670,6 @@ namespace ThungLungVanMoc.Player
             PendingSpawnMarker = null;
             PendingCheckpointId = null;
             if (QuestSystem.HasInstance) QuestSystem.Instance.ClearAllQuests();
-            _suppressAutoSave = false;
             OnStatsChanged?.Invoke();
             OnSwordAcquired?.Invoke();
         }

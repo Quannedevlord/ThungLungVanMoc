@@ -142,7 +142,9 @@ namespace ThungLungVanMoc.Systems
         private void OnEnable()
         {
             SceneManager.sceneLoaded += HandleSceneLoaded;
-            EnsureSceneCheckpointPresent(SceneManager.GetActiveScene().name);
+            string activeScene = SceneManager.GetActiveScene().name;
+            EnsureSceneCheckpointPresent(activeScene);
+            EnsureGameplayPlayerPresent(activeScene, null);
         }
 
         private void OnDisable()
@@ -163,25 +165,29 @@ namespace ThungLungVanMoc.Systems
             _sceneCheckpoints.RemoveAll(c => c == null);
             EnsureSceneCheckpointPresent(scene.name);
 
-            if (!PlayerProgressState.HasInstance) return;
-
-            PlayerProgressState stats = PlayerProgressState.Instance;
             CheckpointDefinition target = null;
-            if (!string.IsNullOrEmpty(stats.PendingCheckpointId))
+            if (PlayerProgressState.HasInstance)
             {
-                CheckpointDefinition byId = GetDefinition(stats.PendingCheckpointId);
-                if (byId != null && string.Equals(byId.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
-                    target = byId;
-            }
-            else if (!string.IsNullOrEmpty(stats.PendingSpawnMarker))
-            {
-                CheckpointDefinition byMarker = FindDefinitionBySpawnMarker(stats.PendingSpawnMarker);
-                if (byMarker != null && string.Equals(byMarker.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
+                PlayerProgressState stats = PlayerProgressState.Instance;
+                if (!string.IsNullOrEmpty(stats.PendingCheckpointId))
                 {
-                    target = byMarker;
-                    stats.PendingCheckpointId = byMarker.checkpointId;
+                    CheckpointDefinition byId = GetDefinition(stats.PendingCheckpointId);
+                    if (byId != null && string.Equals(byId.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
+                        target = byId;
+                }
+                else if (!string.IsNullOrEmpty(stats.PendingSpawnMarker))
+                {
+                    CheckpointDefinition byMarker = FindDefinitionBySpawnMarker(stats.PendingSpawnMarker);
+                    if (byMarker != null && string.Equals(byMarker.sceneName, scene.name, StringComparison.OrdinalIgnoreCase))
+                    {
+                        target = byMarker;
+                        stats.PendingCheckpointId = byMarker.checkpointId;
+                    }
                 }
             }
+
+            // Guarantee Aren exists even when loading Map1B/Map1C/Map1D directly (e.g. MainMenu -> Continue)
+            EnsureGameplayPlayerPresent(scene.name, target);
 
             if (target != null)
             {
@@ -190,6 +196,76 @@ namespace ThungLungVanMoc.Systems
                 PlacePlayerAtCheckpoint(target);
                 _pendingSpawnRoutine = StartCoroutine(ApplyPendingCheckpointSpawnRoutine(target));
             }
+        }
+
+        private static void EnsureGameplayPlayerPresent(string sceneName, CheckpointDefinition pendingCheckpoint)
+        {
+            if (!Application.isPlaying || !GameSaveSystem.IsGameplayScene(sceneName)) return;
+
+            ArenPlayerController existing = ArenPlayerController.Instance;
+            if (existing == null)
+                existing = FindFirstObjectByType<ArenPlayerController>();
+            if (existing != null) return;
+
+            GameObject prefab = GamePlayerConfig.LoadPlayerPrefab();
+            if (prefab == null)
+            {
+                Debug.LogWarning($"[CheckpointManager] Khong tim thay Player_Aren prefab de spawn trong scene {sceneName}.");
+                return;
+            }
+
+            Vector3 spawnPos = ResolveInitialSpawnPosition(sceneName, pendingCheckpoint);
+            GameObject spawned = Instantiate(prefab, spawnPos, Quaternion.identity);
+            spawned.name = "Player_Aren";
+            Physics2D.SyncTransforms();
+
+            CameraFollow2D camFollow = Camera.main != null
+                ? Camera.main.GetComponent<CameraFollow2D>()
+                : FindFirstObjectByType<CameraFollow2D>();
+            if (camFollow != null)
+            {
+                camFollow.SnapToTargetImmediate();
+            }
+        }
+
+        private static Vector3 ResolveInitialSpawnPosition(string sceneName, CheckpointDefinition pendingCheckpoint)
+        {
+            if (pendingCheckpoint != null)
+            {
+                CheckpointInteractable cp = FindExistingCheckpoint(pendingCheckpoint.checkpointId);
+                return cp != null ? cp.SpawnWorldPosition : pendingCheckpoint.spawnWorldPosition;
+            }
+
+            if (PlayerProgressState.HasInstance)
+            {
+                PlayerProgressState stats = PlayerProgressState.Instance;
+                if (stats.HasPendingSpawnPosition)
+                    return new Vector3(stats.PendingSpawnPosition.x, stats.PendingSpawnPosition.y, 0f);
+
+                if (!string.IsNullOrEmpty(stats.PendingSpawnMarker))
+                {
+                    GameObject marker = GameObject.Find(stats.PendingSpawnMarker);
+                    if (marker != null) return marker.transform.position;
+                }
+            }
+
+            for (int i = 0; i < Definitions.Length; i++)
+            {
+                if (string.Equals(Definitions[i].sceneName, sceneName, StringComparison.OrdinalIgnoreCase))
+                {
+                    CheckpointInteractable cp = FindExistingCheckpoint(Definitions[i].checkpointId);
+                    return cp != null ? cp.SpawnWorldPosition : Definitions[i].spawnWorldPosition;
+                }
+            }
+
+            string[] fallbackMarkers = { "Spawn_Default", "Spawn_FromMap1A", "Spawn_FromMap1C", "Spawn_FromMap1B", "Spawn_FromSouth" };
+            for (int i = 0; i < fallbackMarkers.Length; i++)
+            {
+                GameObject m = GameObject.Find(fallbackMarkers[i]);
+                if (m != null) return m.transform.position;
+            }
+
+            return Vector3.zero;
         }
 
         private IEnumerator ApplyPendingCheckpointSpawnRoutine(CheckpointDefinition def)

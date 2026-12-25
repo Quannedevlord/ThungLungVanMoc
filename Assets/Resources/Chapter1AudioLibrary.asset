@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8d9f2d420a9c14ab6955b79bc145bf, type: 3}
   m_Name: Chapter1AudioLibrary
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.Chapter1AudioLibrary
+  bgmMainMenu: {fileID: 8300000, guid: 7b8563b67deea174e83908d50418ccc1, type: 3}
   bgmMap1ADay: {fileID: 8300000, guid: 7511094dab5af7346bb0af6e3e24658c, type: 3}
   bgmMap1ANight: {fileID: 8300000, guid: cdec27a9520b01047a2bdd65c262c6bb, type: 3}
   bgmMap1BSwordGlade: {fileID: 8300000, guid: 1a30604ce8b418f4c93288843daf67be, type: 3}

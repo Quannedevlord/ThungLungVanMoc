@@ -23,6 +23,9 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
         [HideInInspector] _FixedWallOffset ("Fixed Wall Offset (x,y,enabled,0)", Vector) = (0, 0, 0, 0)
         [HideInInspector] _IsFoliage ("Is Foliage Shadow (0/1)", Float) = 0.0
         [HideInInspector] _IsGroundHugger ("Is Low Bush/Rock Shadow (0/1)", Float) = 0.0
+        [HideInInspector] _MaxShadowHeight01 ("Max Silhouette Height Ratio (0..1)", Range(0.05, 1.0)) = 1.0
+        [HideInInspector] _ExcludeFirePixels ("Exclude Emissive Fire/Lantern Pixels (0/1)", Float) = 0.0
+        [HideInInspector] _FireLightAtten ("Self-Lit Fire Softening & Night Fade (0..1)", Range(0.0, 1.0)) = 0.0
         [HideInInspector] _Color ("Tint", Color) = (1, 1, 1, 1)
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1, 1, 1, 1)
     }
@@ -93,7 +96,13 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 float4 _FixedWallOffset;
                 float _IsFoliage;
                 float _IsGroundHugger;
+                float _MaxShadowHeight01;
+                float _ExcludeFirePixels;
+                float _FireLightAtten;
             CBUFFER_END
+
+            // Global night factor driven by GameTimeOfDayManager (0 = Day, 1 = Night)
+            float _GlobalNightAmount;
 
             float Hash21(float2 p)
             {
@@ -128,13 +137,34 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 return spots * canopyZone;
             }
 
-            half SampleSilhouette(float2 sampleUV, float uvGroundMinV)
+            half IsEmissiveFireOrLantern(half3 linearRgb)
+            {
+                #if defined(UNITY_COLORSPACE_GAMMA)
+                    float3 srgb = (float3)linearRgb;
+                #else
+                    float3 srgb = pow(max((float3)linearRgb, 1e-5), 1.0 / 2.2);
+                #endif
+
+                // Bright burning flames (yellow/orange/white-hot cores — strictly rejects wood, stone, brick, iron)
+                bool isFlame = (srgb.r > 0.80) && (srgb.g > 0.40) && ((srgb.r - srgb.b) > 0.30);
+                // Glowing warm lantern glass panes (matches exact lantern glass palette in village atlas)
+                const float3 winCore = float3(255.0, 246.0, 196.0) / 255.0;
+                const float3 winGlow = float3(248.0, 202.0,  98.0) / 255.0;
+                bool isLanternGlass = min(distance(srgb, winCore), distance(srgb, winGlow)) < 0.065;
+                return (isFlame || isLanternGlass) ? 1.0h : 0.0h;
+            }
+
+            half SampleSilhouette(float2 sampleUV, float uvGroundMinV, float uvMaxClipV)
             {
                 half inside = step(_SpriteUVRect.x, sampleUV.x) * step(sampleUV.x, _SpriteUVRect.z)
-                            * step(uvGroundMinV, sampleUV.y) * step(sampleUV.y, _SpriteUVRect.w);
-                half alpha = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, clamp(sampleUV, _SpriteUVRect.xy, _SpriteUVRect.zw)).a;
+                            * step(uvGroundMinV, sampleUV.y) * step(sampleUV.y, uvMaxClipV);
+                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, clamp(sampleUV, _SpriteUVRect.xy, _SpriteUVRect.zw));
                 // Smooth cutoff ignores baked translucent grey ovals (~0.45-0.57 alpha) inside art assets.
-                half silhouette = smoothstep(_AlphaCutoff - 0.08h, _AlphaCutoff + 0.08h, alpha);
+                half silhouette = smoothstep(_AlphaCutoff - 0.08h, _AlphaCutoff + 0.08h, tex.a);
+                if (_ExcludeFirePixels > 0.5 && silhouette > 0.01h)
+                {
+                    silhouette *= (1.0h - IsEmissiveFireOrLantern(tex.rgb));
+                }
                 return silhouette * inside;
             }
 
@@ -171,13 +201,19 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 }
                 else if (_IsGroundHugger > 0.5)
                 {
-                    // Ground-hugging soft directional shadow for low rounded bushes & rocks (no vertical flip, no dome bulge).
+                    // Ground-hugging soft directional shadow for low rounded bushes, rocks & stone campfire rings.
                     float3 baseWS = TransformObjectToWorld(float3(0.0, _GroundOffset, 0.0));
                     float sway = sin(_Time.y * 1.35 + baseWS.x * 0.65 + baseWS.y * 0.35) * (_ShadowSwayStrength * 0.30) * o.height01 * _IsFoliage;
                     float dirX = _SkewX * _GlobalFlipSign;
                     float dirY = _ShadowScaleY;
-                    pos.x += dirX * (totalH * 0.08 + height * 0.38) + sway;
-                    pos.y = _GroundOffset + height * 0.56 + dirY * (totalH * 0.18) - totalH * 0.04;
+                    // Compact tight cast for clipped stone rings (_MaxShadowHeight01 in 0.05..0.98) vs rounded bushes/rocks
+                    float isClippedRing = step(0.01, _MaxShadowHeight01) * step(_MaxShadowHeight01, 0.98);
+                    float hugScale = lerp(1.0, 0.55, isClippedRing);
+                    // At night, self-lit campfires pull their shadow inward into a cozy radial stone rim under the ring
+                    float nightPull = 1.0 - saturate(_GlobalNightAmount) * _FireLightAtten * 0.65;
+                    float shiftScale = hugScale * nightPull;
+                    pos.x += dirX * (totalH * 0.06 * shiftScale + height * 0.34 * shiftScale) + sway;
+                    pos.y = _GroundOffset + height * lerp(0.56, 0.44, isClippedRing) + dirY * (totalH * 0.16 * shiftScale) - totalH * 0.04;
                 }
                 else
                 {
@@ -203,14 +239,18 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 float2 uvSpan = max(float2(1e-5, 1e-5), _SpriteUVRect.zw - _SpriteUVRect.xy);
                 float groundRatio = saturate((_GroundOffset - _SpriteLocalBounds.y) / spriteSize.y);
                 float uvGroundMinV = lerp(_SpriteUVRect.y, _SpriteUVRect.w, groundRatio);
+                float maxH = saturate(_MaxShadowHeight01 > 0.01 ? _MaxShadowHeight01 : 1.0);
+                float uvMaxClipV = lerp(_SpriteUVRect.y, _SpriteUVRect.w, maxH);
 
                 float worldRadius = _IsGroundHugger > 0.5
-                    ? lerp(0.028, 0.068, input.height01)
+                    ? lerp(0.028, 0.072, input.height01)
                     : lerp(_BaseSoftness, _TipSoftness, input.height01);
+                // Firelight acts as a warm nearby area light, feathering the prop's shadow edges softer
+                worldRadius *= (1.0 + _FireLightAtten * 0.42);
                 float2 uvRadius = (worldRadius / spriteSize) * uvSpan;
 
                 // 13-tap Gaussian-weighted disc kernel to feather sharp pixel silhouettes into soft penumbra.
-                half sum = SampleSilhouette(input.uv, uvGroundMinV) * 0.16h;
+                half sum = SampleSilhouette(input.uv, uvGroundMinV, uvMaxClipV) * 0.16h;
 
                 const float2 innerOffsets[4] =
                 {
@@ -237,9 +277,9 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                 [unroll]
                 for (int i = 0; i < 4; i++)
                 {
-                    sum += SampleSilhouette(input.uv + innerOffsets[i] * uvRadius, uvGroundMinV) * 0.10h;
-                    sum += SampleSilhouette(input.uv + midOffsets[i] * uvRadius, uvGroundMinV) * 0.07h;
-                    sum += SampleSilhouette(input.uv + outerOffsets[i] * uvRadius, uvGroundMinV) * 0.04h;
+                    sum += SampleSilhouette(input.uv + innerOffsets[i] * uvRadius, uvGroundMinV, uvMaxClipV) * 0.10h;
+                    sum += SampleSilhouette(input.uv + midOffsets[i] * uvRadius, uvGroundMinV, uvMaxClipV) * 0.07h;
+                    sum += SampleSilhouette(input.uv + outerOffsets[i] * uvRadius, uvGroundMinV, uvMaxClipV) * 0.04h;
                 }
 
                 // Soft ramp preserves opacity on thin poles/lamps while keeping edges smooth.
@@ -251,9 +291,20 @@ Shader "ThungLungVanMoc/2D/PixelProjectedShadow"
                     softMask *= (half)(1.0 - dapple * _DappledStrength);
                 }
                 half tipAtten = _IsGroundHugger > 0.5
-                    ? lerp(1.0h, 0.62h, (half)input.height01)
+                    ? lerp(1.0h, 0.58h, (half)input.height01)
                     : lerp(1.0h, 1.0h - _TipFade, (half)input.height01);
-                half strength = saturate(softMask * _ShadowIntensity * tipAtten * input.color.a);
+
+                // Subtle live firelight flicker & nighttime dominance (warm fire washes out harsh directional shadow at night!)
+                half fireMod = 1.0h;
+                if (_FireLightAtten > 0.01)
+                {
+                    float flick = 0.06 * sin(_Time.y * 7.4 + input.posWS.x * 2.9)
+                                + 0.04 * sin(_Time.y * 12.1 + input.posWS.y * 3.7);
+                    float nightWash = 1.0 - saturate(_GlobalNightAmount) * _FireLightAtten * (0.40 + 0.35 * input.height01);
+                    fireMod = (half)saturate((1.0 - _FireLightAtten * 0.14 + flick * _FireLightAtten) * nightWash);
+                }
+
+                half strength = saturate(softMask * _ShadowIntensity * tipAtten * fireMod * input.color.a);
 
                 half3 multColor = lerp(half3(1.0h, 1.0h, 1.0h), _ShadowColor.rgb, strength);
                 return half4(multColor, 1.0h);

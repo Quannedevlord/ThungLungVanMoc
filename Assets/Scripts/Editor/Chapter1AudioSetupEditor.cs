@@ -39,6 +39,7 @@ namespace ThungLungVanMoc.EditorTools
             }
 
             // BGM Clips
+            lib.bgmMainMenu        = LoadClip($"{MusicFolder}/BGM_MainMenu.ogg");
             lib.bgmMap1ADay        = LoadClip($"{MusicFolder}/BGM_Map1A_MocKhe_Day.ogg");
             lib.bgmMap1ANight      = LoadClip($"{MusicFolder}/BGM_Map1A_MocKhe_Night.ogg");
             lib.bgmMap1BSwordGlade = LoadClip($"{MusicFolder}/BGM_Map1B_SwordGlade.ogg");

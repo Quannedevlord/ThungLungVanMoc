@@ -33,6 +33,14 @@ namespace ThungLungVanMoc.Systems
         [SerializeField] private bool isFoliageShadow;
         [Tooltip("Bat cho bui cay thap va da de bong om sat chan theo hinh dang thuc (khong lat nguoc/phinh canh).")]
         [SerializeField] private bool isGroundHuggerShadow;
+        [Tooltip("Cat bo phan ngon lua o nua tren sprite (vd: 0.515 cho vong da lua trai) de lua KHONG do bong den.")]
+        [Range(0.05f, 1.0f)]
+        [SerializeField] private float maxShadowHeight01 = 1.0f;
+        [Tooltip("Tu dong loai bo pixel lua & kinh den long phat sang khoi hinh bong do.")]
+        [SerializeField] private bool excludeFirePixels;
+        [Tooltip("Muc do lam mem & phai bong vao ban dem do anh lua tu phat sang (0 = khong co lua, 0.7 = lua trai).")]
+        [Range(0.0f, 1.0f)]
+        [SerializeField] private float fireLightAttenuation;
 
         [SerializeField, HideInInspector] private SpriteRenderer shadowRenderer;
 
@@ -53,6 +61,9 @@ namespace ThungLungVanMoc.Systems
         private static readonly int StripBakedShadowId = Shader.PropertyToID("_StripBakedShadow");
         private static readonly int IsFoliageId = Shader.PropertyToID("_IsFoliage");
         private static readonly int IsGroundHuggerId = Shader.PropertyToID("_IsGroundHugger");
+        private static readonly int MaxShadowHeight01Id = Shader.PropertyToID("_MaxShadowHeight01");
+        private static readonly int ExcludeFirePixelsId = Shader.PropertyToID("_ExcludeFirePixels");
+        private static readonly int FireLightAttenId = Shader.PropertyToID("_FireLightAtten");
 
         private void OnEnable()
         {
@@ -102,13 +113,19 @@ namespace ThungLungVanMoc.Systems
             Material cleanPropMaterial = null,
             bool stripBakedOval = true,
             bool foliageDapple = false,
-            bool groundHugger = false)
+            bool groundHugger = false,
+            float maxHeightRatio = 1.0f,
+            bool excludeFire = false,
+            float fireAtten = 0.0f)
         {
             shadowMaterial = material;
             cleanSourceMaterial = cleanPropMaterial;
             stripBakedBaseShadow = stripBakedOval;
             isFoliageShadow = foliageDapple;
             isGroundHuggerShadow = groundHugger;
+            maxShadowHeight01 = Mathf.Clamp(maxHeightRatio, 0.05f, 1.0f);
+            excludeFirePixels = excludeFire;
+            fireLightAttenuation = Mathf.Clamp01(fireAtten);
             groundOffsetY = computedGroundOffsetY;
             shadowSortingLayer = sortingLayer;
             shadowSortingOrder = sortingOrder;
@@ -118,6 +135,19 @@ namespace ThungLungVanMoc.Systems
 
             CacheSource();
             EnsureShadowRenderer(allowCreate: true);
+            ApplyStaticRendererSettings();
+            RefreshProperties(force: true);
+        }
+
+        /// <summary>
+        /// Dynamically updates lit/unlit fire shadow softness &amp; opacity at runtime (e.g. Checkpoint campfires).
+        /// </summary>
+        public void SetFireShadowState(float opacity, float fireAtten, float maxHeightRatio = -1f, bool? excludeFire = null)
+        {
+            shadowOpacity = Mathf.Clamp(opacity, 0.20f, 1.0f);
+            fireLightAttenuation = Mathf.Clamp01(fireAtten);
+            if (maxHeightRatio > 0.01f) maxShadowHeight01 = Mathf.Clamp(maxHeightRatio, 0.05f, 1.0f);
+            if (excludeFire.HasValue) excludeFirePixels = excludeFire.Value;
             ApplyStaticRendererSettings();
             RefreshProperties(force: true);
         }
@@ -158,6 +188,9 @@ namespace ThungLungVanMoc.Systems
                 : Vector4.zero);
             _mpb.SetFloat(IsFoliageId, isFoliageShadow ? 1f : 0f);
             _mpb.SetFloat(IsGroundHuggerId, isGroundHuggerShadow ? 1f : 0f);
+            _mpb.SetFloat(MaxShadowHeight01Id, Mathf.Clamp(maxShadowHeight01, 0.05f, 1.0f));
+            _mpb.SetFloat(ExcludeFirePixelsId, excludeFirePixels ? 1f : 0f);
+            _mpb.SetFloat(FireLightAttenId, Mathf.Clamp01(fireLightAttenuation));
             shadowRenderer.SetPropertyBlock(_mpb);
 
             if (stripBakedBaseShadow && cleanSourceMaterial != null && _sourceRenderer.sharedMaterial == cleanSourceMaterial)

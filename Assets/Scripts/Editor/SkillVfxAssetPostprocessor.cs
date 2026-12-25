@@ -40,7 +40,7 @@ namespace ThungLungVanMoc.EditorTools
 
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Single;
-            imp.spritePixelsToUnits = TargetPpu;
+            imp.spritePixelsPerUnit = TargetPpu;
             imp.filterMode = FilterMode.Point;
             imp.textureCompression = TextureImporterCompression.Uncompressed;
             imp.mipmapEnabled = false;
@@ -217,7 +217,7 @@ namespace ThungLungVanMoc.EditorTools
                 bool dirty =
                     imp.textureType != TextureImporterType.Sprite ||
                     imp.spriteImportMode != SpriteImportMode.Single ||
-                    Mathf.Abs(imp.spritePixelsToUnits - TargetPpu) > 0.01f ||
+                    Mathf.Abs(imp.spritePixelsPerUnit - TargetPpu) > 0.01f ||
                     imp.filterMode != FilterMode.Point ||
                     imp.textureCompression != TextureImporterCompression.Uncompressed ||
                     imp.mipmapEnabled ||

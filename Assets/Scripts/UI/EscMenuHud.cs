@@ -38,7 +38,7 @@ namespace ThungLungVanMoc.UI
         public const int TabWorldMap = (int)EscMenuTab.Map;
         public const int TabSystem = (int)EscMenuTab.System;
 
-        [SerializeField] private string mainMenuSceneName = "";
+        [SerializeField] private string mainMenuSceneName = "MainMenu";
 
         // TEST ONLY — disable or delete before final release
         [SerializeField] private bool enableDebugDeleteSaveButton = true;
@@ -328,6 +328,7 @@ namespace ThungLungVanMoc.UI
         private bool _confirmModalOpen;
 
         private Font _font;
+        private Font _bodyFont;
         private Sprite _whiteFallback;
         private Sprite _sprCreamParchment;
         private Sprite _sprCreamInset;
@@ -438,7 +439,8 @@ namespace ThungLungVanMoc.UI
         {
             if (!Application.isPlaying) return;
             _theme = UiThemeConfig.LoadOptional();
-            _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _font = GameFontProvider.UiBoldFont;
+            _bodyFont = GameFontProvider.UiBodyFont;
             BuildProceduralSprites();
             LoadDisplayPrefs();
             EnsureEventSystem();
@@ -520,6 +522,11 @@ namespace ThungLungVanMoc.UI
             _scaler.referenceResolution = new Vector2(1920f / z, 1080f / z);
         }
 
+        private static bool IsOnMainMenuScene()
+        {
+            return string.Equals(SceneManager.GetActiveScene().name, "MainMenu", StringComparison.OrdinalIgnoreCase);
+        }
+
         private void Update()
         {
             if (!Application.isPlaying) return;
@@ -538,6 +545,12 @@ namespace ThungLungVanMoc.UI
                 float t = Mathf.Clamp01(_fadeTimer / Mathf.Max(0.05f, _fadeDuration));
                 _fadeOverlay.color = new Color(0.08f, 0.05f, 0.03f, t * 0.94f);
                 if (_fadeTimer <= 0f) _fadeOverlay.gameObject.SetActive(false);
+            }
+
+            if (IsOnMainMenuScene())
+            {
+                if (IsMenuOpen) CloseMenuInternal(playCloseSfx: false);
+                return;
             }
 
             Keyboard kb = Keyboard.current;
@@ -574,6 +587,7 @@ namespace ThungLungVanMoc.UI
 
         private void OpenMenuInternal(EscMenuTab tab, bool playOpenSfx)
         {
+            if (IsOnMainMenuScene()) { IsMenuOpen = false; Time.timeScale = 1f; return; }
             if (_menuOverlay == null) { IsMenuOpen = false; Time.timeScale = 1f; return; }
             EnsureEventSystem();
             if (CheckpointManager.HasInstance) CheckpointManager.Instance.RefreshStandingCheckpoint();
@@ -1262,8 +1276,9 @@ namespace ThungLungVanMoc.UI
             PlayUi(UiSfxId.Skill_Refund);
             CloseConfirmModal();
 
-            // 1. Delete save_slot0.json + any .tmp / .bak on disk
+            // 1. Delete save_slot0.json + any .tmp / .bak on disk AND PlayerPrefs quick-save
             SaveSystem.DeleteCurrentSave();
+            GameSaveSystem.DeleteSave();
 
             // 2. Reset ALL in-memory progression systems (suppresses any auto-save cleanly)
             ArenPlayerController.Instance?.Skills?.ClearAllSkillState(resetCooldowns: true);
@@ -1317,6 +1332,7 @@ namespace ThungLungVanMoc.UI
 
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.pixelPerfect = true;
             _canvas.sortingOrder = 100;
 
             _scaler = canvasGo.AddComponent<CanvasScaler>();
@@ -1387,6 +1403,7 @@ namespace ThungLungVanMoc.UI
             toastCanvasGo.transform.SetParent(transform, false);
             Canvas toastCanvas = toastCanvasGo.AddComponent<Canvas>();
             toastCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            toastCanvas.pixelPerfect = true;
             toastCanvas.sortingOrder = 150;
             CanvasScaler toastScaler = toastCanvasGo.AddComponent<CanvasScaler>();
             toastScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -2429,11 +2446,28 @@ namespace ThungLungVanMoc.UI
         {
             GameObject rib = new GameObject("HeaderRibbon", typeof(RectTransform));
             rib.transform.SetParent(parent, false);
-            PlaceTopLeft((RectTransform)rib.transform, 160f, -22f, 500f, 82f);
+            RectTransform rrt = (RectTransform)rib.transform;
+            // Center-anchored & center-pivoted matching native ribbon aspect (958x254 ≈ 3.77:1) so preserveAspect never shifts left!
+            rrt.anchorMin = new Vector2(0.5f, 1f);
+            rrt.anchorMax = new Vector2(0.5f, 1f);
+            rrt.pivot = new Vector2(0.5f, 0.5f);
+            rrt.anchoredPosition = new Vector2(0f, -66f);
+            rrt.sizeDelta = new Vector2(410f, 108f);
+
             Image ri = rib.AddComponent<Image>();
+            bool hasRibbonArt = _theme?.ui_sys_header_ribbon != null;
             ri.sprite = SpriteOrNull(_theme?.ui_sys_header_ribbon) ?? _sprWalnutPanel;
-            ri.preserveAspect = _theme?.ui_sys_header_ribbon != null;
-            Stretch(CreateText(rib.transform, "Txt", 22, FontStyle.Bold, TextAnchor.MiddleCenter, ColGold, title).rectTransform, 36f, 12f, -36f, -12f);
+            ri.preserveAspect = hasRibbonArt;
+            ri.raycastTarget = false;
+
+            Text lbl = CreateText(rib.transform, "Txt", 22, FontStyle.Bold, TextAnchor.MiddleCenter, ColGold, title);
+            RectTransform trt = lbl.rectTransform;
+            trt.anchorMin = new Vector2(0.5f, 1f);
+            trt.anchorMax = new Vector2(0.5f, 1f);
+            trt.pivot = new Vector2(0.5f, 0.5f);
+            // Red banner cloth spans y=4..141 of 254px (center at 28.5% from top => -31px on 108px height)
+            trt.anchoredPosition = new Vector2(0f, hasRibbonArt ? -31f : -54f);
+            trt.sizeDelta = new Vector2(280f, 38f);
         }
 
         private void BuildSysCycleRow(Transform parent, string label, float y, out Text valueTxt, UnityEngine.Events.UnityAction onPrev, UnityEngine.Events.UnityAction onNext)
@@ -3140,10 +3174,14 @@ namespace ThungLungVanMoc.UI
         {
             GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
-            Text t = go.AddComponent<Text>();
-            t.font = _font;
-            t.fontSize = size;
-            t.fontStyle = style;
+            CrispUiText t = go.AddComponent<CrispUiText>();
+            bool wantsBold = (style & FontStyle.Bold) != 0;
+            Font chosen = wantsBold ? (_font != null ? _font : GameFontProvider.UiBoldFont) : (_bodyFont != null ? _bodyFont : GameFontProvider.UiBodyFont);
+            t.font = chosen;
+            t.fontSize = size <= 14 ? (size + 1) : size;
+            // Use native Roboto Bold / Medium weights without synthetic faux-bold bloating
+            bool hasDedicatedWeight = chosen != null && chosen.name.IndexOf("Roboto", StringComparison.OrdinalIgnoreCase) >= 0;
+            t.fontStyle = hasDedicatedWeight ? ((style & FontStyle.Italic) != 0 ? FontStyle.Italic : FontStyle.Normal) : style;
             t.alignment = align;
             t.color = color;
             t.text = content;
@@ -3152,9 +3190,9 @@ namespace ThungLungVanMoc.UI
             t.verticalOverflow = VerticalWrapMode.Overflow;
             if (useOutline)
             {
-                Outline ol = go.AddComponent<Outline>();
-                ol.effectColor = new Color(0.08f, 0.04f, 0.02f, 0.90f);
-                ol.effectDistance = new Vector2(1.2f, -1.2f);
+                Shadow sh = go.AddComponent<Shadow>();
+                sh.effectColor = new Color(0.05f, 0.03f, 0.01f, 0.90f);
+                sh.effectDistance = new Vector2(1.25f, -1.25f);
             }
             return t;
         }

@@ -277,16 +277,31 @@ namespace ThungLungVanMoc.EditorTools
                                   !spLower.Contains("dead_gnarled")) ||
                                  spLower.StartsWith("bush_", StringComparison.Ordinal) ||
                                  spLower.StartsWith("fern_", StringComparison.Ordinal);
-                bool isGroundHugger = spLower.StartsWith("bush_", StringComparison.Ordinal) ||
+                bool isCampfire = spLower.StartsWith("campfire_", StringComparison.Ordinal);
+                bool isLantern = spLower.Contains("lamp_") || spLower.Contains("lantern");
+                bool isForge = spLower.Contains("blacksmith_forge");
+                bool isBrazier = spLower.Contains("brazier");
+
+                bool isGroundHugger = isCampfire ||
+                                      spLower.StartsWith("bush_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("rock_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("boulder_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("fern_", StringComparison.Ordinal) ||
                                       spLower.StartsWith("flowerbed_", StringComparison.Ordinal);
+                float maxHeightRatio = isCampfire ? 0.515f : 1.0f;
+                bool excludeFire = isCampfire || isLantern || isForge || isBrazier;
+                float fireAtten = isCampfire ? 0.72f : (isBrazier ? 0.62f : (isLantern ? 0.42f : (isForge ? 0.35f : 0.0f)));
+                if (isCampfire) opacity = Mathf.Min(opacity, 0.50f);
+                else if (isBrazier) opacity = Mathf.Min(opacity, 0.62f);
+                else if (isLantern) opacity = Mathf.Min(opacity, 0.78f);
+                else if (isForge) opacity = Mathf.Min(opacity, 0.88f);
+
                 Material sourceMat = useFoliageSway ? GetOrCreateFoliageSwayMaterial() : GetOrCreateCleanLitMaterial();
                 bool stripBakedOval = ShouldStripBakedOval(spLower);
                 shadow.Configure(controller.castShadowMaterial, groundOffset, shadowLayer, shadowOrder, opacity,
                     parallelWall: isVerticalWallRun, wallOffset: new Vector2(0.26f, -0.08f),
-                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval, foliageDapple: isFoliage, groundHugger: isGroundHugger);
+                    cleanPropMaterial: sourceMat, stripBakedOval: stripBakedOval, foliageDapple: isFoliage, groundHugger: isGroundHugger,
+                    maxHeightRatio: maxHeightRatio, excludeFire: excludeFire, fireAtten: fireAtten);
                 count++;
             }
 

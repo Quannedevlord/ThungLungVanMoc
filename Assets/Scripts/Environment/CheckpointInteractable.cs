@@ -34,6 +34,7 @@ namespace ThungLungVanMoc.Systems
         [SerializeField] private Light2DFlicker lightFlicker;
         [SerializeField] private CampfireEmbersFX embersFx;
         [SerializeField] private BoxCollider2D stoneRingCollider;
+        [SerializeField] private ProjectedSpriteShadow campfireShadow;
         [SerializeField] private float pixelCampfireScale = 1.12f;
 
         private static Sprite _cachedUnlitCampfireSprite;
@@ -213,6 +214,53 @@ namespace ThungLungVanMoc.Systems
             {
                 embersFx.SetEmitting(_unlocked);
             }
+
+            // Sync realistic stone-ring ground-hugger shadow (flame NEVER casts a black shadow!)
+            SyncCampfireShadowState(_unlocked);
+        }
+
+        private void SyncCampfireShadowState(bool isLit)
+        {
+            if (shrineRenderer == null) return;
+            if (campfireShadow == null)
+                campfireShadow = shrineRenderer.GetComponent<ProjectedSpriteShadow>();
+
+            MapShadowController mapShadow = FindFirstObjectByType<MapShadowController>();
+            Material castMat = mapShadow != null ? mapShadow.castShadowMaterial : null;
+
+            if (campfireShadow == null && castMat != null)
+            {
+                campfireShadow = shrineRenderer.gameObject.AddComponent<ProjectedSpriteShadow>();
+            }
+            if (campfireShadow == null) return;
+
+            // Stone ring sits at y=4..33 / 64px (groundOffsetY=0.0625, maxShadowHeight01=0.515 excludes flame & outline!).
+            // When LIT, warm firelight softens the stone rim shadow (opacity 0.50, fireAtten 0.72).
+            // When UNLIT, cold stones & charred logs cast a natural low ground-hugger shadow (opacity 0.78, fireAtten 0.0).
+            float op = isLit ? 0.50f : 0.78f;
+            float fireAtten = isLit ? 0.72f : 0.0f;
+            if (castMat != null)
+            {
+                campfireShadow.Configure(
+                    material: castMat,
+                    computedGroundOffsetY: 0.0625f,
+                    sortingLayer: "GroundDetail",
+                    sortingOrder: 4,
+                    opacity: op,
+                    parallelWall: false,
+                    wallOffset: default,
+                    cleanPropMaterial: null,
+                    stripBakedOval: false,
+                    foliageDapple: false,
+                    groundHugger: true,
+                    maxHeightRatio: 0.515f,
+                    excludeFire: true,
+                    fireAtten: fireAtten);
+            }
+            else
+            {
+                campfireShadow.SetFireShadowState(op, fireAtten, maxHeightRatio: 0.515f, excludeFire: true);
+            }
         }
 
         public bool CanInteract(ArenPlayerController player) => !EscMenuHud.IsMenuOpen;
@@ -291,6 +339,7 @@ namespace ThungLungVanMoc.Systems
 
             _promptCanvas = canvasGo.AddComponent<Canvas>();
             _promptCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _promptCanvas.pixelPerfect = true;
             _promptCanvas.sortingOrder = 55;
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
@@ -327,19 +376,19 @@ namespace ThungLungVanMoc.Systems
 
             GameObject txtGo = new GameObject("PromptText", typeof(RectTransform));
             txtGo.transform.SetParent(_promptPillRoot.transform, false);
-            _promptPillText = txtGo.AddComponent<Text>();
-            _promptPillText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _promptPillText = txtGo.AddComponent<CrispUiText>();
+            _promptPillText.font = GameFontProvider.UiBoldFont;
             _promptPillText.fontSize = 20;
-            _promptPillText.fontStyle = FontStyle.Bold;
+            _promptPillText.fontStyle = FontStyle.Normal;
             _promptPillText.alignment = TextAnchor.MiddleCenter;
             _promptPillText.color = new Color(0.98f, 0.92f, 0.76f, 1f);
             _promptPillText.horizontalOverflow = HorizontalWrapMode.Overflow;
             _promptPillText.verticalOverflow = VerticalWrapMode.Overflow;
             _promptPillText.raycastTarget = false;
 
-            Outline ol = txtGo.AddComponent<Outline>();
-            ol.effectColor = new Color(0.08f, 0.04f, 0.02f, 0.94f);
-            ol.effectDistance = new Vector2(1.4f, -1.4f);
+            Shadow sh = txtGo.AddComponent<Shadow>();
+            sh.effectColor = new Color(0.05f, 0.03f, 0.01f, 0.94f);
+            sh.effectDistance = new Vector2(1.3f, -1.3f);
 
             LayoutElement le = txtGo.AddComponent<LayoutElement>();
             le.minWidth = 240f;

@@ -1753,7 +1753,9 @@ namespace ThungLungVanMoc.EditorTools
                         Sprite sp = sr.sprite;
                         if (sp.name.StartsWith("wisp_", StringComparison.OrdinalIgnoreCase)) continue;
 
-                        float opaMinY = GetSpriteOpaqueBottomOffsetY(sp, readableCopies, minYCache);
+                        float opaMinY = string.Equals(sp.name, "fountain_plaza_grand_4x4", StringComparison.Ordinal)
+                            ? 1.00f // Anchor octagonal 4x4 basin at its geometric equator so front-left/right rim never clips player!
+                            : GetSpriteOpaqueBottomOffsetY(sp, readableCopies, minYCache);
                         if (opaMinY <= 0.01f) continue;
 
                         GameObject root = sr.gameObject;

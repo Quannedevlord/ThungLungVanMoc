@@ -1,6 +1,7 @@
 using ThungLungVanMoc.Player;
 using ThungLungVanMoc.Systems;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ThungLungVanMoc.UI
@@ -119,6 +120,7 @@ namespace ThungLungVanMoc.UI
             if (!Application.isPlaying) return;
             _theme = UiThemeConfig.LoadOptional();
             BuildHudCanvas();
+            if (_canvas != null) _canvas.enabled = !IsOnMainMenuScene() && !EscMenuHud.IsMenuOpen;
             PlayerProgressState.Instance.OnStaminaDenied += HandleStaminaDenied;
             PlayerProgressState.Instance.OnStatsChanged += HandleStatsChanged;
             RefreshDisplay(force: true);
@@ -141,11 +143,16 @@ namespace ThungLungVanMoc.UI
             DestroyRuntimeSprite(_solidWhiteSprite);
         }
 
+        private static bool IsOnMainMenuScene()
+        {
+            return string.Equals(SceneManager.GetActiveScene().name, "MainMenu", System.StringComparison.OrdinalIgnoreCase);
+        }
+
         private void LateUpdate()
         {
             if (!Application.isPlaying || _canvas == null) return;
 
-            bool showHud = !EscMenuHud.IsMenuOpen;
+            bool showHud = !IsOnMainMenuScene() && !EscMenuHud.IsMenuOpen;
             if (_canvas.enabled != showHud) _canvas.enabled = showHud;
             if (!showHud) return;
 
@@ -388,6 +395,7 @@ namespace ThungLungVanMoc.UI
 
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            _canvas.pixelPerfect = true;
             _canvas.sortingOrder = 52;
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
@@ -403,7 +411,7 @@ namespace ThungLungVanMoc.UI
             _slotFrameSprite = BuildRecessedSkillSlotSprite();
             _keycapSprite = BuildKeycapPillSprite();
             _solidWhiteSprite = BuildSolidWhiteSprite();
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = GameFontProvider.UiBoldFont;
 
             // Top-left matte walnut plaque
             GameObject panel = new GameObject("PlayerStatus_Badge", typeof(RectTransform));
@@ -525,17 +533,17 @@ namespace ThungLungVanMoc.UI
                 cdrt.anchorMax = Vector2.one;
                 cdrt.offsetMin = Vector2.zero;
                 cdrt.offsetMax = Vector2.zero;
-                Text cdTxt = cdTxtGo.AddComponent<Text>();
+                CrispUiText cdTxt = cdTxtGo.AddComponent<CrispUiText>();
                 cdTxt.font = font;
-                cdTxt.fontSize = 19;
-                cdTxt.fontStyle = FontStyle.Bold;
+                cdTxt.fontSize = 20;
+                cdTxt.fontStyle = FontStyle.Normal;
                 cdTxt.alignment = TextAnchor.MiddleCenter;
                 cdTxt.color = new Color(0.99f, 0.94f, 0.80f, 1f);
                 cdTxt.raycastTarget = false;
                 cdTxt.enabled = false;
-                Outline cdOl = cdTxtGo.AddComponent<Outline>();
-                cdOl.effectColor = new Color(0.06f, 0.03f, 0.02f, 0.95f);
-                cdOl.effectDistance = new Vector2(1.4f, -1.4f);
+                Shadow cdSh = cdTxtGo.AddComponent<Shadow>();
+                cdSh.effectColor = new Color(0.05f, 0.03f, 0.02f, 0.94f);
+                cdSh.effectDistance = new Vector2(1.4f, -1.4f);
 
                 // Keycap pill ("1", "2", "3") tucked on bottom edge
                 GameObject kcGo = new GameObject("Keycap", typeof(RectTransform));
@@ -558,10 +566,10 @@ namespace ThungLungVanMoc.UI
                 kctrt.anchorMax = Vector2.one;
                 kctrt.offsetMin = Vector2.zero;
                 kctrt.offsetMax = Vector2.zero;
-                Text kcTxt = kcTxtGo.AddComponent<Text>();
+                CrispUiText kcTxt = kcTxtGo.AddComponent<CrispUiText>();
                 kcTxt.font = font;
-                kcTxt.fontSize = 12;
-                kcTxt.fontStyle = FontStyle.Bold;
+                kcTxt.fontSize = 14;
+                kcTxt.fontStyle = FontStyle.Normal;
                 kcTxt.alignment = TextAnchor.MiddleCenter;
                 kcTxt.color = new Color(0.98f, 0.92f, 0.76f, 1f);
                 kcTxt.text = SkillHotkeyLabels[i];
@@ -635,19 +643,20 @@ namespace ThungLungVanMoc.UI
             rt.anchoredPosition = anchoredPos;
             rt.sizeDelta = size;
 
-            Text t = go.AddComponent<Text>();
+            CrispUiText t = go.AddComponent<CrispUiText>();
             t.font = font;
             t.fontSize = fontSize;
-            t.fontStyle = style;
+            bool isRoboto = font != null && font.name.IndexOf("Roboto", System.StringComparison.OrdinalIgnoreCase) >= 0;
+            t.fontStyle = isRoboto ? FontStyle.Normal : style;
             t.alignment = align;
             t.color = color;
             t.raycastTarget = false;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
 
-            Outline ol = go.AddComponent<Outline>();
-            ol.effectColor = new Color(0.08f, 0.05f, 0.03f, 0.92f);
-            ol.effectDistance = new Vector2(1.3f, -1.3f);
+            Shadow sh = go.AddComponent<Shadow>();
+            sh.effectColor = new Color(0.05f, 0.03f, 0.02f, 0.92f);
+            sh.effectDistance = new Vector2(1.25f, -1.25f);
             return t;
         }
 

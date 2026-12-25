@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d89681f8f7b71ef43bf834096d8899c4, type: 3}
   m_Name: GameFontConfig
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.GameFontConfig
-  primaryFont: {fileID: 12800000, guid: d16da8325498f0b45b1d0579d13dc20c, type: 3}
+  primaryFont: {fileID: 12800000, guid: b81f9c126db3b69409ba0e7fd0bb1fe5, type: 3}
+  uiBoldFont: {fileID: 12800000, guid: cd22aef86e0ab1e4ba1b274dc6f32bf0, type: 3}
+  uiBodyFont: {fileID: 12800000, guid: cb96058be95e75b48868038d96012bbc, type: 3}

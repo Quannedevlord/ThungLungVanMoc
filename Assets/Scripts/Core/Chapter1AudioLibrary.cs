@@ -32,7 +32,8 @@ namespace ThungLungVanMoc.Systems
     [CreateAssetMenu(menuName = "ThungLungVanMoc/Audio/Chapter 1 Audio Library", fileName = "Chapter1AudioLibrary")]
     public class Chapter1AudioLibrary : ScriptableObject
     {
-        [Header("Chapter 1 BGM (Per-Map + Map 1A Day/Night)")]
+        [Header("Chapter 1 BGM (MainMenu + Per-Map + Map 1A Day/Night)")]
+        public AudioClip bgmMainMenu;
         public AudioClip bgmMap1ADay;
         public AudioClip bgmMap1ANight;
         public AudioClip bgmMap1BSwordGlade;

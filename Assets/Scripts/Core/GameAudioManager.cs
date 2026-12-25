@@ -80,6 +80,7 @@ namespace ThungLungVanMoc.Systems
             masterVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(PrefMasterVol, masterVolume);
             PlayerPrefs.Save();
+            GameSettingsManager.SetAudio(masterVolume, bgmVolume, sfxVolume, _isMuted, GameSettingsManager.MuteWhenUnfocused);
             if (_bgmActive != null && _bgmActive.isPlaying && !_isFading) _bgmActive.volume = EffectiveBgmGain;
         }
 
@@ -88,6 +89,7 @@ namespace ThungLungVanMoc.Systems
             bgmVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(PrefBgmVol, bgmVolume);
             PlayerPrefs.Save();
+            GameSettingsManager.SetAudio(masterVolume, bgmVolume, sfxVolume, _isMuted, GameSettingsManager.MuteWhenUnfocused);
             if (_bgmActive != null && _bgmActive.isPlaying && !_isFading) _bgmActive.volume = EffectiveBgmGain;
         }
 
@@ -96,6 +98,7 @@ namespace ThungLungVanMoc.Systems
             sfxVolume = Mathf.Clamp01(value);
             PlayerPrefs.SetFloat(PrefSfxVol, sfxVolume);
             PlayerPrefs.Save();
+            GameSettingsManager.SetAudio(masterVolume, bgmVolume, sfxVolume, _isMuted, GameSettingsManager.MuteWhenUnfocused);
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -393,7 +396,7 @@ namespace ThungLungVanMoc.Systems
             if (audioLibrary == null || string.IsNullOrEmpty(sceneName)) return null;
 
             if (string.Equals(sceneName, "MainMenu", StringComparison.OrdinalIgnoreCase))
-                return audioLibrary.bgmMap1ADay;
+                return audioLibrary.bgmMainMenu != null ? audioLibrary.bgmMainMenu : audioLibrary.bgmMap1ADay;
             if (string.Equals(sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase))
             {
                 bool isNight = GameTimeOfDayManager.Instance != null &&

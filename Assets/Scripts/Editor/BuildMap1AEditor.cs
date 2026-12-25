@@ -137,10 +137,11 @@ namespace ThungLungVanMoc.EditorTools
                     c.ApplyVisualState();
                 Debug.Log($"[BuildMap1AEditor] Crystal lakes static reflections baked: {lakeReflCount}");
 
-                // Global 4-period Day/Night Time-of-Day system (Sang / Trua / Chieu / Toi) + Medieval Clock HUD
+                // Global 4-period Day/Night Time-of-Day system (Sang / Trua / Chieu / Toi) + Medieval Clock HUD + Chapter 1 Audio System
                 GameObject timeSysGo = new GameObject("Game_TimeOfDay_System");
                 timeSysGo.AddComponent<GameTimeOfDayManager>();
                 timeSysGo.AddComponent<TimeOfDayHud>();
+                Chapter1AudioSetupEditor.AttachAudioSystemToActiveScene();
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -272,23 +273,24 @@ namespace ThungLungVanMoc.EditorTools
             FillDirtRect(-17, 4, -12, 5);
             FillDirtRect(-14, 6, -13, 8);
 
-            // Hanh lang Bac quanh Hoi Quan & Quan Tro (noi truc Bac voi 2 cong trinh trung tam)
+            // Hanh lang Bac quanh Hoi Quan & Quan Tro (mo rong san ngoai troi Quan Tro om tron 2 ban go!)
             FillDirtRect(-8, 4, -5, 5);
-            FillDirtRect(5, 4, 8, 5);
+            FillDirtRect(5, 3, 8, 5);
 
             // Nhanh noi Khu Cho & Lo Ren phia Dong (X = 12..16, Y = 0..7)
             FillDirtRect(12, 0, 16, 7);
 
-            // Nhanh dan cu Tay-Nam & Coi xay gio (Y = -7)
+            // Nhanh dan cu Tay-Nam & Coi xay gio (Y = -7, khop thang cua Coi xay gio, Nha go & loi re vao Nha mai do!)
             FillDirtRect(-19, -7, -1, -7);
-            FillDirtRect(-19, -8, -17, -6);
+            FillDirtRect(-19, -7, -18, -6);
             FillDirtRect(-12, -7, -11, -6);
-            FillDirtRect(-14, -10, -13, -7);
+            FillDirtRect(-15, -10, -15, -7);
+            FillDirtRect(-15, -10, -14, -10);
 
-            // Nhanh nong trai bac thang Dong-Nam & Nha kho (Y = -7)
-            FillDirtRect(1, -7, 17, -7);
-            FillDirtRect(10, -7, 11, -6);
-            FillDirtRect(15, -7, 16, -6);
+            // Nhanh nong trai bac thang Dong-Nam & Nha kho (Y = -7, khop chinh giua cua Nha tranh & Nha kho do!)
+            FillDirtRect(1, -7, 16, -7);
+            FillDirtRect(10, -7, 10, -6);
+            FillDirtRect(14, -7, 16, -6);
 
             // Bai tap vo & chien dau phia Nam rong thoang (bo goc mem)
             FillDirtRect(-8, -19, 7, -14);
@@ -876,9 +878,9 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(westQuarter, "HerbGarden_Flowerbed", "flowerbed_stone_2x1",
                 new Vector3(-11.0f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.70f, 0.38f), new Vector2(0f, 0.26f));
             PlaceSprite(westQuarter, "West_Bench_Lake", "bench_wood_plaza",
-                new Vector3(-17.3f, 1.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
+                new Vector3(-19.05f, 1.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_1", new Vector3(-9.55f, 0.95f, 0f));
-            PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_2", new Vector3(-16.1f, 5.20f, 0f));
+            PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_2", new Vector3(-15.75f, 6.20f, 0f));
             PlaceSprite(westQuarter, "West_Barrels_Tudor", "barrels_twin_wood",
                 new Vector3(-11.4f, 8.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
 
@@ -920,11 +922,11 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(eastMarket, "Forge_Cart", "cart_supply_empty",
                 new Vector3(19.0f, 5.90f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceSprite(eastMarket, "Market_Crates_1", "crates_stacked_2",
-                new Vector3(18.9f, 3.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
+                new Vector3(19.75f, 3.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(eastMarket, "Market_Barrels_1", "barrels_twin_wood",
-                new Vector3(18.9f, 2.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(19.75f, 2.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceMedievalLantern(eastMarket, "Market_Lamp_W", new Vector3(9.45f, 1.05f, 0f));
-            PlaceMedievalLantern(eastMarket, "Market_Lamp_E", new Vector3(19.25f, 1.05f, 0f));
+            PlaceMedievalLantern(eastMarket, "Market_Lamp_E", new Vector3(19.55f, 1.05f, 0f));
             PlaceMedievalLantern(eastMarket, "Forge_Lamp_NE", new Vector3(18.25f, 7.35f, 0f));
 
             // Bien chi duong sang Map 1B & bia da bo Dong
@@ -939,38 +941,38 @@ namespace ThungLungVanMoc.EditorTools
             Transform sw = CreateGroup(parent, "District_SW_ResidentialAndWindmill");
 
             PlaceSprite(sw, "Windmill_SW", "windmill_tower_3x4",
-                new Vector3(-18.6f, -6.20f, 0f), "Y_Sorted", 0, true, new Vector2(1.80f, 1.22f), new Vector2(0f, 0.85f));
+                new Vector3(-18.0f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.80f, 1.22f), new Vector2(0f, 0.85f));
             PlaceSprite(sw, "House_Thatch_Woodshed_SW", "house_thatch_woodshed_sw",
                 new Vector3(-11.2f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.26f, 1.22f), new Vector2(-0.08f, 0.80f));
             PlaceSprite(sw, "House_Dormer_Red_SW", "house_dormer_red_ne",
-                new Vector3(-13.4f, -9.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.22f, 1.25f), new Vector2(0.03f, 0.80f));
+                new Vector3(-13.4f, -10.35f, 0f), "Y_Sorted", 0, true, new Vector2(2.22f, 1.25f), new Vector2(0.03f, 0.80f));
 
-            // Gieng da nho khu dan cu SW + xe cui + den long
+            // Gieng da nho khu dan cu SW + xe hang + dong cui sat choi go + den long doc le Bac duong
             PlaceSprite(sw, "Well_SW_Courtyard", "well_plaza_stone",
                 new Vector3(-8.4f, -5.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.48f), new Vector2(0f, 0.34f));
             PlaceSprite(sw, "SW_Cart_Supply", "cart_supply_empty",
-                new Vector3(-15.5f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
+                new Vector3(-14.5f, -5.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceSprite(sw, "SW_Firewood_1", "firewood_pile_chopped",
-                new Vector3(-15.4f, -9.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
-            PlaceMedievalLantern(sw, "SW_LampPost", new Vector3(-7.6f, -7.85f, 0f));
-            PlaceMedievalLantern(sw, "SW_Windmill_Lamp", new Vector3(-16.2f, -7.85f, 0f));
+                new Vector3(-12.75f, -5.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
+            PlaceMedievalLantern(sw, "SW_LampPost", new Vector3(-7.4f, -6.10f, 0f));
+            PlaceMedievalLantern(sw, "SW_Windmill_Lamp", new Vector3(-16.2f, -6.10f, 0f));
 
-            // Ruong rau khu SW (ben duoi Coi xay gio & ben phai nha Dormer)
+            // Ruong rau khu SW (can deu thang hang va nam tron trong hang rao khong chong de!)
             for (int c = -20; c <= -17; c++)
             {
-                PlaceSprite(sw, $"SW_MillCarrot_{c}_0", "crops_carrot_row", new Vector3(c + 0.5f, -10.2f, 0f), "Props_Low", 3, false);
-                PlaceSprite(sw, $"SW_MillCarrot_{c}_1", "crops_carrot_row", new Vector3(c + 0.5f, -9.3f, 0f), "Props_Low", 3, false);
+                PlaceSprite(sw, $"SW_MillCarrot_{c}_0", "crops_carrot_row", new Vector3(c + 0.5f, -9.95f, 0f), "Props_Low", 3, false);
+                PlaceSprite(sw, $"SW_MillCarrot_{c}_1", "crops_carrot_row", new Vector3(c + 0.5f, -9.00f, 0f), "Props_Low", 3, false);
             }
             for (int c = -10; c <= -7; c++)
             {
-                PlaceSprite(sw, $"SW_Cabbage_{c}_0", "crops_cabbage_row", new Vector3(c + 0.5f, -10.2f, 0f), "Props_Low", 3, false);
-                PlaceSprite(sw, $"SW_Cabbage_{c}_1", "crops_cabbage_row", new Vector3(c + 0.5f, -9.3f, 0f), "Props_Low", 3, false);
+                PlaceSprite(sw, $"SW_Cabbage_{c}_0", "crops_cabbage_row", new Vector3(c + 0.5f, -9.95f, 0f), "Props_Low", 3, false);
+                PlaceSprite(sw, $"SW_Cabbage_{c}_1", "crops_cabbage_row", new Vector3(c + 0.5f, -9.00f, 0f), "Props_Low", 3, false);
             }
-            PlaceFenceCorner(sw, "Fence_SW_BL", "fence_corner_BL", new Vector3(-11.0f, -11.0f, 0f));
-            PlaceFenceVRun(sw, "Fence_SW_L", -11.0f, new float[] { -10.0f });
-            PlaceFenceHRun(sw, "Fence_SW_Bot", -10.0f, -7.0f, -11.0f, capLeft: false, capRight: false);
-            PlaceFenceCorner(sw, "Fence_SW_BR", "fence_corner_BR", new Vector3(-6.0f, -11.0f, 0f));
-            PlaceFenceVRun(sw, "Fence_SW_R", -6.0f, new float[] { -10.0f });
+            PlaceFenceCorner(sw, "Fence_SW_BL", "fence_corner_BL", new Vector3(-10.55f, -11.15f, 0f));
+            PlaceFenceVRun(sw, "Fence_SW_L", -10.55f, new float[] { -10.15f, -9.15f });
+            PlaceFenceHRun(sw, "Fence_SW_Bot", -9.55f, -6.55f, -11.15f, capLeft: false, capRight: false);
+            PlaceFenceCorner(sw, "Fence_SW_BR", "fence_corner_BR", new Vector3(-5.55f, -11.15f, 0f));
+            PlaceFenceVRun(sw, "Fence_SW_R", -5.55f, new float[] { -10.15f, -9.15f });
 
             // =========================================================================
             // 6. KHU NONG TRAI BAC THANG DONG-NAM & NHA KHO (X = 8..21, Y = -11..-4)
@@ -978,37 +980,35 @@ namespace ThungLungVanMoc.EditorTools
             Transform se = CreateGroup(parent, "District_SE_TerracedFarmAndBarn");
 
             PlaceSprite(se, "House_Cottage_Thatch_SE", "house_cottage_thatch_se",
-                new Vector3(10.2f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.76f, 1.18f), new Vector2(-0.02f, 0.78f));
+                new Vector3(10.65f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.76f, 1.18f), new Vector2(-0.02f, 0.78f));
             PlaceSprite(se, "Barn_Gambrel_Red_SE", "barn_gambrel_red_se",
-                new Vector3(15.4f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.04f, 1.28f), new Vector2(0f, 0.82f));
+                new Vector3(15.50f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.04f, 1.28f), new Vector2(0f, 0.82f));
 
-            // Ruong rau bac thang lon X = 9..18, Y = -10..-9
+            // Ruong rau bac thang lon X = 9..18, Y = -9.95..-9.00 (om gon trong khung rao doi xung, khong cat luong rau!)
             for (int c = 9; c <= 13; c++)
             {
-                PlaceSprite(se, $"SE_Farm_Carrots_{c}_0", "crops_carrot_row", new Vector3(c + 0.5f, -10.2f, 0f), "Props_Low", 3, false);
-                PlaceSprite(se, $"SE_Farm_Carrots_{c}_1", "crops_carrot_row", new Vector3(c + 0.5f, -9.3f, 0f), "Props_Low", 3, false);
+                PlaceSprite(se, $"SE_Farm_Carrots_{c}_0", "crops_carrot_row", new Vector3(c + 0.5f, -9.95f, 0f), "Props_Low", 3, false);
+                PlaceSprite(se, $"SE_Farm_Carrots_{c}_1", "crops_carrot_row", new Vector3(c + 0.5f, -9.00f, 0f), "Props_Low", 3, false);
             }
             for (int c = 14; c <= 18; c++)
             {
-                PlaceSprite(se, $"SE_Farm_Cabbages_{c}_0", "crops_cabbage_row", new Vector3(c + 0.5f, -10.2f, 0f), "Props_Low", 3, false);
-                PlaceSprite(se, $"SE_Farm_Cabbages_{c}_1", "crops_cabbage_row", new Vector3(c + 0.5f, -9.3f, 0f), "Props_Low", 3, false);
+                PlaceSprite(se, $"SE_Farm_Cabbages_{c}_0", "crops_cabbage_row", new Vector3(c + 0.5f, -9.95f, 0f), "Props_Low", 3, false);
+                PlaceSprite(se, $"SE_Farm_Cabbages_{c}_1", "crops_cabbage_row", new Vector3(c + 0.5f, -9.00f, 0f), "Props_Low", 3, false);
             }
 
-            PlaceFenceCorner(se, "Fence_SE_BL", "fence_corner_BL", new Vector3(8.5f, -11.0f, 0f));
-            PlaceFenceHRun(se, "Fence_SE_Bot", 9.5f, 18.5f, -11.0f, capLeft: false, capRight: false);
-            PlaceFenceCorner(se, "Fence_SE_BR", "fence_corner_BR", new Vector3(19.5f, -11.0f, 0f));
-            PlaceFenceVRun(se, "Fence_SE_Left", 8.5f, new float[] { -10.0f });
-            PlaceFenceVRun(se, "Fence_SE_Right", 19.5f, new float[] { -10.0f, -9.0f, -8.0f, -7.0f, -6.0f });
-            PlaceFenceCorner(se, "Fence_SE_TR", "fence_corner_TR", new Vector3(19.5f, -5.0f, 0f));
-            PlaceFenceHRun(se, "Fence_SE_TopR", 17.5f, 18.5f, -5.0f, capLeft: true, capRight: false);
+            PlaceFenceCorner(se, "Fence_SE_BL", "fence_corner_BL", new Vector3(8.45f, -11.15f, 0f));
+            PlaceFenceHRun(se, "Fence_SE_Bot", 9.45f, 18.45f, -11.15f, capLeft: false, capRight: false);
+            PlaceFenceCorner(se, "Fence_SE_BR", "fence_corner_BR", new Vector3(19.45f, -11.15f, 0f));
+            PlaceFenceVRun(se, "Fence_SE_Left", 8.45f, new float[] { -10.15f, -9.15f });
+            PlaceFenceVRun(se, "Fence_SE_Right", 19.45f, new float[] { -10.15f, -9.15f });
 
             PlaceSprite(se, "SE_Barrels_1", "barrels_twin_wood",
-                new Vector3(12.2f, -5.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(12.25f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Crates_1", "crates_stacked_2",
-                new Vector3(13.1f, -5.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
+                new Vector3(13.15f, -5.30f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Barrels_2", "barrels_twin_wood",
-                new Vector3(13.2f, -5.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
-            PlaceMedievalLantern(se, "SE_LampPost", new Vector3(7.4f, -7.85f, 0f));
+                new Vector3(13.95f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+            PlaceMedievalLantern(se, "SE_LampPost", new Vector3(7.4f, -6.10f, 0f));
 
             // =========================================================================
             // 7. CONG LANG TRUNG CO PHIA NAM & 2 THAP CANH (Y = -22.8)
@@ -1199,7 +1199,7 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(westForest, "West_Bush_3", "bush_flower_herb", new Vector3(-19.2f, 6.45f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "West_Bush_4", "bush_double_lush", new Vector3(-12.6f, -15.2f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "West_Rock_1", "rock_moss_cluster", new Vector3(-29.4f, 5.20f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(westForest, "West_Rock_2", "rock_grey_twin", new Vector3(-19.5f, 1.55f, 0f), "Y_Sorted", 0, false);
+            PlaceSprite(westForest, "West_Rock_2", "rock_grey_twin", new Vector3(-19.55f, 1.15f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "PondStepSW_BankBush_L", "bush_round_lush", new Vector3(-22.65f, -12.25f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "PondStepSW_BankRock_R", "rock_moss_cluster", new Vector3(-20.40f, -12.20f, 0f), "Y_Sorted", 0, false);
             PlaceSprite(westForest, "Wisp_Forest_West_1", "wisp_forest_spirit", new Vector3(-26.4f, 6.5f, 0f), "Y_Sorted", 0, false);
@@ -1377,7 +1377,7 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(campLeft, "TrainingDummy_South", "training_dummy_straw",
                 new Vector3(-6.0f, -14.8f, 0f), "Y_Sorted", 0, true, new Vector2(0.28f, 0.24f), new Vector2(0f, 0.24f));
             PlaceSprite(campLeft, "TrainingDummy_South_2", "training_dummy_straw",
-                new Vector3(-7.6f, -15.3f, 0f), "Y_Sorted", 0, true, new Vector2(0.28f, 0.24f), new Vector2(0f, 0.24f));
+                new Vector3(-7.1f, -15.1f, 0f), "Y_Sorted", 0, true, new Vector2(0.28f, 0.24f), new Vector2(0f, 0.24f));
             GameObject campfire = PlaceSprite(campLeft, "Campfire_South", "campfire_ring_stone",
                 new Vector3(-6.8f, -17.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.40f), new Vector2(0f, 0.28f));
             if (campfire != null)
@@ -1394,13 +1394,13 @@ namespace ThungLungVanMoc.EditorTools
                 fireLight.falloffIntensity = 0.68f;
             }
             PlaceSprite(campLeft, "WeaponRack_South", "weapon_rack_wood",
-                new Vector3(-8.4f, -17.8f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.28f), new Vector2(0f, 0.26f));
+                new Vector3(-7.95f, -17.6f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.28f), new Vector2(0f, 0.26f));
             PlaceSprite(campLeft, "SouthCliff_Bush_L", "bush_round_lush",
                 new Vector3(-2.6f, -12.6f, 0f), "Y_Sorted", 0, false);
 
-            PlaceFenceVRun(campLeft, "SouthYard_WestFence", -9.8f, new float[] { -19.5f, -18.5f, -17.5f, -16.5f });
-            PlaceFenceCorner(campLeft, "SouthYard_WestFence_TL", "fence_corner_TL", new Vector3(-9.8f, -15.5f, 0f));
-            PlaceFenceHRun(campLeft, "SouthYard_WestFence_Top", -8.8f, -8.8f, -15.5f, capLeft: false, capRight: true);
+            PlaceFenceVRun(campLeft, "SouthYard_WestFence", -10.15f, new float[] { -18.5f, -17.5f, -16.5f });
+            PlaceFenceCorner(campLeft, "SouthYard_WestFence_TL", "fence_corner_TL", new Vector3(-10.15f, -15.5f, 0f));
+            PlaceFenceHRun(campLeft, "SouthYard_WestFence_Top", -9.15f, -9.15f, -15.5f, capLeft: false, capRight: true);
 
             Transform campRight = CreateGroup(parent, "Camp_Barricades_Right");
             PlaceSprite(campRight, "SouthCliff_Rock_Moss", "rock_moss_cluster",
@@ -1416,7 +1416,7 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(campRight, "Barricade_Spiked_2", "barricade_spikes_alt",
                 new Vector3(6.0f, -19.4f, 0f), "Y_Sorted", 0, true, new Vector2(1.62f, 0.44f), new Vector2(-0.02f, 0.38f));
             PlaceSprite(campRight, "Barrels_SouthYard", "barrels_twin_wood",
-                new Vector3(7.8f, -19.4f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(7.05f, -19.1f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
 
             // Bui & bia da trang tri quanh loi vao cong Nam
             Transform southBorder = CreateGroup(parent, "South_Border_Details");
@@ -1643,11 +1643,11 @@ namespace ThungLungVanMoc.EditorTools
             PlaceHubNpc(npcs, "NPC_Innkeeper",     "npc_innkeeper",     new Vector3( 6.35f,   4.75f, 0f));
             PlaceHubNpc(npcs, "NPC_Blacksmith",    "npc_blacksmith",    new Vector3(14.20f,   6.70f, 0f));
             PlaceHubNpc(npcs, "NPC_Merchant",      "npc_merchant",      new Vector3(14.00f,   2.55f, 0f));
-            PlaceHubNpc(npcs, "NPC_Alchemist",     "npc_alchemist",     new Vector3(-13.20f,  1.35f, 0f));
+            PlaceHubNpc(npcs, "NPC_Alchemist",     "npc_alchemist",     new Vector3(-13.55f,  1.35f, 0f));
             PlaceHubNpc(npcs, "NPC_GuardCaptain",  "npc_guard_captain", new Vector3(-1.65f, -20.20f, 0f));
             PlaceHubNpc(npcs, "NPC_GuardEast",     "npc_guard_east",    new Vector3(21.20f,  -1.35f, 0f));
             PlaceHubNpc(npcs, "NPC_RangerScout",   "npc_ranger_scout",  new Vector3(26.20f,   1.55f, 0f));
-            PlaceHubNpc(npcs, "NPC_Farmer",        "npc_farmer",        new Vector3(13.20f,  -7.25f, 0f));
+            PlaceHubNpc(npcs, "NPC_Farmer",        "npc_farmer",        new Vector3(13.00f,  -6.65f, 0f));
             PlaceHubNpc(npcs, "NPC_Villager",      "npc_villager",      new Vector3(-9.50f,  -6.55f, 0f));
 
             // Cac diem tuong tac co san duoc giu nguyen hop dong

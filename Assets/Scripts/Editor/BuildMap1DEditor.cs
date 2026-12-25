@@ -190,6 +190,7 @@ namespace ThungLungVanMoc.EditorTools
 
                 EditorUtility.DisplayProgressBar("Build Map 1D (Boss Arena)", "Layering chasm fog ribbons & 19 ambient/landmark particle systems...", 0.95f);
                 BuildAbyssalFogAndParticles(grp06.transform);
+                Chapter1AudioSetupEditor.AttachAudioSystemToActiveScene();
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);

@@ -237,6 +237,7 @@ namespace ThungLungVanMoc.Systems
                 _shadow.RefreshProperties(false);
             }
             // Regular enemies deactivate cleanly so Checkpoint rest can respawn them in-place without scene flicker!
+            GameAudioManager.Instance?.PlayEnemyDeath(gameObject.name, isBoss);
             EnemyCombatJuice.TriggerDeathBeat(this, _sr, isBoss, 0.30f, destroyOnComplete: isBoss);
             enabled = false;
         }

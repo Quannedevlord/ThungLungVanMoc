@@ -653,8 +653,13 @@ namespace ThungLungVanMoc.CombatFeel
             GetBackCarryLocal(stateCode, facingDir, flipX, out Vector3 tuckPos, out float tuckAngle, out bool scabFlipX, out int tuckOrder);
             float restBaseScale = ((swordSheathedSprite != null || swordRestBackSprite != null) ? 2.0f : 1.0f) * backCarryScale;
 
+            bool wasDrawn = _resheathBlend > 0.001f;
             if (_isSwinging)
             {
+                if (!wasDrawn)
+                {
+                    GameAudioManager.Instance?.PlaySwordDraw(0.60f);
+                }
                 _drawnHoldTimer = resheathDelay;
                 _resheathBlend = 1f;
             }
@@ -666,6 +671,10 @@ namespace ThungLungVanMoc.CombatFeel
             else if (_resheathBlend > 0f)
             {
                 _resheathBlend = Mathf.Max(0f, _resheathBlend - dt / Mathf.Max(0.04f, resheathBlendDuration));
+                if (_resheathBlend <= 0.001f && wasDrawn)
+                {
+                    GameAudioManager.Instance?.PlaySwordSheathe();
+                }
             }
 
             // SHEATHED / BACK-CARRY STATE (Idle, Walk, Sprint, Dash) -> scabbard_full (hilt UP, tip DOWN!)

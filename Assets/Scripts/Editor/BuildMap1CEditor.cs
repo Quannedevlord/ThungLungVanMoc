@@ -204,6 +204,7 @@ namespace ThungLungVanMoc.EditorTools
 
                 EditorUtility.DisplayProgressBar("Build Map 1C (Temple Gate)", "Wiring walk-on Teleport Pedestal, spawns, portals & bounds...", 0.95f);
                 BuildInteractablesAndSpawns(grp07.transform);
+                Chapter1AudioSetupEditor.AttachAudioSystemToActiveScene();
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);

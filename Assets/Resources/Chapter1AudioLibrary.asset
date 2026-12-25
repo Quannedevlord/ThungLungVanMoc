@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d8d9f2d420a9c14ab6955b79bc145bf, type: 3}
+  m_Name: Chapter1AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.Chapter1AudioLibrary
+  bgmMap1ADay: {fileID: 8300000, guid: 7511094dab5af7346bb0af6e3e24658c, type: 3}
+  bgmMap1ANight: {fileID: 8300000, guid: cdec27a9520b01047a2bdd65c262c6bb, type: 3}
+  bgmMap1BSwordGlade: {fileID: 8300000, guid: 1a30604ce8b418f4c93288843daf67be, type: 3}
+  bgmMap1CTempleGate: {fileID: 8300000, guid: 4ab5063bb0584b74e90f5f285483a7c4, type: 3}
+  bgmMap1DBossArena: {fileID: 8300000, guid: f0be1ecd85db6a547b8007304563f3f3, type: 3}
+  sfxSlash1: {fileID: 8300000, guid: b5ab2fefcc5f25e4c9b897bd7a5579c6, type: 3}
+  sfxSlash2: {fileID: 8300000, guid: 60965faf5d8b8e840b3bf03d22a4f8dc, type: 3}
+  sfxSlash3Heavy: {fileID: 8300000, guid: 6cbbd5e4bf78eda40ab565dec9e74361, type: 3}
+  sfxSwordDraw: {fileID: 8300000, guid: f05dfbcc4f84aba45b526cf0eca4fba2, type: 3}
+  sfxSwordSheathe: {fileID: 8300000, guid: 1e3b5f531a2eb3642b27bdd50677c488, type: 3}
+  sfxHitEnemy1: {fileID: 8300000, guid: aedd3377e823dfa4bae146f746c4f949, type: 3}
+  sfxHitEnemy2: {fileID: 8300000, guid: 121b828b5e0cddf46a24ec3bb373c51a, type: 3}
+  sfxHitHeavy: {fileID: 8300000, guid: b972bc77acf9a5446a3aa71110057397, type: 3}
+  sfxArenHurt: {fileID: 8300000, guid: 395b79ae7ab28504ab3e37441f48b7c4, type: 3}
+  sfxEnemyDeathDissolve: {fileID: 8300000, guid: efd81aa4d9bfb7a438c6c80409bb1050, type: 3}
+  sfxEnemyDeathWolf: {fileID: 8300000, guid: b94fe442a6d1bb541ad8dad02346d1fc, type: 3}
+  sfxEnemyDeathWisp: {fileID: 8300000, guid: b60786ec978f09a4d8ec75df66240044, type: 3}
+  sfxDash: {fileID: 8300000, guid: 73c8e1133cd8ba4468122db9ea949d9b, type: 3}
+  sfxFootstepWalk:
+  - {fileID: 8300000, guid: 1f147b940eb5fe147bf79524684081c4, type: 3}
+  - {fileID: 8300000, guid: 1f833e53a81663643ac6f467f757e8e7, type: 3}
+  - {fileID: 8300000, guid: 7dbd6e2853000a14b920443eabb5b12c, type: 3}
+  sfxFootstepSprint:
+  - {fileID: 8300000, guid: c085fb98fa48c4440b85e16a92df1e62, type: 3}
+  - {fileID: 8300000, guid: e11b011aa8fcd254ba6213131890b281, type: 3}
+  - {fileID: 8300000, guid: d5ce2dab1c49e4a43b61b34b863ac2ef, type: 3}

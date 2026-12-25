@@ -81,6 +81,7 @@ namespace ThungLungVanMoc.Systems
 
             Sprite unlockWeapon = weaponHandSprite != null ? weaponHandSprite : ancientSwordSprite;
             PlayerProgressState.Instance.AcquireAncientSword(unlockWeapon, weaponSlashFxSprite);
+            GameAudioManager.Instance?.PlaySwordDraw(1.0f);
             if (player != null)
             {
                 player.ConfigureUnlockRewardSprites(unlockWeapon, weaponSlashFxSprite);

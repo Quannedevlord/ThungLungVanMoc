@@ -67,29 +67,19 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        public bool CanInteract(ArenPlayerController player) => !isSwordPulled && !_isCeremonyPlaying;
+        public bool CanInteract(ArenPlayerController player) =>
+            !isSwordPulled && !_isCeremonyPlaying && !SwordPullCutsceneController.IsPlaying &&
+            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen;
 
         public string GetInteractPrompt() => "[E] Rút Kiếm Cổ";
 
         public void Interact(ArenPlayerController player)
         {
-            if (isSwordPulled || _isCeremonyPlaying) return;
+            if (!CanInteract(player)) return;
 
             _isCeremonyPlaying = true;
             isSwordPulled = true;
             _playerInRange = false;
-
-            // Swap pedestal to empty immediately as the glowing Ancient Sword levitates free from the stone!
-            if (altarRenderer != null && pedestalEmptySprite != null)
-            {
-                altarRenderer.sprite = pedestalEmptySprite;
-            }
-            if (swordGlowAuraObject != null)
-            {
-                swordGlowAuraObject.SetActive(false);
-            }
-
-            GameAudioManager.Instance?.PlayAltarSwordPull();
 
             Vector3 pedestalOrigin = altarRenderer != null
                 ? altarRenderer.transform.position
@@ -98,28 +88,36 @@ namespace ThungLungVanMoc.Systems
             Sprite unlockWeapon = weaponHandSprite != null ? weaponHandSprite : ancientSwordSprite;
             Sprite levitateVisual = ancientSwordSprite != null ? ancientSwordSprite : unlockWeapon;
 
-            SwordPullCeremonyVfx.PlayAltarCeremony(
+            SwordPullCutsceneController.Play(
                 pedestalOrigin,
+                altarRenderer,
+                pedestalEmptySprite,
                 levitateVisual,
+                swordGlowAuraObject,
                 altarPointLight,
                 swordPullVfxAnimator,
                 player,
-                () => CompleteSwordUnlock(player, unlockWeapon));
+                onSwordUnlocked: () => UnlockSwordProgress(player, unlockWeapon),
+                onCutsceneFinished: FinishSwordCutscene);
         }
 
-        private void CompleteSwordUnlock(ArenPlayerController player, Sprite unlockWeapon)
+        private void UnlockSwordProgress(ArenPlayerController player, Sprite unlockWeapon)
+        {
+            PlayerProgressState.Instance.AcquireAncientSword(unlockWeapon, weaponSlashFxSprite);
+            if (player != null)
+            {
+                player.ConfigureUnlockRewardSprites(unlockWeapon, weaponSlashFxSprite);
+            }
+        }
+
+        private void FinishSwordCutscene()
         {
             _isCeremonyPlaying = false;
             if (swordPullVfxAnimator != null)
             {
                 swordPullVfxAnimator.gameObject.SetActive(false);
             }
-            PlayerProgressState.Instance.AcquireAncientSword(unlockWeapon, weaponSlashFxSprite);
-            if (player != null)
-            {
-                player.ConfigureUnlockRewardSprites(unlockWeapon, weaponSlashFxSprite);
-            }
-            EscMenuHud.ShowToast("Đã rút Kiếm Cổ — Sẵn sàng chiến đấu!", 2.6f);
+            EscMenuHud.ShowToast("Đã rút Kiếm Cổ — Sẵn sàng chiến đấu!", 2.8f);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -141,7 +139,7 @@ namespace ThungLungVanMoc.Systems
 
         private void OnGUI()
         {
-            if (!Application.isPlaying || !_playerInRange || isSwordPulled) return;
+            if (!Application.isPlaying || !_playerInRange || isSwordPulled || SwordPullCutsceneController.IsPlaying || EscMenuHud.IsMenuOpen || SaveSlotMenuHud.IsMenuOpen) return;
 
             if (_promptStyle == null)
             {

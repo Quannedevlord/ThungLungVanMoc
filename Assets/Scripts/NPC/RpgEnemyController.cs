@@ -372,6 +372,19 @@ namespace ThungLungVanMoc.Systems
                 return;
             }
 
+            if (SwordPullCutsceneController.IsPlaying)
+            {
+                if (_combatState == CombatState.Windup || _combatState == CombatState.ActiveStrike)
+                {
+                    CancelAttackToIdle();
+                }
+                _desiredVelocity = Vector2.zero;
+                _knockbackVel = Vector2.zero;
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+                PlayFirstValidAnim("idle");
+                return;
+            }
+
             float dt = Time.deltaTime;
             if (_attackCooldownTimer > 0f) _attackCooldownTimer -= dt;
             if (_inCombatTimer > 0f) _inCombatTimer -= dt;
@@ -799,9 +812,36 @@ namespace ThungLungVanMoc.Systems
         private void FixedUpdate()
         {
             if (_rb == null) return;
-            _rb.linearVelocity = (_dead || _combatState == CombatState.Spawning)
+            _rb.linearVelocity = (_dead || _combatState == CombatState.Spawning || SwordPullCutsceneController.IsPlaying)
                 ? Vector2.zero
                 : (_desiredVelocity + _knockbackVel);
+        }
+
+        /// <summary>
+        /// Safely pushes non-boss enemies standing near the Sword Altar outside the sacred dais perimeter
+        /// during the Act 3 resonance shockwave so Aren never gets cheap-shotted when cutscene ends.
+        /// </summary>
+        public void PushAwayFromCutsceneShockwave(Vector3 origin, float minSafeDistance)
+        {
+            if (_dead || isBoss) return;
+            Vector2 delta = (Vector2)(transform.position - origin);
+            float dist = delta.magnitude;
+            if (dist >= minSafeDistance) return;
+
+            CancelAttackToIdle();
+            Vector2 dir = dist > 0.05f ? (delta / dist) : Vector2.left;
+            Vector2 target = (Vector2)origin + dir * minSafeDistance;
+            target.x = Mathf.Clamp(target.x, -15.5f, 15.5f);
+            target.y = Mathf.Clamp(target.y, -10.5f, 9.5f);
+
+            transform.position = new Vector3(target.x, target.y, transform.position.z);
+            _spawnPos = transform.position;
+            _wanderTarget = _spawnPos;
+            _desiredVelocity = Vector2.zero;
+            _knockbackVel = Vector2.zero;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+            _attackCooldownTimer = Mathf.Max(_attackCooldownTimer, 1.35f);
+            _hitStunTimer = 0.25f;
         }
 
         public void TakeDamage(int amount, Vector2 knockbackImpulse, bool isHeavyOrCrit = false)

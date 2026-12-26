@@ -27,6 +27,45 @@ namespace ThungLungVanMoc.Systems
         private Transform _target;
         private bool _matrixOverridden;
 
+        // Pure 2D cinematic pan + zoom override (returns smoothly to exact 64 PPU pixel-perfect lock when ended)
+        private bool _cinematicActive;
+        private Vector3 _cinematicFocusPos;
+        private float _cinematicTargetZoom = 1f;
+        private float _cinematicCurrentZoom = 1f;
+        private float _cinematicSpeed = 4.2f;
+
+        public void BeginCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier = 0.80f, float panSpeed = 4.2f)
+        {
+            _cinematicActive = true;
+            _cinematicFocusPos = focusWorldPos;
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
+        }
+
+        public void UpdateCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier, float panSpeed = 4.2f)
+        {
+            if (!_cinematicActive) _cinematicActive = true;
+            _cinematicFocusPos = focusWorldPos;
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
+        }
+
+        public void EndCinematicOverride(float returnSpeed = 5.0f)
+        {
+            _cinematicActive = false;
+            _cinematicTargetZoom = 1f;
+            _cinematicSpeed = Mathf.Max(1.0f, returnSpeed);
+        }
+
+        public void SnapEndCinematicOverride()
+        {
+            _cinematicActive = false;
+            _cinematicTargetZoom = 1f;
+            _cinematicCurrentZoom = 1f;
+            UpdatePixelPerfectOrthoSize();
+            SnapToTargetImmediate();
+        }
+
         public void ConfigureBounds(Vector2 minWorld, Vector2 maxWorld)
         {
             minBounds = minWorld;
@@ -66,7 +105,24 @@ namespace ThungLungVanMoc.Systems
 
         private void LateUpdate()
         {
+            float dt = Time.unscaledDeltaTime;
+            if (_cinematicActive || Mathf.Abs(_cinematicCurrentZoom - _cinematicTargetZoom) > 0.001f)
+            {
+                _cinematicCurrentZoom = Mathf.Lerp(_cinematicCurrentZoom, _cinematicTargetZoom, 1f - Mathf.Exp(-_cinematicSpeed * dt));
+                if (!_cinematicActive && Mathf.Abs(_cinematicCurrentZoom - 1f) <= 0.002f)
+                {
+                    _cinematicCurrentZoom = 1f;
+                }
+            }
+
             UpdatePixelPerfectOrthoSize();
+
+            if (_cinematicActive)
+            {
+                Vector3 desiredCin = ComputeClampedTargetPos(_cinematicFocusPos);
+                transform.position = Vector3.Lerp(transform.position, desiredCin, 1f - Mathf.Exp(-_cinematicSpeed * dt));
+                return;
+            }
 
             if (_target == null) ResolveTarget();
             if (_target == null) return;
@@ -127,7 +183,8 @@ namespace ThungLungVanMoc.Systems
 
             int ppu = Mathf.Max(1, assetsPPU);
             int zoom = Mathf.Max(1, screenH / Mathf.Max(240, targetReferenceHeight));
-            _cam.orthographicSize = screenH / (2f * zoom * ppu);
+            float baseOrtho = screenH / (2f * zoom * ppu);
+            _cam.orthographicSize = baseOrtho * _cinematicCurrentZoom;
         }
 
         private void ResolveTarget()

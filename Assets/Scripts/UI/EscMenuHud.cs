@@ -555,7 +555,7 @@ namespace ThungLungVanMoc.UI
             {
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
-                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed) return;
+                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished) return;
                     if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
                     else if (_popupOpen) { PlayUi(UiSfxId.Click); CloseActionPopup(); }
                     else if (IsMenuOpen) CloseMenuInternal(playCloseSfx: true);

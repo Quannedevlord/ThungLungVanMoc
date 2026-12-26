@@ -38,7 +38,7 @@ namespace ThungLungVanMoc.Systems
             _ownedSprites.Clear();
         }
 
-        private static Material UnlitMat
+        internal static Material UnlitMat
         {
             get
             {
@@ -51,10 +51,10 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        private static Sprite HolyPillarSprite => _holyPillarSprite != null ? _holyPillarSprite : (_holyPillarSprite = BuildHolyPillarSprite(48, 128));
-        private static Sprite SacredRingSprite => _sacredRingSprite != null ? _sacredRingSprite : (_sacredRingSprite = BuildSacredRingSprite(96));
-        private static Sprite StarFlareSprite => _starFlareSprite != null ? _starFlareSprite : (_starFlareSprite = BuildStarFlareSprite(48));
-        private static Sprite GlintSprite => _glintSprite != null ? _glintSprite : (_glintSprite = BuildGlintSprite(16));
+        internal static Sprite HolyPillarSprite => _holyPillarSprite != null ? _holyPillarSprite : (_holyPillarSprite = BuildHolyPillarSprite(48, 128));
+        internal static Sprite SacredRingSprite => _sacredRingSprite != null ? _sacredRingSprite : (_sacredRingSprite = BuildSacredRingSprite(96));
+        internal static Sprite StarFlareSprite => _starFlareSprite != null ? _starFlareSprite : (_starFlareSprite = BuildStarFlareSprite(48));
+        internal static Sprite GlintSprite => _glintSprite != null ? _glintSprite : (_glintSprite = BuildGlintSprite(16));
 
         public static SwordPullCeremonyVfx PlayAltarCeremony(
             Vector3 altarPos,

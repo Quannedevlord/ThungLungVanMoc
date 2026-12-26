@@ -259,8 +259,8 @@ namespace ThungLungVanMoc.Player
                 return;
             }
 
-            // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue or Save Slot menu is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen)
+            // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -340,7 +340,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished)
             {
                 TryInteractNearest();
             }
@@ -393,7 +393,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen)
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -496,7 +496,7 @@ namespace ThungLungVanMoc.Player
 
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
-            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f) return;
+            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying) return;
             if (_skills != null && _skills.HasSkillIFrames) return;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
@@ -691,6 +691,132 @@ namespace ThungLungVanMoc.Player
             if (dir.sqrMagnitude > 0.01f) UpdateFacingFromVector(dir, forceSnap: true);
         }
 
+        // =========================================================================
+        // 2D Cutscene Choreography Helpers (used by SwordPullCutsceneController)
+        // =========================================================================
+
+        public void BeginCutsceneChoreography()
+        {
+            CancelBasicAttackForSkill();
+            _skills?.ClearAllSkillState(resetCooldowns: false);
+            ResetTransientStates();
+            _state = AnimState.Idle;
+            _moveInput = Vector2.zero;
+            _smoothedVelocity = Vector2.zero;
+            _knockbackVelocity = Vector2.zero;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+        }
+
+        public bool DriveCutsceneMove(Vector3 targetWorldPos, float speed, Vector2 faceDir, float dt)
+        {
+            Vector3 cur = transform.position;
+            Vector2 toTarget = (Vector2)(targetWorldPos - cur);
+            float dist = toTarget.magnitude;
+            bool smoothActive = _visuals != null && _visuals.IsSmoothActive;
+
+            if (dist > 0.035f && speed > 0.01f)
+            {
+                Vector2 dir = toTarget / dist;
+                UpdateFacingFromVector(dir, forceSnap: false);
+                float step = Mathf.Min(dist, speed * dt);
+                transform.position = cur + (Vector3)(dir * step);
+                if (_rb != null) _rb.linearVelocity = Vector2.zero;
+
+                _state = AnimState.Walk;
+                int runCount = smoothActive ? 6 : 4;
+                float fps = smoothActive ? baseRunFps * 0.86f : 7.5f;
+                AdvanceFrames(dt, runCount, 1f / fps, loop: true);
+
+                int contactB = smoothActive ? 3 : 2;
+                if ((_animSubIndex == 0 || _animSubIndex == contactB) && _animSubIndex != _lastDustSubIndex)
+                {
+                    _lastDustSubIndex = _animSubIndex;
+                    _visuals?.TriggerFootstepDust(dir, count: 2, sizeMult: 0.45f);
+                    GameAudioManager.Instance?.PlayFootstep(false, transform.position);
+                }
+
+                ApplyCutsceneVisualFrame(1, dir * speed, dt);
+                return false;
+            }
+
+            if (faceDir.sqrMagnitude > 0.001f) UpdateFacingFromVector(faceDir.normalized, forceSnap: true);
+            _state = AnimState.Idle;
+            AdvanceFrames(dt, 4, 1f / Mathf.Max(1f, idleFps), loop: true);
+            ApplyCutsceneVisualFrame(0, Vector2.zero, dt);
+            return true;
+        }
+
+        public void TriggerCutsceneShowcaseSlash(Vector2 dir)
+        {
+            Vector2 d = dir.sqrMagnitude > 0.001f ? dir.normalized : new Vector2(0.85f, -0.35f).normalized;
+            UpdateFacingFromVector(d, forceSnap: true);
+            SyncSwordVisual();
+            _state = AnimState.Attack;
+            _frameTimer = 0f;
+            _animSubIndex = 0;
+            _activeComboStep = 0;
+            _currentAttackDir = d;
+            _currentSwingHeavy = true;
+            _stateTimer = _visuals != null ? _visuals.GetTotalAttackDuration(0) : attackDuration;
+            _visuals?.TriggerAttackSwing(d, 0, true);
+            SwordPullCeremonyVfx.SpawnCombatDrawGlint(transform.position + new Vector3(d.x * 0.34f, 0.42f, 0f), d);
+            GameAudioManager.Instance?.PlaySwordDraw(0.95f);
+            GameAudioManager.Instance?.PlaySlash(2);
+        }
+
+        public void TickCutsceneShowcaseSlash(float dt)
+        {
+            if (_state == AnimState.Attack)
+            {
+                _stateTimer -= dt;
+                if (_visuals != null)
+                {
+                    _animSubIndex = _visuals.ResolveClassicAttackSubFrame();
+                }
+                else
+                {
+                    AdvanceFrames(dt, 4, attackDuration / 4f, loop: false);
+                }
+                ApplyCutsceneVisualFrame(3, Vector2.zero, dt);
+
+                if (_stateTimer <= 0f)
+                {
+                    _state = AnimState.Idle;
+                    _animSubIndex = 0;
+                    _frameTimer = 0f;
+                }
+            }
+            else
+            {
+                AdvanceFrames(dt, 4, 1f / Mathf.Max(1f, idleFps), loop: true);
+                ApplyCutsceneVisualFrame(0, Vector2.zero, dt);
+            }
+        }
+
+        public void EndCutsceneChoreography()
+        {
+            _state = AnimState.Idle;
+            _animSubIndex = 0;
+            _frameTimer = 0f;
+            _moveInput = Vector2.zero;
+            _smoothedVelocity = Vector2.zero;
+            _knockbackVelocity = Vector2.zero;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+            Physics2D.SyncTransforms();
+            SyncSwordVisual();
+            ApplyCutsceneVisualFrame(0, Vector2.zero, 0.016f);
+        }
+
+        private void ApplyCutsceneVisualFrame(int stateCode, Vector2 vel, float dt)
+        {
+            bool smoothActive = _visuals != null && _visuals.IsSmoothActive;
+            if (!smoothActive)
+            {
+                _equipment.ApplyFrame(ResolveLegacyFrameIndex(), _flipX);
+            }
+            _visuals?.UpdateClassicCombatVisuals(stateCode, _animSubIndex, vel.normalized, vel, _facingDir, _flipX, false, dt);
+        }
+
         public Vector2 ResolveAimDirection()
         {
             if (Mouse.current != null && Camera.main != null)
@@ -710,7 +836,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))

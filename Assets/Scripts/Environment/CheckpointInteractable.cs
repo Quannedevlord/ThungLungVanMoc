@@ -137,7 +137,7 @@ namespace ThungLungVanMoc.Systems
                 }
             }
 
-            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen;
+            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen;
             if (shouldShow)
             {
                 ShowPromptPill();
@@ -263,13 +263,14 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        public bool CanInteract(ArenPlayerController player) => !EscMenuHud.IsMenuOpen;
+        public bool CanInteract(ArenPlayerController player) =>
+            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !DialogueBoxHud.IsDialogueOpen;
 
-        public string GetInteractPrompt() => _unlocked ? "[E] Bản đồ & Dịch chuyển" : "[E] Đốt lửa trại & Nghỉ";
+        public string GetInteractPrompt() => _unlocked ? "[E] Nghỉ, Lưu / Tải & Dịch chuyển" : "[E] Đốt lửa trại & Nghỉ";
 
         public void Interact(ArenPlayerController player)
         {
-            if (EscMenuHud.IsMenuOpen) return;
+            if (!CanInteract(player)) return;
             CheckpointManager.Instance.RestAtCheckpoint(this);
             RefreshVisualState();
         }

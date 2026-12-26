@@ -114631,6 +114631,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1309008475}
   - component: {fileID: 1309008476}
+  - component: {fileID: 1309008477}
   m_Layer: 0
   m_Name: Interact_MiraBackpack
   m_TagString: Untagged
@@ -114699,6 +114700,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.5, y: 1.5}
   m_EdgeRadius: 0
+--- !u!114 &1309008477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1309008474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3036f1d255bfde458fbb9911e99d243, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.StoryClueInteractable
+  clueKind: 0
+  linkedPropRenderer: {fileID: 1294805920}
+  interactRadius: 1.65
 --- !u!1 &1312239313
 GameObject:
   m_ObjectHideFlags: 0
@@ -190964,6 +190980,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2091973818}
   - component: {fileID: 2091973819}
+  - component: {fileID: 2091973820}
   m_Layer: 0
   m_Name: Interact_JournalPage
   m_TagString: Untagged
@@ -191032,6 +191049,21 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.4, y: 1.4}
   m_EdgeRadius: 0
+--- !u!114 &2091973820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2091973817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3036f1d255bfde458fbb9911e99d243, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.StoryClueInteractable
+  clueKind: 1
+  linkedPropRenderer: {fileID: 1832228069}
+  interactRadius: 1.65
 --- !u!1 &2092162585
 GameObject:
   m_ObjectHideFlags: 0

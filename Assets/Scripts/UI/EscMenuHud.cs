@@ -40,9 +40,6 @@ namespace ThungLungVanMoc.UI
 
         [SerializeField] private string mainMenuSceneName = "MainMenu";
 
-        // TEST ONLY — disable or delete before final release
-        [SerializeField] private bool enableDebugDeleteSaveButton = true;
-
         private const string PrefFullscreen = "Display_Fullscreen";
         private const string PrefUiZoomStep = "Display_ZoomStep";
         private const int TabCount = 6;
@@ -558,6 +555,7 @@ namespace ThungLungVanMoc.UI
             {
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
+                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed) return;
                     if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
                     else if (_popupOpen) { PlayUi(UiSfxId.Click); CloseActionPopup(); }
                     else if (IsMenuOpen) CloseMenuInternal(playCloseSfx: true);
@@ -1218,30 +1216,44 @@ namespace ThungLungVanMoc.UI
             if (_volSfxPct != null) _volSfxPct.text = $"{Mathf.RoundToInt(sx * 100f)}%";
             if (_volBgmPct != null) _volBgmPct.text = $"{Mathf.RoundToInt(bg * 100f)}%";
 
-            bool hasSave = SaveSystem.HasSaveFile();
+            SaveSlotSummary[] allSlots = SaveSystem.GetAllSlotSummaries();
+            int usedSlots = 0;
+            SaveSlotSummary latestSlot = null;
+            for (int i = 0; i < allSlots.Length; i++)
+            {
+                if (allSlots[i] != null && allSlots[i].hasData)
+                {
+                    usedSlots++;
+                    if (allSlots[i].isMostRecent || latestSlot == null) latestSlot = allSlots[i];
+                }
+            }
+            bool hasSave = usedSlots > 0;
             if (_sysSaveStatusTxt != null)
             {
                 CheckpointDefinition cp = CheckpointManager.GetDefinition(PlayerProgressState.Instance.LastCheckpointId);
+                string latestStr = latestSlot != null
+                    ? $"Ô {latestSlot.slotIndex} · {latestSlot.locationName} ({latestSlot.savedAtDisplay})"
+                    : "Chưa lưu";
                 _sysSaveStatusTxt.text =
-                    $"Cơ chế lưu:  <color=#F2CF78>Tự động lưu khi nhấn [E] bên lửa trại</color>\n" +
-                    $"Lần lưu gần nhất:  <color=#F2CF78>{(hasSave ? SaveSystem.LastSavedDisplay : "Chưa lưu")}</color>\n" +
+                    $"Cơ chế lưu:  <color=#F2CF78>Chọn 1 trong {SaveSystem.SlotCount} ô tại Lửa Trại ({usedSlots}/{SaveSystem.SlotCount} ô đã dùng)</color>\n" +
+                    $"Bản lưu gần nhất:  <color=#F2CF78>{latestStr}</color>\n" +
                     $"Lửa trại hồi sinh:  <color=#F2CF78>{(cp != null ? cp.displayName : "Làng Mộc Khê")}</color>";
             }
 
             if (_sysDeleteSaveBtn != null)
             {
-                _sysDeleteSaveBtn.gameObject.SetActive(enableDebugDeleteSaveButton);
+                _sysDeleteSaveBtn.gameObject.SetActive(true);
                 if (_sysDeleteSaveBtnBg != null)
                 {
                     _sysDeleteSaveBtnBg.color = hasSave
-                        ? new Color(0.50f, 0.22f, 0.19f, 1f)
+                        ? new Color(0.18f, 0.36f, 0.22f, 1f)
                         : new Color(0.32f, 0.28f, 0.26f, 0.88f);
                 }
                 if (_sysDeleteSaveBtnTxt != null)
                 {
                     _sysDeleteSaveBtnTxt.text = hasSave
-                        ? "Xóa File Lưu (Test)\n<size=12><color=#E2CCB0>(Chỉ dùng để test)</color></size>"
-                        : "Xóa File Lưu (Chưa có file lưu)";
+                        ? $"Tải / Quản Lý Ô Lưu ({usedSlots}/{SaveSystem.SlotCount} Ô)"
+                        : "Tải / Quản Lý Ô Lưu (Chưa có bản lưu)";
                     _sysDeleteSaveBtnTxt.color = hasSave ? ColCream : ColMuted;
                 }
             }
@@ -1309,19 +1321,42 @@ namespace ThungLungVanMoc.UI
 
         private static void EnsureEventSystem()
         {
-            EventSystem es = FindFirstObjectByType<EventSystem>();
-            if (es == null)
+            EventSystem[] all = FindObjectsByType<EventSystem>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            EventSystem keep = null;
+            if (all != null && all.Length > 0)
+            {
+                // Prefer a scene-owned EventSystem (e.g. MainMenu) over a previously created persistent fallback
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i].gameObject.scene.name != "DontDestroyOnLoad")
+                    {
+                        keep = all[i];
+                        break;
+                    }
+                }
+                if (keep == null) keep = all[0];
+
+                for (int i = 0; i < all.Length; i++)
+                {
+                    if (all[i] != null && all[i] != keep)
+                    {
+                        Destroy(all[i].gameObject);
+                    }
+                }
+            }
+
+            if (keep == null)
             {
                 GameObject esGo = new GameObject("EventSystem");
-                es = esGo.AddComponent<EventSystem>();
+                keep = esGo.AddComponent<EventSystem>();
                 esGo.AddComponent<InputSystemUIInputModule>();
                 DontDestroyOnLoad(esGo);
             }
-            else if (es.GetComponent<InputSystemUIInputModule>() == null)
+            else if (keep.GetComponent<InputSystemUIInputModule>() == null)
             {
-                BaseInputModule legacy = es.GetComponent<BaseInputModule>();
+                BaseInputModule legacy = keep.GetComponent<BaseInputModule>();
                 if (legacy != null) Destroy(legacy);
-                es.gameObject.AddComponent<InputSystemUIInputModule>();
+                keep.gameObject.AddComponent<InputSystemUIInputModule>();
             }
         }
 
@@ -2389,22 +2424,17 @@ namespace ThungLungVanMoc.UI
             _sysSaveStatusTxt.lineSpacing = 1.48f;
             Stretch(_sysSaveStatusTxt.rectTransform, 22f, 10f, -22f, -10f);
 
-            // Temporary test button: Xóa File Lưu (Test) gated by enableDebugDeleteSaveButton
-            _sysDeleteSaveBtn = CreateSysActionButton(_sysSubPanels[3].transform, "Xóa File Lưu (Test)", -260f, new Color(0.50f, 0.22f, 0.19f, 1f), () =>
+            // Load / Manage 4 Save Slots button (Load & Delete from ESC; Saving stays campfire-only!)
+            _sysDeleteSaveBtn = CreateSysActionButton(_sysSubPanels[3].transform, "Tải / Quản Lý Ô Lưu", -260f, new Color(0.18f, 0.36f, 0.22f, 1f), () =>
             {
-                if (!SaveSystem.HasSaveFile())
+                if (!SaveSystem.HasAnySave())
                 {
                     PlayUi(UiSfxId.Error);
-                    ShowToastInternal("Chưa có file lưu (save_slot0.json) để xóa.", 2.0f);
+                    ShowToastInternal("Chưa có ô lưu nào. Hãy nhấn [E] tại Lửa Trại để lưu tiến trình!", 2.4f);
                     return;
                 }
                 PlayUi(UiSfxId.Click);
-                OpenConfirmModal(
-                    "XÓA FILE LƯU (TEST)",
-                    "Xóa toàn bộ dữ liệu đã lưu (save_slot0.json) và chơi lại từ đầu?",
-                    "Xác Nhận Xóa",
-                    new Color(0.54f, 0.20f, 0.17f, 1f),
-                    ExecuteDeleteCurrentSaveAndRestart);
+                SaveSlotMenuHud.OpenSlotPicker(SaveSlotMenuMode.EscLoad, onClosed: RefreshSystemTab);
             }, out _sysDeleteSaveBtnBg, out _sysDeleteSaveBtnTxt, height: 60f);
             _sysDeleteSaveBtnTxt.supportRichText = true;
 

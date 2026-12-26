@@ -871,6 +871,7 @@ namespace ThungLungVanMoc.Systems
             }
 
             GameAudioManager.Instance?.PlayEnemyDeath(gameObject.name, isBoss);
+            Chapter1QuestDriver.NotifyEnemyDefeated(this);
             OnEnemyDefeated?.Invoke(this);
 
             bool shouldDestroy = isBoss || _destroyOnDeath;

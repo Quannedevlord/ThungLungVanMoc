@@ -182,9 +182,18 @@ namespace ThungLungVanMoc.UI
 
         public void RefreshContinueButton()
         {
-            GameSaveData jsonSave = SaveSystem.Load();
-            bool hasPrefSave = GameSaveSystem.TryLoadSave(out GameSaveSystem.SaveData prefSave);
-            bool hasSave = jsonSave != null || hasPrefSave;
+            SaveSlotSummary[] slots = SaveSystem.GetAllSlotSummaries();
+            int usedCount = 0;
+            SaveSlotSummary latest = null;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] != null && slots[i].hasData)
+                {
+                    usedCount++;
+                    if (slots[i].isMostRecent || latest == null) latest = slots[i];
+                }
+            }
+            bool hasSave = usedCount > 0 && latest != null;
 
             if (continueButton != null)
             {
@@ -195,18 +204,10 @@ namespace ThungLungVanMoc.UI
 
             if (continueSubLabel != null)
             {
-                if (jsonSave != null)
+                if (hasSave)
                 {
-                    CheckpointDefinition cp = CheckpointManager.GetDefinition(jsonSave.lastCheckpointId);
-                    string mapLabel = cp != null ? cp.displayName : "Làng Mộc Khê";
-                    string swordTag = jsonSave.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
-                    continueSubLabel.text = $"{mapLabel} · Lv {Mathf.Max(1, jsonSave.level)} · {swordTag}";
-                }
-                else if (hasPrefSave && prefSave != null)
-                {
-                    string mapLabel = GameSaveSystem.GetMapDisplayName(prefSave.sceneName);
-                    string swordTag = prefSave.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
-                    continueSubLabel.text = $"{mapLabel} · {swordTag}";
+                    string swordTag = latest.hasSword ? "Kiếm Cổ" : "Chưa có kiếm";
+                    continueSubLabel.text = $"Ô {latest.slotIndex}: {latest.locationName} · Lv {latest.level} · {swordTag} ({usedCount}/{SaveSystem.SlotCount} ô)";
                 }
                 else
                 {
@@ -312,25 +313,47 @@ namespace ThungLungVanMoc.UI
         public void OnContinueClicked()
         {
             if (_isTransitioning) return;
-            if (!GameSaveSystem.PrepareContinueState(out string targetScene))
+            if (!SaveSystem.HasAnySave())
             {
                 RefreshContinueButton();
+                return;
+            }
+
+            if (mainColumnGroup != null)
+            {
+                mainColumnGroup.alpha = 0f;
+                mainColumnGroup.interactable = false;
+                mainColumnGroup.blocksRaycasts = false;
+            }
+
+            SaveSlotMenuHud.OpenSlotPicker(
+                SaveSlotMenuMode.MainMenuLoad,
+                onMainMenuSlotSelected: OnMainMenuSlotChosen,
+                onClosed: OnSaveSlotOverlayClosed);
+        }
+
+        private void OnMainMenuSlotChosen(int slotIndex)
+        {
+            if (_isTransitioning) return;
+            if (!GameSaveSystem.PrepareLoadSlotState(slotIndex, out string targetScene))
+            {
+                OnSaveSlotOverlayClosed();
                 return;
             }
             StartCoroutine(TransitionToSceneRoutine(targetScene));
         }
 
+        private void OnSaveSlotOverlayClosed()
+        {
+            RefreshContinueButton();
+            ShowMain(playSound: false);
+        }
+
         public void OnNewGameClicked()
         {
             if (_isTransitioning) return;
-            if (GameSaveSystem.HasSaveData())
-            {
-                ShowConfirmNewGame();
-            }
-            else
-            {
-                StartFreshAdventure();
-            }
+            // With 4 independent save slots, New Game starts cleanly without deleting any existing slot!
+            StartFreshAdventure();
         }
 
         public void StartFreshAdventure()
@@ -531,6 +554,7 @@ namespace ThungLungVanMoc.UI
         private void HandleBackAndFocusRecovery()
         {
             if (_isTransitioning) return;
+            if (SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed) return;
 
             bool backPressed = (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
                             || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);

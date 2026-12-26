@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using ThungLungVanMoc.Player;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ThungLungVanMoc.Systems
 {
@@ -19,7 +21,8 @@ namespace ThungLungVanMoc.Systems
     [Serializable]
     public sealed class GameSaveData
     {
-        public int version = 2;
+        public int version = 3;
+        public int slotIndex = 1;
         public bool hasSword;
         public int level = 1;
         public int currentExp;
@@ -31,91 +34,358 @@ namespace ThungLungVanMoc.Systems
         public List<string> defeatedBossIds = new List<string>();
         public string lastSavedIsoUtc = string.Empty;
 
-        // Phase 1 dual skill/talent ranks & 3+3 equipped loadouts (Phase 2 combat execution reads these!)
+        // Multi-slot display metadata (v3+)
+        public string sceneName = "Map1A_MocKhe";
+        public string locationDisplayName = "Làng Mộc Khê";
+        public string activeQuestTitle = string.Empty;
+        public float timeHours = 11.5f;
+        public int defeatedMonsters;
+
+        // Dual skill/talent ranks & 3+3 equipped loadouts
         public List<SkillRankSaveEntry> skillRanks = new List<SkillRankSaveEntry>();
         public List<string> equippedActiveSkillIds = new List<string>();
         public List<string> equippedPassiveTalentIds = new List<string>();
-        public List<string> equippedPassiveSkillIds = new List<string>(); // legacy alias kept safe
+        public List<string> equippedPassiveSkillIds = new List<string>();
 
-        // Default-empty QuestSystem state
+        // QuestSystem state
         public List<QuestEntryData> acceptedQuests = new List<QuestEntryData>();
 
-        // Future-ready Step 5 inventory defaults
+        // Inventory & gold
         public List<string> inventoryItemIds = new List<string>();
         public int gold;
     }
 
+    public sealed class SaveSlotSummary
+    {
+        public int slotIndex;
+        public bool hasData;
+        public bool isMostRecent;
+        public bool isActiveSlot;
+        public int level;
+        public bool hasSword;
+        public string sceneName;
+        public string locationName;
+        public string activeQuestTitle;
+        public string timeOfDayLabel;
+        public string savedAtDisplay;
+        public long savedUtcTicks;
+        public int unlockedCheckpoints;
+        public int completedQuests;
+    }
+
     /// <summary>
-    /// He thong Luu / Tai tien trinh bang JSON (JsonUtility) tai Application.persistentDataPath/save_slot0.json.
-    /// Tu dong tuong thich nguoc voi file save v1 (tu dong cap diem thien phu neu chua co).
+    /// He thong Luu / Tai da o (4 o luu doc lap: save_slot_1.json .. save_slot_4.json)
+    /// tai Application.persistentDataPath. Tu dong di tru file luu cu (save_slot0.json) sang O 1
+    /// de bao toan tien trinh cu cua nguoi choi.
     /// </summary>
     public static class SaveSystem
     {
-        private const string SaveFileName = "save_slot0.json";
+        public const int SlotCount = 4;
+        private const string LegacyFileName = "save_slot0.json";
 
-        public static string SavePath => Path.Combine(Application.persistentDataPath, SaveFileName);
+        private static bool _legacyChecked;
+
+        public static int ActiveSlotIndex { get; private set; } = 1;
+        public static bool SuppressAutoLoadOnAwake { get; set; }
         public static string LastSavedDisplay { get; private set; } = "Chưa lưu";
+
+        public static string SavePath => GetSlotPath(ActiveSlotIndex);
+        public static string LegacySavePath => Path.Combine(Application.persistentDataPath, LegacyFileName);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
         {
+            _legacyChecked = false;
+            ActiveSlotIndex = 1;
+            SuppressAutoLoadOnAwake = false;
             LastSavedDisplay = "Chưa lưu";
         }
 
-        public static bool HasSaveFile()
+        public static int ClampSlot(int slotIndex) => Mathf.Clamp(slotIndex, 1, SlotCount);
+
+        public static string GetSlotPath(int slotIndex)
         {
-            try { return File.Exists(SavePath); }
+            int idx = ClampSlot(slotIndex);
+            return Path.Combine(Application.persistentDataPath, $"save_slot_{idx}.json");
+        }
+
+        public static void EnsureLegacyMigrated()
+        {
+            if (_legacyChecked) return;
+            _legacyChecked = true;
+            try
+            {
+                string legacy = LegacySavePath;
+                if (!File.Exists(legacy)) return;
+
+                string slot1 = GetSlotPath(1);
+                if (!File.Exists(slot1))
+                {
+                    string dir = Path.GetDirectoryName(slot1);
+                    if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                        Directory.CreateDirectory(dir);
+                    File.Copy(legacy, slot1, overwrite: false);
+                }
+
+                if (File.Exists(slot1))
+                {
+                    File.Delete(legacy);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveSystem] Khong the di tru file save cu: {ex.Message}");
+            }
+        }
+
+        public static bool HasSlot(int slotIndex)
+        {
+            EnsureLegacyMigrated();
+            if (slotIndex < 1 || slotIndex > SlotCount) return false;
+            try { return File.Exists(GetSlotPath(slotIndex)); }
             catch { return false; }
         }
 
-        public static bool Save(PlayerProgressState state)
+        public static bool HasAnySave()
+        {
+            EnsureLegacyMigrated();
+            for (int i = 1; i <= SlotCount; i++)
+            {
+                if (HasSlot(i)) return true;
+            }
+            return false;
+        }
+
+        public static bool HasSaveFile() => HasAnySave();
+
+        public static int GetMostRecentSlotIndex()
+        {
+            EnsureLegacyMigrated();
+            int bestSlot = 0;
+            long bestTicks = long.MinValue;
+            for (int i = 1; i <= SlotCount; i++)
+            {
+                SaveSlotSummary s = BuildSlotSummaryInternal(i);
+                if (!s.hasData) continue;
+                if (s.savedUtcTicks > bestTicks)
+                {
+                    bestTicks = s.savedUtcTicks;
+                    bestSlot = i;
+                }
+            }
+            return bestSlot;
+        }
+
+        public static SaveSlotSummary GetSlotSummary(int slotIndex)
+        {
+            EnsureLegacyMigrated();
+            int idx = ClampSlot(slotIndex);
+            int recent = GetMostRecentSlotIndex();
+            SaveSlotSummary s = BuildSlotSummaryInternal(idx);
+            s.isMostRecent = s.hasData && idx == recent;
+            s.isActiveSlot = s.hasData && idx == ActiveSlotIndex;
+            return s;
+        }
+
+        public static SaveSlotSummary[] GetAllSlotSummaries()
+        {
+            EnsureLegacyMigrated();
+            SaveSlotSummary[] list = new SaveSlotSummary[SlotCount];
+            int recentSlot = 0;
+            long bestTicks = long.MinValue;
+
+            for (int i = 0; i < SlotCount; i++)
+            {
+                SaveSlotSummary s = BuildSlotSummaryInternal(i + 1);
+                list[i] = s;
+                if (s.hasData && s.savedUtcTicks > bestTicks)
+                {
+                    bestTicks = s.savedUtcTicks;
+                    recentSlot = s.slotIndex;
+                }
+            }
+
+            for (int i = 0; i < SlotCount; i++)
+            {
+                list[i].isMostRecent = list[i].hasData && list[i].slotIndex == recentSlot;
+                list[i].isActiveSlot = list[i].hasData && list[i].slotIndex == ActiveSlotIndex;
+            }
+
+            return list;
+        }
+
+        private static SaveSlotSummary BuildSlotSummaryInternal(int slotIndex)
+        {
+            SaveSlotSummary summary = new SaveSlotSummary
+            {
+                slotIndex = slotIndex,
+                hasData = false,
+                level = 1,
+                locationName = "Ô trống",
+                activeQuestTitle = string.Empty,
+                timeOfDayLabel = string.Empty,
+                savedAtDisplay = "Chưa có dữ liệu",
+                savedUtcTicks = 0L
+            };
+
+            string path = GetSlotPath(slotIndex);
+            if (!File.Exists(path)) return summary;
+
+            GameSaveData data = LoadSlotRaw(slotIndex, updateDisplay: false);
+            if (data == null) return summary;
+
+            DateTime utcTime = ResolveSavedUtcTime(data, path);
+            CheckpointDefinition cp = CheckpointManager.GetDefinition(data.lastCheckpointId);
+            string locName = !string.IsNullOrWhiteSpace(data.locationDisplayName)
+                ? data.locationDisplayName
+                : (cp != null ? cp.displayName : CheckpointManager.GetMapDisplayName(data.sceneName));
+
+            string questTitle = data.activeQuestTitle;
+            int completedCount = 0;
+            if (data.acceptedQuests != null)
+            {
+                for (int i = 0; i < data.acceptedQuests.Count; i++)
+                {
+                    QuestEntryData q = data.acceptedQuests[i];
+                    if (q == null) continue;
+                    if (q.isCompleted)
+                    {
+                        completedCount++;
+                    }
+                    else if (string.IsNullOrWhiteSpace(questTitle) && q.category == QuestCategory.MainCombat)
+                    {
+                        questTitle = q.title;
+                    }
+                }
+                if (string.IsNullOrWhiteSpace(questTitle))
+                {
+                    for (int i = 0; i < data.acceptedQuests.Count; i++)
+                    {
+                        QuestEntryData q = data.acceptedQuests[i];
+                        if (q != null && !q.isCompleted)
+                        {
+                            questTitle = q.title;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(questTitle))
+            {
+                bool bossDone = data.defeatedBossIds != null && data.defeatedBossIds.Contains("boss_guardian_map1d");
+                questTitle = bossDone ? "Hoàn thành Chương 1" : "Chưa nhận nhiệm vụ";
+            }
+
+            summary.hasData = true;
+            summary.level = Mathf.Max(1, data.level);
+            summary.hasSword = data.hasSword;
+            summary.sceneName = !string.IsNullOrWhiteSpace(data.sceneName)
+                ? data.sceneName
+                : (cp != null ? cp.sceneName : "Map1A_MocKhe");
+            summary.locationName = locName;
+            summary.activeQuestTitle = questTitle;
+            summary.timeOfDayLabel = FormatInGameTimeLabel(data.timeHours);
+            summary.savedAtDisplay = utcTime.ToLocalTime().ToString("HH:mm · dd/MM/yyyy");
+            summary.savedUtcTicks = utcTime.Ticks;
+            summary.unlockedCheckpoints = data.unlockedCheckpointIds != null ? data.unlockedCheckpointIds.Count : 1;
+            summary.completedQuests = completedCount;
+            return summary;
+        }
+
+        public static bool SaveToSlot(int slotIndex, PlayerProgressState state, string overrideSceneName = null, string overrideLocationName = null)
         {
             if (state == null) return false;
+            EnsureLegacyMigrated();
+            int idx = ClampSlot(slotIndex);
+
             try
             {
                 GameSaveData data = state.ExportSaveData();
-                data.version = 2;
+                data.version = 3;
+                data.slotIndex = idx;
+
                 if (QuestSystem.HasInstance)
                 {
                     data.acceptedQuests = QuestSystem.Instance.ExportQuests();
+                    QuestEntryData primary = QuestSystem.Instance.GetPrimaryTrackedQuest();
+                    data.activeQuestTitle = primary != null
+                        ? primary.title
+                        : (QuestSystem.Instance.IsQuestCompleted(QuestSystem.QuestCh1TempleBoss) ? "Hoàn thành Chương 1" : string.Empty);
                 }
+
+                CheckpointDefinition cp = CheckpointManager.GetDefinition(data.lastCheckpointId);
+                string activeScene = !string.IsNullOrWhiteSpace(overrideSceneName)
+                    ? overrideSceneName
+                    : (cp != null ? cp.sceneName : SceneManager.GetActiveScene().name);
+                if (!GameSaveSystem.IsGameplayScene(activeScene)) activeScene = "Map1A_MocKhe";
+
+                data.sceneName = activeScene;
+                data.locationDisplayName = !string.IsNullOrWhiteSpace(overrideLocationName)
+                    ? overrideLocationName
+                    : (cp != null ? cp.displayName : CheckpointManager.GetMapDisplayName(activeScene));
+                data.timeHours = GameTimeOfDayManager.Instance != null ? GameTimeOfDayManager.Instance.TimeHours : 11.5f;
+                data.defeatedMonsters = state.DefeatedMonsters;
 
                 DateTime now = DateTime.UtcNow;
                 data.lastSavedIsoUtc = now.ToString("o");
 
-                string dir = Path.GetDirectoryName(SavePath);
+                string path = GetSlotPath(idx);
+                string dir = Path.GetDirectoryName(path);
                 if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
                 {
                     Directory.CreateDirectory(dir);
                 }
 
                 string json = JsonUtility.ToJson(data, prettyPrint: true);
-                string tempPath = SavePath + ".tmp";
+                string tempPath = path + ".tmp";
                 File.WriteAllText(tempPath, json);
-                if (File.Exists(SavePath)) File.Delete(SavePath);
-                File.Move(tempPath, SavePath);
+                if (File.Exists(path)) File.Delete(path);
+                File.Move(tempPath, path);
 
-                LastSavedDisplay = now.ToLocalTime().ToString("HH:mm:ss dd/MM/yyyy");
+                ActiveSlotIndex = idx;
+                LastSavedDisplay = $"Ô {idx} · {now.ToLocalTime():HH:mm dd/MM/yyyy}";
                 return true;
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[SaveSystem] Khong the luu file JSON: {ex.Message}");
+                Debug.LogWarning($"[SaveSystem] Khong the luu file JSON (O {idx}): {ex.Message}");
                 return false;
             }
         }
 
+        public static bool Save(PlayerProgressState state)
+        {
+            return SaveToSlot(ActiveSlotIndex, state);
+        }
+
+        public static GameSaveData LoadSlot(int slotIndex)
+        {
+            EnsureLegacyMigrated();
+            return LoadSlotRaw(ClampSlot(slotIndex), updateDisplay: true);
+        }
+
         public static GameSaveData Load()
+        {
+            EnsureLegacyMigrated();
+            int slot = GetMostRecentSlotIndex();
+            if (slot <= 0) return null;
+            return LoadSlotRaw(slot, updateDisplay: true);
+        }
+
+        private static GameSaveData LoadSlotRaw(int slotIndex, bool updateDisplay)
         {
             try
             {
-                if (!File.Exists(SavePath)) return null;
-                string json = File.ReadAllText(SavePath);
+                string path = GetSlotPath(slotIndex);
+                if (!File.Exists(path)) return null;
+                string json = File.ReadAllText(path);
                 if (string.IsNullOrWhiteSpace(json)) return null;
 
                 GameSaveData data = JsonUtility.FromJson<GameSaveData>(json);
                 if (data == null) return null;
 
+                data.slotIndex = slotIndex;
                 if (data.unlockedCheckpointIds == null) data.unlockedCheckpointIds = new List<string>();
                 if (data.defeatedBossIds == null) data.defeatedBossIds = new List<string>();
                 if (data.skillRanks == null) data.skillRanks = new List<SkillRankSaveEntry>();
@@ -125,48 +395,140 @@ namespace ThungLungVanMoc.Systems
                 if (data.acceptedQuests == null) data.acceptedQuests = new List<QuestEntryData>();
                 if (data.inventoryItemIds == null) data.inventoryItemIds = new List<string>();
 
-                if (!string.IsNullOrEmpty(data.lastSavedIsoUtc) && DateTime.TryParse(data.lastSavedIsoUtc, out DateTime parsed))
-                    LastSavedDisplay = parsed.ToLocalTime().ToString("HH:mm:ss dd/MM/yyyy");
-                else
-                    LastSavedDisplay = File.GetLastWriteTime(SavePath).ToString("HH:mm:ss dd/MM/yyyy");
+                if (string.IsNullOrWhiteSpace(data.sceneName))
+                {
+                    CheckpointDefinition cp = CheckpointManager.GetDefinition(data.lastCheckpointId);
+                    data.sceneName = cp != null ? cp.sceneName : "Map1A_MocKhe";
+                }
+                if (string.IsNullOrWhiteSpace(data.locationDisplayName))
+                {
+                    CheckpointDefinition cp = CheckpointManager.GetDefinition(data.lastCheckpointId);
+                    data.locationDisplayName = cp != null ? cp.displayName : CheckpointManager.GetMapDisplayName(data.sceneName);
+                }
+                if (data.timeHours <= 0.001f && data.version < 3)
+                {
+                    data.timeHours = 11.5f;
+                }
+
+                if (updateDisplay)
+                {
+                    DateTime utc = ResolveSavedUtcTime(data, path);
+                    LastSavedDisplay = $"Ô {slotIndex} · {utc.ToLocalTime():HH:mm dd/MM/yyyy}";
+                }
 
                 return data;
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[SaveSystem] Khong the doc file JSON: {ex.Message}");
+                Debug.LogWarning($"[SaveSystem] Khong the doc file JSON (O {slotIndex}): {ex.Message}");
                 return null;
             }
+        }
+
+        public static bool TryLoadSlotInto(int slotIndex, PlayerProgressState state)
+        {
+            if (state == null) return false;
+            int idx = ClampSlot(slotIndex);
+            GameSaveData data = LoadSlot(idx);
+            if (data == null) return false;
+            ActiveSlotIndex = idx;
+            state.ApplyLoadedSaveData(data);
+            return true;
         }
 
         public static bool TryLoadInto(PlayerProgressState state)
         {
             if (state == null) return false;
-            GameSaveData data = Load();
-            if (data == null) return false;
-            state.ApplyLoadedSaveData(data);
-            return true;
+            int slot = GetMostRecentSlotIndex();
+            if (slot <= 0) return false;
+            return TryLoadSlotInto(slot, state);
         }
 
-        public static bool DeleteCurrentSave()
+        public static bool DeleteSlot(int slotIndex)
         {
+            EnsureLegacyMigrated();
+            int idx = ClampSlot(slotIndex);
             try
             {
-                if (File.Exists(SavePath)) File.Delete(SavePath);
-                string tmp = SavePath + ".tmp";
+                string path = GetSlotPath(idx);
+                if (File.Exists(path)) File.Delete(path);
+                string tmp = path + ".tmp";
                 if (File.Exists(tmp)) File.Delete(tmp);
-                string bak = SavePath + ".bak";
+                string bak = path + ".bak";
                 if (File.Exists(bak)) File.Delete(bak);
-                LastSavedDisplay = "Chưa lưu";
+
+                int recent = GetMostRecentSlotIndex();
+                if (recent > 0)
+                {
+                    SaveSlotSummary s = BuildSlotSummaryInternal(recent);
+                    LastSavedDisplay = $"Ô {recent} · {s.savedAtDisplay}";
+                    if (ActiveSlotIndex == idx) ActiveSlotIndex = recent;
+                }
+                else
+                {
+                    LastSavedDisplay = "Chưa lưu";
+                    ActiveSlotIndex = 1;
+                }
                 return true;
             }
             catch (Exception ex)
             {
-                Debug.LogWarning($"[SaveSystem] Khong the xoa file JSON: {ex.Message}");
+                Debug.LogWarning($"[SaveSystem] Khong the xoa file JSON (O {idx}): {ex.Message}");
                 return false;
             }
         }
 
+        public static bool DeleteCurrentSave()
+        {
+            return DeleteSlot(ActiveSlotIndex);
+        }
+
+        public static bool DeleteAllSaves()
+        {
+            bool ok = true;
+            for (int i = 1; i <= SlotCount; i++)
+            {
+                ok &= DeleteSlot(i);
+            }
+            try
+            {
+                if (File.Exists(LegacySavePath)) File.Delete(LegacySavePath);
+            }
+            catch { }
+            LastSavedDisplay = "Chưa lưu";
+            ActiveSlotIndex = 1;
+            return ok;
+        }
+
         public static bool DeleteSave() => DeleteCurrentSave();
+
+        public static string FormatInGameTimeLabel(float timeHours)
+        {
+            float wrapped = Mathf.Repeat(timeHours, 24f);
+            int h = Mathf.FloorToInt(wrapped);
+            int m = Mathf.FloorToInt((wrapped - h) * 60f);
+            string period;
+            if (wrapped >= 5.5f && wrapped < 10.5f) period = "Sáng";
+            else if (wrapped >= 10.5f && wrapped < 15.5f) period = "Trưa";
+            else if (wrapped >= 15.5f && wrapped < 18.5f) period = "Chiều";
+            else period = "Tối";
+            return $"{period} {h:00}:{m:00}";
+        }
+
+        private static DateTime ResolveSavedUtcTime(GameSaveData data, string filePath)
+        {
+            if (data != null && !string.IsNullOrWhiteSpace(data.lastSavedIsoUtc) &&
+                DateTime.TryParse(data.lastSavedIsoUtc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTime parsed))
+            {
+                return parsed.Kind == DateTimeKind.Utc ? parsed : parsed.ToUniversalTime();
+            }
+
+            try
+            {
+                if (File.Exists(filePath)) return File.GetLastWriteTimeUtc(filePath);
+            }
+            catch { }
+            return DateTime.UtcNow;
+        }
     }
 }

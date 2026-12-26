@@ -1670,7 +1670,9 @@ namespace ThungLungVanMoc.EditorTools
             PlaceHubNpc(npcs, "NPC_Villager",      "npc_villager",      new Vector3(-9.50f,  -6.55f, 0f));
 
             // Cac diem tuong tac co san duoc giu nguyen hop dong
-            CreateTriggerZone(npcs, "Interact_NoticeBoard", new Vector3(-4.2f, 2.65f, 0f), new Vector2(1.8f, 1.5f));
+            GameObject noticeBoard = CreateTriggerZone(npcs, "Interact_NoticeBoard", new Vector3(-4.2f, 2.65f, 0f), new Vector2(1.8f, 1.5f));
+            StoryClueInteractable noticeClue = noticeBoard.AddComponent<StoryClueInteractable>();
+            noticeClue.Configure(StoryClueKind.VillageNoticeBoard, null);
             CreateTriggerZone(npcs, "Interact_VillageWell", new Vector3(0.0f, -0.55f, 0f), new Vector2(4.1f, 2.5f));
             CreateTriggerZone(npcs, "Trigger_VoidFog_PreSword_Hint", new Vector3(0.0f, 18.45f, 0f), new Vector2(3.2f, 1.1f));
 
@@ -1719,6 +1721,7 @@ namespace ThungLungVanMoc.EditorTools
             trig.isTrigger = true;
             trig.size = new Vector2(1.85f, 1.85f);
             trig.offset = new Vector2(0f, 0.45f);
+            npc.AddComponent<VillageNpcInteractable>();
             return npc;
         }
 

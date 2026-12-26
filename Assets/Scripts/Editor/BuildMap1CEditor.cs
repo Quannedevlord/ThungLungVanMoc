@@ -128,6 +128,8 @@ namespace ThungLungVanMoc.EditorTools
         private static Animator _teleportVfxAnimatorRef;
         private static Light2D _teleportPointLightRef;
         private static CorruptedAmbientParticlesFX _ambientFxRef;
+        private static SpriteRenderer _miraBackpackRendererRef;
+        private static SpriteRenderer _journalPageRendererRef;
 
         [MenuItem("ThungLungVanMoc/4. Build Map 1C (Temple Gate)", priority = 4)]
         public static void BuildMap1C()
@@ -152,6 +154,8 @@ namespace ThungLungVanMoc.EditorTools
                 _teleportVfxAnimatorRef = null;
                 _teleportPointLightRef = null;
                 _ambientFxRef = null;
+                _miraBackpackRendererRef = null;
+                _journalPageRendererRef = null;
 
                 bool prefabsMissing =
                     AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.TeleportPortalVfxPrefabPath) == null ||
@@ -1312,10 +1316,12 @@ namespace ThungLungVanMoc.EditorTools
         private static void BuildStorytellingProps(Transform parent)
         {
             Transform miraClues = CreateGroup(parent, "Mira_Storytelling_Clues");
-            PlaceSprite(miraClues, "Prop_Mira_Backpack", "prop_1c_mira_backpack_64",
+            GameObject bpGo = PlaceSprite(miraClues, "Prop_Mira_Backpack", "prop_1c_mira_backpack_64",
                 new Vector3(-2.35f, -2.55f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(miraClues, "Prop_Journal_Page", "prop_1c_journal_page_64",
+            _miraBackpackRendererRef = bpGo != null ? bpGo.GetComponent<SpriteRenderer>() : null;
+            GameObject jpGo = PlaceSprite(miraClues, "Prop_Journal_Page", "prop_1c_journal_page_64",
                 new Vector3(-1.55f, -2.95f, 0f), "Props_Low", 5, false);
+            _journalPageRendererRef = jpGo != null ? jpGo.GetComponent<SpriteRenderer>() : null;
 
             PlaceSprite(miraClues, "Courtyard_Rubble_NW", "rubble_1c_blocks_64", new Vector3(-2.5f,  1.6f, 0f), "Props_Low", 4, false);
             PlaceSprite(miraClues, "Courtyard_Rubble_SE", "rubble_1c_blocks_64", new Vector3( 3.2f, -3.1f, 0f), "Props_Low", 4, false);
@@ -1721,8 +1727,10 @@ namespace ThungLungVanMoc.EditorTools
             bossMarker.emptyPedestalObject = _emptyPedestalRef;
 
             Transform interactables = CreateGroup(parent, "Interactables");
-            CreateTriggerZone(interactables, "Interact_MiraBackpack", new Vector3(-2.35f, -2.55f, 0f), new Vector2(1.5f, 1.5f));
-            CreateTriggerZone(interactables, "Interact_JournalPage",  new Vector3(-1.55f, -2.95f, 0f), new Vector2(1.4f, 1.4f));
+            GameObject bpInteract = CreateTriggerZone(interactables, "Interact_MiraBackpack", new Vector3(-2.35f, -2.55f, 0f), new Vector2(1.5f, 1.5f));
+            bpInteract.AddComponent<StoryClueInteractable>().Configure(StoryClueKind.MiraBackpack, _miraBackpackRendererRef);
+            GameObject jpInteract = CreateTriggerZone(interactables, "Interact_JournalPage",  new Vector3(-1.55f, -2.95f, 0f), new Vector2(1.4f, 1.4f));
+            jpInteract.AddComponent<StoryClueInteractable>().Configure(StoryClueKind.MiraJournalPage, _journalPageRendererRef);
 
             // Walk-on Central Teleport Pedestal: CircleCollider2D trigger (NO auto-teleport, press [E]!)
             GameObject daisInteract = new GameObject("Interact_TeleportDais");

@@ -259,8 +259,8 @@ namespace ThungLungVanMoc.Player
                 return;
             }
 
-            // Suppress all combat, rolling, movement & interact inputs while unified ESC menu is open
-            if (EscMenuHud.IsMenuOpen)
+            // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue or Save Slot menu is open
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -340,7 +340,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed)
             {
                 TryInteractNearest();
             }
@@ -393,7 +393,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || EscMenuHud.IsMenuOpen)
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -710,7 +710,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))

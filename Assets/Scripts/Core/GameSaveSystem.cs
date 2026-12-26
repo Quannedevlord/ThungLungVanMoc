@@ -1,18 +1,20 @@
 using System;
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ThungLungVanMoc.Systems
 {
     /// <summary>
-    /// Lightweight persistent JSON save system (PlayerPrefs) powering "Chơi mới" and "Tiếp tục"
-    /// from the Main Menu. Automatically checkpoints player progress whenever Aren enters or
-    /// transitions between gameplay maps or acquires the Ancient Sword.
+    /// Facade ket noi Main Menu ("Chơi mới" / "Tiếp tục"), Lua Trai va ESC Menu voi he thong
+    /// 4 o luu JSON (SaveSystem).
+    /// - "Chơi mới" bat dau hanh trinh sach trong bo nho ma KHONG xoa cac o da luu.
+    /// - "Tải ô lưu" khoi phuc dung trang thai nhan vat, nhiem vu, ky nang, lua trai &amp; gio trong game.
     /// </summary>
     public static class GameSaveSystem
     {
-        private const string SaveKey = "TLVM_SaveSlot_v1";
+        private const string LegacyPrefSaveKey = "TLVM_SaveSlot_v1";
         public const string FirstGameplayScene = "Map1A_MocKhe";
 
         [Serializable]
@@ -32,42 +34,20 @@ namespace ThungLungVanMoc.Systems
 
         public static bool HasSaveData()
         {
-            if (SaveSystem.HasSaveFile()) return true;
-            if (!PlayerPrefs.HasKey(SaveKey)) return false;
-            string raw = PlayerPrefs.GetString(SaveKey, string.Empty);
-            if (string.IsNullOrWhiteSpace(raw)) return false;
-            return TryLoadSave(out _);
+            return SaveSystem.HasAnySave();
         }
 
         public static bool TryLoadSave(out SaveData data)
         {
             data = null;
-            if (!PlayerPrefs.HasKey(SaveKey)) return false;
-            string raw = PlayerPrefs.GetString(SaveKey, string.Empty);
-            if (string.IsNullOrWhiteSpace(raw)) return false;
-
-            try
-            {
-                data = JsonUtility.FromJson<SaveData>(raw);
-                if (data == null || string.IsNullOrEmpty(data.sceneName))
-                {
-                    data = null;
-                    return false;
-                }
-                return true;
-            }
-            catch (Exception)
-            {
-                data = null;
-                return false;
-            }
+            return false;
         }
 
         public static void DeleteSave()
         {
-            if (PlayerPrefs.HasKey(SaveKey))
+            if (PlayerPrefs.HasKey(LegacyPrefSaveKey))
             {
-                PlayerPrefs.DeleteKey(SaveKey);
+                PlayerPrefs.DeleteKey(LegacyPrefSaveKey);
                 PlayerPrefs.Save();
             }
         }
@@ -81,55 +61,18 @@ namespace ThungLungVanMoc.Systems
         public static string GetMapDisplayName(string sceneName)
         {
             if (string.Equals(sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase)) return "Làng Mộc Khê";
-            if (string.Equals(sceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase)) return "Rừng Kiếm Cổ";
-            if (string.Equals(sceneName, "Map1C_TempleGate", StringComparison.OrdinalIgnoreCase)) return "Cổng Đền Cổ";
-            if (string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase)) return "Đấu Trường Thủ Hộ";
+            if (string.Equals(sceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase)) return "Kiếm Tràng";
+            if (string.Equals(sceneName, "Map1C_TempleGate", StringComparison.OrdinalIgnoreCase)) return "Cổng Đền";
+            if (string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase)) return "Đấu Trường Hộ Vệ";
             return "Làng Mộc Khê";
         }
 
+        /// <summary>
+        /// Kept as an explicit no-op: manual slot saving now happens ONLY at Campfire Checkpoints
+        /// so scene transitions or sword pickup never silently overwrite player save slots.
+        /// </summary>
         public static void SaveCurrentProgress(string overrideSceneName = null, Vector2? overridePos = null)
         {
-            string sceneName = !string.IsNullOrEmpty(overrideSceneName)
-                ? overrideSceneName
-                : SceneManager.GetActiveScene().name;
-            if (!IsGameplayScene(sceneName)) return;
-
-            SaveData data = new SaveData
-            {
-                sceneName = sceneName,
-                savedAtText = DateTime.Now.ToString("dd/MM HH:mm")
-            };
-
-            if (PlayerProgressState.HasInstance)
-            {
-                PlayerProgressState ps = PlayerProgressState.Instance;
-                data.hasSword = ps.HasSword;
-                data.currentHp = ps.CurrentHp;
-                data.maxHp = ps.MaxHp;
-                data.defeatedMonsters = ps.DefeatedMonsters;
-            }
-
-            if (overridePos.HasValue)
-            {
-                data.posX = overridePos.Value.x;
-                data.posY = overridePos.Value.y;
-                data.hasSavedPosition = true;
-            }
-            else if (ArenPlayerController.Instance != null)
-            {
-                Vector3 p = ArenPlayerController.Instance.transform.position;
-                data.posX = p.x;
-                data.posY = p.y;
-                data.hasSavedPosition = true;
-            }
-
-            if (GameTimeOfDayManager.Instance != null)
-            {
-                data.timeHours = GameTimeOfDayManager.Instance.TimeHours;
-            }
-
-            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(data));
-            PlayerPrefs.Save();
         }
 
         private static void DestroyExistingPlayerImmediateRef()
@@ -143,12 +86,16 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
+        /// <summary>
+        /// Starts a clean New Game run WITHOUT deleting any existing save slots on disk.
+        /// </summary>
         public static void PrepareNewGameState()
         {
-            DeleteSave();
-            SaveSystem.DeleteCurrentSave();
+            DeleteSave(); // Clean legacy PlayerPrefs key only; NEVER touch save_slot_1..4.json!
+            SaveSystem.SuppressAutoLoadOnAwake = true;
             DestroyExistingPlayerImmediateRef();
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            Chapter1QuestDriver.ResetSessionClues();
 
             if (PlayerProgressState.HasInstance)
             {
@@ -172,63 +119,91 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        public static bool PrepareContinueState(out string targetSceneName)
+        /// <summary>
+        /// Loads a specific save slot (1..4) into PlayerProgressState, QuestSystem, CheckpointManager &amp; TimeOfDay.
+        /// </summary>
+        public static bool PrepareLoadSlotState(int slotIndex, out string targetSceneName)
         {
             targetSceneName = FirstGameplayScene;
-            bool hasJsonSave = SaveSystem.HasSaveFile();
-            bool hasPrefSave = TryLoadSave(out SaveData prefData);
-            if (!hasJsonSave && !hasPrefSave) return false;
+            int idx = SaveSystem.ClampSlot(slotIndex);
+            GameSaveData data = SaveSystem.LoadSlot(idx);
+            if (data == null) return false;
 
+            SaveSystem.SuppressAutoLoadOnAwake = true;
             DestroyExistingPlayerImmediateRef();
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            Chapter1QuestDriver.ResetSessionClues();
 
-            if (hasJsonSave && SaveSystem.TryLoadInto(PlayerProgressState.Instance))
+            PlayerProgressState ps = PlayerProgressState.Instance;
+            if (!SaveSystem.TryLoadSlotInto(idx, ps)) return false;
+
+            CheckpointDefinition cp = CheckpointManager.GetDefinition(ps.LastCheckpointId);
+            if (cp != null)
             {
-                PlayerProgressState ps = PlayerProgressState.Instance;
-                CheckpointDefinition cp = CheckpointManager.GetDefinition(ps.LastCheckpointId);
-                if (cp != null)
-                {
-                    targetSceneName = cp.sceneName;
-                    ps.PendingCheckpointId = cp.checkpointId;
-                    ps.PendingSpawnMarker = cp.spawnMarkerName;
-                    ps.HasPendingSpawnPosition = false;
-                }
-                else if (hasPrefSave && prefData != null)
-                {
-                    targetSceneName = prefData.sceneName;
-                    ps.PendingCheckpointId = null;
-                    ps.PendingSpawnMarker = null;
-                    ps.HasPendingSpawnPosition = prefData.hasSavedPosition;
-                    ps.PendingSpawnPosition = new Vector2(prefData.posX, prefData.posY);
-                }
-
-                if (GameTimeOfDayManager.Instance != null)
-                {
-                    GameTimeOfDayManager.Instance.SetPaused(false);
-                    if (hasPrefSave && prefData != null)
-                        GameTimeOfDayManager.Instance.SetTimeHours(prefData.timeHours);
-                }
-                return true;
+                targetSceneName = cp.sceneName;
+                ps.PendingCheckpointId = cp.checkpointId;
+                ps.PendingSpawnMarker = cp.spawnMarkerName;
+                ps.HasPendingSpawnPosition = false;
+            }
+            else
+            {
+                targetSceneName = !string.IsNullOrWhiteSpace(data.sceneName) ? data.sceneName : FirstGameplayScene;
+                ps.PendingCheckpointId = null;
+                ps.PendingSpawnMarker = null;
+                ps.HasPendingSpawnPosition = false;
             }
 
-            if (!hasPrefSave || prefData == null) return false;
-
-            targetSceneName = prefData.sceneName;
-            PlayerProgressState.Instance.RestoreFromSave(
-                prefData.hasSword,
-                prefData.currentHp,
-                prefData.maxHp,
-                prefData.defeatedMonsters,
-                new Vector2(prefData.posX, prefData.posY),
-                prefData.hasSavedPosition);
+            if (CheckpointManager.HasInstance)
+            {
+                for (int i = 0; i < CheckpointManager.SceneCheckpoints.Count; i++)
+                {
+                    if (CheckpointManager.SceneCheckpoints[i] != null)
+                        CheckpointManager.SceneCheckpoints[i].RefreshVisualState();
+                }
+            }
 
             if (GameTimeOfDayManager.Instance != null)
             {
                 GameTimeOfDayManager.Instance.SetPaused(false);
-                GameTimeOfDayManager.Instance.SetTimeHours(prefData.timeHours);
+                GameTimeOfDayManager.Instance.SetTimeHours(data.timeHours);
+            }
+
+            if (Chapter1QuestDriver.Instance != null)
+            {
+                Chapter1QuestDriver.Instance.SyncRetroactiveProgress();
             }
 
             return true;
+        }
+
+        public static bool LoadSlotIntoGameplay(int slotIndex, string toastMessage = null)
+        {
+            if (!PrepareLoadSlotState(slotIndex, out string targetScene)) return false;
+
+            if (EscMenuHud.IsMenuOpen) EscMenuHud.CloseMenu(playCloseSfx: false);
+            DialogueBoxHud.CloseIfOpen();
+            Time.timeScale = 1f;
+
+            GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Teleport);
+            EscMenuHud.TriggerTransitionFade(0.42f);
+            SceneManager.LoadScene(targetScene);
+
+            if (!string.IsNullOrEmpty(toastMessage))
+            {
+                EscMenuHud.ShowToast(toastMessage, 2.5f);
+            }
+            return true;
+        }
+
+        public static bool PrepareContinueState(out string targetSceneName)
+        {
+            int latestSlot = SaveSystem.GetMostRecentSlotIndex();
+            if (latestSlot <= 0)
+            {
+                targetSceneName = FirstGameplayScene;
+                return false;
+            }
+            return PrepareLoadSlotState(latestSlot, out targetSceneName);
         }
     }
 }

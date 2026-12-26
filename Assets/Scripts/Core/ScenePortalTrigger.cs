@@ -27,6 +27,7 @@ namespace ThungLungVanMoc.Systems
         private bool _triggered;
         private bool _requireExitBeforeTrigger;
         private bool _playerInRange;
+        private float _lastLockedHintTime = -10f;
         private GUIStyle _promptStyle;
 
         public string TargetSceneName => targetSceneName;
@@ -126,7 +127,15 @@ namespace ThungLungVanMoc.Systems
             if (_requireExitBeforeTrigger || _triggered || EscMenuHud.IsMenuOpen) return;
             if (Time.unscaledTime < _globalReadyTime) return;
             if (string.IsNullOrEmpty(targetSceneName)) return;
-            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword) return;
+            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword)
+            {
+                if (Time.unscaledTime - _lastLockedHintTime >= 3.2f)
+                {
+                    _lastLockedHintTime = Time.unscaledTime;
+                    EscMenuHud.ShowToast("Cổng Bắc phủ dày Sương Rỗng! Hãy sang Kiếm Tràng phía Đông rút Thanh Kiếm Cổ trước.", 3.0f);
+                }
+                return;
+            }
 
             TriggerTransition();
         }
@@ -139,7 +148,15 @@ namespace ThungLungVanMoc.Systems
 
             ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
             if (player == null) return;
-            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword) return;
+            if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword)
+            {
+                if (Time.unscaledTime - _lastLockedHintTime >= 3.2f)
+                {
+                    _lastLockedHintTime = Time.unscaledTime;
+                    EscMenuHud.ShowToast("Cổng Bắc phủ dày Sương Rỗng! Hãy sang Kiếm Tràng phía Đông rút Thanh Kiếm Cổ trước.", 3.0f);
+                }
+                return;
+            }
 
             TriggerTransition();
         }

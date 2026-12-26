@@ -468,6 +468,7 @@ namespace ThungLungVanMoc.Systems
             }
             ActiveStandingCheckpoint = null;
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
+            Chapter1QuestDriver.ResetSessionClues();
             for (int i = 0; i < _sceneCheckpoints.Count; i++)
                 if (_sceneCheckpoints[i] != null) _sceneCheckpoints[i].RefreshVisualState();
         }
@@ -480,14 +481,10 @@ namespace ThungLungVanMoc.Systems
             stats.UnlockCheckpoint(cp.CheckpointId, setAsLast: true);
             stats.RestoreFull();
             RespawnRegularEnemiesInActiveScene();
-
-            // ONLY authoritative save trigger in gameplay: resting/activating [E] at a campfire checkpoint
-            bool saved = SaveSystem.Save(stats);
             RefreshStandingCheckpoint();
 
             GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Campfire_Save);
-            EscMenuHud.ShowToast(saved ? "Đã tự động lưu tại Lửa Trại!" : $"Đã hồi phục tại {cp.DisplayName}", 2.2f);
-            EscMenuHud.OpenToTab(EscMenuTab.Map);
+            SaveSlotMenuHud.OpenCampfireMenu(cp);
         }
 
         public void RespawnRegularEnemiesInActiveScene()

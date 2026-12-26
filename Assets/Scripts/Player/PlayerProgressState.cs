@@ -208,7 +208,10 @@ namespace ThungLungVanMoc.Player
             _unlockedCheckpointIds.Add(CheckpointManager.VillageCheckpointId);
             _lastCheckpointId = CheckpointManager.VillageCheckpointId;
 
-            SaveSystem.TryLoadInto(this);
+            if (!SaveSystem.SuppressAutoLoadOnAwake)
+            {
+                SaveSystem.TryLoadInto(this);
+            }
             RecalculateTalentModifiers();
         }
 
@@ -534,13 +537,15 @@ namespace ThungLungVanMoc.Player
 
             return new GameSaveData
             {
-                version = 2,
+                version = 3,
+                slotIndex = SaveSystem.ActiveSlotIndex,
                 hasSword = HasSword,
                 level = _level,
                 currentExp = IsMaxLevel ? 0 : _currentExp,
                 unspentSkillPoints = _unspentSkillPoints,
                 unspentTalentPoints = _unspentTalentPoints,
                 currentHP = _currentHp,
+                defeatedMonsters = DefeatedMonsters,
                 lastCheckpointId = string.IsNullOrEmpty(_lastCheckpointId) ? CheckpointManager.VillageCheckpointId : _lastCheckpointId,
                 unlockedCheckpointIds = new List<string>(_unlockedCheckpointIds),
                 defeatedBossIds = new List<string>(_defeatedBossIds),
@@ -559,6 +564,7 @@ namespace ThungLungVanMoc.Player
             _level = Mathf.Clamp(data.level, 1, MaxLevel);
             _currentExp = IsMaxLevel ? 0 : Mathf.Max(0, data.currentExp);
             _unspentSkillPoints = Mathf.Max(0, data.unspentSkillPoints);
+            DefeatedMonsters = Mathf.Max(0, data.defeatedMonsters);
 
             _skillRanks.Clear();
             int spentTalent = 0;

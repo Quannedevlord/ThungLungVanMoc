@@ -77274,12 +77274,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ProjectedSpriteShadow
   shadowMaterial: {fileID: 2100000, guid: 80f5be53b56166d41b366e2c4bb75c24, type: 2}
-  cleanSourceMaterial: {fileID: 2100000, guid: 48c794a2a7f71ee40b051dadae3cdbd8, type: 2}
-  stripBakedBaseShadow: 1
+  cleanSourceMaterial: {fileID: 0}
+  stripBakedBaseShadow: 0
   shadowSortingLayer: GroundDetail
   shadowSortingOrder: 4
-  groundOffsetY: 0.125
-  shadowOpacity: 1
+  groundOffsetY: 0.04
+  shadowOpacity: 0.92
   useParallelWallOffset: 0
   parallelWallOffset: {x: 0.26, y: -0.08}
   isFoliageShadow: 0
@@ -77300,15 +77300,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 180dbda9756b28343994efeea409be76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.RpgEnemyController
-  maxHp: 250
-  moveSpeed: 2.2
-  aggroRange: 8.5
-  attackRange: 1.45
-  attackCooldown: 1.15
-  attackDamage: 24
+  archetype: 3
   isBoss: 1
   bossId: boss_guardian_map1d
   bossDisplayName: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110\u1EC1n"
+  maxHp: 250
+  moveSpeed: 2.2
+  aggroRange: 8.5
+  attackRange: 2.15
+  attackCooldown: 1.8
+  attackDamage: 24
+  windupDuration: 0.74
+  activeDuration: 0.26
+  recoveryDuration: 1.05
+  hitAreaRadius: 2.35
+  lungeDistance: 2.65
+  lungeWidth: 1.65
+  playEntranceOnStart: 1
+  overheadBarHeight: 0.82
   minExpDrop: 15
   maxExpDrop: 30
   baseHpOrbDropChance: 0.2
@@ -132002,7 +132011,7 @@ SpriteRenderer:
   m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7219666084804126338, guid: a8de61b92a0f6174ab8adc15f2221938, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.92}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

@@ -50,8 +50,9 @@ namespace ThungLungVanMoc.EditorTools
             lib.sfxSlash1       = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Slash_1.wav");
             lib.sfxSlash2       = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Slash_2.wav");
             lib.sfxSlash3Heavy  = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Slash_3_Heavy.wav");
-            lib.sfxSwordDraw    = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Sword_Draw.wav");
-            lib.sfxSwordSheathe = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Sword_Sheathe.wav");
+            lib.sfxSwordDraw      = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Sword_Draw.wav");
+            lib.sfxAltarSwordPull = LoadClip($"{SfxFolder}/Combat/SFX_Altar_Sword_Pull.wav");
+            lib.sfxSwordSheathe   = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Sword_Sheathe.wav");
             lib.sfxHitEnemy1    = LoadClip($"{SfxFolder}/Combat/SFX_Combat_Hit_Enemy_1.wav");
             lib.sfxHitEnemy2    = LoadClip($"{SfxFolder}/Combat/SFX_Combat_Hit_Enemy_2.wav");
             lib.sfxHitHeavy     = LoadClip($"{SfxFolder}/Combat/SFX_Combat_Hit_Heavy.wav");

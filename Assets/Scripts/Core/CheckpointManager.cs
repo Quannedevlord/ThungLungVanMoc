@@ -505,6 +505,15 @@ namespace ThungLungVanMoc.Systems
                 }
                 enemy.RespawnAtHome();
             }
+
+            RandomEnemySpawner[] spawners = FindObjectsByType<RandomEnemySpawner>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < spawners.Length; i++)
+            {
+                if (spawners[i] != null)
+                {
+                    spawners[i].RefreshSpawnsAfterCheckpointRest();
+                }
+            }
         }
 
         public bool TryTeleportToCheckpoint(string checkpointId)

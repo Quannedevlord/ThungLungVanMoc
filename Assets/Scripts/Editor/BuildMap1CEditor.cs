@@ -1319,6 +1319,11 @@ namespace ThungLungVanMoc.EditorTools
 
             PlaceSprite(miraClues, "Courtyard_Rubble_NW", "rubble_1c_blocks_64", new Vector3(-2.5f,  1.6f, 0f), "Props_Low", 4, false);
             PlaceSprite(miraClues, "Courtyard_Rubble_SE", "rubble_1c_blocks_64", new Vector3( 3.2f, -3.1f, 0f), "Props_Low", 4, false);
+
+            GameObject spawnerGo = new GameObject("RandomEnemySpawner_Map1C");
+            spawnerGo.transform.SetParent(parent, false);
+            RandomEnemySpawner spawner = spawnerGo.AddComponent<RandomEnemySpawner>();
+            spawner.ConfigureForMap1C();
         }
 
         #endregion

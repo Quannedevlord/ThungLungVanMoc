@@ -109425,6 +109425,93 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!1 &1296412000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1296412001}
+  - component: {fileID: 1296412002}
+  m_Layer: 0
+  m_Name: RandomEnemySpawner_Map1C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1296412001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296412000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1345515656}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1296412002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296412000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae8476cf2df5b1b41ac17a973ae64f75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.RandomEnemySpawner
+  spawnZones:
+  - serializedVersion: 2
+    x: -11.2
+    y: -6
+    width: 3.8
+    height: 9.8
+  - serializedVersion: 2
+    x: 8.4
+    y: -6
+    width: 3.2
+    height: 9.6
+  - serializedVersion: 2
+    x: -9
+    y: -8.4
+    width: 18.8
+    height: 2.4
+  - serializedVersion: 2
+    x: -4.2
+    y: -3.6
+    width: 2.8
+    height: 5.8
+  initialSpawnCount: 5
+  maxAliveEnemies: 6
+  initialStaggerDelay: 0.38
+  respawnIntervalSeconds: 10.5
+  slimeWeight: 0.32
+  wolfWeight: 0.68
+  forestSlimePrefabOverride: {fileID: 0}
+  corruptedWolfPrefabOverride: {fileID: 0}
+  slimeHp: 70
+  slimeSpeed: 1.75
+  slimeAggro: 5.8
+  slimeDamage: 11
+  wolfHp: 105
+  wolfSpeed: 2.95
+  wolfAggro: 6.9
+  wolfDamage: 17
+  minDistanceFromPlayer: 4.5
+  minDistanceFromCheckpoint: 4.2
+  minDistanceFromInteractables: 3
+  minDistanceBetweenEnemies: 2.4
+  obstacleClearanceRadius: 0.68
+  maxPlacementAttempts: 40
 --- !u!1 &1298219061
 GameObject:
   m_ObjectHideFlags: 0
@@ -115139,6 +115226,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2094316021}
+  - {fileID: 1296412001}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1351166330

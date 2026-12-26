@@ -50,6 +50,9 @@ namespace ThungLungVanMoc.Systems
         private float _fadeDuration;
         private float _fadeOutStartVol;
         private bool _isFading;
+        private float _bgmDuckFactor = 1f;
+        private float _bgmDuckHoldTimer;
+        private float _bgmDuckTarget = 1f;
 
         private string _activeSceneName;
         private bool _lastMap1ANightState;
@@ -130,7 +133,7 @@ namespace ThungLungVanMoc.Systems
         }
 
         private float EffectiveBgmGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
-                                        * Mathf.Clamp01(bgmVolume) * Mathf.Clamp01(bgmVolume);
+                                        * Mathf.Clamp01(bgmVolume) * Mathf.Clamp01(bgmVolume) * _bgmDuckFactor;
 
         private float EffectiveSfxGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
                                         * Mathf.Clamp01(sfxVolume) * Mathf.Clamp01(sfxVolume);
@@ -336,6 +339,17 @@ namespace ThungLungVanMoc.Systems
         {
             if (!Application.isPlaying) return;
 
+            // Temporary non-destructive BGM ducking for heroic ceremony SFX (never alters player's Music slider!)
+            if (_bgmDuckHoldTimer > 0f)
+            {
+                _bgmDuckHoldTimer = Mathf.Max(0f, _bgmDuckHoldTimer - Time.unscaledDeltaTime);
+                _bgmDuckFactor = Mathf.MoveTowards(_bgmDuckFactor, _bgmDuckTarget, Time.unscaledDeltaTime * 5.5f);
+            }
+            else if (_bgmDuckFactor < 0.999f)
+            {
+                _bgmDuckFactor = Mathf.MoveTowards(_bgmDuckFactor, 1f, Time.unscaledDeltaTime * 1.45f);
+            }
+
             // Smooth crossfade between BGM decks (unscaled time so pauses never freeze music fades)
             float targetGain = EffectiveBgmGain;
             if (_isFading)
@@ -530,7 +544,19 @@ namespace ThungLungVanMoc.Systems
         public void PlaySwordDraw(float volumeScale = 1.0f)
         {
             if (audioLibrary == null) return;
-            PlaySfxClip(audioLibrary.sfxSwordDraw, 0.86f * Mathf.Clamp01(volumeScale), 0.98f, 1.02f);
+            PlaySfxClip(audioLibrary.sfxSwordDraw, 0.90f * Mathf.Clamp01(volumeScale), 0.97f, 1.03f);
+        }
+
+        public void PlayAltarSwordPull()
+        {
+            EnsureLibraryLoaded();
+            if (audioLibrary == null) return;
+            AudioClip clip = audioLibrary.sfxAltarSwordPull != null ? audioLibrary.sfxAltarSwordPull : audioLibrary.sfxSwordDraw;
+            if (clip == null) return;
+            // Temporarily duck BGM slightly so the sacred stone-unseal + steel ring + crystal arpeggio shine!
+            _bgmDuckTarget = 0.46f;
+            _bgmDuckHoldTimer = 1.55f;
+            PlaySfxClip(clip, 1.0f, 0.995f, 1.005f);
         }
 
         public void PlaySwordSheathe()

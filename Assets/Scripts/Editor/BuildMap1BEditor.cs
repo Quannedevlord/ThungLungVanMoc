@@ -886,53 +886,10 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void BuildCombatTutorialMonsters(Transform parent)
         {
-            Transform monsters = CreateGroup(parent, "Tutorial_Monsters");
-
-            GameObject slimePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.SlimePrefabPath);
-            GameObject wolfPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.WolfPrefabPath);
-
-            // Preserve exact tutorial Forest Slime coordinates & stats
-            Vector3[] slimePositions =
-            {
-                new Vector3(-6.8f,  1.2f, 0f),
-                new Vector3(-5.2f, -5.8f, 0f),
-                new Vector3(-0.8f, -7.8f, 0f)
-            };
-            for (int i = 0; i < slimePositions.Length; i++)
-            {
-                if (slimePrefab != null)
-                {
-                    GameObject inst = PrefabUtility.InstantiatePrefab(slimePrefab, monsters) as GameObject;
-                    if (inst != null)
-                    {
-                        inst.name = $"Monster_ForestSlime_0{i + 1}";
-                        inst.transform.position = slimePositions[i];
-                        RpgEnemyController enemy = inst.AddComponent<RpgEnemyController>();
-                        enemy.ConfigurePreset(50, 1.5f, 5.2f, 0.78f, 8, false);
-                    }
-                }
-            }
-
-            // Preserve exact tutorial Corrupted Wolf coordinates & stats
-            Vector3[] wolfPositions =
-            {
-                new Vector3(2.4f, -3.6f, 0f),
-                new Vector3(5.2f, -1.2f, 0f)
-            };
-            for (int i = 0; i < wolfPositions.Length; i++)
-            {
-                if (wolfPrefab != null)
-                {
-                    GameObject inst = PrefabUtility.InstantiatePrefab(wolfPrefab, monsters) as GameObject;
-                    if (inst != null)
-                    {
-                        inst.name = $"Monster_CorruptedWolf_0{i + 1}";
-                        inst.transform.position = wolfPositions[i];
-                        RpgEnemyController enemy = inst.AddComponent<RpgEnemyController>();
-                        enemy.ConfigurePreset(75, 2.8f, 6.4f, 0.92f, 14, false);
-                    }
-                }
-            }
+            GameObject spawnerGo = new GameObject("RandomEnemySpawner_Map1B");
+            spawnerGo.transform.SetParent(parent, false);
+            RandomEnemySpawner spawner = spawnerGo.AddComponent<RandomEnemySpawner>();
+            spawner.ConfigureForMap1B();
         }
 
         #endregion

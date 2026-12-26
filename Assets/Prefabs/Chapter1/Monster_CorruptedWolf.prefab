@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1861708629467664266}
   - component: {fileID: 8139091859410500390}
   - component: {fileID: 5467825451152447470}
+  - component: {fileID: 3250808113907257409}
   m_Layer: 0
   m_Name: Monster_CorruptedWolf
   m_TagString: Untagged
@@ -150,4 +151,39 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.24}
-  m_Radius: 0.34
+  m_Radius: 0.3
+--- !u!114 &3250808113907257409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7907112970390732930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180dbda9756b28343994efeea409be76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.RpgEnemyController
+  archetype: 2
+  isBoss: 0
+  bossId: boss_guardian_map1d
+  bossDisplayName: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110\u1EC1n"
+  maxHp: 80
+  moveSpeed: 2.75
+  aggroRange: 6.5
+  attackRange: 1.72
+  attackCooldown: 1.38
+  attackDamage: 14
+  windupDuration: 0.48
+  activeDuration: 0.22
+  recoveryDuration: 0.74
+  hitAreaRadius: 1.18
+  lungeDistance: 2.05
+  lungeWidth: 0.9
+  playEntranceOnStart: 0
+  overheadBarHeight: 0.9
+  minExpDrop: 15
+  maxExpDrop: 30
+  baseHpOrbDropChance: 0.2
+  lowHpPityDropBonus: 0.12
+  lowHpPityThreshold: 0.4

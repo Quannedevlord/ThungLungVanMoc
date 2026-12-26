@@ -45,6 +45,7 @@ namespace ThungLungVanMoc.Systems
         public AudioClip sfxSlash2;
         public AudioClip sfxSlash3Heavy;
         public AudioClip sfxSwordDraw;
+        public AudioClip sfxAltarSwordPull;
         public AudioClip sfxSwordSheathe;
         public AudioClip sfxHitEnemy1;
         public AudioClip sfxHitEnemy2;

@@ -22,6 +22,7 @@ MonoBehaviour:
   sfxSlash2: {fileID: 8300000, guid: 60965faf5d8b8e840b3bf03d22a4f8dc, type: 3}
   sfxSlash3Heavy: {fileID: 8300000, guid: 6cbbd5e4bf78eda40ab565dec9e74361, type: 3}
   sfxSwordDraw: {fileID: 8300000, guid: f05dfbcc4f84aba45b526cf0eca4fba2, type: 3}
+  sfxAltarSwordPull: {fileID: 8300000, guid: 25282eb6888e0e14fb24779afa5ba5d6, type: 3}
   sfxSwordSheathe: {fileID: 8300000, guid: 1e3b5f531a2eb3642b27bdd50677c488, type: 3}
   sfxHitEnemy1: {fileID: 8300000, guid: aedd3377e823dfa4bae146f746c4f949, type: 3}
   sfxHitEnemy2: {fileID: 8300000, guid: 121b828b5e0cddf46a24ec3bb373c51a, type: 3}

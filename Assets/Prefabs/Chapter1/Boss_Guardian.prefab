@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2096700775734632222}
   - component: {fileID: 9016530301761071697}
   - component: {fileID: 8435370250109017887}
+  - component: {fileID: 1535052206824075034}
   m_Layer: 0
   m_Name: Boss_Guardian
   m_TagString: Untagged
@@ -149,5 +150,40 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.28}
-  m_Radius: 0.42
+  m_Offset: {x: 0, y: 0.3}
+  m_Radius: 0.4
+--- !u!114 &1535052206824075034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6214743777527801978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180dbda9756b28343994efeea409be76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.RpgEnemyController
+  archetype: 3
+  isBoss: 1
+  bossId: boss_guardian_map1d
+  bossDisplayName: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110\u1EC1n"
+  maxHp: 250
+  moveSpeed: 2.2
+  aggroRange: 8.5
+  attackRange: 2.15
+  attackCooldown: 1.8
+  attackDamage: 24
+  windupDuration: 0.74
+  activeDuration: 0.26
+  recoveryDuration: 1.05
+  hitAreaRadius: 2.35
+  lungeDistance: 2.65
+  lungeWidth: 1.65
+  playEntranceOnStart: 1
+  overheadBarHeight: 0.82
+  minExpDrop: 15
+  maxExpDrop: 30
+  baseHpOrbDropChance: 0.2
+  lowHpPityDropBonus: 0.12
+  lowHpPityThreshold: 0.4

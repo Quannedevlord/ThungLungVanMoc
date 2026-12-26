@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3122961872162028318}
   - component: {fileID: 7601553919478447952}
   - component: {fileID: 5430730049600209098}
+  - component: {fileID: 250084183006567338}
   m_Layer: 0
   m_Name: Monster_ForestSlime
   m_TagString: Untagged
@@ -150,4 +151,39 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0.2}
-  m_Radius: 0.28
+  m_Radius: 0.25
+--- !u!114 &250084183006567338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166221138315183439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180dbda9756b28343994efeea409be76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.RpgEnemyController
+  archetype: 1
+  isBoss: 0
+  bossId: boss_guardian_map1d
+  bossDisplayName: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110\u1EC1n"
+  maxHp: 55
+  moveSpeed: 1.6
+  aggroRange: 5.4
+  attackRange: 1.02
+  attackCooldown: 1.45
+  attackDamage: 8
+  windupDuration: 0.55
+  activeDuration: 0.2
+  recoveryDuration: 0.72
+  hitAreaRadius: 1.22
+  lungeDistance: 1.75
+  lungeWidth: 0.88
+  playEntranceOnStart: 0
+  overheadBarHeight: 0.78
+  minExpDrop: 15
+  maxExpDrop: 30
+  baseHpOrbDropChance: 0.2
+  lowHpPityDropBonus: 0.12
+  lowHpPityThreshold: 0.4

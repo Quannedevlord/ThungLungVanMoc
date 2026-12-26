@@ -689,7 +689,9 @@ namespace ThungLungVanMoc.CombatFeel
             {
                 if (!wasDrawn)
                 {
-                    GameAudioManager.Instance?.PlaySwordDraw(0.60f);
+                    GameAudioManager.Instance?.PlaySwordDraw(0.80f);
+                    Vector2 glintDir = facingDir == 2 ? Vector2.up : (facingDir == 0 ? Vector2.down : (flipX ? Vector2.left : Vector2.right));
+                    SwordPullCeremonyVfx.SpawnCombatDrawGlint(transform.position + new Vector3(glintDir.x * 0.22f, 0.36f + glintDir.y * 0.10f, 0f), glintDir);
                 }
                 _drawnHoldTimer = resheathDelay;
                 _resheathBlend = 1f;

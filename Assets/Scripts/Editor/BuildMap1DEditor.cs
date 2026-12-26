@@ -1439,8 +1439,10 @@ namespace ThungLungVanMoc.EditorTools
                     CreatePointLight(bossInstance.transform, "Boss_Aura_PointLight2D", new Vector3(0f, 0.5f, 0f),
                         new Color(180f / 255f, 108f / 255f, 255f / 255f, 1f), 0.42f, 0.35f, 3.0f, 0.70f, true, 0.04f, 0.08f, 0.52f);
 
-                    RpgEnemyController bossCtrl = bossInstance.AddComponent<RpgEnemyController>();
-                    bossCtrl.ConfigurePreset(250, 2.2f, 8.5f, 1.45f, 24, true);
+                    RpgEnemyController bossCtrl = bossInstance.GetComponent<RpgEnemyController>();
+                    if (bossCtrl == null) bossCtrl = bossInstance.AddComponent<RpgEnemyController>();
+                    bossCtrl.ConfigurePreset(250, 2.2f, 8.5f, 2.15f, 24, true);
+                    bossCtrl.ConfigureArchetype(EnemyArchetype.BossGuardian, playSpawnRift: false, destroyWhenDead: false);
                 }
             }
             else

@@ -1,4 +1,5 @@
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -6,7 +7,7 @@ namespace ThungLungVanMoc.Systems
 {
     /// <summary>
     /// Luu san cac tham chieu sprite/VFX/anh sang cho Be Kiem Co tren Map 1B (Map1B_SwordGlade)
-    /// va xu ly tuong tac nhat/rut Kiem Co de trang bi model kiem cho Aren.
+    /// va xu ly tuong tac nhat/rut Kiem Co voi chuoi VFX thanh quang + SFX rut kiem da tang.
     /// </summary>
     public class SwordAltarInteractable : MonoBehaviour, IPlayerInteractable
     {
@@ -29,6 +30,7 @@ namespace ThungLungVanMoc.Systems
         public bool isSwordPulled;
 
         private bool _playerInRange;
+        private bool _isCeremonyPlaying;
         private GUIStyle _promptStyle;
 
         private void OnEnable()
@@ -54,38 +56,70 @@ namespace ThungLungVanMoc.Systems
                 swordGlowAuraObject.SetActive(!pulled);
             }
 
+            if (swordPullVfxAnimator != null)
+            {
+                swordPullVfxAnimator.gameObject.SetActive(!pulled);
+            }
+
             if (altarPointLight != null)
             {
-                altarPointLight.intensity = pulled ? 0.15f : 0.55f;
+                altarPointLight.intensity = pulled ? 0.18f : 0.62f;
             }
         }
 
-        public bool CanInteract(ArenPlayerController player) => !isSwordPulled;
+        public bool CanInteract(ArenPlayerController player) => !isSwordPulled && !_isCeremonyPlaying;
 
-        public string GetInteractPrompt() => "[E] Rut Kiem Co";
+        public string GetInteractPrompt() => "[E] Rút Kiếm Cổ";
 
         public void Interact(ArenPlayerController player)
         {
-            if (isSwordPulled) return;
+            if (isSwordPulled || _isCeremonyPlaying) return;
 
-            SetSwordPulledVisual(true);
+            _isCeremonyPlaying = true;
+            isSwordPulled = true;
             _playerInRange = false;
 
-            if (swordPullVfxAnimator != null && swordPullVfxAnimator.isActiveAndEnabled)
+            // Swap pedestal to empty immediately as the glowing Ancient Sword levitates free from the stone!
+            if (altarRenderer != null && pedestalEmptySprite != null)
             {
-                if (swordPullVfxAnimator.HasState(0, Animator.StringToHash("resonance_burst")))
-                {
-                    swordPullVfxAnimator.Play("resonance_burst", 0, 0f);
-                }
+                altarRenderer.sprite = pedestalEmptySprite;
+            }
+            if (swordGlowAuraObject != null)
+            {
+                swordGlowAuraObject.SetActive(false);
             }
 
+            GameAudioManager.Instance?.PlayAltarSwordPull();
+
+            Vector3 pedestalOrigin = altarRenderer != null
+                ? altarRenderer.transform.position
+                : transform.position + new Vector3(0f, -0.40f, 0f);
+
             Sprite unlockWeapon = weaponHandSprite != null ? weaponHandSprite : ancientSwordSprite;
+            Sprite levitateVisual = ancientSwordSprite != null ? ancientSwordSprite : unlockWeapon;
+
+            SwordPullCeremonyVfx.PlayAltarCeremony(
+                pedestalOrigin,
+                levitateVisual,
+                altarPointLight,
+                swordPullVfxAnimator,
+                player,
+                () => CompleteSwordUnlock(player, unlockWeapon));
+        }
+
+        private void CompleteSwordUnlock(ArenPlayerController player, Sprite unlockWeapon)
+        {
+            _isCeremonyPlaying = false;
+            if (swordPullVfxAnimator != null)
+            {
+                swordPullVfxAnimator.gameObject.SetActive(false);
+            }
             PlayerProgressState.Instance.AcquireAncientSword(unlockWeapon, weaponSlashFxSprite);
-            GameAudioManager.Instance?.PlaySwordDraw(1.0f);
             if (player != null)
             {
                 player.ConfigureUnlockRewardSprites(unlockWeapon, weaponSlashFxSprite);
             }
+            EscMenuHud.ShowToast("Đã rút Kiếm Cổ — Sẵn sàng chiến đấu!", 2.6f);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

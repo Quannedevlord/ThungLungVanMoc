@@ -41,17 +41,17 @@ Material:
     - _IsGroundHugger: 0
     - _MaxShadowHeight01: 1
     - _PadWorld: 0.24
-    - _ShadowIntensity: 0.8
-    - _ShadowScaleY: -0.29760265
+    - _ShadowIntensity: 0.68329996
+    - _ShadowScaleY: 0.23043473
     - _ShadowSwayStrength: 0.045
-    - _SkewX: 0.61059463
+    - _SkewX: 0.985966
     - _TipFade: 0.16
     - _TipSoftness: 0.095
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _FixedWallOffset: {r: 0, g: 0, b: 0, a: 0}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.12, g: 0.25, b: 0.25, a: 1}
+    - _ShadowColor: {r: 0.29505008, g: 0.18247497, b: 0.29917502, a: 1}
     - _SpriteLocalBounds: {r: -0.5, g: 0, b: 0.5, a: 1}
     - _SpriteUVRect: {r: 0, g: 0, b: 1, a: 1}
   m_BuildTextureStacks: []

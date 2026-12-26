@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a2eb5d1e01487e4a8611b144534a276, type: 3}
+  m_Name: GameEnemyConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.GameEnemyConfig
+  forestSlimePrefab: {fileID: 1166221138315183439, guid: 0dd6fc8d5dff74a449895a83f460a3da, type: 3}
+  corruptedWolfPrefab: {fileID: 7907112970390732930, guid: d82335f73c34461458a8ee2fc662b750, type: 3}
+  bossGuardianPrefab: {fileID: 6214743777527801978, guid: 48797defe43bba144a2f89f3186dd854, type: 3}

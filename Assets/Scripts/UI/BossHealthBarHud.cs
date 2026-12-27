@@ -1,4 +1,6 @@
+using ThungLungVanMoc.Player;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.Boss;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -6,9 +8,10 @@ using UnityEngine.UI;
 namespace ThungLungVanMoc.UI
 {
     /// <summary>
-    /// Thanh mau Boss (Boss_Guardian) o giua phia duoi man hinh.
-    /// Tu dong khoi tao, chi hien khi co Boss con song trong scene hien tai (Map1D_BossArena),
-    /// tu an khi Boss chet, roi khoi dau truong, hoac dang mo ESC menu.
+    /// Wide bottom-center Soulslike Boss HP Bar (UGUI + GameFontProvider, zero TextMeshPro).
+    /// - Primary support for BossGuardianController (2-phase Map 1D Boss), with fallback for RpgEnemyController.IsBoss.
+    /// - Features: delayed trailing ghost damage bar, 50% phase marker tick &amp; diamond, glowing flash on
+    ///   Phase Transition, Phase 2 title &amp; void-crimson palette shift, and clean hiding during menus/cutscenes.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class BossHealthBarHud : MonoBehaviour
@@ -16,40 +19,53 @@ namespace ThungLungVanMoc.UI
         private static BossHealthBarHud _instance;
 
         private Canvas _canvas;
-        private GameObject _panelRoot;
-        private Text _nameText;
-        private Text _hpText;
-        private RectTransform _fillRt;
-        private Image _fillImg;
-        private Sprite _plaqueSprite;
-        private Sprite _trackSprite;
+        private CanvasGroup _rootGroup;
+        private RectTransform _containerRt;
+        private Image _outerBorderImg;
+        private Image _flashOverlayImg;
+        private Image _ghostFillImg;
+        private Image _hpFillImg;
+        private Image _phaseMarkerLineImg;
+        private Image _phaseMarkerDiamondImg;
+        private RectTransform _phaseMarkerRt;
+        private Text _bossNameText;
+        private Text _hpValueText;
+        private Text _phaseTagText;
 
-        private RpgEnemyController _activeBoss;
+        private BossGuardianController _trackedGuardian;
+        private RpgEnemyController _trackedLegacyBoss;
         private float _rescanTimer;
-        private int _lastHp = -1;
-        private int _lastMaxHp = -1;
-        private string _lastName;
+        private float _currentAlpha;
+        private float _lastHpRatio = 1f;
+        private float _ghostRatio = 1f;
+        private float _ghostDelayTimer;
+        private float _transitionFlashTimer;
+        private bool _wasPhase2;
+
+        private static readonly Color Phase1FillColor = new Color(0.74f, 0.14f, 0.24f, 1f);
+        private static readonly Color Phase2FillColor = new Color(0.86f, 0.14f, 0.44f, 1f);
+        private static readonly Color GhostBarColor = new Color(0.96f, 0.78f, 0.36f, 0.92f);
+        private static readonly Color Phase1BorderColor = new Color(0.68f, 0.54f, 0.32f, 0.96f);
+        private static readonly Color Phase2BorderColor = new Color(0.88f, 0.28f, 0.62f, 0.98f);
+        private static readonly Color Phase1TitleColor = new Color(0.98f, 0.92f, 0.78f, 1f);
+        private static readonly Color Phase2TitleColor = new Color(1.0f, 0.74f, 0.90f, 1f);
+
+        private const float BarWidth = 860f;
+        private const float BarHeight = 22f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStaticState()
+        private static void ResetStatics()
         {
             _instance = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void AutoBootstrap()
+        private static void EnsureExists()
         {
             if (_instance != null) return;
-            BossHealthBarHud existing = FindFirstObjectByType<BossHealthBarHud>();
-            if (existing != null)
-            {
-                _instance = existing;
-                DontDestroyOnLoad(existing.gameObject);
-                return;
-            }
-            GameObject go = new GameObject("[BossHealthBarHud]");
-            _instance = go.AddComponent<BossHealthBarHud>();
-            DontDestroyOnLoad(go);
+            GameObject host = new GameObject("[BossHealthBarHud]");
+            _instance = host.AddComponent<BossHealthBarHud>();
+            DontDestroyOnLoad(host);
         }
 
         private void Awake()
@@ -60,242 +76,471 @@ namespace ThungLungVanMoc.UI
                 return;
             }
             _instance = this;
-            if (transform.parent != null) transform.SetParent(null, worldPositionStays: true);
             DontDestroyOnLoad(gameObject);
+            BuildUi();
         }
 
-        private void Start()
+        private void OnEnable()
         {
-            if (!Application.isPlaying) return;
-            BuildCanvas();
             SceneManager.sceneLoaded += HandleSceneLoaded;
-            FindActiveBoss();
-            RefreshHud(force: true);
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
-            if (_instance == this) _instance = null;
-            DestroyRuntimeSprite(_plaqueSprite);
-            DestroyRuntimeSprite(_trackSprite);
+            UnsubscribeGuardian();
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            _activeBoss = null;
+            UnsubscribeGuardian();
+            _trackedGuardian = null;
+            _trackedLegacyBoss = null;
             _rescanTimer = 0f;
-            FindActiveBoss();
-            RefreshHud(force: true);
+            ForceHideImmediate();
         }
 
-        private void LateUpdate()
+        private void ForceHideImmediate()
         {
-            if (!Application.isPlaying || _panelRoot == null) return;
+            _currentAlpha = 0f;
+            _lastHpRatio = 1f;
+            _ghostRatio = 1f;
+            _ghostDelayTimer = 0f;
+            _transitionFlashTimer = 0f;
+            _wasPhase2 = false;
+            if (_rootGroup != null) _rootGroup.alpha = 0f;
+            if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, 0f);
+            if (_containerRt != null) _containerRt.localScale = Vector3.one;
+        }
 
-            if (_activeBoss == null || !_activeBoss.gameObject.activeInHierarchy || _activeBoss.IsDead)
+        private void SubscribeGuardian(BossGuardianController boss)
+        {
+            if (_trackedGuardian == boss) return;
+            UnsubscribeGuardian();
+            _trackedGuardian = boss;
+            if (_trackedGuardian != null)
             {
-                _activeBoss = null;
-                _rescanTimer -= Time.unscaledDeltaTime;
-                if (_rescanTimer <= 0f)
+                _trackedGuardian.OnPhaseTransitionStarted += HandlePhaseTransitionFlash;
+                _trackedGuardian.OnPhase2Entered += HandlePhaseTransitionFlash;
+                _lastHpRatio = _trackedGuardian.HpRatio;
+                _ghostRatio = _lastHpRatio;
+                _wasPhase2 = _trackedGuardian.IsPhase2;
+            }
+        }
+
+        private void UnsubscribeGuardian()
+        {
+            if (_trackedGuardian != null)
+            {
+                _trackedGuardian.OnPhaseTransitionStarted -= HandlePhaseTransitionFlash;
+                _trackedGuardian.OnPhase2Entered -= HandlePhaseTransitionFlash;
+            }
+        }
+
+        private void HandlePhaseTransitionFlash()
+        {
+            _transitionFlashTimer = 1.15f;
+        }
+
+        private void Update()
+        {
+            float udt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+
+            string activeScene = SceneManager.GetActiveScene().name;
+            bool playerDead = ArenPlayerController.Instance != null && ArenPlayerController.Instance.IsDead;
+            if (playerDead)
+            {
+                ForceHideImmediate();
+                return;
+            }
+
+            bool blockedByOverlay =
+                string.Equals(activeScene, "MainMenu", System.StringComparison.OrdinalIgnoreCase) ||
+                EscMenuHud.IsMenuOpen ||
+                SaveSlotMenuHud.IsMenuOpen ||
+                DialogueBoxHud.IsDialogueOpen ||
+                SwordPullCutsceneController.IsPlaying ||
+                BossCutsceneHud.HideBossHealthBar;
+
+            _rescanTimer -= udt;
+            if (_rescanTimer <= 0f)
+            {
+                _rescanTimer = 0.45f;
+                RefreshBossReference();
+            }
+
+            bool hasActiveBoss = false;
+            float hpRatio = 0f;
+            int currentHp = 0;
+            int maxHp = 1;
+            float phaseThreshold = 0.50f;
+            bool isPhase2 = false;
+            bool isTransitioning = false;
+            string title = "Hộ Vệ Cổ Điện";
+
+            bool isDying = false;
+            if (_trackedGuardian != null && _trackedGuardian.isActiveAndEnabled && _trackedGuardian.IsEngaged &&
+                _trackedGuardian.CurrentState != BossGuardianController.BossState.Dormant &&
+                _trackedGuardian.CurrentState != BossGuardianController.BossState.Intro &&
+                _trackedGuardian.CurrentState != BossGuardianController.BossState.Defeated)
+            {
+                hasActiveBoss = true;
+                currentHp = _trackedGuardian.CurrentHp;
+                maxHp = Mathf.Max(1, _trackedGuardian.MaxHp);
+                hpRatio = _trackedGuardian.HpRatio;
+                phaseThreshold = _trackedGuardian.Phase2Threshold;
+                isPhase2 = _trackedGuardian.IsPhase2 || _wasPhase2;
+                isTransitioning = _trackedGuardian.CurrentState == BossGuardianController.BossState.PhaseTransition;
+                isDying = _trackedGuardian.CurrentState == BossGuardianController.BossState.DeathSequence;
+                title = _trackedGuardian.DisplayTitle;
+            }
+            else if (_trackedLegacyBoss != null && _trackedLegacyBoss.isActiveAndEnabled && !_trackedLegacyBoss.IsDead)
+            {
+                hasActiveBoss = true;
+                currentHp = _trackedLegacyBoss.CurrentHp;
+                maxHp = Mathf.Max(1, _trackedLegacyBoss.MaxHp);
+                hpRatio = Mathf.Clamp01((float)currentHp / maxHp);
+                title = string.IsNullOrEmpty(_trackedLegacyBoss.BossDisplayName) ? "Hộ Vệ Cổ Điện" : _trackedLegacyBoss.BossDisplayName;
+            }
+
+            float targetAlpha = (hasActiveBoss && !blockedByOverlay) ? 1f : 0f;
+            _currentAlpha = Mathf.MoveTowards(_currentAlpha, targetAlpha, udt * (targetAlpha > _currentAlpha ? 3.2f : 5.5f));
+            if (_rootGroup != null) _rootGroup.alpha = _currentAlpha;
+
+            if (!hasActiveBoss || _currentAlpha <= 0.005f) return;
+
+            if (isPhase2 && !_wasPhase2)
+            {
+                _wasPhase2 = true;
+                _transitionFlashTimer = Mathf.Max(_transitionFlashTimer, 1.0f);
+            }
+
+            // Update delayed trailing ghost damage bar
+            if (hpRatio < _lastHpRatio - 0.0005f)
+            {
+                _ghostDelayTimer = 0.36f;
+            }
+            else if (hpRatio > _ghostRatio)
+            {
+                _ghostRatio = hpRatio;
+            }
+            _lastHpRatio = hpRatio;
+
+            if (_ghostDelayTimer > 0f)
+            {
+                _ghostDelayTimer -= udt;
+            }
+            else if (_ghostRatio > hpRatio)
+            {
+                _ghostRatio = Mathf.MoveTowards(_ghostRatio, hpRatio, udt * 0.42f);
+            }
+
+            // Apply fill bars cleanly
+            if (_hpFillImg != null)
+            {
+                _hpFillImg.fillAmount = hpRatio;
+                Color baseFill = isPhase2 ? Phase2FillColor : Phase1FillColor;
+                if (isTransitioning)
                 {
-                    _rescanTimer = 0.5f;
-                    FindActiveBoss();
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 14f);
+                    baseFill = Color.Lerp(baseFill, new Color(1f, 0.72f, 0.90f, 1f), pulse * 0.55f);
+                }
+                _hpFillImg.color = baseFill;
+            }
+            if (_ghostFillImg != null)
+            {
+                _ghostFillImg.fillAmount = Mathf.Max(hpRatio, _ghostRatio);
+                _ghostFillImg.color = (isPhase2 && isDying)
+                    ? new Color(0.86f, 0.24f, 0.56f, 0.86f)
+                    : GhostBarColor;
+            }
+
+            // Update 50% phase marker position & state
+            if (_phaseMarkerRt != null)
+            {
+                float clampedThresh = Mathf.Clamp(phaseThreshold, 0.1f, 0.9f);
+                _phaseMarkerRt.anchorMin = new Vector2(clampedThresh, 0.5f);
+                _phaseMarkerRt.anchorMax = new Vector2(clampedThresh, 0.5f);
+                _phaseMarkerRt.anchoredPosition = Vector2.zero;
+            }
+            if (_phaseMarkerLineImg != null && _phaseMarkerDiamondImg != null)
+            {
+                bool showMarker = _trackedGuardian != null;
+                _phaseMarkerLineImg.enabled = showMarker;
+                _phaseMarkerDiamondImg.enabled = showMarker;
+                if (showMarker)
+                {
+                    float markerAlpha = isPhase2 ? 0.32f : 0.96f;
+                    _phaseMarkerLineImg.color = new Color(1f, 0.88f, 0.56f, markerAlpha);
+                    _phaseMarkerDiamondImg.color = isPhase2
+                        ? new Color(1f, 0.36f, 0.68f, 0.45f)
+                        : new Color(1f, 0.84f, 0.42f, 0.98f);
                 }
             }
 
-            RefreshHud(force: false);
+            // Frame, title & transition flash
+            if (_bossNameText != null)
+            {
+                _bossNameText.text = title;
+                _bossNameText.color = isPhase2 ? Phase2TitleColor : Phase1TitleColor;
+            }
+            if (_hpValueText != null)
+            {
+                _hpValueText.text = $"{currentHp} / {maxHp}";
+            }
+            if (_phaseTagText != null)
+            {
+                if (_trackedGuardian != null)
+                {
+                    _phaseTagText.text = isTransitioning
+                        ? "GIAI ĐOẠN II — THỨC TỈNH"
+                        : (isPhase2 ? "GIAI ĐOẠN II" : "GIAI ĐOẠN I");
+                    _phaseTagText.color = isPhase2 || isTransitioning
+                        ? new Color(1f, 0.46f, 0.78f, 0.96f)
+                        : new Color(0.84f, 0.76f, 0.60f, 0.90f);
+                }
+                else
+                {
+                    _phaseTagText.text = string.Empty;
+                }
+            }
+
+            if (_outerBorderImg != null)
+            {
+                _outerBorderImg.color = isPhase2 ? Phase2BorderColor : Phase1BorderColor;
+            }
+
+            if (_transitionFlashTimer > 0f)
+            {
+                _transitionFlashTimer = Mathf.Max(0f, _transitionFlashTimer - udt);
+                float ft = _transitionFlashTimer / 1.15f;
+                if (_flashOverlayImg != null)
+                {
+                    _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, ft * 0.72f);
+                }
+                if (_containerRt != null)
+                {
+                    float punch = 1f + Mathf.Sin(ft * Mathf.PI) * 0.032f;
+                    _containerRt.localScale = new Vector3(punch, punch, 1f);
+                }
+            }
+            else
+            {
+                if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, 0f);
+                if (_containerRt != null) _containerRt.localScale = Vector3.one;
+            }
         }
 
-        private void FindActiveBoss()
+        private void RefreshBossReference()
         {
+            BossGuardianController guardian = BossGuardianController.ActiveInstance;
+            if (guardian == null) guardian = FindFirstObjectByType<BossGuardianController>();
+            if (guardian != null)
+            {
+                SubscribeGuardian(guardian);
+                _trackedLegacyBoss = null;
+                return;
+            }
+
+            UnsubscribeGuardian();
+            _trackedGuardian = null;
+
             RpgEnemyController[] enemies = FindObjectsByType<RpgEnemyController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            _trackedLegacyBoss = null;
             for (int i = 0; i < enemies.Length; i++)
             {
-                if (enemies[i] != null && enemies[i].IsBoss && !enemies[i].IsDead && enemies[i].gameObject.activeInHierarchy)
+                if (enemies[i] != null && enemies[i].IsBoss && !enemies[i].IsDead)
                 {
-                    _activeBoss = enemies[i];
-                    return;
+                    _trackedLegacyBoss = enemies[i];
+                    break;
                 }
             }
         }
 
-        private void RefreshHud(bool force)
+        // =========================================================================
+        // Procedural UGUI Construction (100% UGUI + GameFontProvider, No TMP)
+        // =========================================================================
+
+        private void BuildUi()
         {
-            bool onMainMenu = string.Equals(SceneManager.GetActiveScene().name, "MainMenu", System.StringComparison.OrdinalIgnoreCase);
-            bool visible = !onMainMenu && _activeBoss != null && !_activeBoss.IsDead && _activeBoss.gameObject.activeInHierarchy && !EscMenuHud.IsMenuOpen;
-            if (_panelRoot.activeSelf != visible) _panelRoot.SetActive(visible);
-            if (!visible) return;
-
-            string bName = _activeBoss.BossDisplayName;
-            int hp = Mathf.Max(0, _activeBoss.CurrentHp);
-            int maxHp = Mathf.Max(1, _activeBoss.MaxHp);
-
-            if (force || bName != _lastName)
-            {
-                _lastName = bName;
-                if (_nameText != null) _nameText.text = bName;
-            }
-
-            if (force || hp != _lastHp || maxHp != _lastMaxHp)
-            {
-                _lastHp = hp;
-                _lastMaxHp = maxHp;
-                float ratio = Mathf.Clamp01((float)hp / maxHp);
-                if (_fillRt != null) _fillRt.anchorMax = new Vector2(ratio, 1f);
-                if (_fillImg != null) _fillImg.color = Color.Lerp(new Color(0.76f, 0.14f, 0.34f, 1f), new Color(0.56f, 0.18f, 0.72f, 1f), 1f - ratio * 0.65f);
-                if (_hpText != null) _hpText.text = $"{hp} / {maxHp}";
-            }
-        }
-
-        private void BuildCanvas()
-        {
-            GameObject canvasGo = new GameObject("BossHP_HUD_Canvas");
+            GameObject canvasGo = new GameObject("BossHealthBarCanvas");
             canvasGo.transform.SetParent(transform, false);
-
             _canvas = canvasGo.AddComponent<Canvas>();
             _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.pixelPerfect = true;
-            _canvas.sortingOrder = 53;
+            _canvas.sortingOrder = 115;
 
             CanvasScaler scaler = canvasGo.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            _plaqueSprite = BuildPlaqueSprite();
-            _trackSprite = BuildTrackSprite();
-            Font font = GameFontProvider.UiBoldFont;
+            _rootGroup = canvasGo.AddComponent<CanvasGroup>();
+            _rootGroup.alpha = 0f;
+            _rootGroup.interactable = false;
+            _rootGroup.blocksRaycasts = false;
 
-            _panelRoot = new GameObject("BossHP_Panel");
-            _panelRoot.transform.SetParent(canvasGo.transform, false);
-            RectTransform prt = _panelRoot.AddComponent<RectTransform>();
-            prt.anchorMin = new Vector2(0.5f, 0f);
-            prt.anchorMax = new Vector2(0.5f, 0f);
-            prt.pivot = new Vector2(0.5f, 0f);
-            prt.anchoredPosition = new Vector2(0f, 28f);
-            prt.sizeDelta = new Vector2(680f, 58f);
+            // Bottom-center Soulslike container
+            GameObject container = new GameObject("BossBarContainer", typeof(RectTransform));
+            container.transform.SetParent(canvasGo.transform, false);
+            _containerRt = container.GetComponent<RectTransform>();
+            _containerRt.anchorMin = new Vector2(0.5f, 0f);
+            _containerRt.anchorMax = new Vector2(0.5f, 0f);
+            _containerRt.pivot = new Vector2(0.5f, 0f);
+            _containerRt.sizeDelta = new Vector2(BarWidth + 28f, 88f);
+            _containerRt.anchoredPosition = new Vector2(0f, 44f);
 
-            Image frame = _panelRoot.AddComponent<Image>();
-            frame.sprite = _plaqueSprite;
-            frame.color = Color.white;
+            // Title row (left: boss name, right: Phase tag + numeric HP)
+            _bossNameText = CreateText(container.transform, "BossName", "Hộ Vệ Cổ Điện", 24, TextAnchor.LowerLeft, Phase1TitleColor, true);
+            RectTransform nameRt = _bossNameText.rectTransform;
+            nameRt.anchorMin = new Vector2(0f, 1f);
+            nameRt.anchorMax = new Vector2(0.74f, 1f);
+            nameRt.pivot = new Vector2(0f, 1f);
+            nameRt.offsetMin = new Vector2(14f, -38f);
+            nameRt.offsetMax = new Vector2(0f, -2f);
 
-            _nameText = CreateLabel(_panelRoot.transform, "Boss_Name", font, 20, FontStyle.Bold,
-                new Vector2(20f, -6f), new Vector2(440f, 24f), TextAnchor.MiddleLeft, new Color(0.96f, 0.84f, 1.00f, 1f));
-            _hpText = CreateLabel(_panelRoot.transform, "Boss_HP_Text", font, 16, FontStyle.Bold,
-                new Vector2(460f, -7f), new Vector2(200f, 22f), TextAnchor.MiddleRight, new Color(0.98f, 0.90f, 0.88f, 1f));
+            _phaseTagText = CreateText(container.transform, "PhaseTag", "GIAI ĐOẠN I", 15, TextAnchor.LowerRight, new Color(0.84f, 0.76f, 0.60f, 0.90f), true);
+            RectTransform phaseRt = _phaseTagText.rectTransform;
+            phaseRt.anchorMin = new Vector2(0.68f, 1f);
+            phaseRt.anchorMax = new Vector2(1f, 1f);
+            phaseRt.pivot = new Vector2(1f, 1f);
+            phaseRt.offsetMin = new Vector2(0f, -36f);
+            phaseRt.offsetMax = new Vector2(-14f, -4f);
 
-            GameObject track = new GameObject("BossHP_Track");
-            track.transform.SetParent(_panelRoot.transform, false);
-            RectTransform trt = track.AddComponent<RectTransform>();
-            trt.anchorMin = new Vector2(0f, 1f);
-            trt.anchorMax = new Vector2(0f, 1f);
-            trt.pivot = new Vector2(0f, 1f);
-            trt.anchoredPosition = new Vector2(20f, -33f);
-            trt.sizeDelta = new Vector2(640f, 16f);
+            // Outer ornate dark-bronze / void-magenta frame
+            GameObject frameGo = new GameObject("BarFrame", typeof(RectTransform));
+            frameGo.transform.SetParent(container.transform, false);
+            RectTransform frameRt = frameGo.GetComponent<RectTransform>();
+            frameRt.anchorMin = new Vector2(0.5f, 0f);
+            frameRt.anchorMax = new Vector2(0.5f, 0f);
+            frameRt.pivot = new Vector2(0.5f, 0f);
+            frameRt.sizeDelta = new Vector2(BarWidth + 12f, BarHeight + 10f);
+            frameRt.anchoredPosition = new Vector2(0f, 18f);
+            _outerBorderImg = frameGo.AddComponent<Image>();
+            _outerBorderImg.color = Phase1BorderColor;
 
-            Image trackImg = track.AddComponent<Image>();
-            trackImg.sprite = _trackSprite;
-            trackImg.color = Color.white;
+            // Inner dark recessed trough
+            GameObject bgGo = new GameObject("BarTrackBg", typeof(RectTransform));
+            bgGo.transform.SetParent(frameGo.transform, false);
+            RectTransform bgRt = bgGo.GetComponent<RectTransform>();
+            bgRt.anchorMin = Vector2.zero;
+            bgRt.anchorMax = Vector2.one;
+            bgRt.offsetMin = new Vector2(3f, 3f);
+            bgRt.offsetMax = new Vector2(-3f, -3f);
+            Image bgImg = bgGo.AddComponent<Image>();
+            bgImg.color = new Color(0.08f, 0.05f, 0.10f, 0.94f);
 
-            GameObject area = new GameObject("FillArea");
-            area.transform.SetParent(track.transform, false);
-            RectTransform art = area.AddComponent<RectTransform>();
-            art.anchorMin = Vector2.zero;
-            art.anchorMax = Vector2.one;
-            art.offsetMin = new Vector2(2f, 2f);
-            art.offsetMax = new Vector2(-2f, -2f);
+            Sprite whiteFillSprite = CreateSolidWhiteSprite();
 
-            GameObject fill = new GameObject("Fill");
-            fill.transform.SetParent(area.transform, false);
-            _fillRt = fill.AddComponent<RectTransform>();
-            _fillRt.anchorMin = Vector2.zero;
-            _fillRt.anchorMax = Vector2.one;
-            _fillRt.offsetMin = Vector2.zero;
-            _fillRt.offsetMax = Vector2.zero;
-            _fillImg = fill.AddComponent<Image>();
-            _fillImg.color = new Color(0.68f, 0.16f, 0.46f, 1f);
+            // Delayed trailing ghost damage bar
+            GameObject ghostGo = new GameObject("GhostFill", typeof(RectTransform));
+            ghostGo.transform.SetParent(bgGo.transform, false);
+            RectTransform ghostRt = ghostGo.GetComponent<RectTransform>();
+            ghostRt.anchorMin = Vector2.zero;
+            ghostRt.anchorMax = Vector2.one;
+            ghostRt.offsetMin = new Vector2(2f, 2f);
+            ghostRt.offsetMax = new Vector2(-2f, -2f);
+            _ghostFillImg = ghostGo.AddComponent<Image>();
+            _ghostFillImg.sprite = whiteFillSprite;
+            _ghostFillImg.type = Image.Type.Filled;
+            _ghostFillImg.fillMethod = Image.FillMethod.Horizontal;
+            _ghostFillImg.fillOrigin = (int)Image.OriginHorizontal.Left;
+            _ghostFillImg.fillAmount = 1f;
+            _ghostFillImg.color = GhostBarColor;
 
-            _panelRoot.SetActive(false);
+            // Primary HP bar
+            GameObject hpGo = new GameObject("HpFill", typeof(RectTransform));
+            hpGo.transform.SetParent(bgGo.transform, false);
+            RectTransform hpRt = hpGo.GetComponent<RectTransform>();
+            hpRt.anchorMin = Vector2.zero;
+            hpRt.anchorMax = Vector2.one;
+            hpRt.offsetMin = new Vector2(2f, 2f);
+            hpRt.offsetMax = new Vector2(-2f, -2f);
+            _hpFillImg = hpGo.AddComponent<Image>();
+            _hpFillImg.sprite = whiteFillSprite;
+            _hpFillImg.type = Image.Type.Filled;
+            _hpFillImg.fillMethod = Image.FillMethod.Horizontal;
+            _hpFillImg.fillOrigin = (int)Image.OriginHorizontal.Left;
+            _hpFillImg.fillAmount = 1f;
+            _hpFillImg.color = Phase1FillColor;
+
+            // Subtle top specular bevel along bar
+            GameObject glossGo = new GameObject("TopSpecular", typeof(RectTransform));
+            glossGo.transform.SetParent(bgGo.transform, false);
+            RectTransform glossRt = glossGo.GetComponent<RectTransform>();
+            glossRt.anchorMin = new Vector2(0f, 0.62f);
+            glossRt.anchorMax = new Vector2(1f, 1f);
+            glossRt.offsetMin = new Vector2(2f, 0f);
+            glossRt.offsetMax = new Vector2(-2f, -2f);
+            Image glossImg = glossGo.AddComponent<Image>();
+            glossImg.color = new Color(1f, 1f, 1f, 0.13f);
+
+            // 50% Phase Marker tick + rotated diamond pip
+            GameObject markerGo = new GameObject("Phase50Marker", typeof(RectTransform));
+            markerGo.transform.SetParent(bgGo.transform, false);
+            _phaseMarkerRt = markerGo.GetComponent<RectTransform>();
+            _phaseMarkerRt.anchorMin = new Vector2(0.5f, 0.5f);
+            _phaseMarkerRt.anchorMax = new Vector2(0.5f, 0.5f);
+            _phaseMarkerRt.sizeDelta = new Vector2(4f, BarHeight + 10f);
+
+            _phaseMarkerLineImg = markerGo.AddComponent<Image>();
+            _phaseMarkerLineImg.color = new Color(1f, 0.88f, 0.56f, 0.96f);
+
+            GameObject diamondGo = new GameObject("Phase50Diamond", typeof(RectTransform));
+            diamondGo.transform.SetParent(markerGo.transform, false);
+            RectTransform diamondRt = diamondGo.GetComponent<RectTransform>();
+            diamondRt.anchorMin = new Vector2(0.5f, 0.5f);
+            diamondRt.anchorMax = new Vector2(0.5f, 0.5f);
+            diamondRt.sizeDelta = new Vector2(11f, 11f);
+            diamondRt.localRotation = Quaternion.Euler(0f, 0f, 45f);
+            _phaseMarkerDiamondImg = diamondGo.AddComponent<Image>();
+            _phaseMarkerDiamondImg.color = new Color(1f, 0.84f, 0.42f, 0.98f);
+
+            // Glowing flash overlay across bar on Phase Transition
+            GameObject flashGo = new GameObject("TransitionFlash", typeof(RectTransform));
+            flashGo.transform.SetParent(frameGo.transform, false);
+            RectTransform flashRt = flashGo.GetComponent<RectTransform>();
+            flashRt.anchorMin = Vector2.zero;
+            flashRt.anchorMax = Vector2.one;
+            flashRt.offsetMin = new Vector2(-6f, -6f);
+            flashRt.offsetMax = new Vector2(6f, 6f);
+            _flashOverlayImg = flashGo.AddComponent<Image>();
+            _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, 0f);
+
+            // Crisp HP numeric readout centered below bar
+            _hpValueText = CreateText(container.transform, "HpValue", "2000 / 2000", 14, TextAnchor.UpperCenter, new Color(0.90f, 0.86f, 0.80f, 0.88f), false);
+            RectTransform hpValRt = _hpValueText.rectTransform;
+            hpValRt.anchorMin = new Vector2(0.5f, 0f);
+            hpValRt.anchorMax = new Vector2(0.5f, 0f);
+            hpValRt.pivot = new Vector2(0.5f, 0f);
+            hpValRt.sizeDelta = new Vector2(260f, 18f);
+            hpValRt.anchoredPosition = new Vector2(0f, -1f);
         }
 
-        private static Text CreateLabel(Transform parent, string name, Font font, int fontSize, FontStyle style, Vector2 pos, Vector2 size, TextAnchor align, Color color)
+        private static Text CreateText(Transform parent, string name, string content, int fontSize, TextAnchor align, Color color, bool bold)
         {
-            GameObject go = new GameObject(name);
+            GameObject go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
-            RectTransform rt = go.AddComponent<RectTransform>();
-            rt.anchorMin = new Vector2(0f, 1f);
-            rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.anchoredPosition = pos;
-            rt.sizeDelta = size;
-
-            CrispUiText t = go.AddComponent<CrispUiText>();
-            t.font = font;
+            Text t = go.AddComponent<Text>();
+            t.font = bold ? GameFontProvider.UiBoldFont : GameFontProvider.UiBodyFont;
+            t.text = content;
             t.fontSize = fontSize;
-            bool isRoboto = font != null && font.name.IndexOf("Roboto", System.StringComparison.OrdinalIgnoreCase) >= 0;
-            t.fontStyle = isRoboto ? FontStyle.Normal : style;
             t.alignment = align;
             t.color = color;
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-
             Shadow sh = go.AddComponent<Shadow>();
-            sh.effectColor = new Color(0.06f, 0.04f, 0.09f, 0.92f);
-            sh.effectDistance = new Vector2(1.3f, -1.3f);
+            sh.effectColor = new Color(0f, 0f, 0f, 0.88f);
+            sh.effectDistance = new Vector2(1.5f, -1.5f);
             return t;
         }
 
-        private static Sprite BuildPlaqueSprite()
+        private static Sprite CreateSolidWhiteSprite()
         {
-            const int w = 68, h = 16;
-            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            Color32 clear = new Color32(0, 0, 0, 0);
-            Color32 outer = new Color32(34, 21, 12, 248);
-            Color32 trimHi = new Color32(199, 154, 75, 250);
-            Color32 trimSh = new Color32(125, 91, 52, 248);
-            Color32 rivet = new Color32(255, 211, 105, 255);
-            Color32 bgTop = new Color32(72, 46, 28, 236);
-            Color32 bgBot = new Color32(52, 34, 20, 242);
-
-            for (int y = 0; y < h; y++)
-            {
-                for (int x = 0; x < w; x++)
-                {
-                    if ((x == 0 || x == w - 1) && (y == 0 || y == h - 1)) { tex.SetPixel(x, y, clear); continue; }
-                    if (x == 0 || x == w - 1 || y == 0 || y == h - 1) { tex.SetPixel(x, y, outer); continue; }
-                    if (x == 1 || x == w - 2 || y == 1 || y == h - 2)
-                    {
-                        bool corner = (x <= 2 || x >= w - 3) && (y <= 2 || y >= h - 3);
-                        tex.SetPixel(x, y, corner ? rivet : (y >= h - 2 || x == 1 ? trimHi : trimSh));
-                        continue;
-                    }
-                    tex.SetPixel(x, y, y > h / 2 ? bgTop : bgBot);
-                }
-            }
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
-        }
-
-        private static Sprite BuildTrackSprite()
-        {
-            const int w = 16, h = 8;
-            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
-            Color32 border = new Color32(28, 17, 10, 250);
-            Color32 bgTop = new Color32(32, 20, 12, 240);
-            Color32 bgBot = new Color32(43, 28, 17, 240);
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                    tex.SetPixel(x, y, (x == 0 || x == w - 1 || y == 0 || y == h - 1) ? border : (y >= h / 2 ? bgTop : bgBot));
-            tex.Apply();
-            return Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 16f);
-        }
-
-        private static void DestroyRuntimeSprite(Sprite sp)
-        {
-            if (sp == null) return;
-            if (sp.texture != null) Destroy(sp.texture);
-            Destroy(sp);
+            Texture2D tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            tex.SetPixels(new[] { Color.white, Color.white, Color.white, Color.white });
+            tex.filterMode = FilterMode.Point;
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f), 2f);
         }
     }
 }

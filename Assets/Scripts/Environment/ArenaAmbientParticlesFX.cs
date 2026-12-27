@@ -31,8 +31,8 @@ namespace ThungLungVanMoc.Systems
         private void Start()
         {
             ConfigureChasmEmbers();
-            ConfigureChasmWisps(chasmWispsWestSystem, new Vector3(-12.2f, -2.5f, 0f));
-            ConfigureChasmWisps(chasmWispsEastSystem, new Vector3( 13.2f, -2.5f, 0f));
+            ConfigureChasmWisps(chasmWispsWestSystem, new Vector3(-17.4f, -2.5f, 0f));
+            ConfigureChasmWisps(chasmWispsEastSystem, new Vector3( 18.4f, -2.5f, 0f));
             ConfigureAmbientSpores();
             ConfigureAmbientAsh();
             ConfigureSouthDaisSparks();
@@ -120,9 +120,9 @@ namespace ThungLungVanMoc.Systems
         private void ConfigureChasmEmbers()
         {
             if (chasmEmbersSystem == null) return;
-            Prep(chasmEmbersSystem, new Vector3(0.5f, -10.0f, 0f), 4.0f, 7.0f, 0.08f, 0.22f, 0.16f, 0.30f,
-                new Color(0.84f, 0.36f, 1.0f, 0.85f), new Color(0.95f, 0.72f, 1.0f, 0.65f), 48, 8.5f);
-            var sh = chasmEmbersSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(28f, 2.2f, 0.1f);
+            Prep(chasmEmbersSystem, new Vector3(0.5f, -14.5f, 0f), 4.0f, 7.0f, 0.08f, 0.22f, 0.16f, 0.30f,
+                new Color(0.84f, 0.36f, 1.0f, 0.85f), new Color(0.95f, 0.72f, 1.0f, 0.65f), 56, 9.5f);
+            var sh = chasmEmbersSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(38f, 2.6f, 0.1f);
             ApplyMatchingVelocity(chasmEmbersSystem, new Vector2(-0.18f, 0.22f), new Vector2(0.42f, 0.92f));
             SetSmoothFade(chasmEmbersSystem, 0.84f); SetSheetFrame(chasmEmbersSystem, 6);
             chasmEmbersSystem.Play();
@@ -132,8 +132,8 @@ namespace ThungLungVanMoc.Systems
         {
             if (ps == null) return;
             Prep(ps, pos, 3.8f, 6.2f, 0.06f, 0.16f, 0.22f, 0.38f,
-                new Color(0.42f, 0.90f, 0.95f, 0.82f), new Color(0.82f, 0.98f, 1.0f, 0.66f), 14, 2.4f);
-            var sh = ps.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(2.8f, 10.5f, 0.1f);
+                new Color(0.42f, 0.90f, 0.95f, 0.82f), new Color(0.82f, 0.98f, 1.0f, 0.66f), 18, 2.8f);
+            var sh = ps.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(3.2f, 17.0f, 0.1f);
             ApplyMatchingVelocity(ps, new Vector2(-0.16f, 0.16f), new Vector2(0.28f, 0.62f));
             SetSmoothFade(ps, 0.80f); SetSheetFrame(ps, 5);
             ps.Play();
@@ -142,9 +142,9 @@ namespace ThungLungVanMoc.Systems
         private void ConfigureAmbientSpores()
         {
             if (ambientSporesSystem == null) return;
-            Prep(ambientSporesSystem, new Vector3(0.5f, 0.0f, 0f), 4.5f, 7.5f, 0.06f, 0.16f, 0.13f, 0.23f,
-                new Color(0.84f, 0.44f, 1.0f, 0.68f), new Color(0.72f, 0.56f, 0.92f, 0.52f), 44, 7.0f);
-            var sh = ambientSporesSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(24f, 16f, 0.1f);
+            Prep(ambientSporesSystem, new Vector3(0.5f, 0.5f, 0f), 4.5f, 7.5f, 0.06f, 0.16f, 0.13f, 0.23f,
+                new Color(0.84f, 0.44f, 1.0f, 0.68f), new Color(0.72f, 0.56f, 0.92f, 0.52f), 52, 8.0f);
+            var sh = ambientSporesSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(34f, 24f, 0.1f);
             ApplyMatchingVelocity(ambientSporesSystem, new Vector2(0.14f, 0.34f), new Vector2(-0.08f, 0.12f));
             SetSmoothFade(ambientSporesSystem, 0.72f); SetSheetFrame(ambientSporesSystem, 0);
             ambientSporesSystem.Play();
@@ -153,9 +153,9 @@ namespace ThungLungVanMoc.Systems
         private void ConfigureAmbientAsh()
         {
             if (ambientAshSystem == null) return;
-            Prep(ambientAshSystem, new Vector3(0.5f, 0.0f, 0f), 5.0f, 8.2f, 0.05f, 0.14f, 0.12f, 0.20f,
-                new Color(0.64f, 0.54f, 0.74f, 0.58f), new Color(0.42f, 0.34f, 0.48f, 0.44f), 36, 5.5f);
-            var sh = ambientAshSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(26f, 18f, 0.1f);
+            Prep(ambientAshSystem, new Vector3(0.5f, 0.5f, 0f), 5.0f, 8.2f, 0.05f, 0.14f, 0.12f, 0.20f,
+                new Color(0.64f, 0.54f, 0.74f, 0.58f), new Color(0.42f, 0.34f, 0.48f, 0.44f), 44, 6.2f);
+            var sh = ambientAshSystem.shape; sh.enabled = true; sh.shapeType = ParticleSystemShapeType.Box; sh.scale = new Vector3(36f, 26f, 0.1f);
             ApplyMatchingVelocity(ambientAshSystem, new Vector2(0.12f, 0.28f), new Vector2(-0.22f, -0.06f));
             SetSmoothFade(ambientAshSystem, 0.66f); SetSheetFrame(ambientAshSystem, 1);
             ambientAshSystem.Play();

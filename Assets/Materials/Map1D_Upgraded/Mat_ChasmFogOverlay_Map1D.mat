@@ -31,7 +31,7 @@ Material:
     - _SouthBoost: 0.96
     m_Colors:
     - _ArenaCenter: {r: 0.5, g: 0.5, b: 0, a: 0}
-    - _ArenaHalfSize: {r: 10.3, g: 6.95, b: 0, a: 0}
+    - _ArenaHalfSize: {r: 14.8, g: 11.5, b: 0, a: 0}
     - _DriftSpeed: {r: 0.22, g: 0.16, b: 0, a: 0}
     - _FogColor: {r: 0.28, g: 0.16, b: 0.42, a: 1}
     - _HorizonAccent: {r: 0.16, g: 0.3, b: 0.48, a: 1}

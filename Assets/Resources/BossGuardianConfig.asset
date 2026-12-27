@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf5dd1eee0fd1d41b427a46fedb2170, type: 3}
+  m_Name: BossGuardianConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.Boss.BossGuardianConfig
+  bossId: boss_guardian_map1d
+  phase1Title: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110i\u1EC7n"
+  phase2Title: "H\u1ED9 V\u1EC7 C\u1ED5 \u0110i\u1EC7n \u2014 S\u01B0\u01A1ng R\u1ED7ng
+    Th\u1EE9c T\u1EC9nh"
+  maxHp: 2000
+  phase2HpThreshold: 0.5
+  enrageHpThreshold: 0.25
+  expReward: 650
+  hpOrbDropCount: 4
+  phase1MoveSpeed: 2.65
+  phase2SpeedMultiplier: 1.32
+  aggroRadius: 15
+  visualScaleMultiplier: 1.42
+  introDuration: 1.15
+  dormantStatueSprite: {fileID: 21300000, guid: 16614ffabec4ffd428b3e4b7b8726245, type: 3}
+  bossPortraitSprite: {fileID: 21300000, guid: 7ea9cd01f5f9366409314078540956eb, type: 3}
+  wakeRadius: 3.5
+  bossTitleText: "H\u1ED8 V\u1EC6 C\u1ED4 \u0110I\u1EC6N"
+  bossSubtitleText: "L\u1EDDi Th\u1EC1 B\u1ECB L\xE3ng Qu\xEAn"
+  introDialogueLines:
+  - "K\u1EBB mang ki\u1EBFm c\u1ED5... ng\u01B0\u01A1i d\xE1m \u0111\xE1nh th\u1EE9c
+    l\u1EDDi th\u1EC1 ng\xE0n n\u0103m \u01B0?"
+  - "B\u01B0\u1EDBc qua x\xE1c ta n\u1EBFu ng\u01B0\u01A1i mu\u1ED1n ch\u1EA1m v\xE0o
+    c\xE1nh c\u1ED5ng ph\xEDa sau."
+  outroDialogueLines:
+  - "\xC1nh ki\u1EBFm \u1EA5y... cu\u1ED1i c\xF9ng c\u0169ng c\u1EAFt \u0111\u1EE9t
+    xi\u1EC1ng x\xEDch S\u01B0\u01A1ng R\u1ED7ng."
+  - "H\xE3y \u0111i ti\u1EBFp, ng\u01B0\u1EDDi th\u1EEBa k\u1EBF... phong \u1EA5n
+    n\xE0y gi\u1EDD thu\u1ED9c v\u1EC1 ng\u01B0\u01A1i."
+  frontShieldDamageReduction: 0.7
+  frontShieldArcDegrees: 124
+  frontShieldClangKnockback: 4.8
+  halberdSweepDamage: 24
+  halberdSweepRange: 2.85
+  halberdSweepArcDegrees: 142
+  halberdSweepWindup: 0.58
+  halberdSweepRecovery: 0.72
+  halberdSweepCooldown: 3.1
+  runeSlamDamage: 28
+  runeSlamRadius: 3.25
+  runeSlamWindup: 1.05
+  runeSlamRecovery: 0.88
+  runeSlamCooldown: 5.6
+  laserThrustDamage: 30
+  laserThrustLength: 7.8
+  laserThrustWidth: 1.18
+  laserThrustWindup: 0.92
+  laserThrustSpeed: 16.5
+  laserThrustRecovery: 1.08
+  laserThrustCooldown: 6.2
+  spearVolleyDamage: 18
+  spearVolleyCount: 3
+  spearVolleySpreadDegrees: 34
+  spearVolleySpeed: 8.6
+  spearVolleyRange: 14.5
+  spearVolleyWindup: 0.74
+  spearVolleyRecovery: 0.72
+  spearVolleyCooldown: 5.8
+  transitionDuration: 2.85
+  transitionPushbackRadius: 8.2
+  transitionPushbackForce: 12.8
+  scytheComboDamage1: 25
+  scytheComboDamage2: 33
+  scytheRange: 3.55
+  scytheArcDegrees: 168
+  scytheWindup1: 0.46
+  scytheWindup2: 0.34
+  scytheRecovery: 0.66
+  scytheCooldown: 2.9
+  tendrilFanDamage: 29
+  tendrilFanRange: 7
+  tendrilFanArcDegrees: 136
+  tendrilFanWindup: 0.8
+  tendrilFanRecovery: 0.76
+  tendrilFanCooldown: 5.8
+  corruptedDecalDuration: 5.5
+  corruptedDecalTickDamage: 8
+  targetRuneDamage: 30
+  targetRuneTrackDuration: 0.9
+  targetRuneLockDuration: 0.38
+  targetRuneRadius: 2.1
+  targetRuneCooldown: 5.2
+  enrageRecoveryMultiplier: 0.74
+  enrageChainChance: 0.65
+  useUnifiedSpriteSheets: 1
+  walkBackFrameOrder: 00000000010000000200000003000000
+  walkFps: 7
+  walkBackFps: 6.5
+  p1WalkFrames:
+  - {fileID: 21300000, guid: 1ebb1d6e04f0a334c828b355cef71833, type: 3}
+  - {fileID: 21300000, guid: 26ade89c3ec8b0f44894c586bff5a428, type: 3}
+  - {fileID: 21300000, guid: 3f1e192a291fd3e4185282728aef998f, type: 3}
+  - {fileID: 21300000, guid: b7f0e24c56cc0af4fae040dc66aac717, type: 3}
+  p1WalkBackFrames:
+  - {fileID: 21300000, guid: c8dc278f7cc8a0846bd5e2bd29ff6877, type: 3}
+  - {fileID: 21300000, guid: 5191e283b969821469f6fd4497ee3aac, type: 3}
+  - {fileID: 21300000, guid: d69a16c2eade5dc4799114eb16e06443, type: 3}
+  - {fileID: 21300000, guid: 7ceb504804abbff4eb044c9fbf94e880, type: 3}
+  p1AttackWindup: {fileID: 21300000, guid: e474d4d685e55f846a4913b2ab8279fa, type: 3}
+  p1AttackCleave: {fileID: 21300000, guid: e458f4d01885ad04a9090bec18484cc1, type: 3}
+  p1AttackThrust: {fileID: 21300000, guid: d5390c3119020ef4cbf30b98da27b610, type: 3}
+  p1AttackSlam: {fileID: 21300000, guid: caa22f191abe92e41adc3c51b28dab51, type: 3}
+  p2WalkFrames:
+  - {fileID: 21300000, guid: e5cbfd7b500e1184a911379465742b06, type: 3}
+  - {fileID: 21300000, guid: cd60ea0febee1fb4c9b72b7a541205df, type: 3}
+  - {fileID: 21300000, guid: c38d709c04967024c93d7df4d7bc124e, type: 3}
+  - {fileID: 21300000, guid: f37b8f76a8f79de4a9bab299e14d12c8, type: 3}
+  p2WalkBackFrames:
+  - {fileID: 21300000, guid: b6447f440cb3ccb4eb457ee1c46e8cc5, type: 3}
+  - {fileID: 21300000, guid: 0519de2774a1c044b9dafa56eae782f6, type: 3}
+  - {fileID: 21300000, guid: fb3feece64e086c44b595372c318a39c, type: 3}
+  - {fileID: 21300000, guid: 97d18e46ee2af284492d89db93496d14, type: 3}
+  p2AttackWindup: {fileID: 21300000, guid: b3fb7c26704b6424b98239de03ad2c0d, type: 3}
+  p2AttackCleave: {fileID: 21300000, guid: c05742ce7a3586447aaa96c5c97e7c51, type: 3}
+  p2AttackThrust: {fileID: 21300000, guid: 68e7116e592c9964e95b858dbd325462, type: 3}
+  p2AttackKneelSlam: {fileID: 21300000, guid: b563ac861e84f664294895be756cdddc, type: 3}
+  bodyPhase1Sprite: {fileID: 21300000, guid: 8209b86155975574284cf10d441ea505, type: 3}
+  bodyPhase2Sprite: {fileID: 21300000, guid: f785cbf85ff61ef4897406406ef2f52d, type: 3}
+  cloakSprite: {fileID: 21300000, guid: 31cdf04dc0d7f274ca41ddf5a6484716, type: 3}
+  towerShieldSprite: {fileID: 21300000, guid: 0f1fe4e81c074bf4cb2518dc5e4d3c8b, type: 3}
+  halberdSprite: {fileID: 21300000, guid: e37404c0b28f37e4087f0a98c2c531fa, type: 3}
+  scytheSprite: {fileID: 21300000, guid: f4c326882f19c2b49949844fc5f66e54, type: 3}
+  tendrilOverlaySprite: {fileID: 21300000, guid: c66047fa0c0c0114082fdab0fb5ac78b, type: 3}
+  vfxRuneRingSprite: {fileID: 21300000, guid: 2381acb778e7e604da388f4cd7b97e2d, type: 3}
+  vfxLaserArrowSprite: {fileID: 21300000, guid: 0d19f25949d7cbe43812d5e77bb7cbd8, type: 3}
+  vfxCrescentArcSprite: {fileID: 21300000, guid: faedc447f82f546429a9f9dd8006fadc, type: 3}
+  vfxVoidTendrilSprite: {fileID: 21300000, guid: fffcfcbc641874643b0b51b62b609934, type: 3}
+  vfxCorruptedDecalSprite: {fileID: 21300000, guid: 5967b33f202eb014497ce37c16837205, type: 3}
+  vfxLightPillarSprite: {fileID: 21300000, guid: f6dc57a69bf694b4983db03107cd2218, type: 3}
+  vfxPulseRingSprite: {fileID: 21300000, guid: 943d675206a378745a0f80f728a2182a, type: 3}
+  vfxDustPuffSprite: {fileID: 21300000, guid: a6197198fa749004e8d33ae4717b7f1d, type: 3}
+  vfxSoftShadowSprite: {fileID: 21300000, guid: 2f595d76d6c487f43a1ed2d29dd00970, type: 3}
+  sfxStep: {fileID: 8300000, guid: 2be71fc390201f94aa2b84e8eb25fde6, type: 3}
+  sfxHeavySlash: {fileID: 8300000, guid: 9e134fd48f580d04996844c5c3322c1c, type: 3}
+  sfxShieldBlock: {fileID: 8300000, guid: 22e8e4eedbd5c0b40b3cab6680586bff, type: 3}
+  sfxPhaseTransform: {fileID: 8300000, guid: b53dd5ed55377a141a8ed645234a0ca4, type: 3}
+  sfxRuneSlam: {fileID: 8300000, guid: ede0f65fd2f6d69429e15db0597c1a2d, type: 3}
+  sfxDeath: {fileID: 8300000, guid: 5205edf95223f0146b448c92f2271961, type: 3}
+  bgmPhase2: {fileID: 0}

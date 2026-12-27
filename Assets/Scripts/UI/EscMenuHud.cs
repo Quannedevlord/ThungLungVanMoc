@@ -555,7 +555,7 @@ namespace ThungLungVanMoc.UI
             {
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
-                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished) return;
+                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished) return;
                     if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
                     else if (_popupOpen) { PlayUi(UiSfxId.Click); CloseActionPopup(); }
                     else if (IsMenuOpen) CloseMenuInternal(playCloseSfx: true);
@@ -1438,7 +1438,7 @@ namespace ThungLungVanMoc.UI
             toastCanvasGo.transform.SetParent(transform, false);
             Canvas toastCanvas = toastCanvasGo.AddComponent<Canvas>();
             toastCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            toastCanvas.pixelPerfect = true;
+            toastCanvas.pixelPerfect = false;
             toastCanvas.sortingOrder = 150;
             CanvasScaler toastScaler = toastCanvasGo.AddComponent<CanvasScaler>();
             toastScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -1452,15 +1452,33 @@ namespace ThungLungVanMoc.UI
             trt.anchorMax = new Vector2(0.5f, 1f);
             trt.pivot = new Vector2(0.5f, 1f);
             trt.anchoredPosition = new Vector2(0f, -22f);
-            trt.sizeDelta = new Vector2(540f, 50f);
+            trt.sizeDelta = new Vector2(880f, 74f);
             ApplySliced(_toastRoot.AddComponent<Image>(), _sprPopupFrame, ColWoodDark);
             Shadow toastSh = _toastRoot.AddComponent<Shadow>();
             toastSh.effectColor = new Color(0.02f, 0.01f, 0.01f, 0.70f);
             toastSh.effectDistance = new Vector2(4f, -5f);
             _toastGroup = _toastRoot.AddComponent<CanvasGroup>();
             _toastGroup.blocksRaycasts = false;
-            _toastText = CreateText(_toastRoot.transform, "Toast_Text", 18, FontStyle.Bold, TextAnchor.MiddleCenter, ColGold, "");
-            Stretch(_toastText.rectTransform, 22f, 4f, -22f, -4f);
+
+            // Standard UGUI Text with native UiBoldFont & FontStyle.Normal (avoids faux-bold / pixel-snap Vietnamese cramping)
+            GameObject toastTextGo = new GameObject("Toast_Text", typeof(RectTransform));
+            toastTextGo.transform.SetParent(_toastRoot.transform, false);
+            _toastText = toastTextGo.AddComponent<Text>();
+            _toastText.font = GameFontProvider.UiBoldFont;
+            _toastText.fontStyle = FontStyle.Normal;
+            _toastText.fontSize = 20;
+            _toastText.alignment = TextAnchor.MiddleCenter;
+            _toastText.color = ColGold;
+            _toastText.text = string.Empty;
+            _toastText.raycastTarget = false;
+            _toastText.resizeTextForBestFit = false;
+            _toastText.lineSpacing = 1.24f;
+            _toastText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _toastText.verticalOverflow = VerticalWrapMode.Overflow;
+            Shadow toastTxtSh = toastTextGo.AddComponent<Shadow>();
+            toastTxtSh.effectColor = new Color(0.05f, 0.03f, 0.01f, 0.90f);
+            toastTxtSh.effectDistance = new Vector2(1.5f, -1.5f);
+            Stretch(_toastText.rectTransform, 32f, 10f, -32f, -10f);
             _toastRoot.SetActive(false);
 
             // Transition Fade

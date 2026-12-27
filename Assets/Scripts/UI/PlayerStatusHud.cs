@@ -152,7 +152,7 @@ namespace ThungLungVanMoc.UI
         {
             if (!Application.isPlaying || _canvas == null) return;
 
-            bool showHud = !IsOnMainMenuScene() && !EscMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying;
+            bool showHud = !IsOnMainMenuScene() && !EscMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying && !IntroCutsceneController.IsPlaying;
             if (_canvas.enabled != showHud) _canvas.enabled = showHud;
             if (!showHud) return;
 

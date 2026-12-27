@@ -89,7 +89,7 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !EscMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed;
+            !EscMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished;
 
         public string GetInteractPrompt() => clueKind switch
         {
@@ -151,7 +151,7 @@ namespace ThungLungVanMoc.Systems
 
         private void OnGUI()
         {
-            if (!Application.isPlaying || !_playerInRange || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen) return;
+            if (!Application.isPlaying || !_playerInRange || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || IntroCutsceneController.IsPlaying) return;
 
             if (_promptStyle == null)
             {

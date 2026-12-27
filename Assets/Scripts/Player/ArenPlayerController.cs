@@ -260,7 +260,7 @@ namespace ThungLungVanMoc.Player
             }
 
             // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying)
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -340,7 +340,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished)
             {
                 TryInteractNearest();
             }
@@ -393,7 +393,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying)
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -496,7 +496,7 @@ namespace ThungLungVanMoc.Player
 
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
-            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying) return;
+            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying) return;
             if (_skills != null && _skills.HasSkillIFrames) return;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
@@ -836,7 +836,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))

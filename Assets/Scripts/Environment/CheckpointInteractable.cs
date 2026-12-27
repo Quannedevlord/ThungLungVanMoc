@@ -137,7 +137,7 @@ namespace ThungLungVanMoc.Systems
                 }
             }
 
-            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen;
+            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying;
             if (shouldShow)
             {
                 ShowPromptPill();
@@ -264,7 +264,7 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !DialogueBoxHud.IsDialogueOpen;
+            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished;
 
         public string GetInteractPrompt() => _unlocked ? "[E] Nghỉ, Lưu / Tải & Dịch chuyển" : "[E] Đốt lửa trại & Nghỉ";
 

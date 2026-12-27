@@ -93,6 +93,7 @@ namespace ThungLungVanMoc.Systems
         {
             DeleteSave(); // Clean legacy PlayerPrefs key only; NEVER touch save_slot_1..4.json!
             SaveSystem.SuppressAutoLoadOnAwake = true;
+            IntroCutsceneController.PendingForNewGame = true;
             DestroyExistingPlayerImmediateRef();
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
             Chapter1QuestDriver.ResetSessionClues();
@@ -130,6 +131,7 @@ namespace ThungLungVanMoc.Systems
             if (data == null) return false;
 
             SaveSystem.SuppressAutoLoadOnAwake = true;
+            IntroCutsceneController.PendingForNewGame = false;
             DestroyExistingPlayerImmediateRef();
             Map1CReturnSpawnAnchor.ClearReturnRedirect();
             Chapter1QuestDriver.ResetSessionClues();

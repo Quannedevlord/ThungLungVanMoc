@@ -741,7 +741,10 @@ namespace ThungLungVanMoc.Systems
             if (_activeInstance == this)
             {
                 _activeInstance = null;
-                _camFollow?.SnapEndCinematicOverride();
+                if (_camFollow != null)
+                {
+                    _camFollow.SnapEndCinematicOverride();
+                }
             }
 
             for (int i = 0; i < _ownedSprites.Count; i++)

@@ -372,7 +372,7 @@ namespace ThungLungVanMoc.Systems
                 return;
             }
 
-            if (SwordPullCutsceneController.IsPlaying)
+            if (SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
             {
                 if (_combatState == CombatState.Windup || _combatState == CombatState.ActiveStrike)
                 {
@@ -812,7 +812,7 @@ namespace ThungLungVanMoc.Systems
         private void FixedUpdate()
         {
             if (_rb == null) return;
-            _rb.linearVelocity = (_dead || _combatState == CombatState.Spawning || SwordPullCutsceneController.IsPlaying)
+            _rb.linearVelocity = (_dead || _combatState == CombatState.Spawning || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
                 ? Vector2.zero
                 : (_desiredVelocity + _knockbackVel);
         }

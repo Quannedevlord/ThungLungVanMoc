@@ -42,6 +42,19 @@ namespace ThungLungVanMoc.Systems
             _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
         }
 
+        public void SnapCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier = 0.85f)
+        {
+            if (this == null) return;
+            if (_cam == null) _cam = GetComponent<Camera>();
+            if (_cam == null) return;
+            _cinematicActive = true;
+            _cinematicFocusPos = focusWorldPos;
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicCurrentZoom = _cinematicTargetZoom;
+            UpdatePixelPerfectOrthoSize();
+            transform.position = ComputeClampedTargetPos(focusWorldPos);
+        }
+
         public void UpdateCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier, float panSpeed = 4.2f)
         {
             if (!_cinematicActive) _cinematicActive = true;
@@ -59,9 +72,12 @@ namespace ThungLungVanMoc.Systems
 
         public void SnapEndCinematicOverride()
         {
+            if (this == null) return;
             _cinematicActive = false;
             _cinematicTargetZoom = 1f;
             _cinematicCurrentZoom = 1f;
+            if (_cam == null) _cam = GetComponent<Camera>();
+            if (_cam == null) return;
             UpdatePixelPerfectOrthoSize();
             SnapToTargetImmediate();
         }
@@ -137,6 +153,14 @@ namespace ThungLungVanMoc.Systems
                 return;
 
             UpdatePixelPerfectOrthoSize();
+
+            // During smooth 2D cinematic zoom/pan overrides, skip grid snapping so camera movement is silky-smooth with zero jitter;
+            // exact 64 PPU pixel-perfect lock resumes immediately when normal gameplay follow returns (_cinematicCurrentZoom == 1f).
+            if (_cinematicActive || Mathf.Abs(_cinematicCurrentZoom - 1f) > 0.002f)
+            {
+                PixelPerfectRendering.pixelSnapSpacing = 0f;
+                return;
+            }
 
             int ppu = Mathf.Max(1, assetsPPU);
             float unitsPerPixel = 1f / ppu;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.Boss;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.U2D.Sprites;
@@ -30,6 +31,11 @@ namespace ThungLungVanMoc.EditorTools
         private const string UpgradedVfxFolder = UpgradedArtFolder + "/VFX";
         private const string UpgradedMatFolder = "Assets/Materials/Map1D_Upgraded";
         private const string VolumeProfilePath = UpgradedMatFolder + "/Profile_Map1D_BossArena.asset";
+        private const string BossConfigAssetPath = "Assets/Resources/BossGuardianConfig.asset";
+
+        // Expanded ~2.49x playable arena dimensions: 28 x 22 world units (X=-13.5..14.5, Y=-10.5..11.5)
+        private const float ArenaScaleX = 28.0f / 19.0f;
+        private const float ArenaScaleY = 22.0f / 13.0f;
 
         // Dedicated Map 1D upgraded PNGs (PPU = 64, Point, Uncompressed, FullRect)
         private const string AbyssBackdropPath   = UpgradedArtFolder + "/map1d_abyss_backdrop_64px.png";
@@ -52,39 +58,74 @@ namespace ThungLungVanMoc.EditorTools
             "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
-        // Preserved exact gameplay coordinates (playable stone floor X=-9..10, Y=-6..7)
+        // Expanded Boss Arena coordinates (playable stone floor X=-13.5..14.5, Y=-10.5..11.5 -> 28x22u)
         private static readonly Vector3 ArenaCenterPos   = new Vector3(0.5f,  0.5f, 0f);
         private static readonly Vector3 MedallionSealPos = new Vector3(0.5f,  0.55f, 0f);
-        private static readonly Vector3 IslandPos        = new Vector3(0.5f, -0.5f, 0f);
+        private static readonly Vector3 IslandPos        = new Vector3(0.5f,  0.5f - (1.0f * ArenaScaleY), 0f);
         private static readonly Vector3 AbyssPos         = new Vector3(0.5f,  0.0f, 0f);
-        private static readonly Vector3 SouthDaisPos     = new Vector3(0.5f, -4.15f, 0f);
-        private static readonly Vector3 BossSpawnPos     = new Vector3(0.5f,  3.60f, 0f);
-        private static readonly Vector3 NorthShrinePos   = new Vector3(0.5f,  5.55f, 0f);
-        private static readonly Vector3 PlayerSpawnPos   = new Vector3(0.5f, -2.00f, 0f);
+        private static readonly Vector3 SouthDaisPos     = new Vector3(0.5f, -8.35f, 0f);
+        private static readonly Vector3 BossSpawnPos     = new Vector3(0.5f,  2.15f, 0f);
+        private static readonly Vector3 NorthShrinePos   = new Vector3(0.5f,  9.55f, 0f);
+        private static readonly Vector3 PlayerSpawnPos   = new Vector3(0.5f, -5.85f, 0f);
 
         private static readonly Vector3[] BrazierPositions =
         {
-            new Vector3(-3.1f,  5.85f, 0f),
-            new Vector3( 4.1f,  5.85f, 0f),
-            new Vector3(-8.3f,  1.45f, 0f),
-            new Vector3(-8.3f, -1.25f, 0f),
-            new Vector3( 9.3f,  1.45f, 0f),
-            new Vector3( 9.3f, -1.25f, 0f),
-            new Vector3(-3.1f, -5.45f, 0f),
-            new Vector3( 4.1f, -5.45f, 0f)
+            new Vector3(-4.4f,  9.75f, 0f),
+            new Vector3( 5.4f,  9.75f, 0f),
+            new Vector3(-12.3f,  2.20f, 0f),
+            new Vector3(-12.3f, -1.60f, 0f),
+            new Vector3( 13.3f,  2.20f, 0f),
+            new Vector3( 13.3f, -1.60f, 0f),
+            new Vector3(-4.4f, -9.45f, 0f),
+            new Vector3( 5.4f, -9.45f, 0f)
         };
 
         private static readonly Vector3[] CrystalSparkPositions =
         {
-            new Vector3( -9.55f,  7.25f, 0f),
-            new Vector3( 10.55f,  7.25f, 0f),
-            new Vector3( -9.65f, -6.55f, 0f),
-            new Vector3( 10.65f, -6.55f, 0f),
-            new Vector3( -5.40f,  8.25f, 0f),
-            new Vector3(  6.40f,  8.25f, 0f),
-            new Vector3(-11.20f,  1.65f, 0f),
-            new Vector3( 12.22f,  0.45f, 0f)
+            ScaleAroundCenter( -9.55f,  7.25f),
+            ScaleAroundCenter( 10.55f,  7.25f),
+            ScaleAroundCenter( -9.65f, -6.55f),
+            ScaleAroundCenter( 10.65f, -6.55f),
+            ScaleAroundCenter( -5.40f,  8.25f),
+            ScaleAroundCenter(  6.40f,  8.25f),
+            ScaleAroundCenter(-11.20f,  1.65f),
+            ScaleAroundCenter( 12.22f,  0.45f)
         };
+
+        private static Vector3 ScaleAroundCenter(float oldX, float oldY)
+        {
+            return new Vector3(
+                ArenaCenterPos.x + (oldX - ArenaCenterPos.x) * ArenaScaleX,
+                ArenaCenterPos.y + (oldY - ArenaCenterPos.y) * ArenaScaleY,
+                0f);
+        }
+
+        [InitializeOnLoadMethod]
+        private static void EnsureConfigExistsAfterDomainReload()
+        {
+            EditorApplication.delayCall += () =>
+            {
+                if (!Application.isPlaying && AssetDatabase.LoadAssetAtPath<BossGuardianConfig>(BossConfigAssetPath) == null)
+                {
+                    EnsureBossGuardianConfigAsset();
+                }
+            };
+        }
+
+        public static BossGuardianConfig EnsureBossGuardianConfigAsset()
+        {
+            EnsureFolderPath("Assets/Resources");
+            BossGuardianConfig cfg = AssetDatabase.LoadAssetAtPath<BossGuardianConfig>(BossConfigAssetPath);
+            if (cfg == null)
+            {
+                cfg = ScriptableObject.CreateInstance<BossGuardianConfig>();
+                cfg.name = "BossGuardianConfig";
+                AssetDatabase.CreateAsset(cfg, BossConfigAssetPath);
+                EditorUtility.SetDirty(cfg);
+                AssetDatabase.SaveAssets();
+            }
+            return cfg;
+        }
 
         private struct SliceSpec
         {
@@ -111,6 +152,7 @@ namespace ThungLungVanMoc.EditorTools
         private static int _placedBraziers;
 
         private static GameObject _northShrineObjRef;
+        private static GameObject _purifiedDaisObjRef;
         private static Transform _daisGroupRef;
         private static readonly List<Transform> _brazierTransformsRef = new List<Transform>();
         private static readonly List<Transform> _heroCrystalTransformsRef = new List<Transform>();
@@ -131,6 +173,7 @@ namespace ThungLungVanMoc.EditorTools
                 _placedPillars = 0;
                 _placedBraziers = 0;
                 _northShrineObjRef = null;
+                _purifiedDaisObjRef = null;
                 _daisGroupRef = null;
                 _brazierTransformsRef.Clear();
                 _heroCrystalTransformsRef.Clear();
@@ -200,12 +243,11 @@ namespace ThungLungVanMoc.EditorTools
                 if (saved)
                 {
                     Debug.Log(
-                        $"[BuildMap1DEditor] Upgraded Map 1D (Boss Arena) saved at: {ScenePath}\n" +
-                        $"- Abyss backdrop (36x28) + floating island (25x20, stone interior X=-9..10, Y=-6..7) + aligned medallion glow.\n" +
-                        $"- Structures: North Boss Shrine (base collider 3.50x0.85), {_placedPillars} pillars (slim base colliders), " +
-                        $"{_placedBraziers} soul braziers (base collider 0.52x0.24, unified SortingGroup base+flame+halo+embers), South Teleport Dais (VFX strictly on Props_Low below Aren).\n" +
-                        $"- Y-sort SortingGroup anchors: {anchoredProps} | Cast shadows (148 deg down-right, Map 1D dedicated materials): {castShadowCount} | Global Light 2D: #BBA3DE @ 0.72 | HDR Bloom Volume active.\n" +
-                        $"- Boss_Guardian (1.5x active) at {BossSpawnPos} | Spawn_FromMap1C at {PlayerSpawnPos} | Portal_To_Map1C at {SouthDaisPos} | Missing sprites: {_missingSprites.Count}.");
+                        $"[BuildMap1DEditor] Expanded 2-Phase Soulslike Map 1D (Boss Arena) saved at: {ScenePath}\n" +
+                        $"- Expanded Abyss backdrop (~59x50u) + floating island (28x22 playable interior X=-13.5..14.5, Y=-10.5..11.5) + central octagonal ritual dais.\n" +
+                        $"- Structures: North Boss Shrine, {_placedPillars} perimeter pillars, {_placedBraziers} soul braziers, South Teleport Dais + BossArenaPortalGate void seal.\n" +
+                        $"- Y-sort SortingGroup anchors: {anchoredProps} | Cast shadows: {castShadowCount} | Global Light 2D: #8A84B8 @ 0.58 | Darker Cool Slate-Violet HDR Bloom Volume active.\n" +
+                        $"- Multi-Part Boss_Guardian at {BossSpawnPos} (Config: {BossConfigAssetPath}) | Spawn_FromMap1C at {PlayerSpawnPos} | Portal_To_Map1C at {SouthDaisPos} | Missing sprites: {_missingSprites.Count}.");
                 }
                 else
                 {
@@ -426,14 +468,14 @@ namespace ThungLungVanMoc.EditorTools
             camData.volumeLayerMask = LayerMask.GetMask("Default");
 
             CameraFollow2D camFollow = camObj.AddComponent<CameraFollow2D>();
-            camFollow.ConfigureBounds(new Vector2(-16.0f, -14.0f), new Vector2(17.0f, 14.0f));
+            camFollow.ConfigureBounds(new Vector2(-24.0f, -20.0f), new Vector2(25.0f, 20.5f));
 
-            // Moody twilight ambient keeping warm-taupe stone bright & combat telegraphs crystal clear
+            // Darker cool slate/violet ambient so crimson/pink boss telegraphs pop with crisp contrast
             GameObject globalLightObj = new GameObject("Global Light 2D");
             Light2D globalLight = globalLightObj.AddComponent<Light2D>();
             globalLight.lightType = Light2D.LightType.Global;
-            globalLight.color = new Color(187f / 255f, 163f / 255f, 222f / 255f, 1f); // #BBA3DE
-            globalLight.intensity = 0.72f;
+            globalLight.color = new Color(138f / 255f, 132f / 255f, 184f / 255f, 1f); // #8A84B8
+            globalLight.intensity = 0.58f;
 
             SetupSceneLocalPostProcessVolume();
         }
@@ -450,38 +492,38 @@ namespace ThungLungVanMoc.EditorTools
             profile.name = "Profile_Map1D_BossArena";
             AssetDatabase.CreateAsset(profile, VolumeProfilePath);
 
-            // Selective HDR Bloom (UniversalRP.asset has m_SupportsHDR = 1)
+            // Selective HDR Bloom so crimson/magenta boss telegraphs & light pillars pop crisply
             Bloom bloom = profile.Add<Bloom>(true);
             bloom.active = true;
-            bloom.threshold.overrideState = true; bloom.threshold.value = 1.04f;
-            bloom.intensity.overrideState = true; bloom.intensity.value = 0.44f;
-            bloom.scatter.overrideState = true; bloom.scatter.value = 0.54f;
-            bloom.clamp.overrideState = true; bloom.clamp.value = 5.0f;
+            bloom.threshold.overrideState = true; bloom.threshold.value = 0.96f;
+            bloom.intensity.overrideState = true; bloom.intensity.value = 0.52f;
+            bloom.scatter.overrideState = true; bloom.scatter.value = 0.56f;
+            bloom.clamp.overrideState = true; bloom.clamp.value = 4.5f;
             bloom.highQualityFiltering.overrideState = true; bloom.highQualityFiltering.value = true;
             AssetDatabase.AddObjectToAsset(bloom, profile);
 
-            // Subtle deep abyssal Vignette framing the floating sanctum
+            // Deep cool abyssal Vignette framing the expanded boss sanctum
             Vignette vignette = profile.Add<Vignette>(true);
             vignette.active = true;
-            vignette.color.overrideState = true; vignette.color.value = new Color(20f / 255f, 10f / 255f, 28f / 255f, 1f); // #140A1C
-            vignette.intensity.overrideState = true; vignette.intensity.value = 0.32f;
-            vignette.smoothness.overrideState = true; vignette.smoothness.value = 0.48f;
+            vignette.color.overrideState = true; vignette.color.value = new Color(16f / 255f, 9f / 255f, 26f / 255f, 1f); // #10091A
+            vignette.intensity.overrideState = true; vignette.intensity.value = 0.36f;
+            vignette.smoothness.overrideState = true; vignette.smoothness.value = 0.50f;
             AssetDatabase.AddObjectToAsset(vignette, profile);
 
-            // Slight contrast & saturation lift keeping silhouettes & AoEs crisp
+            // Crisp contrast & slight moody exposure darkening so AoE telegraphs stand out immediately
             ColorAdjustments colorAdj = profile.Add<ColorAdjustments>(true);
             colorAdj.active = true;
-            colorAdj.postExposure.overrideState = true; colorAdj.postExposure.value = 0.05f;
-            colorAdj.contrast.overrideState = true; colorAdj.contrast.value = 10f;
-            colorAdj.saturation.overrideState = true; colorAdj.saturation.value = 4f;
+            colorAdj.postExposure.overrideState = true; colorAdj.postExposure.value = -0.04f;
+            colorAdj.contrast.overrideState = true; colorAdj.contrast.value = 14f;
+            colorAdj.saturation.overrideState = true; colorAdj.saturation.value = 6f;
             AssetDatabase.AddObjectToAsset(colorAdj, profile);
 
-            // Cool-plum abyss shadows vs neutral-warm stone highlights
+            // Cool slate-indigo abyss shadows vs cool-neutral stone highlights
             SplitToning split = profile.Add<SplitToning>(true);
             split.active = true;
-            split.shadows.overrideState = true; split.shadows.value = new Color(0.44f, 0.37f, 0.55f, 1f);
-            split.highlights.overrideState = true; split.highlights.value = new Color(0.56f, 0.53f, 0.49f, 1f);
-            split.balance.overrideState = true; split.balance.value = -10f;
+            split.shadows.overrideState = true; split.shadows.value = new Color(0.36f, 0.35f, 0.54f, 1f);
+            split.highlights.overrideState = true; split.highlights.value = new Color(0.53f, 0.51f, 0.54f, 1f);
+            split.balance.overrideState = true; split.balance.value = -16f;
             AssetDatabase.AddObjectToAsset(split, profile);
 
             EditorUtility.SetDirty(profile);
@@ -501,13 +543,14 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void BuildArenaTerrainAndWalls(Transform parent)
         {
-            // 1. Multi-layered corrupted abyss backdrop (2304x1792 = 36x28 world units)
+            // 1. Multi-layered corrupted abyss backdrop expanded to cover full 28x22 camera travel (~59x50u)
             Sprite abyssSp = AssetDatabase.LoadAssetAtPath<Sprite>(AbyssBackdropPath);
             if (abyssSp != null)
             {
                 GameObject abyssObj = new GameObject("Map1D_Abyss_Backdrop");
                 abyssObj.transform.SetParent(parent, false);
                 abyssObj.transform.position = AbyssPos;
+                abyssObj.transform.localScale = new Vector3(1.65f, 1.80f, 1f);
                 SpriteRenderer sr = abyssObj.AddComponent<SpriteRenderer>();
                 sr.sprite = abyssSp;
                 sr.sortingLayerName = "Ground";
@@ -518,13 +561,14 @@ namespace ThungLungVanMoc.EditorTools
                 Debug.LogError($"[BuildMap1DEditor] Missing backdrop: {AbyssBackdropPath}");
             }
 
-            // 2. Sculpted floating arena island (1600x1280 = 25x20 world units centered at 0.5, -0.5)
+            // 2. Sculpted floating arena island expanded cleanly to 28x22 playable stone interior (X=-13.5..14.5, Y=-10.5..11.5)
             Sprite islandSp = AssetDatabase.LoadAssetAtPath<Sprite>(ArenaIslandPath);
             if (islandSp != null)
             {
                 GameObject islandObj = new GameObject("Map1D_Arena_Island");
                 islandObj.transform.SetParent(parent, false);
                 islandObj.transform.position = IslandPos;
+                islandObj.transform.localScale = new Vector3(ArenaScaleX, ArenaScaleY, 1f);
                 SpriteRenderer sr = islandObj.AddComponent<SpriteRenderer>();
                 sr.sprite = islandSp;
                 sr.sortingLayerName = "GroundDetail";
@@ -535,14 +579,13 @@ namespace ThungLungVanMoc.EditorTools
                 Debug.LogError($"[BuildMap1DEditor] Missing arena island: {ArenaIslandPath}");
             }
 
-            // 3. Compact crisp 64px pixel-art etched stone ritual seal inlay at exact (0.5, +0.55), scale (1,1,1)
-            //    Bit-for-bit aligned to stone grooves with >= 1.65 tiles clearance from South Dais & Boss/North Shrine!
+            // 3. Central octagonal ritual dais seal inlay centered at (0.5, 0.55) with wide uncluttered inner fighting floor
             Sprite medSp = AssetDatabase.LoadAssetAtPath<Sprite>(VfxMedallionPath);
             Material medMat = GetOrCreateMap1DMaterial("Mat_MedallionPulse_Map1D", "ThungLungVanMoc/2D/Map1D_FissurePulse");
             if (medMat != null)
             {
                 medMat.SetColor("_TintColor", new Color(0.58f, 0.42f, 0.78f, 1f));
-                medMat.SetFloat("_BaseIntensity", 0.08f);
+                medMat.SetFloat("_BaseIntensity", 0.12f);
                 medMat.SetFloat("_PulseAmp", 0.08f);
                 medMat.SetFloat("_PulsePeriod", 5.6f);
                 EditorUtility.SetDirty(medMat);
@@ -552,7 +595,7 @@ namespace ThungLungVanMoc.EditorTools
                 GameObject medObj = new GameObject("Arena_Medallion_Glow");
                 medObj.transform.SetParent(parent, false);
                 medObj.transform.position = MedallionSealPos;
-                medObj.transform.localScale = Vector3.one;
+                medObj.transform.localScale = new Vector3(1.42f, 1.42f, 1f);
                 SpriteRenderer msr = medObj.AddComponent<SpriteRenderer>();
                 msr.sprite = medSp;
                 msr.sharedMaterial = medMat;
@@ -561,12 +604,12 @@ namespace ThungLungVanMoc.EditorTools
                 msr.sortingOrder = 2;
             }
 
-            // 4. Deterministic solid arena parapet wall colliders (exact interior X=-9..10, Y=-6..7)
+            // 4. Deterministic solid arena parapet wall colliders (exact interior X=-13.5..14.5, Y=-10.5..11.5 -> 28x22u)
             Transform walls = CreateGroup(parent, "Arena_Wall_Colliders");
-            CreateSolidBoundary(walls, "Wall_North", new Vector3( 0.5f,  7.5f, 0f), new Vector2(21.0f,  1.0f));
-            CreateSolidBoundary(walls, "Wall_South", new Vector3( 0.5f, -6.5f, 0f), new Vector2(21.0f,  1.0f));
-            CreateSolidBoundary(walls, "Wall_West",  new Vector3(-9.5f,  0.5f, 0f), new Vector2( 1.0f, 15.0f));
-            CreateSolidBoundary(walls, "Wall_East",  new Vector3(10.5f,  0.5f, 0f), new Vector2( 1.0f, 15.0f));
+            CreateSolidBoundary(walls, "Wall_North", new Vector3(  0.5f,  12.0f, 0f), new Vector2(30.0f,  1.0f));
+            CreateSolidBoundary(walls, "Wall_South", new Vector3(  0.5f, -11.0f, 0f), new Vector2(30.0f,  1.0f));
+            CreateSolidBoundary(walls, "Wall_West",  new Vector3(-14.0f,   0.5f, 0f), new Vector2( 1.0f, 24.0f));
+            CreateSolidBoundary(walls, "Wall_East",  new Vector3( 15.0f,   0.5f, 0f), new Vector2( 1.0f, 24.0f));
         }
 
         #endregion
@@ -590,19 +633,18 @@ namespace ThungLungVanMoc.EditorTools
                     violetTint, 0.55f, 0.45f, 4.2f, 0.72f, true, 0.04f, 0.08f, 0.46f);
             }
 
-            // 2. 8 Symmetrical Pillars: 4 corner rune obelisks + 4 inner fluted ruined pillars
-            //    Exact preserved coordinates with tight base-only foot colliders (solidBottomOffset = 0.109u)
+            // 2. 8 Symmetrical Perimeter Pillars framing the wide 28x22 combat floor
             Transform pillars = CreateGroup(parent, "Arena_8_Pillars");
             (string name, string sp, Vector3 pos, Vector2 colSize, Vector2 colOff)[] pillarSpots =
             {
-                ("Pillar_N_West",  "obelisk_1d_rune_a",  new Vector3(-4.8f,  5.75f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
-                ("Pillar_N_East",  "obelisk_1d_rune_b",  new Vector3( 5.8f,  5.75f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
-                ("Pillar_W_Upper", "pillar_1d_ruined_b", new Vector3(-7.9f,  3.45f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
-                ("Pillar_W_Lower", "pillar_1d_ruined_a", new Vector3(-7.9f, -3.15f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
-                ("Pillar_E_Upper", "pillar_1d_ruined_a", new Vector3( 8.9f,  3.45f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
-                ("Pillar_E_Lower", "pillar_1d_ruined_b", new Vector3( 8.9f, -3.15f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
-                ("Pillar_S_West",  "obelisk_1d_rune_b",  new Vector3(-4.8f, -5.55f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
-                ("Pillar_S_East",  "obelisk_1d_rune_a",  new Vector3( 5.8f, -5.55f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f))
+                ("Pillar_N_West",  "obelisk_1d_rune_a",  new Vector3( -7.2f,  9.75f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
+                ("Pillar_N_East",  "obelisk_1d_rune_b",  new Vector3(  8.2f,  9.75f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
+                ("Pillar_W_Upper", "pillar_1d_ruined_b", new Vector3(-12.1f,  5.45f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
+                ("Pillar_W_Lower", "pillar_1d_ruined_a", new Vector3(-12.1f, -4.65f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
+                ("Pillar_E_Upper", "pillar_1d_ruined_a", new Vector3( 13.1f,  5.45f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
+                ("Pillar_E_Lower", "pillar_1d_ruined_b", new Vector3( 13.1f, -4.65f, 0f), new Vector2(0.54f, 0.26f), new Vector2(0f, 0.109f + 0.13f)),
+                ("Pillar_S_West",  "obelisk_1d_rune_b",  new Vector3( -7.2f, -9.55f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f)),
+                ("Pillar_S_East",  "obelisk_1d_rune_a",  new Vector3(  8.2f, -9.55f, 0f), new Vector2(0.58f, 0.28f), new Vector2(0f, 0.109f + 0.14f))
             };
 
             for (int i = 0; i < pillarSpots.Length; i++)
@@ -666,6 +708,7 @@ namespace ThungLungVanMoc.EditorTools
 
             GameObject daisPurified = PlaceSprite(daisGroup, "Teleport_Dais_Purified", "dais_1d_teleport_purified",
                 SouthDaisPos, "Props_Low", 4, false);
+            _purifiedDaisObjRef = daisPurified;
             if (daisPurified != null)
             {
                 daisPurified.transform.localScale = new Vector3(0.82f, 0.82f, 1f);
@@ -832,89 +875,85 @@ namespace ThungLungVanMoc.EditorTools
         {
             Color crystalLightCol = new Color(0.82f, 0.34f, 1.0f, 1f);
 
-            // 1. Corner seam masking & hero crystals framing the chamfered octagon
+            // 1. Corner seam masking & hero crystals framing the expanded chamfered octagon
             Transform corners = CreateGroup(parent, "Corner_Seam_Masking_Clusters");
 
-            PlaceCrystalCluster(corners, "Crystal_NW_Large", "crystal_1d_large", new Vector3( -9.55f,  7.25f, 0f), crystalLightCol, true,   6f, 1.00f, true);
-            PlaceCrystalCluster(corners, "Crystal_NW_Med",   "crystal_1d_med",   new Vector3(-10.35f,  6.10f, 0f), crystalLightCol, false, 14f, 0.92f);
-            PlaceSprite(corners, "Thorn_NW_Arch",  "thorn_1d_arch_128", new Vector3( -8.50f,  7.60f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rock_NW_Corner", "boulder_1d_slate_lg_64", new Vector3(-10.85f,  5.25f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rubble_NW_Outer","rubble_1d_blocks_64", new Vector3( -9.80f,  6.70f, 0f), "Props_Low", 4, false);
+            PlaceCrystalCluster(corners, "Crystal_NW_Large", "crystal_1d_large", ScaleAroundCenter( -9.55f,  7.25f), crystalLightCol, true,   6f, 1.08f, true);
+            PlaceCrystalCluster(corners, "Crystal_NW_Med",   "crystal_1d_med",   ScaleAroundCenter(-10.35f,  6.10f), crystalLightCol, false, 14f, 0.96f);
+            PlaceSprite(corners, "Thorn_NW_Arch",  "thorn_1d_arch_128", ScaleAroundCenter( -8.50f,  7.60f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rock_NW_Corner", "boulder_1d_slate_lg_64", ScaleAroundCenter(-10.85f,  5.25f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rubble_NW_Outer","rubble_1d_blocks_64", ScaleAroundCenter( -9.80f,  6.70f), "Props_Low", 4, false);
 
-            PlaceCrystalCluster(corners, "Crystal_NE_Large", "crystal_1d_large", new Vector3( 10.55f,  7.25f, 0f), crystalLightCol, true,  -7f, 1.02f, true);
-            PlaceCrystalCluster(corners, "Crystal_NE_Med",   "crystal_1d_med",   new Vector3( 11.35f,  6.10f, 0f), crystalLightCol, false,-15f, 0.90f);
-            PlaceSprite(corners, "Thorn_NE_Arch",  "thorn_1d_arch_128", new Vector3(  9.50f,  7.60f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rock_NE_Corner", "boulder_1d_slate_lg_64", new Vector3( 11.85f,  5.25f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rubble_NE_Outer","rubble_1d_blocks_64", new Vector3( 10.80f,  6.70f, 0f), "Props_Low", 4, false);
+            PlaceCrystalCluster(corners, "Crystal_NE_Large", "crystal_1d_large", ScaleAroundCenter( 10.55f,  7.25f), crystalLightCol, true,  -7f, 1.08f, true);
+            PlaceCrystalCluster(corners, "Crystal_NE_Med",   "crystal_1d_med",   ScaleAroundCenter( 11.35f,  6.10f), crystalLightCol, false,-15f, 0.96f);
+            PlaceSprite(corners, "Thorn_NE_Arch",  "thorn_1d_arch_128", ScaleAroundCenter(  9.50f,  7.60f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rock_NE_Corner", "boulder_1d_slate_lg_64", ScaleAroundCenter( 11.85f,  5.25f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rubble_NE_Outer","rubble_1d_blocks_64", ScaleAroundCenter( 10.80f,  6.70f), "Props_Low", 4, false);
 
-            PlaceCrystalCluster(corners, "Crystal_SW_Large", "crystal_1d_large", new Vector3( -9.65f, -6.55f, 0f), crystalLightCol, true,  10f, 0.96f, true);
-            PlaceCrystalCluster(corners, "Crystal_SW_Med",   "crystal_1d_med",   new Vector3(-10.40f, -5.65f, 0f), crystalLightCol, false, 16f, 0.86f);
-            PlaceSprite(corners, "Thorn_SW_Arch",  "thorn_1d_arch_128", new Vector3( -8.50f, -7.05f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rock_SW_Corner", "boulder_1d_slate_lg_64", new Vector3(-10.95f, -4.85f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rubble_SW_Outer","rubble_1d_blocks_64", new Vector3(-10.00f, -6.10f, 0f), "Props_Low", 4, false);
+            PlaceCrystalCluster(corners, "Crystal_SW_Large", "crystal_1d_large", ScaleAroundCenter( -9.65f, -6.55f), crystalLightCol, true,  10f, 1.02f, true);
+            PlaceCrystalCluster(corners, "Crystal_SW_Med",   "crystal_1d_med",   ScaleAroundCenter(-10.40f, -5.65f), crystalLightCol, false, 16f, 0.92f);
+            PlaceSprite(corners, "Thorn_SW_Arch",  "thorn_1d_arch_128", ScaleAroundCenter( -8.50f, -7.05f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rock_SW_Corner", "boulder_1d_slate_lg_64", ScaleAroundCenter(-10.95f, -4.85f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rubble_SW_Outer","rubble_1d_blocks_64", ScaleAroundCenter(-10.00f, -6.10f), "Props_Low", 4, false);
 
-            PlaceCrystalCluster(corners, "Crystal_SE_Large", "crystal_1d_large", new Vector3( 10.65f, -6.55f, 0f), crystalLightCol, true,  -9f, 0.98f, true);
-            PlaceCrystalCluster(corners, "Crystal_SE_Med",   "crystal_1d_med",   new Vector3( 11.40f, -5.65f, 0f), crystalLightCol, false,-16f, 0.88f);
-            PlaceSprite(corners, "Thorn_SE_Arch",  "thorn_1d_arch_128", new Vector3(  9.50f, -7.05f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rock_SE_Corner", "boulder_1d_slate_lg_64", new Vector3( 11.95f, -4.85f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(corners, "Rubble_SE_Outer","rubble_1d_blocks_64", new Vector3( 11.00f, -6.10f, 0f), "Props_Low", 4, false);
+            PlaceCrystalCluster(corners, "Crystal_SE_Large", "crystal_1d_large", ScaleAroundCenter( 10.65f, -6.55f), crystalLightCol, true,  -9f, 1.04f, true);
+            PlaceCrystalCluster(corners, "Crystal_SE_Med",   "crystal_1d_med",   ScaleAroundCenter( 11.40f, -5.65f), crystalLightCol, false,-16f, 0.94f);
+            PlaceSprite(corners, "Thorn_SE_Arch",  "thorn_1d_arch_128", ScaleAroundCenter(  9.50f, -7.05f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rock_SE_Corner", "boulder_1d_slate_lg_64", ScaleAroundCenter( 11.95f, -4.85f), "Y_Sorted", 0, false);
+            PlaceSprite(corners, "Rubble_SE_Outer","rubble_1d_blocks_64", ScaleAroundCenter( 11.00f, -6.10f), "Props_Low", 4, false);
 
-            // 2. Staggered outer cliff-lip overhangs, jagged slate boulders, leaning crystal shards & gnarled thorn bushes
-            //    thoroughly breaking up N/W/E straight silhouettes (strictly outside parapet, ZERO blocking colliders!)
+            // 2. Staggered outer cliff-lip overhangs mapped proportionally to the expanded 28x22 perimeter
             Transform rimDetails = CreateGroup(parent, "Outer_Rim_Corruption");
 
-            // North rim (staggered Y = 8.05..8.85 overhanging the jagged northern rock lip)
-            PlaceSprite(rimDetails, "NorthRim_Boulder_FarL", "boulder_1d_slate_lg_64", new Vector3(-8.0f,  8.40f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Bush_L",       "bush_1d_thorn_64",       new Vector3(-7.0f,  8.15f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Roots_L",      "roots_1d_void_128",      new Vector3(-6.0f,  8.10f, 0f), "Props_Low", 3, false);
-            PlaceCrystalCluster(rimDetails, "NorthRim_Crystal_L", "crystal_1d_med",    new Vector3(-5.4f,  8.25f, 0f), crystalLightCol, false, 11f, 0.94f, true);
-            PlaceSprite(rimDetails, "NorthRim_Rock_L",       "boulder_1d_slate_sm_64", new Vector3(-4.2f,  8.50f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Rubble_L",     "rubble_1d_blocks_64",    new Vector3(-2.9f,  8.25f, 0f), "Props_Low", 4, false);
-            PlaceSprite(rimDetails, "NorthRim_Bush_MidL",    "bush_1d_thorn_64",       new Vector3(-2.2f,  8.55f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Rock_MidR",    "boulder_1d_slate_lg_64", new Vector3( 3.2f,  8.65f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Rubble_R",     "rubble_1d_blocks_64",    new Vector3( 3.9f,  8.25f, 0f), "Props_Low", 4, false);
-            PlaceSprite(rimDetails, "NorthRim_Rock_R",       "boulder_1d_slate_lg_64", new Vector3( 4.9f,  8.35f, 0f), "Y_Sorted", 0, false);
-            PlaceCrystalCluster(rimDetails, "NorthRim_Crystal_R", "crystal_1d_large",  new Vector3( 6.4f,  8.25f, 0f), crystalLightCol, false,-10f, 0.96f, true);
-            PlaceSprite(rimDetails, "NorthRim_Roots_R",      "roots_1d_void_128",      new Vector3( 7.6f,  8.15f, 0f), "Props_Low", 3, false);
-            PlaceSprite(rimDetails, "NorthRim_Shroom_R",     "shroom_1d_violet_64",    new Vector3( 8.5f,  8.10f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "NorthRim_Boulder_FarR", "boulder_1d_slate_sm_64", new Vector3( 9.2f,  8.35f, 0f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Boulder_FarL", "boulder_1d_slate_lg_64", ScaleAroundCenter(-8.0f,  8.40f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Bush_L",       "bush_1d_thorn_64",       ScaleAroundCenter(-7.0f,  8.15f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Roots_L",      "roots_1d_void_128",      ScaleAroundCenter(-6.0f,  8.10f), "Props_Low", 3, false);
+            PlaceCrystalCluster(rimDetails, "NorthRim_Crystal_L", "crystal_1d_med",    ScaleAroundCenter(-5.4f,  8.25f), crystalLightCol, false, 11f, 0.98f, true);
+            PlaceSprite(rimDetails, "NorthRim_Rock_L",       "boulder_1d_slate_sm_64", ScaleAroundCenter(-4.2f,  8.50f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Rubble_L",     "rubble_1d_blocks_64",    ScaleAroundCenter(-2.9f,  8.25f), "Props_Low", 4, false);
+            PlaceSprite(rimDetails, "NorthRim_Bush_MidL",    "bush_1d_thorn_64",       ScaleAroundCenter(-2.2f,  8.55f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Rock_MidR",    "boulder_1d_slate_lg_64", ScaleAroundCenter( 3.2f,  8.65f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Rubble_R",     "rubble_1d_blocks_64",    ScaleAroundCenter( 3.9f,  8.25f), "Props_Low", 4, false);
+            PlaceSprite(rimDetails, "NorthRim_Rock_R",       "boulder_1d_slate_lg_64", ScaleAroundCenter( 4.9f,  8.35f), "Y_Sorted", 0, false);
+            PlaceCrystalCluster(rimDetails, "NorthRim_Crystal_R", "crystal_1d_large",  ScaleAroundCenter( 6.4f,  8.25f), crystalLightCol, false,-10f, 1.00f, true);
+            PlaceSprite(rimDetails, "NorthRim_Roots_R",      "roots_1d_void_128",      ScaleAroundCenter( 7.6f,  8.15f), "Props_Low", 3, false);
+            PlaceSprite(rimDetails, "NorthRim_Shroom_R",     "shroom_1d_violet_64",    ScaleAroundCenter( 8.5f,  8.10f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "NorthRim_Boulder_FarR", "boulder_1d_slate_sm_64", ScaleAroundCenter( 9.2f,  8.35f), "Y_Sorted", 0, false);
 
-            // West rim (staggered X = -11.45..-10.65 overhanging the jagged western rock ledge)
-            PlaceSprite(rimDetails, "WestRim_Boulder_N",     "boulder_1d_slate_sm_64", new Vector3(-11.35f,  4.45f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "WestRim_Roots_Top",     "roots_1d_void_128",      new Vector3(-10.85f,  3.75f, 0f), "Props_Low", 3, false);
-            PlaceSprite(rimDetails, "WestRim_Rock_Top",      "boulder_1d_slate_lg_64", new Vector3(-11.15f,  2.75f, 0f), "Y_Sorted", 0, false);
-            PlaceCrystalCluster(rimDetails, "WestRim_Crystal_Mid", "crystal_1d_med",   new Vector3(-11.20f,  1.65f, 0f), crystalLightCol, false, 15f, 0.95f, true);
-            PlaceSprite(rimDetails, "WestRim_Bush_Mid",      "bush_1d_thorn_64",       new Vector3(-11.05f,  0.25f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "WestRim_Boulder_Mid",   "boulder_1d_slate_lg_64", new Vector3(-11.38f, -0.65f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "WestRim_Roots_Low",     "roots_1d_void_128",      new Vector3(-10.95f, -1.55f, 0f), "Props_Low", 3, false);
-            PlaceSprite(rimDetails, "WestRim_Rubble_Low",    "rubble_1d_blocks_64",    new Vector3(-11.05f, -2.55f, 0f), "Props_Low", 4, false);
-            PlaceSprite(rimDetails, "WestRim_Reeds",         "reeds_1d_dead_64",       new Vector3(-10.95f, -3.35f, 0f), "Y_Sorted", 0, false);
-            PlaceCrystalCluster(rimDetails, "WestRim_Crystal_Low", "crystal_1d_med",   new Vector3(-11.28f, -3.95f, 0f), crystalLightCol, false, 13f, 0.80f);
-            PlaceSprite(rimDetails, "WestRim_Shroom",        "shroom_1d_violet_64",    new Vector3(-10.85f, -4.35f, 0f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "WestRim_Boulder_N",     "boulder_1d_slate_sm_64", ScaleAroundCenter(-11.35f,  4.45f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "WestRim_Roots_Top",     "roots_1d_void_128",      ScaleAroundCenter(-10.85f,  3.75f), "Props_Low", 3, false);
+            PlaceSprite(rimDetails, "WestRim_Rock_Top",      "boulder_1d_slate_lg_64", ScaleAroundCenter(-11.15f,  2.75f), "Y_Sorted", 0, false);
+            PlaceCrystalCluster(rimDetails, "WestRim_Crystal_Mid", "crystal_1d_med",   ScaleAroundCenter(-11.20f,  1.65f), crystalLightCol, false, 15f, 1.00f, true);
+            PlaceSprite(rimDetails, "WestRim_Bush_Mid",      "bush_1d_thorn_64",       ScaleAroundCenter(-11.05f,  0.25f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "WestRim_Boulder_Mid",   "boulder_1d_slate_lg_64", ScaleAroundCenter(-11.38f, -0.65f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "WestRim_Roots_Low",     "roots_1d_void_128",      ScaleAroundCenter(-10.95f, -1.55f), "Props_Low", 3, false);
+            PlaceSprite(rimDetails, "WestRim_Rubble_Low",    "rubble_1d_blocks_64",    ScaleAroundCenter(-11.05f, -2.55f), "Props_Low", 4, false);
+            PlaceSprite(rimDetails, "WestRim_Reeds",         "reeds_1d_dead_64",       ScaleAroundCenter(-10.95f, -3.35f), "Y_Sorted", 0, false);
+            PlaceCrystalCluster(rimDetails, "WestRim_Crystal_Low", "crystal_1d_med",   ScaleAroundCenter(-11.28f, -3.95f), crystalLightCol, false, 13f, 0.86f);
+            PlaceSprite(rimDetails, "WestRim_Shroom",        "shroom_1d_violet_64",    ScaleAroundCenter(-10.85f, -4.35f), "Y_Sorted", 0, false);
 
-            // East rim (staggered X = 11.65..12.45 overhanging the jagged eastern rock ledge)
-            PlaceSprite(rimDetails, "EastRim_Boulder_N",     "boulder_1d_slate_sm_64", new Vector3( 12.35f,  4.50f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "EastRim_Roots_Top",     "roots_1d_void_128",      new Vector3( 11.85f,  3.75f, 0f), "Props_Low", 3, false);
-            PlaceSprite(rimDetails, "EastRim_Bush_Top",      "bush_1d_thorn_64",       new Vector3( 12.05f,  2.65f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "EastRim_Rock_Mid",      "boulder_1d_slate_lg_64", new Vector3( 12.15f,  1.45f, 0f), "Y_Sorted", 0, false);
-            PlaceCrystalCluster(rimDetails, "EastRim_Crystal_Mid", "crystal_1d_med",   new Vector3( 12.22f,  0.45f, 0f), crystalLightCol, false,-15f, 0.96f, true);
-            PlaceSprite(rimDetails, "EastRim_Boulder_Mid",   "boulder_1d_slate_lg_64", new Vector3( 12.38f, -0.55f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(rimDetails, "EastRim_Roots_Low",     "roots_1d_void_128",      new Vector3( 11.95f, -1.55f, 0f), "Props_Low", 3, false);
-            PlaceSprite(rimDetails, "EastRim_Rubble_Low",    "rubble_1d_blocks_64",    new Vector3( 12.05f, -2.55f, 0f), "Props_Low", 4, false);
-            PlaceSprite(rimDetails, "EastRim_Reeds",         "reeds_1d_dead_64",       new Vector3( 11.95f, -3.35f, 0f), "Y_Sorted", 0, false);
-            PlaceCrystalCluster(rimDetails, "EastRim_Crystal_Low", "crystal_1d_med",   new Vector3( 12.28f, -3.95f, 0f), crystalLightCol, false,-13f, 0.80f);
-            PlaceSprite(rimDetails, "EastRim_Shroom",        "shroom_1d_violet_64",    new Vector3( 11.85f, -4.35f, 0f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "EastRim_Boulder_N",     "boulder_1d_slate_sm_64", ScaleAroundCenter( 12.35f,  4.50f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "EastRim_Roots_Top",     "roots_1d_void_128",      ScaleAroundCenter( 11.85f,  3.75f), "Props_Low", 3, false);
+            PlaceSprite(rimDetails, "EastRim_Bush_Top",      "bush_1d_thorn_64",       ScaleAroundCenter( 12.05f,  2.65f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "EastRim_Rock_Mid",      "boulder_1d_slate_lg_64", ScaleAroundCenter( 12.15f,  1.45f), "Y_Sorted", 0, false);
+            PlaceCrystalCluster(rimDetails, "EastRim_Crystal_Mid", "crystal_1d_med",   ScaleAroundCenter( 12.22f,  0.45f), crystalLightCol, false,-15f, 1.00f, true);
+            PlaceSprite(rimDetails, "EastRim_Boulder_Mid",   "boulder_1d_slate_lg_64", ScaleAroundCenter( 12.38f, -0.55f), "Y_Sorted", 0, false);
+            PlaceSprite(rimDetails, "EastRim_Roots_Low",     "roots_1d_void_128",      ScaleAroundCenter( 11.95f, -1.55f), "Props_Low", 3, false);
+            PlaceSprite(rimDetails, "EastRim_Rubble_Low",    "rubble_1d_blocks_64",    ScaleAroundCenter( 12.05f, -2.55f), "Props_Low", 4, false);
+            PlaceSprite(rimDetails, "EastRim_Reeds",         "reeds_1d_dead_64",       ScaleAroundCenter( 11.95f, -3.35f), "Y_Sorted", 0, false);
+            PlaceCrystalCluster(rimDetails, "EastRim_Crystal_Low", "crystal_1d_med",   ScaleAroundCenter( 12.28f, -3.95f), crystalLightCol, false,-13f, 0.86f);
+            PlaceSprite(rimDetails, "EastRim_Shroom",        "shroom_1d_violet_64",    ScaleAroundCenter( 11.85f, -4.35f), "Y_Sorted", 0, false);
 
             // 3. Distant floating craggy rock monolith shards slowly bobbing in the abyss (zero cast shadow!)
             Transform shards = CreateGroup(parent, "Floating_Abyss_Shards");
             (string name, string sp, Vector3 pos, float scale, float amp, float spd, float phase)[] shardSpots =
             {
-                ("Shard_NW_Lg", "shard_1d_float_lg", new Vector3(-14.6f,  6.2f, 0f), 1.00f, 0.24f, 0.48f, 0.0f),
-                ("Shard_NE_Lg", "shard_1d_float_lg", new Vector3( 15.4f,  5.8f, 0f), 0.92f, 0.22f, 0.52f, 1.7f),
-                ("Shard_W_Sm",  "shard_1d_float_sm", new Vector3(-15.0f, -1.4f, 0f), 0.88f, 0.18f, 0.60f, 2.9f),
-                ("Shard_E_Sm",  "shard_1d_float_sm", new Vector3( 15.8f, -2.2f, 0f), 0.95f, 0.20f, 0.56f, 4.1f),
-                ("Shard_SW_Lg", "shard_1d_float_lg", new Vector3(-13.8f, -8.8f, 0f), 0.86f, 0.25f, 0.44f, 5.2f),
-                ("Shard_SE_Sm", "shard_1d_float_sm", new Vector3( 14.5f, -8.6f, 0f), 1.05f, 0.21f, 0.58f, 0.9f)
+                ("Shard_NW_Lg", "shard_1d_float_lg", ScaleAroundCenter(-14.6f,  6.2f), 1.12f, 0.24f, 0.48f, 0.0f),
+                ("Shard_NE_Lg", "shard_1d_float_lg", ScaleAroundCenter( 15.4f,  5.8f), 1.05f, 0.22f, 0.52f, 1.7f),
+                ("Shard_W_Sm",  "shard_1d_float_sm", ScaleAroundCenter(-15.0f, -1.4f), 1.00f, 0.18f, 0.60f, 2.9f),
+                ("Shard_E_Sm",  "shard_1d_float_sm", ScaleAroundCenter( 15.8f, -2.2f), 1.06f, 0.20f, 0.56f, 4.1f),
+                ("Shard_SW_Lg", "shard_1d_float_lg", ScaleAroundCenter(-13.8f, -8.8f), 0.98f, 0.25f, 0.44f, 5.2f),
+                ("Shard_SE_Sm", "shard_1d_float_sm", ScaleAroundCenter( 14.5f, -8.6f), 1.15f, 0.21f, 0.58f, 0.9f)
             };
             for (int i = 0; i < shardSpots.Length; i++)
             {
@@ -952,15 +991,15 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void BuildPerimeterCombatDetails(Transform parent)
         {
-            // Keep central combat floor 100% open & readable; sparse corner roots/rubble only
+            // Keep central combat floor 100% open & readable; sparse far-outer corner rubble only
             Transform decor = CreateGroup(parent, "Inner_Perimeter_Decor");
-            PlaceSprite(decor, "InnerRoots_NW",  "roots_1d_void_128",   new Vector3(-6.4f,  4.4f, 0f), "GroundDetail", 2, false);
-            PlaceSprite(decor, "InnerRoots_SW",  "roots_1d_void_128",   new Vector3(-6.8f, -4.6f, 0f), "GroundDetail", 2, false);
-            PlaceSprite(decor, "InnerRoots_SE",  "roots_1d_void_128",   new Vector3( 7.4f, -4.6f, 0f), "GroundDetail", 2, false);
-            PlaceSprite(decor, "InnerRubble_NW", "rubble_1d_blocks_64", new Vector3(-7.0f,  5.2f, 0f), "Props_Low", 4, false);
-            PlaceSprite(decor, "InnerRubble_NE", "rubble_1d_blocks_64", new Vector3( 8.0f,  5.1f, 0f), "Props_Low", 4, false);
-            PlaceSprite(decor, "InnerShroom_SW", "shroom_1d_violet_64", new Vector3(-8.2f, -5.2f, 0f), "Y_Sorted", 0, false);
-            PlaceSprite(decor, "InnerShroom_SE", "shroom_1d_violet_64", new Vector3( 9.2f, -5.2f, 0f), "Y_Sorted", 0, false);
+            PlaceSprite(decor, "InnerRoots_NW",  "roots_1d_void_128",   ScaleAroundCenter(-6.8f,  4.8f), "GroundDetail", 2, false);
+            PlaceSprite(decor, "InnerRoots_SW",  "roots_1d_void_128",   ScaleAroundCenter(-7.2f, -5.0f), "GroundDetail", 2, false);
+            PlaceSprite(decor, "InnerRoots_SE",  "roots_1d_void_128",   ScaleAroundCenter( 7.8f, -5.0f), "GroundDetail", 2, false);
+            PlaceSprite(decor, "InnerRubble_NW", "rubble_1d_blocks_64", ScaleAroundCenter(-7.5f,  5.4f), "Props_Low", 4, false);
+            PlaceSprite(decor, "InnerRubble_NE", "rubble_1d_blocks_64", ScaleAroundCenter( 8.5f,  5.3f), "Props_Low", 4, false);
+            PlaceSprite(decor, "InnerShroom_SW", "shroom_1d_violet_64", ScaleAroundCenter(-8.4f, -5.4f), "Y_Sorted", 0, false);
+            PlaceSprite(decor, "InnerShroom_SE", "shroom_1d_violet_64", ScaleAroundCenter( 9.4f, -5.4f), "Y_Sorted", 0, false);
         }
 
         #endregion
@@ -1035,7 +1074,7 @@ namespace ThungLungVanMoc.EditorTools
 
             if (wallShadowSp != null && contactStripMat != null)
             {
-                MapShadowBuilderHelper.PlaceContactStrip(shadows, "ArenaWallContact_North", wallShadowSp, contactStripMat, -9f, 9f, 7.0f, 0.58f);
+                MapShadowBuilderHelper.PlaceContactStrip(shadows, "ArenaWallContact_North", wallShadowSp, contactStripMat, -13.5f, 14.5f, 11.4f, 0.65f);
             }
             if (propShadowSp != null && contactRadialMat != null)
             {
@@ -1043,8 +1082,6 @@ namespace ThungLungVanMoc.EditorTools
                     NorthShrinePos + new Vector3(0.0f, 0.12f, 0f), new Vector2(5.2f, 1.45f), 0.78f, "GroundDetail", 3);
                 MapShadowBuilderHelper.PlaceContactRadial(shadows, "SouthDais_ContactAO", propShadowSp, contactRadialMat,
                     SouthDaisPos + new Vector3(0.0f, -0.22f, 0f), new Vector2(3.8f, 2.75f), 0.68f, "GroundDetail", 3);
-                MapShadowBuilderHelper.PlaceContactRadial(shadows, "Boss_ContactAO", propShadowSp, contactRadialMat,
-                    BossSpawnPos + new Vector3(0.05f, 0.05f, 0f), new Vector2(2.35f, 1.10f), 0.72f, "GroundDetail", 3);
             }
 
             // Slow moving outer-rim cloud shadows keeping combat center crystal clear
@@ -1052,9 +1089,9 @@ namespace ThungLungVanMoc.EditorTools
             Material rimCloudMat = GetOrCreateMap1DMaterial("Mat_RimCloudShadow_Map1D", "ThungLungVanMoc/2D/Map1D_RimCloudShadow");
             if (rimCloudMat != null && whiteSp != null)
             {
-                rimCloudMat.SetColor("_VeilColor", new Color(0.30f, 0.22f, 0.42f, 1f));
-                rimCloudMat.SetFloat("_VeilOpacity", 0.42f);
-                rimCloudMat.SetFloat("_NoiseScale", 0.092f);
+                rimCloudMat.SetColor("_VeilColor", new Color(0.24f, 0.20f, 0.38f, 1f));
+                rimCloudMat.SetFloat("_VeilOpacity", 0.38f);
+                rimCloudMat.SetFloat("_NoiseScale", 0.080f);
                 rimCloudMat.SetVector("_DriftSpeed", new Vector4(0.20f, 0.06f, 0f, 0f));
                 rimCloudMat.SetVector("_ArenaCenter", new Vector4(ArenaCenterPos.x, ArenaCenterPos.y, 0f, 0f));
                 EditorUtility.SetDirty(rimCloudMat);
@@ -1062,7 +1099,7 @@ namespace ThungLungVanMoc.EditorTools
                 GameObject veilObj = new GameObject("Map1D_Rim_Cloud_Shadows");
                 veilObj.transform.SetParent(parent, false);
                 veilObj.transform.position = AbyssPos;
-                veilObj.transform.localScale = new Vector3(36f, 28f, 1f);
+                veilObj.transform.localScale = new Vector3(58f, 48f, 1f);
                 SpriteRenderer sr = veilObj.AddComponent<SpriteRenderer>();
                 sr.sprite = whiteSp;
                 sr.sharedMaterial = rimCloudMat;
@@ -1268,7 +1305,7 @@ namespace ThungLungVanMoc.EditorTools
                             pss.RefreshProperties(force: true);
                         }
                     }
-                    else if (sr.transform.position.x > 11.4f)
+                    else if (sr.transform.position.x > 16.0f)
                     {
                         SerializedObject so = new SerializedObject(pss);
                         SerializedProperty op = so.FindProperty("shadowOpacity");
@@ -1299,7 +1336,7 @@ namespace ThungLungVanMoc.EditorTools
                 fogMat.SetFloat("_MaxAlpha", 0.56f);
                 fogMat.SetFloat("_NoiseScale", 0.115f);
                 fogMat.SetVector("_DriftSpeed", new Vector4(0.22f, 0.16f, 0f, 0f));
-                fogMat.SetVector("_ArenaHalfSize", new Vector4(10.3f, 6.95f, 0f, 0f));
+                fogMat.SetVector("_ArenaHalfSize", new Vector4(14.8f, 11.5f, 0f, 0f));
                 fogMat.SetVector("_ArenaCenter", new Vector4(ArenaCenterPos.x, ArenaCenterPos.y, 0f, 0f));
                 fogMat.SetFloat("_SouthBoost", 0.96f);
                 fogMat.SetFloat("_SideBoost", 0.65f);
@@ -1308,7 +1345,7 @@ namespace ThungLungVanMoc.EditorTools
                 GameObject fogObj = new GameObject("Map1D_Chasm_Fog_Overlay");
                 fogObj.transform.SetParent(parent, false);
                 fogObj.transform.position = AbyssPos;
-                fogObj.transform.localScale = new Vector3(36f, 28f, 1f);
+                fogObj.transform.localScale = new Vector3(58f, 48f, 1f);
                 SpriteRenderer fsr = fogObj.AddComponent<SpriteRenderer>();
                 fsr.sprite = whiteSp;
                 fsr.sharedMaterial = fogMat;
@@ -1324,9 +1361,9 @@ namespace ThungLungVanMoc.EditorTools
                 ribbonMat.SetColor("_FogColor", new Color(0.20f, 0.13f, 0.36f, 1f));
                 ribbonMat.SetColor("_HorizonAccent", new Color(0.22f, 0.38f, 0.56f, 1f));
                 ribbonMat.SetFloat("_MaxAlpha", 0.38f);
-                ribbonMat.SetFloat("_NoiseScale", 0.175f);
+                ribbonMat.SetFloat("_NoiseScale", 0.145f);
                 ribbonMat.SetVector("_DriftSpeed", new Vector4(-0.18f, 0.28f, 0f, 0f));
-                ribbonMat.SetVector("_ArenaHalfSize", new Vector4(10.6f, 7.15f, 0f, 0f));
+                ribbonMat.SetVector("_ArenaHalfSize", new Vector4(15.2f, 11.8f, 0f, 0f));
                 ribbonMat.SetVector("_ArenaCenter", new Vector4(ArenaCenterPos.x, ArenaCenterPos.y, 0f, 0f));
                 ribbonMat.SetFloat("_SouthBoost", 1.10f);
                 ribbonMat.SetFloat("_SideBoost", 0.72f);
@@ -1335,7 +1372,7 @@ namespace ThungLungVanMoc.EditorTools
                 GameObject ribObj = new GameObject("Map1D_Chasm_Mist_Ribbons");
                 ribObj.transform.SetParent(parent, false);
                 ribObj.transform.position = AbyssPos;
-                ribObj.transform.localScale = new Vector3(36f, 28f, 1f);
+                ribObj.transform.localScale = new Vector3(58f, 48f, 1f);
                 SpriteRenderer rsr = ribObj.AddComponent<SpriteRenderer>();
                 rsr.sprite = whiteSp;
                 rsr.sharedMaterial = ribbonMat;
@@ -1421,47 +1458,32 @@ namespace ThungLungVanMoc.EditorTools
             Transform spawns = CreateGroup(parent, "Player_Spawns");
             CreateMarker(spawns, "Spawn_FromMap1C", PlayerSpawnPos);
 
-            // 2. Boss Guardian (ACTIVE, scale 1.5x, aura light 0.42) + Boss_Guardian_Spawn marker
+            // 2. Portal_To_Map1C + BossArenaPortalGate (locks exit with pulsing void seal until Boss is defeated!)
+            Transform portals = CreateGroup(parent, "Scene_Portals");
+            GameObject portalTo1C = CreateTriggerZone(portals, "Portal_To_Map1C", SouthDaisPos, new Vector2(1.8f, 1.4f));
+            ScenePortalTrigger portalTrigger = portalTo1C.AddComponent<ScenePortalTrigger>();
+            portalTrigger.Configure("Map1C_TempleGate", "Spawn_FromMap1D", requireSword: false, useInteractPrompt: true, promptLabel: "[E] Về Cổng Đền");
+            BossArenaPortalGate portalGate = portalTo1C.AddComponent<BossArenaPortalGate>();
+            portalGate.Configure(portalTrigger, _purifiedDaisObjRef);
+
+            // 3. Multi-Part 2-Phase Soulslike Boss_Guardian + BossGuardianConfig.asset
+            BossGuardianConfig bossConfig = EnsureBossGuardianConfigAsset();
             Transform bossEncounter = CreateGroup(parent, "Boss_Encounter");
-            GameObject bossInstance = null;
-
-            GameObject bossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.BossGuardianPrefabPath);
-            if (bossPrefab != null)
-            {
-                bossInstance = PrefabUtility.InstantiatePrefab(bossPrefab, bossEncounter) as GameObject;
-                if (bossInstance != null)
-                {
-                    bossInstance.name = "Boss_Guardian";
-                    bossInstance.transform.position = BossSpawnPos;
-                    bossInstance.transform.localScale = new Vector3(1.5f, 1.5f, 1.0f);
-                    bossInstance.SetActive(true);
-
-                    CreatePointLight(bossInstance.transform, "Boss_Aura_PointLight2D", new Vector3(0f, 0.5f, 0f),
-                        new Color(180f / 255f, 108f / 255f, 255f / 255f, 1f), 0.42f, 0.35f, 3.0f, 0.70f, true, 0.04f, 0.08f, 0.52f);
-
-                    RpgEnemyController bossCtrl = bossInstance.GetComponent<RpgEnemyController>();
-                    if (bossCtrl == null) bossCtrl = bossInstance.AddComponent<RpgEnemyController>();
-                    bossCtrl.ConfigurePreset(250, 2.2f, 8.5f, 2.15f, 24, true);
-                    bossCtrl.ConfigureArchetype(EnemyArchetype.BossGuardian, playSpawnRift: false, destroyWhenDead: false);
-                }
-            }
-            else
-            {
-                Debug.LogWarning($"[BuildMap1DEditor] Missing Boss prefab: {PixelArtSetupTool.BossGuardianPrefabPath}");
-            }
+            GameObject bossInstance = new GameObject("Boss_Guardian");
+            bossInstance.transform.SetParent(bossEncounter, false);
+            bossInstance.transform.position = BossSpawnPos;
+            bossInstance.transform.localScale = Vector3.one;
+            BossGuardianController bossCtrl = bossInstance.AddComponent<BossGuardianController>();
+            bossCtrl.SetConfig(bossConfig);
+            bossCtrl.SetLinkedPortalGate(portalGate);
 
             GameObject bossSpawnObj = CreateMarker(bossEncounter, "Boss_Guardian_Spawn", BossSpawnPos);
             BossGuardianSpawnMarker spawnMarker = bossSpawnObj.AddComponent<BossGuardianSpawnMarker>();
             spawnMarker.bossGuardianInstance = bossInstance;
 
-            // 3. Boss_Arena_Trigger
+            // 4. Boss_Arena_Trigger
             Transform triggers = CreateGroup(parent, "Combat_Triggers");
-            CreateTriggerZone(triggers, "Boss_Arena_Trigger", new Vector3(0.5f, -1.1f, 0f), new Vector2(10.0f, 2.4f));
-
-            // 4. Portal_To_Map1C (tightened trigger, explicit [E] exit, offset Spawn_FromMap1D -> zero ping-pong loop!)
-            Transform portals = CreateGroup(parent, "Scene_Portals");
-            GameObject portalTo1C = CreateTriggerZone(portals, "Portal_To_Map1C", SouthDaisPos, new Vector2(1.8f, 1.4f));
-            portalTo1C.AddComponent<ScenePortalTrigger>().Configure("Map1C_TempleGate", "Spawn_FromMap1D", requireSword: false, useInteractPrompt: true, promptLabel: "[E] Về Cổng Đền");
+            CreateTriggerZone(triggers, "Boss_Arena_Trigger", new Vector3(0.5f, -3.6f, 0f), new Vector2(18.0f, 3.0f));
         }
 
         #endregion

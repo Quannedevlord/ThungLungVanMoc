@@ -789,6 +789,11 @@ namespace ThungLungVanMoc.Systems
             return clip;
         }
 
+        public void PlayClipOneShot(AudioClip clip, float baseVolume = 0.9f, float pitchMin = 0.96f, float pitchMax = 1.04f)
+        {
+            PlaySfxClip(clip, baseVolume, pitchMin, pitchMax);
+        }
+
         private void PlaySfxClip(AudioClip clip, float baseVolume, float pitchMin, float pitchMax)
         {
             if (clip == null) return;

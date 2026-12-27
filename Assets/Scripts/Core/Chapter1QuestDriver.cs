@@ -168,6 +168,18 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
+        public static void NotifyBossDefeated(string bossId = "boss_guardian_map1d")
+        {
+            if (!Application.isPlaying) return;
+            _ = Instance;
+            QuestSystem qs = QuestSystem.Instance;
+            if (qs.IsQuestActive(QuestSystem.QuestCh1TempleBoss))
+            {
+                qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 3);
+                EscMenuHud.ShowToast("Đã hạ Thủ Vệ Tha Hóa! Hãy về báo tin cho Trưởng làng Elen.", 3.2f);
+            }
+        }
+
         public static void NotifyEnemyDefeated(RpgEnemyController enemy)
         {
             if (enemy == null || !Application.isPlaying) return;
@@ -176,11 +188,7 @@ namespace ThungLungVanMoc.Systems
 
             if (enemy.IsBoss)
             {
-                if (qs.IsQuestActive(QuestSystem.QuestCh1TempleBoss))
-                {
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 3);
-                    EscMenuHud.ShowToast("Đã hạ Thủ Vệ Tha Hóa! Hãy về báo tin cho Trưởng làng Elen.", 3.2f);
-                }
+                NotifyBossDefeated("boss_guardian_map1d");
                 return;
             }
 

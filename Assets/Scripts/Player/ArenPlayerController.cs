@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.Boss;
 using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -260,7 +261,7 @@ namespace ThungLungVanMoc.Player
             }
 
             // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -340,7 +341,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished)
             {
                 TryInteractNearest();
             }
@@ -393,7 +394,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying)
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -496,7 +497,7 @@ namespace ThungLungVanMoc.Player
 
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
         {
-            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying) return;
+            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying) return;
             if (_skills != null && _skills.HasSkillIFrames) return;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
@@ -529,6 +530,16 @@ namespace ThungLungVanMoc.Player
                 _visuals?.TriggerDamageFlash();
                 GameAudioManager.Instance?.PlayArenHurt();
             }
+        }
+
+        /// <summary>
+        /// Non-damaging external shockwave / shield-clang recoil impulse that respects walls via Rigidbody2D velocity.
+        /// </summary>
+        public void ApplyExternalPushback(Vector2 impulse)
+        {
+            if (_isDead || SwordPullCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying) return;
+            if (_skills != null && _skills.HasKnockbackImmunity) return;
+            _knockbackVelocity = impulse;
         }
 
         private void TriggerDeath()
@@ -836,7 +847,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))
@@ -1265,6 +1276,17 @@ namespace ThungLungVanMoc.Player
                 }
                 else
                 {
+                    BossGuardianController boss = col.GetComponentInParent<BossGuardianController>();
+                    if (boss != null && !boss.IsDead && !boss.IsInvulnerable)
+                    {
+                        Vector2 kbDir = ((Vector2)boss.transform.position - (Vector2)transform.position).normalized;
+                        if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
+                        int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
+                        boss.TakeBossDamage(dmg, transform.position, kbDir * kb, isThrustFinisher || isCrit);
+                        GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                        continue;
+                    }
+
                     RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
                     if (enemy != null)
                     {

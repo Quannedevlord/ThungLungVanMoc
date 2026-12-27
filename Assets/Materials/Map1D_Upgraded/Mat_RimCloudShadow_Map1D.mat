@@ -25,11 +25,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _NoiseScale: 0.092
-    - _VeilOpacity: 0.42
+    - _NoiseScale: 0.08
+    - _VeilOpacity: 0.38
     m_Colors:
     - _ArenaCenter: {r: 0.5, g: 0.5, b: 0, a: 0}
     - _DriftSpeed: {r: 0.2, g: 0.06, b: 0, a: 0}
-    - _VeilColor: {r: 0.3, g: 0.22, b: 0.42, a: 1}
+    - _VeilColor: {r: 0.24, g: 0.2, b: 0.38, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

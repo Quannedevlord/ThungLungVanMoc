@@ -26,12 +26,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _MaxAlpha: 0.38
-    - _NoiseScale: 0.175
+    - _NoiseScale: 0.145
     - _SideBoost: 0.72
     - _SouthBoost: 1.1
     m_Colors:
     - _ArenaCenter: {r: 0.5, g: 0.5, b: 0, a: 0}
-    - _ArenaHalfSize: {r: 10.6, g: 7.15, b: 0, a: 0}
+    - _ArenaHalfSize: {r: 15.2, g: 11.8, b: 0, a: 0}
     - _DriftSpeed: {r: -0.18, g: 0.28, b: 0, a: 0}
     - _FogColor: {r: 0.2, g: 0.13, b: 0.36, a: 1}
     - _HorizonAccent: {r: 0.22, g: 0.38, b: 0.56, a: 1}

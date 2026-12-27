@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.Boss;
 using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -741,7 +742,7 @@ namespace ThungLungVanMoc.Player
                 bool exhausted = false;
                 for (int h = 0; h < hits.Length; h++)
                 {
-                    if (TryDamageColliderOnce(hits[h], p.hitIds, p.damageMult, p.dir, p.knockback, forceHeavyFeedback: false))
+                    if (TryDamageColliderOnce(hits[h], p.hitIds, p.damageMult, p.dir, p.knockback, forceHeavyFeedback: false, attackerPosOverride: p.go.transform.position))
                     {
                         p.remainingPierces--;
                         if (p.remainingPierces <= 0)
@@ -791,18 +792,47 @@ namespace ThungLungVanMoc.Player
         /// Applies ATK, Sức Mạnh, Sắc Bén (Crit Chance + Crit DMG + golden crit spark), and
         /// Huyết Kiếm lifesteal (+ crimson spark, strictly on real enemies — never dummies!).
         /// </summary>
-        public bool ApplyCombatHit(Collider2D col, float damageMultiplier, Vector2 hitDir, float knockback, bool forceHeavyFeedback)
+        public bool ApplyCombatHit(Collider2D col, float damageMultiplier, Vector2 hitDir, float knockback, bool forceHeavyFeedback, Vector3? attackerPosOverride = null)
         {
             if (col == null || col.gameObject == gameObject) return false;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
             int baseAtk = _player != null ? _player.BaseAttackDamage : 15;
+            Vector3 attackerPos = attackerPosOverride ?? transform.position;
+
+            BossGuardianController boss = col.GetComponentInParent<BossGuardianController>();
+            if (boss != null)
+            {
+                if (boss.IsDead || boss.IsInvulnerable) return false;
+                Vector2 kbDir = ((Vector2)boss.transform.position - (Vector2)attackerPos);
+                kbDir = kbDir.sqrMagnitude > 0.001f ? kbDir.normalized : (hitDir.sqrMagnitude > 0.001f ? hitDir.normalized : Vector2.down);
+
+                int dmg = SkillCatalog.RollDamage(stats, baseAtk, damageMultiplier, out bool isCrit);
+                bool heavyOrCrit = forceHeavyFeedback || isCrit;
+                boss.TakeBossDamage(dmg, attackerPos, kbDir * knockback, heavyOrCrit);
+                GameAudioManager.Instance?.PlayCombatHit(heavyOrCrit);
+
+                if (isCrit)
+                {
+                    SpawnCritSparkVfx(boss.transform.position + new Vector3(0f, 1.15f, 0f));
+                }
+
+                if (stats != null)
+                {
+                    int healed = stats.ApplyBloodbladeLifesteal(dmg);
+                    if (healed > 0)
+                    {
+                        SpawnLifestealSparkVfx(transform.position + new Vector3(Random.Range(-0.18f, 0.18f), 0.56f, 0f));
+                    }
+                }
+                return true;
+            }
 
             RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
             if (enemy != null)
             {
                 if (enemy.IsDead) return false;
-                Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)transform.position);
+                Vector2 kbDir = ((Vector2)enemy.transform.position - (Vector2)attackerPos);
                 kbDir = kbDir.sqrMagnitude > 0.001f ? kbDir.normalized : (hitDir.sqrMagnitude > 0.001f ? hitDir.normalized : Vector2.down);
 
                 int dmg = SkillCatalog.RollDamage(stats, baseAtk, damageMultiplier, out bool isCrit);
@@ -843,16 +873,24 @@ namespace ThungLungVanMoc.Player
             return false;
         }
 
-        public bool TryDamageColliderOnce(Collider2D col, HashSet<int> hitIds, float damageMult, Vector2 hitDir, float knockback, bool forceHeavyFeedback)
+        public bool TryDamageColliderOnce(Collider2D col, HashSet<int> hitIds, float damageMult, Vector2 hitDir, float knockback, bool forceHeavyFeedback, Vector3? attackerPosOverride = null)
         {
             if (col == null || col.gameObject == gameObject) return false;
+
+            BossGuardianController boss = col.GetComponentInParent<BossGuardianController>();
+            if (boss != null)
+            {
+                int id = boss.GetInstanceID();
+                if (!hitIds.Add(id)) return false;
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
+            }
 
             RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
             if (enemy != null)
             {
                 int id = enemy.GetInstanceID();
                 if (!hitIds.Add(id)) return false;
-                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback);
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
             }
 
             TrainingDummyTarget dummy = col.GetComponentInParent<TrainingDummyTarget>();
@@ -860,7 +898,7 @@ namespace ThungLungVanMoc.Player
             {
                 int id = dummy.GetInstanceID();
                 if (!hitIds.Add(id)) return false;
-                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback);
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
             }
 
             return false;

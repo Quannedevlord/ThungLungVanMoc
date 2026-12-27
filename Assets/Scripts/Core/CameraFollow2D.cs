@@ -34,12 +34,24 @@ namespace ThungLungVanMoc.Systems
         private float _cinematicCurrentZoom = 1f;
         private float _cinematicSpeed = 4.2f;
 
+        // Gentle non-locking look-ahead offset (e.g., framing Dormant Boss Statue on arena entry with zero jump)
+        private Vector2 _targetLookAheadOffset;
+        private Vector2 _currentLookAheadOffset;
+        private float _lookAheadSpeed = 3.5f;
+
+        public void SetLookAheadOffset(Vector2 offset, float smoothSpeed = 3.5f)
+        {
+            _targetLookAheadOffset = offset;
+            _lookAheadSpeed = Mathf.Max(0.5f, smoothSpeed);
+        }
+
         public void BeginCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier = 0.80f, float panSpeed = 4.2f)
         {
             _cinematicActive = true;
             _cinematicFocusPos = focusWorldPos;
             _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
             _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
+            _targetLookAheadOffset = Vector2.zero;
         }
 
         public void SnapCinematicOverride(Vector3 focusWorldPos, float zoomMultiplier = 0.85f)
@@ -135,6 +147,7 @@ namespace ThungLungVanMoc.Systems
 
             if (_cinematicActive)
             {
+                _currentLookAheadOffset = Vector2.Lerp(_currentLookAheadOffset, Vector2.zero, 1f - Mathf.Exp(-6f * dt));
                 Vector3 desiredCin = ComputeClampedTargetPos(_cinematicFocusPos);
                 transform.position = Vector3.Lerp(transform.position, desiredCin, 1f - Mathf.Exp(-_cinematicSpeed * dt));
                 return;
@@ -143,7 +156,8 @@ namespace ThungLungVanMoc.Systems
             if (_target == null) ResolveTarget();
             if (_target == null) return;
 
-            Vector3 desired = ComputeClampedTargetPos(_target.position);
+            _currentLookAheadOffset = Vector2.Lerp(_currentLookAheadOffset, _targetLookAheadOffset, 1f - Mathf.Exp(-_lookAheadSpeed * dt));
+            Vector3 desired = ComputeClampedTargetPos(_target.position + (Vector3)_currentLookAheadOffset);
             transform.position = Vector3.Lerp(transform.position, desired, 1f - Mathf.Exp(-followSpeed * Time.deltaTime));
         }
 

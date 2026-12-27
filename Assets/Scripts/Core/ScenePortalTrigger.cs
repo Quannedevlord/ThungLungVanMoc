@@ -27,12 +27,21 @@ namespace ThungLungVanMoc.Systems
         private bool _triggered;
         private bool _requireExitBeforeTrigger;
         private bool _playerInRange;
+        private bool _isExternallyLocked;
+        private string _externalLockMessage;
         private float _lastLockedHintTime = -10f;
         private GUIStyle _promptStyle;
 
         public string TargetSceneName => targetSceneName;
         public string TargetSpawnMarker => targetSpawnMarker;
         public bool RequireInteract => requireInteract;
+        public bool IsExternallyLocked => _isExternallyLocked;
+
+        public void SetLocked(bool locked, string message = null)
+        {
+            _isExternallyLocked = locked;
+            if (!string.IsNullOrEmpty(message)) _externalLockMessage = message;
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticState()
@@ -109,11 +118,29 @@ namespace ThungLungVanMoc.Systems
             return true;
         }
 
-        public string GetInteractPrompt() => string.IsNullOrEmpty(interactPrompt) ? "[E] Chuyển khu vực" : interactPrompt;
+        public string GetInteractPrompt()
+        {
+            if (_isExternallyLocked) return "[Phong Ấn] Hạ gục Hộ Vệ Cổ Điện";
+            return string.IsNullOrEmpty(interactPrompt) ? "[E] Chuyển khu vực" : interactPrompt;
+        }
 
         public void Interact(ArenPlayerController player)
         {
             if (!CanInteract(player)) return;
+            if (_isExternallyLocked)
+            {
+                if (Time.unscaledTime - _lastLockedHintTime >= 2.2f)
+                {
+                    _lastLockedHintTime = Time.unscaledTime;
+                    EscMenuHud.ShowToast(
+                        string.IsNullOrEmpty(_externalLockMessage)
+                            ? "Kết giới Hộ Vệ đang phong tỏa Trận Đồ!"
+                            : _externalLockMessage,
+                        2.8f);
+                    GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Error);
+                }
+                return;
+            }
             TriggerTransition();
         }
 

@@ -50,6 +50,11 @@ namespace ThungLungVanMoc.Systems
         // QuestSystem state
         public List<QuestEntryData> acceptedQuests = new List<QuestEntryData>();
 
+        // Chapter 2 persistent progression (optional v3 additive fields — 100% backward compatible with Chapter 1 saves)
+        public List<string> collectedCrystalIds = new List<string>();
+        public List<string> openedSealGateIds = new List<string>();
+        public List<string> triggeredStoryFlags = new List<string>();
+
         // Inventory & gold
         public List<string> inventoryItemIds = new List<string>();
         public int gold;

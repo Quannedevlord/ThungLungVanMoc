@@ -137,7 +137,7 @@ namespace ThungLungVanMoc.UI
 
             string scene = SceneManager.GetActiveScene().name;
             bool onGameplay = GameSaveSystem.IsGameplayScene(scene);
-            bool hideForOverlay = EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying;
+            bool hideForOverlay = EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying;
 
             QuestEntryData tracked = QuestSystem.HasInstance ? QuestSystem.Instance.GetPrimaryTrackedQuest() : null;
             bool showStarterHint = tracked == null &&

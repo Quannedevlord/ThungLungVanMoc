@@ -55,7 +55,8 @@ namespace ThungLungVanMoc.Systems
         public static bool IsGameplayScene(string sceneName)
         {
             if (string.IsNullOrEmpty(sceneName)) return false;
-            return sceneName.StartsWith("Map1", StringComparison.OrdinalIgnoreCase);
+            return sceneName.StartsWith("Map1", StringComparison.OrdinalIgnoreCase)
+                || sceneName.StartsWith("Map2", StringComparison.OrdinalIgnoreCase);
         }
 
         public static string GetMapDisplayName(string sceneName)
@@ -64,6 +65,10 @@ namespace ThungLungVanMoc.Systems
             if (string.Equals(sceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase)) return "Kiếm Tràng";
             if (string.Equals(sceneName, "Map1C_TempleGate", StringComparison.OrdinalIgnoreCase)) return "Cổng Đền";
             if (string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase)) return "Đấu Trường Hộ Vệ";
+            if (string.Equals(sceneName, "Map2A_WhisperingOutskirts", StringComparison.OrdinalIgnoreCase)) return "Rìa Rừng Thì Thầm";
+            if (string.Equals(sceneName, "Map2B_DeepWhisperingWoods", StringComparison.OrdinalIgnoreCase)) return "Rừng Thì Thầm Sâu";
+            if (string.Equals(sceneName, "Map2C_RootSanctuaryApproach", StringComparison.OrdinalIgnoreCase)) return "Đường Vào Lõi Cổ Thụ";
+            if (string.Equals(sceneName, "Map2D_AncientTreeArena", StringComparison.OrdinalIgnoreCase)) return "Thánh Địa Cổ Thụ";
             return "Làng Mộc Khê";
         }
 

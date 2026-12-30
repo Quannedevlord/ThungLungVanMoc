@@ -35,6 +35,9 @@ namespace ThungLungVanMoc.Systems
         public const string VillageCheckpointId = "cp_map1a_village";
         public const string GladeCheckpointId = "cp_map1b_glade";
         public const string PreBossCheckpointId = "cp_map1c_preboss";
+        public const string OutskirtsCh2CheckpointId = "cp_map2a_outskirts";
+        public const string DeepWoodsCh2CheckpointId = "cp_map2b_deepwoods";
+        public const string PreBossCh2CheckpointId = "cp_map2c_preboss";
 
         public static readonly CheckpointDefinition[] Definitions =
         {
@@ -68,6 +71,39 @@ namespace ThungLungVanMoc.Systems
                 spawnMarkerName = "Spawn_Checkpoint_Map1C",
                 worldPosition = new Vector3(2.15f, -3.65f, 0f),
                 spawnWorldPosition = new Vector3(2.15f, -4.47f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = true
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = OutskirtsCh2CheckpointId,
+                displayName = "Rìa Rừng Thì Thầm",
+                sceneName = "Map2A_WhisperingOutskirts",
+                spawnMarkerName = "Spawn_Checkpoint_Map2A",
+                worldPosition = new Vector3(-6.8f, -18.2f, 0f),
+                spawnWorldPosition = new Vector3(-6.8f, -19.02f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = false
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = DeepWoodsCh2CheckpointId,
+                displayName = "Rừng Sâu Thì Thầm",
+                sceneName = "Map2B_DeepWhisperingWoods",
+                spawnMarkerName = "Spawn_Checkpoint_Map2B",
+                worldPosition = new Vector3(-6.2f, -20.0f, 0f),
+                spawnWorldPosition = new Vector3(-6.2f, -20.82f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = false
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = PreBossCh2CheckpointId,
+                displayName = "Cửa Lõi Cổ Thụ",
+                sceneName = "Map2C_RootSanctuaryApproach",
+                spawnMarkerName = "Spawn_Checkpoint_Map2C",
+                worldPosition = new Vector3(31.2f, 6.2f, 0f),
+                spawnWorldPosition = new Vector3(31.2f, 5.38f, 0f),
                 unlockedByDefault = false,
                 isPreBossCheckpoint = true
             }
@@ -258,7 +294,7 @@ namespace ThungLungVanMoc.Systems
                 }
             }
 
-            string[] fallbackMarkers = { "Spawn_Default", "Spawn_FromMap1A", "Spawn_FromMap1C", "Spawn_FromMap1B", "Spawn_FromSouth" };
+            string[] fallbackMarkers = { "Spawn_Default", "Spawn_FromMap1D", "Spawn_FromMap2A", "Spawn_FromMap2B", "Spawn_FromMap1A", "Spawn_FromMap1C", "Spawn_FromMap1B", "Spawn_FromSouth" };
             for (int i = 0; i < fallbackMarkers.Length; i++)
             {
                 GameObject m = GameObject.Find(fallbackMarkers[i]);
@@ -358,6 +394,10 @@ namespace ThungLungVanMoc.Systems
             "Map1B_SwordGlade" => "Kiếm Tràng",
             "Map1C_TempleGate" => "Cổng Đền",
             "Map1D_BossArena" => "Đấu Trường Hộ Vệ",
+            "Map2A_WhisperingOutskirts" => "Rìa Rừng Thì Thầm",
+            "Map2B_DeepWhisperingWoods" => "Rừng Thì Thầm Sâu",
+            "Map2C_RootSanctuaryApproach" => "Đường Vào Lõi Cổ Thụ",
+            "Map2D_AncientTreeArena" => "Thánh Địa Cổ Thụ",
             _ => sceneName
         };
 
@@ -367,6 +407,11 @@ namespace ThungLungVanMoc.Systems
             if (string.Equals(currentSceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
             {
                 return GetDefinition(PreBossCheckpointId) ?? Definitions[0];
+            }
+            // RULE: Dying inside Map2D_AncientTreeArena ALWAYS forces respawn outside at cp_map2c_preboss
+            if (string.Equals(currentSceneName, "Map2D_AncientTreeArena", StringComparison.OrdinalIgnoreCase))
+            {
+                return GetDefinition(PreBossCh2CheckpointId) ?? GetDefinition(DeepWoodsCh2CheckpointId) ?? Definitions[0];
             }
 
             if (stats != null && !string.IsNullOrEmpty(stats.LastCheckpointId))

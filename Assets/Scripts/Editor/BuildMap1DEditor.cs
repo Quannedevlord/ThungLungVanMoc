@@ -1466,6 +1466,9 @@ namespace ThungLungVanMoc.EditorTools
             BossArenaPortalGate portalGate = portalTo1C.AddComponent<BossArenaPortalGate>();
             portalGate.Configure(portalTrigger, _purifiedDaisObjRef);
 
+            // Post-Boss exit portal leading to Chapter 2 (Map2A_WhisperingOutskirts) — hidden until Boss_Guardian is defeated
+            BuildMap2AEditor.AttachChapter2ExitToMap1DHierarchy(spawns, portals);
+
             // 3. Multi-Part 2-Phase Soulslike Boss_Guardian + BossGuardianConfig.asset
             BossGuardianConfig bossConfig = EnsureBossGuardianConfigAsset();
             Transform bossEncounter = CreateGroup(parent, "Boss_Encounter");

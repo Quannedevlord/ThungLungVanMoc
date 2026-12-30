@@ -555,7 +555,7 @@ namespace ThungLungVanMoc.UI
             {
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
-                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished || IntroCutsceneController.IsPlaying || IntroCutsceneController.RecentlyFinished || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished) return;
+                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished || IntroCutsceneController.IsPlaying || IntroCutsceneController.RecentlyFinished || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.RecentlyFinished || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying) return;
                     if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
                     else if (_popupOpen) { PlayUi(UiSfxId.Click); CloseActionPopup(); }
                     else if (IsMenuOpen) CloseMenuInternal(playCloseSfx: true);

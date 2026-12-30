@@ -11,7 +11,9 @@ namespace ThungLungVanMoc.Systems
         Auto = 0,
         ForestSlime = 1,
         CorruptedWolf = 2,
-        BossGuardian = 3
+        BossGuardian = 3,
+        BrambleStalker = 4,
+        SporeWispWraith = 5
     }
 
     /// <summary>
@@ -67,6 +69,7 @@ namespace ThungLungVanMoc.Systems
         [SerializeField, Range(0f, 1f)] private float lowHpPityThreshold = 0.40f;
 
         public event Action<RpgEnemyController> OnEnemyDefeated;
+        public event Action<EnemyArchetype, Vector3, Vector2, float, float, int> OnCustomArchetypeSkillCast;
 
         private SpriteRenderer _sr;
         private Animator _anim;
@@ -108,6 +111,19 @@ namespace ThungLungVanMoc.Systems
         public bool IsSpawning => _combatState == CombatState.Spawning;
         public bool IsWindup => _combatState == CombatState.Windup;
         public bool IsInCombat => _inCombatTimer > 0f || _combatState == CombatState.Windup || _combatState == CombatState.ActiveStrike;
+        public int VisualStateCode
+        {
+            get
+            {
+                if (_dead) return 5;
+                if (_hitStunTimer > 0.01f) return 4;
+                if (_combatState == CombatState.Windup) return 2;
+                if (_combatState == CombatState.ActiveStrike) return 3;
+                if (_desiredVelocity.sqrMagnitude > 0.04f) return 1;
+                return 0;
+            }
+        }
+        public float StateProgress01 => _stateDuration > 0.01f ? (1f - Mathf.Clamp01(_stateTimer / _stateDuration)) : 0f;
         public int CurrentHp => _hp;
         public int MaxHp => maxHp;
         public EnemyArchetype ResolvedArchetype => _resolvedArchetype;
@@ -222,6 +238,14 @@ namespace ThungLungVanMoc.Systems
             {
                 _resolvedArchetype = EnemyArchetype.BossGuardian;
             }
+            else if (gameObject.name.IndexOf("Bramble", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _resolvedArchetype = EnemyArchetype.BrambleStalker;
+            }
+            else if (gameObject.name.IndexOf("Spore", StringComparison.OrdinalIgnoreCase) >= 0 || gameObject.name.IndexOf("Wraith", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _resolvedArchetype = EnemyArchetype.SporeWispWraith;
+            }
             else if (gameObject.name.IndexOf("Wolf", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 _resolvedArchetype = EnemyArchetype.CorruptedWolf;
@@ -275,6 +299,39 @@ namespace ThungLungVanMoc.Systems
                         attackRange = Mathf.Max(attackRange, 2.15f);
                     }
                     playEntranceOnStart = true;
+                    break;
+
+                case EnemyArchetype.BrambleStalker:
+                    if (forceOverrideTimings || windupDuration <= 0.01f)
+                    {
+                        windupDuration = 0.62f;
+                        activeDuration = 0.32f;
+                        recoveryDuration = 0.72f;
+                        attackCooldown = 1.65f;
+                        lungeDistance = 3.25f;
+                        lungeWidth = 1.15f;
+                        attackRange = Mathf.Max(attackRange, 2.65f);
+                    }
+                    overheadBarHeight = 1.40f;
+                    minExpDrop = 28;
+                    maxExpDrop = 44;
+                    break;
+
+                case EnemyArchetype.SporeWispWraith:
+                    if (forceOverrideTimings || windupDuration <= 0.01f)
+                    {
+                        windupDuration = 0.68f;
+                        activeDuration = 0.26f;
+                        recoveryDuration = 0.80f;
+                        attackCooldown = 1.95f;
+                        hitAreaRadius = 1.45f;
+                        lungeDistance = 4.35f;
+                        lungeWidth = 1.05f;
+                        attackRange = Mathf.Max(attackRange, 4.10f);
+                    }
+                    overheadBarHeight = 1.48f;
+                    minExpDrop = 32;
+                    maxExpDrop = 50;
                     break;
             }
         }
@@ -343,6 +400,16 @@ namespace ThungLungVanMoc.Systems
                     primary = new Color(0.62f, 0.24f, 0.92f, 1f);
                     accent = new Color(1.0f, 0.45f, 0.72f, 1f);
                     vfxScale = 1.12f;
+                    break;
+                case EnemyArchetype.BrambleStalker:
+                    primary = new Color(0.46f, 0.94f, 0.30f, 1f);
+                    accent = new Color(0.64f, 0.28f, 0.88f, 1f);
+                    vfxScale = 1.18f;
+                    break;
+                case EnemyArchetype.SporeWispWraith:
+                    primary = new Color(0.32f, 0.94f, 0.82f, 1f);
+                    accent = new Color(0.76f, 0.38f, 1.0f, 1f);
+                    vfxScale = 1.18f;
                     break;
                 default:
                     primary = new Color(0.66f, 0.28f, 1.0f, 1f);
@@ -597,6 +664,18 @@ namespace ThungLungVanMoc.Systems
                     lungeDistance, lungeWidth, dur, new Color(1.0f, 0.28f, 0.44f, 1f));
                 PlayFirstValidAnim("idle");
             }
+            else if (_resolvedArchetype == EnemyArchetype.BrambleStalker)
+            {
+                _activeTelegraph = EnemyVfxFactory.SpawnTelegraph(
+                    transform, EnemyTelegraphShape.LungeLane, _lockedAttackOrigin, _lockedAttackDir,
+                    lungeDistance, lungeWidth, dur, new Color(0.56f, 0.98f, 0.28f, 1f));
+            }
+            else if (_resolvedArchetype == EnemyArchetype.SporeWispWraith)
+            {
+                _activeTelegraph = EnemyVfxFactory.SpawnTelegraph(
+                    transform, EnemyTelegraphShape.LungeLane, _lockedAttackOrigin, _lockedAttackDir,
+                    lungeDistance, lungeWidth, dur, new Color(0.46f, 0.96f, 0.86f, 1f));
+            }
             else
             {
                 // Boss Guardian telegraph (AoE Runic Slam OR Directional Arcane Cleave)
@@ -622,7 +701,7 @@ namespace ThungLungVanMoc.Systems
             float progress = 1f - Mathf.Clamp01(_stateTimer / Mathf.Max(0.05f, _stateDuration));
 
             // Allow gentle tracking only in the FIRST 42% of windup — then LOCK aim completely so Aren can genuinely dodge!
-            if (progress < 0.42f && (_resolvedArchetype == EnemyArchetype.CorruptedWolf || _isBossCleaveTurn))
+            if (progress < 0.42f && (_resolvedArchetype == EnemyArchetype.CorruptedWolf || _resolvedArchetype == EnemyArchetype.BrambleStalker || _resolvedArchetype == EnemyArchetype.SporeWispWraith || _isBossCleaveTurn))
             {
                 Vector2 toPlayer = player.transform.position - transform.position;
                 if (toPlayer.sqrMagnitude > 0.01f)
@@ -679,6 +758,12 @@ namespace ThungLungVanMoc.Systems
                 _desiredVelocity = _lockedAttackDir * (lungeDistance / Mathf.Max(0.12f, _stateDuration));
                 EnemyVfxFactory.SpawnWolfClawVfx(transform.position, _lockedAttackDir, lungeDistance);
                 GameAudioManager.Instance?.PlaySlash(1);
+            }
+            else if (_resolvedArchetype == EnemyArchetype.BrambleStalker || _resolvedArchetype == EnemyArchetype.SporeWispWraith)
+            {
+                // Dispatch bespoke Chapter 2 forest monster skill VFX & hitboxes (Thorn Spike Eruption / Spore Nova Orb!)
+                OnCustomArchetypeSkillCast?.Invoke(_resolvedArchetype, _lockedAttackOrigin, _lockedAttackDir, lungeDistance, lungeWidth, attackDamage);
+                _strikeResolved = true;
             }
             else
             {

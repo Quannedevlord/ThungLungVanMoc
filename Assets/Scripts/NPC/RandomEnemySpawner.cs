@@ -35,6 +35,9 @@ namespace ThungLungVanMoc.Systems
         [Header("Optional Prefab Overrides (Falls back to GameEnemyConfig in Resources)")]
         [SerializeField] private GameObject forestSlimePrefabOverride;
         [SerializeField] private GameObject corruptedWolfPrefabOverride;
+        [SerializeField] private bool useChapter2ForestPack;
+        [SerializeField] private GameObject brambleStalkerPrefabOverride;
+        [SerializeField] private GameObject sporeWraithPrefabOverride;
 
         [Header("Archetype Stats for This Map")]
         [SerializeField] private int slimeHp = 55;
@@ -121,6 +124,91 @@ namespace ThungLungVanMoc.Systems
             minDistanceFromInteractables = 3.0f;
             minDistanceBetweenEnemies = 2.4f;
             obstacleClearanceRadius = 0.68f;
+        }
+
+        public void ConfigureForMap2A(GameObject stalkerPrefab = null, GameObject wraithPrefab = null)
+        {
+            useChapter2ForestPack = true;
+            brambleStalkerPrefabOverride = stalkerPrefab;
+            sporeWraithPrefabOverride = wraithPrefab;
+            spawnZones = new[]
+            {
+                new Rect(-6.5f,  -7.5f, 13.0f, 12.0f), // Fallen Trunk Crossroads (wide central woodland)
+                new Rect(-27.5f, -5.5f, 14.0f, 12.5f), // West Bramble Hollow Approach
+                new Rect(-29.0f,  5.5f, 12.0f,  8.0f), // Deep West Crystal Glade
+                new Rect( 12.5f, -1.5f, 14.5f, 11.5f), // East Overgrown Ruin Approach
+                new Rect( 17.0f,  8.0f, 11.5f,  8.5f), // High East Ruin Sanctuary
+                new Rect( 10.5f,-19.5f, 15.5f,  9.5f)  // SE Spore Ravine Pocket
+            };
+            initialSpawnCount = 8;
+            maxAliveEnemies = 10;
+            initialStaggerDelay = 0.32f;
+            respawnIntervalSeconds = 11.0f;
+            slimeWeight = 0.52f; // BrambleStalker weight in Chapter 2 pack
+            wolfWeight = 0.48f;  // SporeWispWraith weight in Chapter 2 pack
+            slimeHp = 115; slimeSpeed = 2.05f; slimeAggro = 6.8f; slimeDamage = 15;
+            wolfHp = 100;  wolfSpeed = 2.25f;  wolfAggro = 7.4f;  wolfDamage = 16;
+            minDistanceFromPlayer = 5.4f;
+            minDistanceFromCheckpoint = 5.2f;
+            minDistanceFromInteractables = 3.2f;
+            minDistanceBetweenEnemies = 3.2f;
+            obstacleClearanceRadius = 0.80f;
+        }
+
+        public void ConfigureForMap2B(GameObject stalkerPrefab = null, GameObject wraithPrefab = null)
+        {
+            useChapter2ForestPack = true;
+            brambleStalkerPrefabOverride = stalkerPrefab;
+            sporeWraithPrefabOverride = wraithPrefab;
+            spawnZones = new[]
+            {
+                new Rect(-29.0f, -10.5f, 16.0f, 15.0f), // West Spore Marsh & Anchor Approach
+                new Rect( 13.0f,  -6.0f, 16.0f, 15.0f), // East Druid Ruins & Anchor Approach
+                new Rect(-24.5f,   7.5f, 15.0f, 11.5f), // NW Twisted Root Hollow
+                new Rect( 11.0f, -21.0f, 17.5f, 11.0f), // SE Mira Camp Ravine
+                new Rect(-11.5f, -11.5f, 23.0f, 11.0f), // Central Deep Forest Crossroads
+                new Rect(  9.5f,   7.5f, 16.5f,  9.5f)  // NE Overgrown Sanctuary Wing
+            };
+            initialSpawnCount = 9;
+            maxAliveEnemies = 11;
+            initialStaggerDelay = 0.30f;
+            respawnIntervalSeconds = 10.5f;
+            slimeWeight = 0.48f; // BrambleStalker
+            wolfWeight = 0.52f;  // SporeWispWraith (more mystical spore wisps deeper in forest!)
+            slimeHp = 135; slimeSpeed = 2.12f; slimeAggro = 7.0f; slimeDamage = 17;
+            wolfHp = 118;  wolfSpeed = 2.35f;  wolfAggro = 7.8f;  wolfDamage = 18;
+            minDistanceFromPlayer = 5.4f;
+            minDistanceFromCheckpoint = 5.4f;
+            minDistanceFromInteractables = 3.6f;
+            minDistanceBetweenEnemies = 3.2f;
+            obstacleClearanceRadius = 0.85f;
+        }
+
+        public void ConfigureForMap2C(GameObject stalkerPrefab = null, GameObject wraithPrefab = null)
+        {
+            useChapter2ForestPack = true;
+            brambleStalkerPrefabOverride = stalkerPrefab;
+            sporeWraithPrefabOverride = wraithPrefab;
+            spawnZones = new[]
+            {
+                new Rect(-14.5f,  -4.0f, 15.0f,  9.5f), // Central Sunken Root Island
+                new Rect(-11.0f, -16.5f, 20.5f,  8.5f), // Lower Gorge Combat & Lore Route
+                new Rect(  1.5f,  -2.5f,  8.5f,  9.0f), // East Convergence Island before Great Causeway
+                new Rect( 22.0f,  -1.5f,  7.0f,  8.5f)  // Eastern Bridgehead Ambush approaching Sanctuary Terrace
+            };
+            initialSpawnCount = 8;
+            maxAliveEnemies = 10;
+            initialStaggerDelay = 0.28f;
+            respawnIntervalSeconds = 11.5f;
+            slimeWeight = 0.50f; // Elite BrambleStalker
+            wolfWeight = 0.50f;  // Elite SporeWispWraith
+            slimeHp = 155; slimeSpeed = 2.18f; slimeAggro = 7.4f; slimeDamage = 19;
+            wolfHp = 135;  wolfSpeed = 2.42f;  wolfAggro = 8.0f;  wolfDamage = 20;
+            minDistanceFromPlayer = 5.4f;
+            minDistanceFromCheckpoint = 6.2f;
+            minDistanceFromInteractables = 3.4f;
+            minDistanceBetweenEnemies = 3.0f;
+            obstacleClearanceRadius = 0.90f;
         }
 
         private void Awake()
@@ -234,6 +322,21 @@ namespace ThungLungVanMoc.Systems
             {
                 if (pedestals[i] != null) _avoidPoints.Add(pedestals[i].transform.position);
             }
+
+            // Avoid Chapter 2 portals, crystals, seal gates, and poison thorn strips
+            MonoBehaviour[] allMono = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < allMono.Length; i++)
+            {
+                if (allMono[i] == null) continue;
+                string tn = allMono[i].GetType().Name;
+                if (tn == "Chapter2PortalTrigger" || tn == "LivingSapCrystal" || tn == "ForestSealGate"
+                    || tn == "PoisonThornHazard" || tn == "VoidAnchorRoot"
+                    || tn == "ForestKeeperRescueEncounter" || tn == "MiraClueInteractable"
+                    || tn == "VoidSporeGeyser" || tn == "RootSealMonolith")
+                {
+                    _avoidPoints.Add(allMono[i].transform.position);
+                }
+            }
         }
 
         private RpgEnemyController TrySpawnRandomEnemy()
@@ -255,14 +358,26 @@ namespace ThungLungVanMoc.Systems
 
             GameObject inst = Instantiate(prefab, new Vector3(pos.x, pos.y, 0f), Quaternion.identity, _spawnContainer);
             _spawnSequenceCounter++;
-            inst.name = chosen == EnemyArchetype.CorruptedWolf
-                ? $"Spawned_CorruptedWolf_{_spawnSequenceCounter:00}"
-                : $"Spawned_ForestSlime_{_spawnSequenceCounter:00}";
+            inst.name = chosen switch
+            {
+                EnemyArchetype.BrambleStalker => $"Spawned_BrambleStalker_{_spawnSequenceCounter:00}",
+                EnemyArchetype.SporeWispWraith => $"Spawned_SporeWraith_{_spawnSequenceCounter:00}",
+                EnemyArchetype.CorruptedWolf => $"Spawned_CorruptedWolf_{_spawnSequenceCounter:00}",
+                _ => $"Spawned_ForestSlime_{_spawnSequenceCounter:00}"
+            };
 
             RpgEnemyController ctrl = inst.GetComponent<RpgEnemyController>();
             if (ctrl == null) ctrl = inst.AddComponent<RpgEnemyController>();
 
-            if (chosen == EnemyArchetype.CorruptedWolf)
+            if (chosen == EnemyArchetype.BrambleStalker)
+            {
+                ctrl.ConfigurePreset(slimeHp, slimeSpeed, slimeAggro, 2.65f, slimeDamage, false);
+            }
+            else if (chosen == EnemyArchetype.SporeWispWraith)
+            {
+                ctrl.ConfigurePreset(wolfHp, wolfSpeed, wolfAggro, 4.10f, wolfDamage, false);
+            }
+            else if (chosen == EnemyArchetype.CorruptedWolf)
             {
                 ctrl.ConfigurePreset(wolfHp, wolfSpeed, wolfAggro, 1.72f, wolfDamage, false);
             }
@@ -292,25 +407,29 @@ namespace ThungLungVanMoc.Systems
 
         private EnemyArchetype PickArchetype()
         {
+            EnemyArchetype primaryA = useChapter2ForestPack ? EnemyArchetype.BrambleStalker : EnemyArchetype.ForestSlime;
+            EnemyArchetype primaryB = useChapter2ForestPack ? EnemyArchetype.SporeWispWraith : EnemyArchetype.CorruptedWolf;
+
             float sw = Mathf.Max(0f, slimeWeight);
             float ww = Mathf.Max(0f, wolfWeight);
             float total = sw + ww;
-            if (total <= 0.0001f) return EnemyArchetype.ForestSlime;
+            if (total <= 0.0001f) return primaryA;
 
-            // Gently encourage variety in early wave so player encounters both Slimes and Wolves
             if (_activeEnemies.Count == 1 && sw > 0.1f && ww > 0.1f)
             {
-                EnemyArchetype firstType = _activeEnemies[0] != null ? _activeEnemies[0].ResolvedArchetype : EnemyArchetype.ForestSlime;
-                return firstType == EnemyArchetype.ForestSlime ? EnemyArchetype.CorruptedWolf : EnemyArchetype.ForestSlime;
+                EnemyArchetype firstType = _activeEnemies[0] != null ? _activeEnemies[0].ResolvedArchetype : primaryA;
+                return firstType == primaryA ? primaryB : primaryA;
             }
 
-            return UnityEngine.Random.value * total < sw
-                ? EnemyArchetype.ForestSlime
-                : EnemyArchetype.CorruptedWolf;
+            return UnityEngine.Random.value * total < sw ? primaryA : primaryB;
         }
 
         private GameObject ResolvePrefab(EnemyArchetype archetype)
         {
+            if (archetype == EnemyArchetype.BrambleStalker && brambleStalkerPrefabOverride != null)
+                return brambleStalkerPrefabOverride;
+            if (archetype == EnemyArchetype.SporeWispWraith && sporeWraithPrefabOverride != null)
+                return sporeWraithPrefabOverride;
             if (archetype == EnemyArchetype.CorruptedWolf && corruptedWolfPrefabOverride != null)
                 return corruptedWolfPrefabOverride;
             if (archetype == EnemyArchetype.ForestSlime && forestSlimePrefabOverride != null)

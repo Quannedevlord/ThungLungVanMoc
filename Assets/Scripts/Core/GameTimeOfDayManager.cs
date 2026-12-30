@@ -185,6 +185,7 @@ namespace ThungLungVanMoc.Systems
 
         private bool _activeOnCurrentScene;
         private bool _isMap1B;
+        private bool _isIndoors;
         private Light2D _globalLight;
         private MapShadowController _shadowController;
         private SpiritLakeController[] _lakes;
@@ -201,7 +202,15 @@ namespace ThungLungVanMoc.Systems
         public float TimeHours => timeHours;
         public bool IsPaused => isPaused;
         public bool IsActiveOnCurrentScene => _activeOnCurrentScene;
+        public bool IsIndoors => _isIndoors;
         public TimePeriod CurrentPeriod => EvaluatePeriod(timeHours);
+
+        public void SetIndoors(bool indoors)
+        {
+            if (_isIndoors == indoors) return;
+            _isIndoors = indoors;
+            ApplyCurrentTime();
+        }
 
         public string CurrentPeriodVietnamese => CurrentPeriod switch
         {
@@ -299,6 +308,7 @@ namespace ThungLungVanMoc.Systems
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            _isIndoors = false;
             RestoreSharedShadowMaterial();
             BindCurrentScene(scene.name);
             ApplyCurrentTime();
@@ -405,7 +415,10 @@ namespace ThungLungVanMoc.Systems
                 else if (Keyboard.current.f9Key.wasPressedThisFrame) TogglePaused();
             }
 
-            if (!isPaused && realSecondsPerFullDay > 1f)
+            bool trialPausedClock = Map1BSwordGladeController.IsPausingTimeOfDayClock ||
+                                    Map1CTempleGateController.IsPlayingCutscene ||
+                                    ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsPlayingCutscene;
+            if (!isPaused && !trialPausedClock && realSecondsPerFullDay > 1f)
             {
                 timeHours = Mathf.Repeat(timeHours + (Time.deltaTime / realSecondsPerFullDay) * 24f, 24f);
             }
@@ -421,6 +434,21 @@ namespace ThungLungVanMoc.Systems
             if (!_activeOnCurrentScene)
             {
                 ResetGlobalShaderUniforms();
+                return;
+            }
+
+            if (_isIndoors)
+            {
+                // Cozy neutral indoor lighting at ALL hours (pauses blue night/sunset tint & dark shadows indoors!)
+                Shader.SetGlobalFloat(GlobalNightAmountId, 0f);
+                Shader.SetGlobalFloat(GlobalSunsetAmountId, 0f);
+                Shader.SetGlobalFloat(GlobalMorningAmountId, 0f);
+                Shader.SetGlobalFloat(GlobalLanternHaloScaleId, 1.0f);
+                if (_globalLight != null)
+                {
+                    _globalLight.color = new Color(1.0f, 0.96f, 0.90f, 1f);
+                    _globalLight.intensity = 0.88f;
+                }
                 return;
             }
 

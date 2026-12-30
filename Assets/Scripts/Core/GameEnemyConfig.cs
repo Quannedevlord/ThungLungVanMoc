@@ -14,10 +14,12 @@ namespace ThungLungVanMoc.Systems
         public const string DefaultSlimePrefabPath = "Assets/Prefabs/Chapter1/Monster_ForestSlime.prefab";
         public const string DefaultWolfPrefabPath = "Assets/Prefabs/Chapter1/Monster_CorruptedWolf.prefab";
         public const string DefaultBossPrefabPath = "Assets/Prefabs/Chapter1/Boss_Guardian.prefab";
+        public const string DefaultCrystalEyePrefabPath = "Assets/Prefabs/Enemies/Enemy_CrystalEye.prefab";
 
         public GameObject forestSlimePrefab;
         public GameObject corruptedWolfPrefab;
         public GameObject bossGuardianPrefab;
+        public GameObject crystalEyePrefab;
 
         private static GameEnemyConfig _cached;
         private static bool _loaded;
@@ -54,6 +56,10 @@ namespace ThungLungVanMoc.Systems
                 case EnemyArchetype.BossGuardian:
                     prefab = cfg != null ? cfg.bossGuardianPrefab : null;
                     editorFallbackPath = DefaultBossPrefabPath;
+                    break;
+                case EnemyArchetype.CrystalEye:
+                    prefab = cfg != null ? cfg.crystalEyePrefab : null;
+                    editorFallbackPath = DefaultCrystalEyePrefabPath;
                     break;
                 default:
                     prefab = cfg != null ? cfg.forestSlimePrefab : null;

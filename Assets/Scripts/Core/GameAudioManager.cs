@@ -41,6 +41,8 @@ namespace ThungLungVanMoc.Systems
         private AudioSource[] _sfxPool;
         private AudioSource _uiSfxSource;
         private AudioClip[] _runtimeUiFallbackClips;
+        private AudioClip _runtimePotionSipClip;
+        private AudioClip _runtimeFoodEatClip;
         private float _lastSliderTickUnscaled = -10f;
         private float _lastUiClickUnscaled = -10f;
         private int _sfxPoolCursor;
@@ -53,6 +55,19 @@ namespace ThungLungVanMoc.Systems
         private float _bgmDuckFactor = 1f;
         private float _bgmDuckHoldTimer;
         private float _bgmDuckTarget = 1f;
+
+        // Dual-deck seamless looping ambience channel (1.2s smooth crossfade beneath BGM)
+        private AudioSource _ambActive;
+        private AudioSource _ambFadeOut;
+        private AmbienceId _activeAmbience = AmbienceId.None;
+        private bool _ambIsFading;
+        private float _ambFadeTimer;
+        private float _ambFadeDuration = 1.20f;
+        private float _ambFadeOutStartVol;
+        private string _activeIndoorRoomId = string.Empty;
+        private bool _isIndoorsAudio;
+        private float _indoorBgmFactor = 1f;
+        private FootstepSurface _indoorFootstepSurface = FootstepSurface.Wood;
 
         private string _activeSceneName;
         private bool _lastMap1ANightState;
@@ -133,7 +148,34 @@ namespace ThungLungVanMoc.Systems
         }
 
         private float EffectiveBgmGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
-                                        * Mathf.Clamp01(bgmVolume) * Mathf.Clamp01(bgmVolume) * _bgmDuckFactor;
+                                        * Mathf.Clamp01(bgmVolume) * Mathf.Clamp01(bgmVolume) * _bgmDuckFactor * _indoorBgmFactor;
+
+        public void SetIndoorAudioContext(bool indoors, FootstepSurface indoorSurface = FootstepSurface.Wood, string roomId = "")
+        {
+            _isIndoorsAudio = indoors;
+            _indoorFootstepSurface = indoorSurface;
+            _activeIndoorRoomId = indoors ? (roomId ?? string.Empty) : string.Empty;
+            SyncAmbienceForCurrentContext();
+        }
+
+        private float EffectiveAmbienceGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(sfxVolume) * 0.38f;
+
+        /// <summary>
+        /// Smoothly ducks active BGM during dramatic boss howls or micro-cutscenes without touching player sliders.
+        /// Automatically recovers back to 1.0f after holdSeconds (or immediately via ClearBgmDuckImmediate).
+        /// </summary>
+        public void DuckBgmTemporary(float targetFactor, float holdSeconds)
+        {
+            _bgmDuckTarget = Mathf.Clamp(targetFactor, 0.15f, 1f);
+            _bgmDuckHoldTimer = Mathf.Max(_bgmDuckHoldTimer, Mathf.Max(0.1f, holdSeconds));
+        }
+
+        public void ClearBgmDuckImmediate()
+        {
+            _bgmDuckHoldTimer = 0f;
+            _bgmDuckTarget = 1f;
+            _bgmDuckFactor = 1f;
+        }
 
         private float EffectiveSfxGain => _isMuted ? 0f : Mathf.Clamp01(masterVolume) * Mathf.Clamp01(masterVolume)
                                         * Mathf.Clamp01(sfxVolume) * Mathf.Clamp01(sfxVolume);
@@ -174,6 +216,7 @@ namespace ThungLungVanMoc.Systems
                 string activeScene = SceneManager.GetActiveScene().name;
                 CacheSceneFootstepSurfaces(activeScene);
                 ApplyMusicForScene(activeScene, initialStart: true);
+                SyncAmbienceForCurrentContext();
             }
         }
 
@@ -190,6 +233,8 @@ namespace ThungLungVanMoc.Systems
                     if (_runtimeUiFallbackClips[i] != null) Destroy(_runtimeUiFallbackClips[i]);
                 _runtimeUiFallbackClips = null;
             }
+            if (_runtimePotionSipClip != null) { Destroy(_runtimePotionSipClip); _runtimePotionSipClip = null; }
+            if (_runtimeFoodEatClip != null) { Destroy(_runtimeFoodEatClip); _runtimeFoodEatClip = null; }
             if (Instance == this) Instance = null;
         }
 
@@ -210,6 +255,16 @@ namespace ThungLungVanMoc.Systems
             if (_bgmFadeOut == null)
             {
                 _bgmFadeOut = CreateDeck("BGM_Deck_B", loop: true, priority: 33);
+            }
+            if (_ambActive == null)
+            {
+                _ambActive = CreateDeck("AMB_Deck_A", loop: true, priority: 48);
+                _ambActive.ignoreListenerPause = true;
+            }
+            if (_ambFadeOut == null)
+            {
+                _ambFadeOut = CreateDeck("AMB_Deck_B", loop: true, priority: 49);
+                _ambFadeOut.ignoreListenerPause = true;
             }
             if (_sfxPool == null || _sfxPool.Length == 0)
             {
@@ -247,8 +302,13 @@ namespace ThungLungVanMoc.Systems
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            _isIndoorsAudio = false;
+            _indoorBgmFactor = 1f;
+            _activeIndoorRoomId = string.Empty;
+            ClearBgmDuckImmediate();
             CacheSceneFootstepSurfaces(scene.name);
             ApplyMusicForScene(scene.name, initialStart: false);
+            SyncAmbienceForCurrentContext();
         }
 
         /// <summary>
@@ -309,6 +369,8 @@ namespace ThungLungVanMoc.Systems
 
         public FootstepSurface ResolveFootstepSurface(Vector2 worldPos)
         {
+            if (_isIndoorsAudio)
+                return _indoorFootstepSurface;
             // 1. Wood bridges, wooden pier, wood stairs sit above ground/water -> highest priority
             for (int i = 0; i < _woodZones.Count; i++)
             {
@@ -338,6 +400,9 @@ namespace ThungLungVanMoc.Systems
         private void Update()
         {
             if (!Application.isPlaying) return;
+
+            float targetIndoor = _isIndoorsAudio ? 0.64f : 1.0f;
+            _indoorBgmFactor = Mathf.MoveTowards(_indoorBgmFactor, targetIndoor, Time.unscaledDeltaTime * 2.4f);
 
             // Temporary non-destructive BGM ducking for heroic ceremony SFX (never alters player's Music slider!)
             if (_bgmDuckHoldTimer > 0f)
@@ -378,17 +443,111 @@ namespace ThungLungVanMoc.Systems
                 _bgmActive.volume = targetGain;
             }
 
-            // On Map 1A (Moc Khe Village), dynamically sync Day vs Night BGM with GameTimeOfDayManager!
-            if (string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) &&
-                GameTimeOfDayManager.Instance != null)
+            // On Map 1A & Map 1B, dynamically sync Day vs Night BGM & Ambience with GameTimeOfDayManager!
+            if (GameTimeOfDayManager.Instance != null)
             {
                 bool isNight = GameTimeOfDayManager.Instance.CurrentPeriod == TimePeriod.Toi;
-                if (isNight != _lastMap1ANightState)
+                if (string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) && isNight != _lastMap1ANightState)
                 {
                     _lastMap1ANightState = isNight;
                     AudioClip clip = isNight ? audioLibrary?.bgmMap1ANight : audioLibrary?.bgmMap1ADay;
                     if (clip != null) CrossfadeBgmTo(clip, dayNightCrossfadeSeconds);
+                    SyncAmbienceForCurrentContext();
                 }
+                else if (string.Equals(_activeSceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase))
+                {
+                    AmbienceId expected = isNight ? AmbienceId.VillageNight : AmbienceId.VillageDay;
+                    if (!_isIndoorsAudio && _activeAmbience != expected)
+                        CrossfadeAmbienceTo(expected, 1.25f);
+                }
+            }
+
+            TickAmbienceCrossfade();
+        }
+
+        public void SyncAmbienceForCurrentContext()
+        {
+            EnsureLibraryLoaded();
+            AmbienceId desired = ResolveDesiredAmbience();
+            if (desired != _activeAmbience)
+            {
+                CrossfadeAmbienceTo(desired, 1.20f);
+            }
+        }
+
+        private AmbienceId ResolveDesiredAmbience()
+        {
+            if (_isIndoorsAudio)
+            {
+                if (string.Equals(_activeIndoorRoomId, "Apothecary", StringComparison.OrdinalIgnoreCase))
+                    return AmbienceId.CauldronSimmer;
+                return AmbienceId.FireplaceHearth;
+            }
+            if (string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(_activeSceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase))
+            {
+                bool isNight = GameTimeOfDayManager.Instance != null && GameTimeOfDayManager.Instance.CurrentPeriod == TimePeriod.Toi;
+                return isNight ? AmbienceId.VillageNight : AmbienceId.VillageDay;
+            }
+            return AmbienceId.None;
+        }
+
+        public void CrossfadeAmbienceTo(AmbienceId id, float fadeDuration = 1.20f)
+        {
+            EnsureLibraryLoaded();
+            EnsureAudioSources();
+            _activeAmbience = id;
+            AudioClip nextClip = (audioLibrary != null && id != AmbienceId.None) ? audioLibrary.GetAmbienceClip(id) : null;
+
+            if (_ambActive != null && _ambActive.clip == nextClip && (nextClip == null || _ambActive.isPlaying))
+                return;
+
+            AudioSource prev = _ambActive;
+            _ambActive = _ambFadeOut;
+            _ambFadeOut = prev;
+
+            _ambFadeOutStartVol = _ambFadeOut != null ? _ambFadeOut.volume : 0f;
+            if (_ambActive != null)
+            {
+                _ambActive.Stop();
+                _ambActive.clip = nextClip;
+                _ambActive.loop = true;
+                _ambActive.volume = 0f;
+                if (nextClip != null) _ambActive.Play();
+            }
+
+            _ambFadeDuration = Mathf.Max(0.15f, fadeDuration);
+            _ambFadeTimer = 0f;
+            _ambIsFading = true;
+        }
+
+        private void TickAmbienceCrossfade()
+        {
+            float targetGain = EffectiveAmbienceGain;
+            if (_ambIsFading)
+            {
+                _ambFadeTimer += Time.unscaledDeltaTime;
+                float rawT = Mathf.Clamp01(_ambFadeTimer / Mathf.Max(0.05f, _ambFadeDuration));
+                float t = rawT * rawT * (3f - 2f * rawT);
+
+                if (_ambActive != null && _ambActive.clip != null) _ambActive.volume = targetGain * t;
+                if (_ambFadeOut != null) _ambFadeOut.volume = _ambFadeOutStartVol * (1f - t);
+
+                if (rawT >= 1f)
+                {
+                    _ambIsFading = false;
+                    if (_ambActive != null && _ambActive.clip != null) _ambActive.volume = targetGain;
+                    if (_ambFadeOut != null)
+                    {
+                        _ambFadeOut.volume = 0f;
+                        _ambFadeOut.Stop();
+                        _ambFadeOut.clip = null;
+                    }
+                }
+            }
+            else if (_ambActive != null && _ambActive.isPlaying)
+            {
+                _ambActive.volume = targetGain;
             }
         }
 
@@ -527,18 +686,46 @@ namespace ThungLungVanMoc.Systems
             PlaySfxClip(clip, vol, 0.96f, 1.04f);
         }
 
+        private readonly System.Collections.Generic.Dictionary<int, float> _clipLastPlayTime = new System.Collections.Generic.Dictionary<int, float>();
+        private float _activeCombatVoiceWindow;
+        private int _activeCombatVoiceCount;
+
         public void PlayCombatHit(bool isHeavyOrCrit)
         {
             if (audioLibrary == null) return;
+            // Anti-fatigue: voice cap + brief per-clip cooldown during multi-mob sweeps
+            float now = Time.unscaledTime;
+            if (now - _activeCombatVoiceWindow > 0.22f)
+            {
+                _activeCombatVoiceWindow = now;
+                _activeCombatVoiceCount = 0;
+            }
+            if (_activeCombatVoiceCount >= 5) return;
+
             if (isHeavyOrCrit && audioLibrary.sfxHitHeavy != null)
             {
-                PlaySfxClip(audioLibrary.sfxHitHeavy, 0.96f, 0.96f, 1.04f);
+                if (!CanPlayClipWithCooldown(audioLibrary.sfxHitHeavy, 0.14f)) return;
+                _activeCombatVoiceCount++;
+                PlaySfxClip(audioLibrary.sfxHitHeavy, 0.94f, 0.92f, 1.08f);
                 return;
             }
 
             AudioClip[] normalHits = { audioLibrary.sfxHitEnemy1, audioLibrary.sfxHitEnemy2 };
             AudioClip clip = PickNonRepeating(normalHits, ref _lastEnemyHitIdx);
-            PlaySfxClip(clip, 0.85f, 0.94f, 1.06f);
+            if (!CanPlayClipWithCooldown(clip, 0.18f)) return;
+            _activeCombatVoiceCount++;
+            PlaySfxClip(clip, 0.84f, 0.92f, 1.08f);
+        }
+
+        private bool CanPlayClipWithCooldown(AudioClip clip, float cooldownSec)
+        {
+            if (clip == null) return false;
+            float now = Time.unscaledTime;
+            int id = clip.GetInstanceID();
+            if (_clipLastPlayTime.TryGetValue(id, out float prev) && (now - prev) < cooldownSec)
+                return false;
+            _clipLastPlayTime[id] = now;
+            return true;
         }
 
         public void PlaySwordDraw(float volumeScale = 1.0f)
@@ -760,6 +947,109 @@ namespace ThungLungVanMoc.Systems
         {
             EnsureUiClips();
             PlaySfxClip(_uiBackClip, 0.44f, 0.96f, 1.02f);
+        }
+
+        /// <summary>
+        /// Plays any pre-rendered 44.1 kHz World / Economy foley clip cleanly in 2D unscaled time
+        /// (works both during active gameplay and when Time.timeScale == 0 inside Forge/Shop/Lore modals!).
+        /// </summary>
+        public void PlayWorldSfx(WorldSfxId id, float baseVol = 0.86f, float pitchMin = 0.96f, float pitchMax = 1.04f)
+        {
+            EnsureLibraryLoaded();
+            EnsureAudioSources();
+            if (_uiSfxSource == null || _isMuted) return;
+
+            AudioClip clip = audioLibrary != null ? audioLibrary.GetWorldSfx(id) : null;
+            if (clip == null) return;
+
+            float mix = Mathf.Pow(Mathf.Clamp01(masterVolume) * Mathf.Clamp01(sfxVolume), 1.25f);
+            float finalVol = Mathf.Clamp01(baseVol * mix);
+            if (finalVol <= 0.001f) return;
+
+            LastPlayedSfxName = clip.name;
+            _uiSfxSource.ignoreListenerPause = true;
+            _uiSfxSource.spatialBlend = 0f;
+            _uiSfxSource.pitch = UnityEngine.Random.Range(pitchMin, pitchMax);
+            _uiSfxSource.volume = 1f;
+            _uiSfxSource.PlayOneShot(clip, finalVol);
+        }
+
+        /// <summary>
+        /// Plays authentic 44.1 kHz foley for potions (sfx_potion_sip), tea (sfx_tea_chime), and bread (sfx_food_crunch),
+        /// falling back cleanly only if library clip is not yet imported.
+        /// </summary>
+        public void PlayConsumableSfx(ItemDefinitionSO def)
+        {
+            EnsureLibraryLoaded();
+            EnsureAudioSources();
+            if (_uiSfxSource == null || _isMuted) return;
+
+            bool isFood = def != null && def.consumableGroup == ConsumableGroup.Food;
+            bool isTea = def != null && string.Equals(def.itemId, "con_moc_khe_tea", StringComparison.Ordinal);
+
+            AudioClip clip = null;
+            if (audioLibrary != null)
+            {
+                clip = isTea ? audioLibrary.sfxTeaChime
+                     : (isFood ? audioLibrary.sfxFoodCrunch : audioLibrary.sfxPotionSip);
+            }
+            if (clip == null)
+                clip = isFood ? GetOrBuildFoodEatClip() : GetOrBuildPotionSipClip();
+            if (clip == null) return;
+
+            float uiMix = Mathf.Pow(Mathf.Clamp01(masterVolume) * Mathf.Clamp01(sfxVolume), 1.25f);
+            float finalVol = Mathf.Clamp01((isFood ? 0.80f : 0.84f) * uiMix);
+            if (finalVol <= 0.001f) return;
+            _uiSfxSource.ignoreListenerPause = true;
+            _uiSfxSource.pitch = UnityEngine.Random.Range(0.95f, 1.05f);
+            _uiSfxSource.volume = 1f;
+            _uiSfxSource.PlayOneShot(clip, finalVol);
+        }
+
+        private AudioClip GetOrBuildPotionSipClip()
+        {
+            if (_runtimePotionSipClip != null) return _runtimePotionSipClip;
+            const int sr = 22050;
+            const float dur = 0.28f;
+            int n = Mathf.RoundToInt(sr * dur);
+            float[] buf = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)sr;
+                float u = i / (float)n;
+                // Gentle rising twin bubble pops + soft airy glug
+                float b1 = Mathf.Exp(-Mathf.Pow((u - 0.18f) * 9f, 2f)) * Mathf.Sin(6.283185f * (380f + u * 620f) * t);
+                float b2 = Mathf.Exp(-Mathf.Pow((u - 0.56f) * 8f, 2f)) * Mathf.Sin(6.283185f * (520f + u * 740f) * t);
+                float shimmer = Mathf.Exp(-Mathf.Max(0f, u - 0.5f) * 8f) * Mathf.Sin(6.283185f * 1046f * t) * (u > 0.45f ? 0.28f : 0f);
+                buf[i] = Mathf.Clamp((b1 * 0.55f + b2 * 0.60f + shimmer) * 0.65f, -0.9f, 0.9f);
+            }
+            _runtimePotionSipClip = AudioClip.Create("SFX_Fallback_PotionSip", n, 1, sr, false);
+            _runtimePotionSipClip.SetData(buf, 0);
+            return _runtimePotionSipClip;
+        }
+
+        private AudioClip GetOrBuildFoodEatClip()
+        {
+            if (_runtimeFoodEatClip != null) return _runtimeFoodEatClip;
+            const int sr = 22050;
+            const float dur = 0.26f;
+            int n = Mathf.RoundToInt(sr * dur);
+            float[] buf = new float[n];
+            System.Random rng = new System.Random(4242);
+            for (int i = 0; i < n; i++)
+            {
+                float t = i / (float)sr;
+                float u = i / (float)n;
+                // Soft double crunch + warm pentatonic comfort chime
+                float noise = (float)(rng.NextDouble() * 2.0 - 1.0);
+                float c1 = Mathf.Exp(-Mathf.Pow((u - 0.14f) * 14f, 2f)) * noise * 0.34f;
+                float c2 = Mathf.Exp(-Mathf.Pow((u - 0.42f) * 14f, 2f)) * noise * 0.28f;
+                float chime = u > 0.35f ? Mathf.Exp(-(u - 0.35f) * 6.5f) * Mathf.Sin(6.283185f * 659.25f * t) * 0.42f : 0f;
+                buf[i] = Mathf.Clamp(c1 + c2 + chime, -0.9f, 0.9f);
+            }
+            _runtimeFoodEatClip = AudioClip.Create("SFX_Fallback_FoodEat", n, 1, sr, false);
+            _runtimeFoodEatClip.SetData(buf, 0);
+            return _runtimeFoodEatClip;
         }
 
         private void EnsureUiClips()

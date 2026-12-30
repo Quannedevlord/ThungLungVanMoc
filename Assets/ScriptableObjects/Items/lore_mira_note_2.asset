@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: lore_mira_note_2
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: lore_mira_note_2
+  displayName: "M\u1EA9u Gi\u1EA5y \u01AF\u1EDBt C\u1EE7a Mira"
+  description: "M\u1EA3nh gi\u1EA5y \u1EA9m \u01B0\u1EDBt r\u01A1i d\u01B0\u1EDBi
+    t\xE1n hoa \u0111\xE0o linh \u1EDF g\xF3c \u0110\xF4ng-B\u1EAFc C\u1ED5ng \u0110\u1EC1n."
+  category: 3
+  equipSlot: 0
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 1
+  icon: {fileID: 21300000, guid: 4e3b5aaafc4b64c4386096194ddf4c45, type: 3}
+  stackable: 0
+  maxStack: 1
+  buyPrice: 0
+  sellPrice: 0
+  unsellable: 1
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: "M\u1EA8U GI\u1EA4Y \u01AF\u1EDAT C\u1EE6A MIRA (TRANG R\u1EDCI)\n\nM\u1EF1c
+    \u0111\xE3 nh\xF2e \u0111i qu\xE1 n\u1EEDa v\xEC s\u01B0\u01A1ng \u1EA9m t\u1EEB
+    t\xE1n hoa \u0111\xE0o t\xEDm...\n\n\"N\u1EBFu Aren \u0111\u1ECDc \u0111\u01B0\u1EE3c
+    d\xF2ng n\xE0y, xin \u0111\u1EEBng v\u1ED9i \u0111u\u1ED5i theo em m\u1ED9t m\xECnh.
+    Em \u0111\xE3 nghe ti\u1EBFng th\xEC th\u1EA7m ph\xE1t ra ph\xEDa b\xEAn kia
+    C\u1ED5ng \u0110\u1EC1n \u2014 t\u1EEB t\u1EADn s\xE2u trong R\u1EEBng Th\xEC
+    Th\u1EA7m (Ch\u01B0\u01A1ng 2). C\xF3 ai \u0111\xF3 \u0111ang g\u1ECDi t\xEAn
+    nh\u1EEFng tinh th\u1EC3 c\u0169 v\xE0 l\xE0m ch\xFAng r\u1EC9 ra kh\xF3i t\xEDm.\n\nGi\u1EEF
+    ch\u1EB7t thanh ki\u1EBFm nh\xE9. Em \u0111\u1EC3 l\u1EA1i d\u1EA5u \u1EDF \u0111\xE2y
+    tr\u01B0\u1EDBc khi b\xF3ng \u0111en ph\xEDa B\u1EAFc nu\u1ED1t m\u1EA5t con
+    \u0111\u01B0\u1EDDng.\""
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

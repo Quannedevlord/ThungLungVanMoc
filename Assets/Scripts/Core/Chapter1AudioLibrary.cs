@@ -24,6 +24,31 @@ namespace ThungLungVanMoc.Systems
         Wood = 2
     }
 
+    public enum AmbienceId
+    {
+        None = 0,
+        FireplaceHearth = 1,
+        CauldronSimmer = 2,
+        VillageDay = 3,
+        VillageNight = 4
+    }
+
+    public enum WorldSfxId
+    {
+        AnvilForge = 0,
+        AnvilMasterwork = 1,
+        PotionSip = 2,
+        FoodCrunch = 3,
+        TeaChime = 4,
+        CoinClink = 5,
+        ChestOpen = 6,
+        LockRattle = 7,
+        PropBreakWood = 8,
+        WellWish = 9,
+        InnMorning = 10,
+        PageTurn = 11
+    }
+
     /// <summary>
     /// Centralized Chapter 1 BGM &amp; SFX clip registry loaded by GameAudioManager.
     /// Stored at Assets/Resources/Chapter1AudioLibrary.asset so any scene (Map 1A..1D) plays
@@ -87,6 +112,52 @@ namespace ThungLungVanMoc.Systems
         public AudioClip sfxUiError;
         public AudioClip sfxUiCampfireSave;
         public AudioClip sfxUiTeleport;
+
+        [Header("Seamless Looping Ambience (44.1kHz Mono)")]
+        public AudioClip ambFireplaceHearth;
+        public AudioClip ambCauldronSimmer;
+        public AudioClip ambVillageDay;
+        public AudioClip ambVillageNight;
+
+        [Header("World & Economy Foley SFX (44.1kHz Mono)")]
+        public AudioClip sfxAnvilForge;
+        public AudioClip sfxAnvilMasterwork;
+        public AudioClip sfxPotionSip;
+        public AudioClip sfxFoodCrunch;
+        public AudioClip sfxTeaChime;
+        public AudioClip sfxCoinClink;
+        public AudioClip sfxChestOpen;
+        public AudioClip sfxLockRattle;
+        public AudioClip sfxPropBreakWood;
+        public AudioClip sfxWellWish;
+        public AudioClip sfxInnMorning;
+        public AudioClip sfxPageTurn;
+
+        public AudioClip GetAmbienceClip(AmbienceId id) => id switch
+        {
+            AmbienceId.FireplaceHearth => ambFireplaceHearth,
+            AmbienceId.CauldronSimmer => ambCauldronSimmer,
+            AmbienceId.VillageDay => ambVillageDay,
+            AmbienceId.VillageNight => ambVillageNight,
+            _ => null
+        };
+
+        public AudioClip GetWorldSfx(WorldSfxId id) => id switch
+        {
+            WorldSfxId.AnvilForge => sfxAnvilForge,
+            WorldSfxId.AnvilMasterwork => sfxAnvilMasterwork,
+            WorldSfxId.PotionSip => sfxPotionSip,
+            WorldSfxId.FoodCrunch => sfxFoodCrunch,
+            WorldSfxId.TeaChime => sfxTeaChime,
+            WorldSfxId.CoinClink => sfxCoinClink,
+            WorldSfxId.ChestOpen => sfxChestOpen,
+            WorldSfxId.LockRattle => sfxLockRattle,
+            WorldSfxId.PropBreakWood => sfxPropBreakWood,
+            WorldSfxId.WellWish => sfxWellWish,
+            WorldSfxId.InnMorning => sfxInnMorning,
+            WorldSfxId.PageTurn => sfxPageTurn,
+            _ => null
+        };
 
         public AudioClip GetUiClip(UiSfxId id) => id switch
         {

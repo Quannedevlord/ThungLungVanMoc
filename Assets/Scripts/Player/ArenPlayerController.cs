@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
 using ThungLungVanMoc.Systems.Boss;
+using ThungLungVanMoc.Systems.MiniBoss;
 using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -95,6 +96,8 @@ namespace ThungLungVanMoc.Player
         private Vector2 _rollDir = Vector2.down;
         private float _rollAfterimageTimer;
         private float _currentSpeedMult = 1.0f;
+        private float _externalSlowMult = 1.0f;
+        private float _externalSlowTimer;
         private Vector2 _smoothedVelocity;
         private Vector2 _prevMoveDir;
         private Vector2 _facingVector = Vector2.down;
@@ -137,6 +140,34 @@ namespace ThungLungVanMoc.Player
         public int BaseAttackDamage => attackDamage;
         public float BaseCritChance => baseCritChance;
         public ArenSkillController Skills => _skills;
+
+        /// <summary>
+        /// Disables ONLY basic sword attacks and active skills while keeping movement and Roll fully responsive
+        /// (e.g., unarmed Map 1B Dodge Trial).
+        /// </summary>
+        public bool ExternalAttackLocked { get; set; }
+
+        /// <summary>
+        /// Temporarily suppresses movement, sprint, Roll, attack, active skills, and world interact
+        /// (e.g., Map 1B Sword Pull rhythm mini-game).
+        /// </summary>
+        public bool ExternalMovementAndRollLocked { get; set; }
+
+        /// <summary>
+        /// Zeroes active movement &amp; knockback velocity immediately without touching attack/roll state.
+        /// </summary>
+        public void StopImmediateMovement()
+        {
+            _smoothedVelocity = Vector2.zero;
+            _knockbackVelocity = Vector2.zero;
+            if (_rb != null) _rb.linearVelocity = Vector2.zero;
+        }
+
+        /// <summary>
+        /// Optional local death interceptor (returns true if the active scene handles respawn locally instead of
+        /// kicking Aren back to a checkpoint scene).
+        /// </summary>
+        public System.Func<bool> OnCustomDeathHandler { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStaticInstance()
@@ -269,11 +300,37 @@ namespace ThungLungVanMoc.Player
                 return;
             }
 
+            if (ExternalMovementAndRollLocked)
+            {
+                _moveInput = Vector2.zero;
+                _isSprinting = false;
+                _queuedNextAttack = false;
+                if (_dashCooldownTimer > 0f) _dashCooldownTimer -= Time.deltaTime;
+                if (_invulnTimer > 0f)
+                {
+                    _invulnTimer -= Time.deltaTime;
+                    if (_invulnTimer <= 0f && !_isRolling) _isInvulnerable = false;
+                }
+                if (_hitFlashTimer > 0f)
+                {
+                    _hitFlashTimer -= Time.deltaTime;
+                    SetBodyTint(_hitFlashTimer > 0f ? new Color(1f, 0.72f, 0.72f, 1f) : Color.white);
+                }
+                if (_visuals != null) _visuals.SetVisualAlpha(1f);
+                UpdateAnimationState(Time.deltaTime);
+                return;
+            }
+
             if (_dashCooldownTimer > 0f) _dashCooldownTimer -= Time.deltaTime;
             if (_invulnTimer > 0f)
             {
                 _invulnTimer -= Time.deltaTime;
                 if (_invulnTimer <= 0f && !_isRolling) _isInvulnerable = false;
+            }
+            if (_externalSlowTimer > 0f)
+            {
+                _externalSlowTimer -= Time.deltaTime;
+                if (_externalSlowTimer <= 0f) _externalSlowMult = 1.0f;
             }
             if (_comboResetTimer > 0f)
             {
@@ -346,8 +403,8 @@ namespace ThungLungVanMoc.Player
                 TryInteractNearest();
             }
 
-            // Active Skill Hotkeys: Q (Slot 0), R (Slot 1), C (Slot 2) — ignored while ESC menu is open
-            if (!_isRolling)
+            // Active Skill Hotkeys: Q (Slot 0), R (Slot 1), C (Slot 2) — ignored while ESC menu is open or attack-locked
+            if (!_isRolling && !ExternalAttackLocked)
             {
                 if (_skillQAction != null && _skillQAction.WasPressedThisFrame()) TryTriggerActiveSkillSlot(0);
                 else if (_skillRAction != null && _skillRAction.WasPressedThisFrame()) TryTriggerActiveSkillSlot(1);
@@ -374,10 +431,10 @@ namespace ThungLungVanMoc.Player
             bool clickOverUi = Mouse.current != null
                 && Mouse.current.leftButton.wasPressedThisFrame
                 && (Keyboard.current == null || !Keyboard.current.jKey.wasPressedThisFrame)
-                && EventSystem.current != null
-                && EventSystem.current.IsPointerOverGameObject();
+                && ((EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                    || Map1AEconomyHud.IsPointerOverNearbyWorldShop());
 
-            if (_attackAction.WasPressedThisFrame() && !clickOverUi && !skillBlocksActions && PlayerProgressState.Instance.HasSword && !_isRolling)
+            if (_attackAction.WasPressedThisFrame() && !clickOverUi && !skillBlocksActions && !ExternalAttackLocked && PlayerProgressState.Instance.HasSword && !_isRolling)
             {
                 if (_state != AnimState.Attack)
                 {
@@ -394,7 +451,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
+            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -480,7 +537,8 @@ namespace ThungLungVanMoc.Player
                 {
                     float talentMoveMult = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.MoveSpeedMultiplier : 1f;
                     float skillMoveMult = _skills != null ? _skills.MoveSpeedMultiplierDuringSkill : 1f;
-                    float activeMaxSpeed = moveSpeed * _currentSpeedMult * talentMoveMult * skillMoveMult;
+                    float activeSlow = _externalSlowTimer > 0f ? _externalSlowMult : 1f;
+                    float activeMaxSpeed = moveSpeed * _currentSpeedMult * talentMoveMult * skillMoveMult * activeSlow;
                     Vector2 target = _moveInput * activeMaxSpeed;
                     bool accelerating = target.sqrMagnitude > _smoothedVelocity.sqrMagnitude && _moveInput.sqrMagnitude > 0.01f;
                     float rampTime = Mathf.Max(0.03f, accelerating ? accelTime : decelTime);
@@ -495,7 +553,45 @@ namespace ThungLungVanMoc.Player
             _rb.linearVelocity = desiredVelocity + _knockbackVelocity;
         }
 
+        public void ApplyMovementSlow(float speedMultiplier, float duration)
+        {
+            if (_isDead || _isRolling) return;
+            float clamped = Mathf.Clamp(speedMultiplier, 0.45f, 1f);
+            if (_externalSlowTimer <= 0f || clamped <= _externalSlowMult)
+                _externalSlowMult = clamped;
+            _externalSlowTimer = Mathf.Max(_externalSlowTimer, Mathf.Max(0.05f, duration));
+        }
+
+        public void GrantInvulnerability(float seconds)
+        {
+            if (seconds <= 0f) return;
+            _isInvulnerable = true;
+            _invulnTimer = Mathf.Max(_invulnTimer, seconds);
+        }
+
+        public void ReviveInPlace(Vector3 worldPos, float briefInvulnSeconds = 1.0f)
+        {
+            Time.timeScale = 1f;
+            _isDead = false;
+            _isRespawning = false;
+            _deathTimer = 0f;
+            _comboSwingIndex = 0;
+            _comboResetTimer = 0f;
+            ResetTransientStates();
+            _state = AnimState.Idle;
+            transform.position = worldPos;
+            ResetMovementVelocity();
+            PlayerProgressState.Instance.RestoreFull();
+            if (briefInvulnSeconds > 0f) GrantInvulnerability(briefInvulnSeconds);
+            Physics2D.SyncTransforms();
+        }
+
         public void TakeDamage(int damage, Vector2 knockbackImpulse)
+        {
+            TakeDamageWithIFrames(damage, knockbackImpulse, hurtIFrames);
+        }
+
+        public void TakeDamageWithIFrames(int damage, Vector2 knockbackImpulse, float customIFrames)
         {
             if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying) return;
             if (_skills != null && _skills.HasSkillIFrames) return;
@@ -521,14 +617,15 @@ namespace ThungLungVanMoc.Player
             }
 
             _isInvulnerable = true;
-            _invulnTimer = hurtIFrames;
+            _invulnTimer = customIFrames > 0f ? customIFrames : hurtIFrames;
             _hitFlashTimer = 0.065f;
             _knockbackVelocity = (_skills != null && _skills.HasKnockbackImmunity) ? Vector2.zero : knockbackImpulse;
             SetBodyTint(guardBlocked ? new Color(1f, 0.92f, 0.65f, 1f) : new Color(1f, 0.72f, 0.72f, 1f));
             if (!guardBlocked)
             {
-                _visuals?.TriggerDamageFlash();
-                GameAudioManager.Instance?.PlayArenHurt();
+                if (_visuals != null) _visuals.TriggerDamageFlash();
+                CombatFeelManager.Instance?.TriggerCameraShake(knockbackImpulse.sqrMagnitude > 0.01f ? knockbackImpulse.normalized : Vector2.down, 0.11f, 0.13f);
+                if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayArenHurt();
             }
         }
 
@@ -563,8 +660,16 @@ namespace ThungLungVanMoc.Player
             if (_rb != null) _rb.linearVelocity = Vector2.zero;
 
             SetBodyTint(new Color(0.82f, 0.36f, 0.36f, 1f));
-            _visuals?.SetVisualAlpha(0.75f);
-            _visuals?.TriggerDamageFlash();
+            if (_visuals != null)
+            {
+                _visuals.SetVisualAlpha(0.75f);
+                _visuals.TriggerDamageFlash();
+            }
+
+            if (OnCustomDeathHandler != null && OnCustomDeathHandler.Invoke())
+            {
+                _isRespawning = true;
+            }
         }
 
         private void CompleteRespawn()
@@ -660,6 +765,9 @@ namespace ThungLungVanMoc.Player
             _isDead = false;
             _isRespawning = false;
             _deathTimer = 0f;
+            ExternalAttackLocked = false;
+            ExternalMovementAndRollLocked = false;
+            OnCustomDeathHandler = null;
             _comboSwingIndex = 0;
             _comboResetTimer = 0f;
             ResetTransientStates();
@@ -847,7 +955,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || ExternalAttackLocked || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))
@@ -1295,12 +1403,41 @@ namespace ThungLungVanMoc.Player
                         int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
                         enemy.TakeDamage(dmg, kbDir * kb, isThrustFinisher || isCrit);
                         GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                        continue;
+                    }
+
+                    Map1CSealCluster seal = col.GetComponentInParent<Map1CSealCluster>();
+                    if (seal != null && !seal.IsBroken)
+                    {
+                        int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
+                        seal.TakeHit(dmg, isThrustFinisher || isCrit);
+                        GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                        continue;
+                    }
+
+                    ShadowFangMiniBossController miniBoss = col.GetComponentInParent<ShadowFangMiniBossController>();
+                    if (miniBoss != null && !miniBoss.IsDead)
+                    {
+                        Vector2 kbDir = ((Vector2)miniBoss.transform.position - (Vector2)transform.position).normalized;
+                        if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
+                        int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
+                        miniBoss.TakeMiniBossDamage(dmg, transform.position, kbDir * kb, isThrustFinisher || isCrit);
+                        GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                        continue;
+                    }
+
+                    BreakableProp breakable = col.GetComponentInParent<BreakableProp>();
+                    if (breakable != null && !breakable.IsBroken)
+                    {
+                        breakable.TakePropHit(dir);
                     }
                 }
             }
         }
 
-        private void TryInteractNearest()
+        private GUIStyle _interactPromptStyle;
+
+        private IPlayerInteractable FindNearestInteractable()
         {
             Vector2 checkPos = (Vector2)transform.position + new Vector2(0f, 0.25f);
             Collider2D[] hits = Physics2D.OverlapCircleAll(checkPos, interactRadius);
@@ -1311,7 +1448,8 @@ namespace ThungLungVanMoc.Player
             {
                 Collider2D col = hits[i];
                 if (col == null) continue;
-                IPlayerInteractable candidate = col.GetComponent<IPlayerInteractable>() ?? col.GetComponentInParent<IPlayerInteractable>();
+                IPlayerInteractable candidate = col.GetComponent<IPlayerInteractable>();
+                if (candidate == null) candidate = col.GetComponentInParent<IPlayerInteractable>();
                 if (candidate == null || !candidate.CanInteract(this)) continue;
 
                 float dSq = ((Vector2)col.transform.position - checkPos).sqrMagnitude;
@@ -1321,8 +1459,44 @@ namespace ThungLungVanMoc.Player
                     best = candidate;
                 }
             }
+            return best;
+        }
 
-            best?.Interact(this);
+        private void TryInteractNearest()
+        {
+            IPlayerInteractable best = FindNearestInteractable();
+            if (best != null) best.Interact(this);
+        }
+
+        private void OnGUI()
+        {
+            if (!Application.isPlaying || _isDead || ExternalMovementAndRollLocked) return;
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen ||
+                Map1AEconomyHud.IsOpen || IntroCutsceneController.IsPlaying || SwordPullCutsceneController.IsPlaying ||
+                InteriorRoomController.IsAnyTransitioning)
+                return;
+
+            IPlayerInteractable best = FindNearestInteractable();
+            if (!(best is BuildingDoorPortal) && !(best is VillageWellInteractable) && !(best is GalleryArtifactInteractable))
+                return;
+
+            string label = best.GetInteractPrompt();
+            if (string.IsNullOrEmpty(label)) return;
+
+            if (_interactPromptStyle == null)
+            {
+                _interactPromptStyle = new GUIStyle(GUI.skin.box)
+                {
+                    font = GameFontProvider.UiBoldFont,
+                    fontSize = 15,
+                    fontStyle = FontStyle.Normal,
+                    alignment = TextAnchor.MiddleCenter
+                };
+                _interactPromptStyle.normal.textColor = new Color(1f, 0.96f, 0.78f, 1f);
+            }
+
+            float w = Mathf.Clamp(label.Length * 9.0f + 36f, 200f, 380f);
+            GUI.Box(new Rect((Screen.width - w) * 0.5f, Screen.height - 76f, w, 34f), label, _interactPromptStyle);
         }
 
         private void SetBodyTint(Color c)

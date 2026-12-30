@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba1ed2577d31ec94fafdc952416825b9, type: 3}
+  m_Name: recipe_set_guardian
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.CraftingRecipeSO
+  recipeId: recipe_set_guardian
+  displayName: "B\u1ED9 H\u1ED9 V\u1EC7 M\u1ED9c Kh\xEA"
+  isSwordUpgrade: 0
+  targetSwordLevel: 0
+  resultItemId: set_moc_khe_guardian
+  goldCost: 220
+  bonusAtkGrant: 0
+  ingredients:
+  - itemId: mat_slime_gel
+    quantity: 6
+  - itemId: mat_mist_gel
+    quantity: 2
+  - itemId: mat_wolf_fang
+    quantity: 6
+  - itemId: mat_crystal_shard
+    quantity: 2
+  notes: "R\xE8n t\u1EA1i L\xF2 R\xE8n Bram (Phase 2)."

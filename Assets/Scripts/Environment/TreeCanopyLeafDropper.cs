@@ -89,6 +89,8 @@ namespace ThungLungVanMoc.Systems
 
         private void ConfigureParticleSystem()
         {
+            if (_ps == null) return;
+            _ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = _ps.main;
             main.loop = false;
             main.playOnAwake = false;
@@ -108,8 +110,6 @@ namespace ThungLungVanMoc.Systems
             tsa.animation = ParticleSystemAnimationType.WholeSheet;
             tsa.frameOverTime = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0f, 1f, 1f));
             tsa.cycleCount = 1;
-
-            _ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         private void CollectTrees()

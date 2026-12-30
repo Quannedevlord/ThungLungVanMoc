@@ -86,3 +86,19 @@ MonoBehaviour:
   sfxUiError: {fileID: 8300000, guid: 4bfdde144cd81cf44827e6e0cb0d1545, type: 3}
   sfxUiCampfireSave: {fileID: 8300000, guid: 902158143d2138243b4317ff9f412917, type: 3}
   sfxUiTeleport: {fileID: 8300000, guid: 89ad6f2639d378f40bae41eb7ea077b0, type: 3}
+  ambFireplaceHearth: {fileID: 8300000, guid: 70013337a9269d64a934ff37c7d41262, type: 3}
+  ambCauldronSimmer: {fileID: 8300000, guid: 5860bf8f1b428164ab3c59df2fa46824, type: 3}
+  ambVillageDay: {fileID: 8300000, guid: babcf735889ed364d8b02acbe6189e83, type: 3}
+  ambVillageNight: {fileID: 8300000, guid: f10e5df90f8427344a170c581263d658, type: 3}
+  sfxAnvilForge: {fileID: 8300000, guid: 336252ab0650a18489b00481bb2f7c30, type: 3}
+  sfxAnvilMasterwork: {fileID: 8300000, guid: 5af6acf259fcb3f489d180915132b240, type: 3}
+  sfxPotionSip: {fileID: 8300000, guid: 2e356af032377d54cac2a973df028535, type: 3}
+  sfxFoodCrunch: {fileID: 8300000, guid: 4197ef326ef65034babe526c88895e32, type: 3}
+  sfxTeaChime: {fileID: 8300000, guid: 2e56c1e884556694bb3fa1d48514cec2, type: 3}
+  sfxCoinClink: {fileID: 8300000, guid: 144cf3bf74d0b8343aa71d691e236e6d, type: 3}
+  sfxChestOpen: {fileID: 8300000, guid: e14f168273eebe647b7a0795652a4fab, type: 3}
+  sfxLockRattle: {fileID: 8300000, guid: f70fd6afdf30fc74884b200907f4c33d, type: 3}
+  sfxPropBreakWood: {fileID: 8300000, guid: 138a0ca726068624094553779ef5635e, type: 3}
+  sfxWellWish: {fileID: 8300000, guid: a1c5074d9cbe8094196f6565df391163, type: 3}
+  sfxInnMorning: {fileID: 8300000, guid: 27a676dd2918d9d4091bd6fd25df710e, type: 3}
+  sfxPageTurn: {fileID: 8300000, guid: d02990b1da5a91742b63df76eabbd505, type: 3}

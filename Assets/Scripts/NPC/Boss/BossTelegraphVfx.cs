@@ -337,7 +337,7 @@ namespace ThungLungVanMoc.Systems.Boss
                 startScale: 0.75f,
                 endScale: 2.85f,
                 duration: 0.28f,
-                tint: new Color(0.88f, 0.32f, 0.76f, 0.56f));
+                tint: new Color(0.56f, 0.11f, 0.23f, 0.54f));
 
             // Imposing central corrupted fissure beneath the sweep
             SpawnCorruptedFloorDecal(origin + (Vector3)(baseDir * 1.15f), visualDiameter: 3.4f, duration: Mathf.Min(decalDuration, 2.8f),
@@ -690,7 +690,7 @@ namespace ThungLungVanMoc.Systems.Boss
                 speedMax: 7.8f,
                 lifetime: 0.78f,
                 colorA: new Color(0.84f, 0.78f, 0.96f, 1f),
-                colorB: new Color(1.0f, 0.32f, 0.62f, 1f),
+                colorB: new Color(0.659f, 0.196f, 0.361f, 1f),
                 sprite: ShieldShardSprite,
                 scale: 1.15f,
                 fullCircle: true,
@@ -1060,7 +1060,7 @@ namespace ThungLungVanMoc.Systems.Boss
                             if (edge > 0.78f)
                                 bodyCol = new Color(0.11f, 0.05f, 0.18f, 0.94f); // deep obsidian shadow ink
                             else if (edge < 0.24f)
-                                bodyCol = Color.Lerp(new Color(0.86f, 0.18f, 0.50f, 0.92f), new Color(1.0f, 0.44f, 0.70f, 0.90f), 1f - edge / 0.24f); // dark-crimson vein core
+                                bodyCol = Color.Lerp(new Color(0.56f, 0.11f, 0.23f, 0.92f), new Color(0.66f, 0.20f, 0.36f, 0.90f), 1f - edge / 0.24f); // wine-crimson vein core
                             else
                                 bodyCol = Color.Lerp(new Color(0.32f, 0.11f, 0.42f, 0.94f), new Color(0.16f, 0.06f, 0.24f, 0.94f), (edge - 0.24f) / 0.54f);
                             bodyCol.a *= baseFade * Mathf.Lerp(0.45f, 1f, tipFade);
@@ -1342,7 +1342,7 @@ namespace ThungLungVanMoc.Systems.Boss
                         {
                             float edgeSoft = Mathf.Clamp01(edgeDistAng / 0.14f);
                             float radialGrad = Mathf.Lerp(0.08f, 0.34f, normD * normD);
-                            c = new Color(1f, 0.32f, 0.54f, radialGrad * edgeSoft);
+                            c = new Color(0.66f, 0.20f, 0.36f, radialGrad * edgeSoft);
                         }
                     }
                     cols[y * size + x] = c;
@@ -1881,7 +1881,7 @@ namespace ThungLungVanMoc.Systems.Boss
                 GameObject sp = new GameObject("VFX_SpearTrail");
                 sp.transform.position = transform.position;
                 sp.AddComponent<BossSparkBurstRunner>().Init(-_dir, 1, 0.6f, 1.6f, 0.18f,
-                    new Color(1f, 0.45f, 0.78f, 0.9f), new Color(0.55f, 0.18f, 0.85f, 0.8f), _sparkSprite, 0.65f);
+                    new Color(0.66f, 0.20f, 0.36f, 0.9f), new Color(0.42f, 0.25f, 0.63f, 0.8f), _sparkSprite, 0.65f);
             }
 
             if (_traveled >= _maxRange) Destroy(gameObject);

@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: lore_sword_oath
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: lore_sword_oath
+  displayName: "L\u1EDDi Th\u1EC1 Ki\u1EBFm C\u1ED5"
+  description: "Ghi ch\xE9p c\u1ED5 b\u1ECB r\xE1ch g\xF3c v\u1EC1 giao \u01B0\u1EDBc
+    r\xE8n 10 \u1EA5n c\u1ED9ng h\u01B0\u1EDFng c\u1EE7a Ki\u1EBFm C\u1ED5."
+  category: 3
+  equipSlot: 0
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 1
+  icon: {fileID: 21300000, guid: 508587eff5abacf4694eea6f8d87eace, type: 3}
+  stackable: 0
+  maxStack: 1
+  buyPrice: 0
+  sellPrice: 0
+  unsellable: 1
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: "L\u1EDCI TH\u1EC0 KI\u1EBEM C\u1ED4\n\nThanh ki\u1EBFm n\u01A1i
+    Ki\u1EBFm Tr\xE0ng kh\xF4ng ch\u1EC9 l\xE0 s\u1EAFt th\xE9p \u2014 n\xF3 mang
+    m\u01B0\u1EDDi \u1EA4n C\u1ED9ng H\u01B0\u1EDFng (+0 \u0111\u1EBFn +10) ng\u1EE7
+    y\xEAn d\u1ECDc theo s\u1ED1ng l\u01B0\u1EE1i.\n\nT\u1EA1i M\u1ED9c Kh\xEA, l\xF2
+    r\xE8n c\u0169 ch\u1EC9 \u0111\u1EE7 \u0111\xE1nh th\u1EE9c hai \u1EA5n \u0111\u1EA7u
+    (+1 v\xE0 +2) b\u1EB1ng nanh s\xF3i, d\u1ECBch slime v\xE0 m\u1EA3nh tinh th\u1EC3.
+    Nh\u1EEFng \u1EA5n s\xE2u h\u01A1n \u0111\xF2i h\u1ECFi qu\u1EB7ng c\u1EE7a R\u1EEBng
+    Th\xEC Th\u1EA7m v\xE0 tro c\u1ED1t c\xE1c v\u1ECB th\u1EE7 v\u1EC7 xa x\u01B0a.\n\n\"Ng\u01B0\u1EDDi
+    c\u1EA7m ki\u1EBFm ph\u1EA3i v\u01B0\u1EE3t qua th\u1EED th\xE1ch n\xE9 tr\xE1nh
+    v\xE0 ch\u1EE9ng minh \xFD ch\xED qua ba nh\u1ECBp phong \u1EA5n tr\u01B0\u1EDBc
+    khi s\u01B0\u01A1ng r\u1ED7ng khu\u1EA5t ph\u1EE5c.\""
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

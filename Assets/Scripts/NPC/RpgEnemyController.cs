@@ -11,7 +11,8 @@ namespace ThungLungVanMoc.Systems
         Auto = 0,
         ForestSlime = 1,
         CorruptedWolf = 2,
-        BossGuardian = 3
+        BossGuardian = 3,
+        CrystalEye = 4
     }
 
     /// <summary>
@@ -73,6 +74,7 @@ namespace ThungLungVanMoc.Systems
         private Rigidbody2D _rb;
         private ProjectedSpriteShadow _shadow;
         private EnemyOverheadHealthBar _overheadBar;
+        private CrystalEyeEnemyBehavior _crystalEye;
         private Collider2D[] _colliders;
 
         private EnemyArchetype _resolvedArchetype;
@@ -101,6 +103,7 @@ namespace ThungLungVanMoc.Systems
         private bool _dead;
         private bool _destroyOnDeath;
         private bool _shadowBound;
+        private int _maxSingleHitDamage;
         private EnemyAttackTelegraph _activeTelegraph;
 
         public bool IsBoss => isBoss;
@@ -118,6 +121,12 @@ namespace ThungLungVanMoc.Systems
             get => _destroyOnDeath;
             set => _destroyOnDeath = value;
         }
+        /// <summary>Optional cap on damage taken from a single hit (0 = uncapped, default for all normal enemies).</summary>
+        public int MaxSingleHitDamage
+        {
+            get => _maxSingleHitDamage;
+            set => _maxSingleHitDamage = Mathf.Max(0, value);
+        }
 
         private readonly Dictionary<string, bool> _animStateCache = new Dictionary<string, bool>();
 
@@ -130,6 +139,12 @@ namespace ThungLungVanMoc.Systems
             attackDamage = damage;
             isBoss = boss;
             ApplyArchetypeTuning(forceOverrideTimings: true);
+        }
+
+        public void SetExpDropRange(int minExp, int maxExp)
+        {
+            minExpDrop = Mathf.Max(1, minExp);
+            maxExpDrop = Mathf.Max(minExpDrop, maxExp);
         }
 
         public void ConfigureArchetype(EnemyArchetype type, bool playSpawnRift = false, bool destroyWhenDead = false)
@@ -153,6 +168,7 @@ namespace ThungLungVanMoc.Systems
             _sr = GetComponent<SpriteRenderer>();
             _anim = GetComponent<Animator>();
             _shadow = GetComponent<ProjectedSpriteShadow>();
+            _crystalEye = GetComponent<CrystalEyeEnemyBehavior>();
             _colliders = GetComponentsInChildren<Collider2D>(true);
             if (!TryGetComponent(out _rb))
             {
@@ -222,6 +238,10 @@ namespace ThungLungVanMoc.Systems
             {
                 _resolvedArchetype = EnemyArchetype.BossGuardian;
             }
+            else if (gameObject.name.IndexOf("CrystalEye", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _resolvedArchetype = EnemyArchetype.CrystalEye;
+            }
             else if (gameObject.name.IndexOf("Wolf", StringComparison.OrdinalIgnoreCase) >= 0)
             {
                 _resolvedArchetype = EnemyArchetype.CorruptedWolf;
@@ -262,6 +282,19 @@ namespace ThungLungVanMoc.Systems
                     overheadBarHeight = 0.90f;
                     break;
 
+                case EnemyArchetype.CrystalEye:
+                    if (forceOverrideTimings || windupDuration <= 0.01f)
+                    {
+                        windupDuration = 0.68f;
+                        activeDuration = 0.14f;
+                        recoveryDuration = 0.56f;
+                        attackCooldown = 2.05f;
+                        attackRange = Mathf.Max(attackRange, 6.4f);
+                        aggroRange = Mathf.Max(aggroRange, 8.2f);
+                    }
+                    overheadBarHeight = 1.05f;
+                    break;
+
                 case EnemyArchetype.BossGuardian:
                     if (forceOverrideTimings || windupDuration <= 0.01f)
                     {
@@ -285,6 +318,11 @@ namespace ThungLungVanMoc.Systems
         /// </summary>
         public void EnsureMapShadowAttached()
         {
+            if (_crystalEye != null)
+            {
+                // Crystal Eye manages its own floating soft oval shadow beneath the hovering body
+                return;
+            }
             if (_shadowBound && _shadow != null) return;
             if (_sr == null) _sr = GetComponent<SpriteRenderer>();
             if (_sr == null) return;
@@ -343,6 +381,11 @@ namespace ThungLungVanMoc.Systems
                     primary = new Color(0.62f, 0.24f, 0.92f, 1f);
                     accent = new Color(1.0f, 0.45f, 0.72f, 1f);
                     vfxScale = 1.12f;
+                    break;
+                case EnemyArchetype.CrystalEye:
+                    primary = new Color(0.45f, 0.30f, 0.78f, 1f);
+                    accent = new Color(0.45f, 0.88f, 0.94f, 1f);
+                    vfxScale = 1.02f;
                     break;
                 default:
                     primary = new Color(0.66f, 0.28f, 1.0f, 1f);
@@ -424,6 +467,16 @@ namespace ThungLungVanMoc.Systems
                 }
                 _desiredVelocity = Vector2.zero;
                 PlayFirstValidAnim("idle");
+                return;
+            }
+
+            if (_crystalEye != null)
+            {
+                _desiredVelocity = _crystalEye.TickCrystalEye(player, dt, _combatState == CombatState.Spawning, _hitStunTimer > 0f, _knockbackVel);
+                if (_combatState == CombatState.Spawning)
+                {
+                    UpdateSpawningState(dt);
+                }
                 return;
             }
 
@@ -849,6 +902,7 @@ namespace ThungLungVanMoc.Systems
             if (_dead || _combatState == CombatState.Spawning) return;
 
             int appliedDamage = Mathf.Max(1, amount);
+            if (_maxSingleHitDamage > 0) appliedDamage = Mathf.Min(appliedDamage, _maxSingleHitDamage);
             _hp = Mathf.Max(0, _hp - appliedDamage);
             _hitStunTimer = 0.16f;
             _inCombatTimer = 6.0f;
@@ -870,7 +924,11 @@ namespace ThungLungVanMoc.Systems
             transform.localScale = _baseScale;
             _knockbackVel = isBoss ? knockbackImpulse * 0.25f : knockbackImpulse;
             EnemyCombatJuice.TriggerHit(this, _sr, appliedDamage, knockbackImpulse, isBoss, isHeavyOrCrit);
-            if (_combatState != CombatState.Windup && _combatState != CombatState.ActiveStrike)
+            if (_crystalEye != null)
+            {
+                _crystalEye.NotifyDamaged(isHeavyOrCrit);
+            }
+            else if (_combatState != CombatState.Windup && _combatState != CombatState.ActiveStrike)
             {
                 PlayFirstValidAnim("hit", "idle");
             }
@@ -913,6 +971,17 @@ namespace ThungLungVanMoc.Systems
             GameAudioManager.Instance?.PlayEnemyDeath(gameObject.name, isBoss);
             Chapter1QuestDriver.NotifyEnemyDefeated(this);
             OnEnemyDefeated?.Invoke(this);
+
+            if (_crystalEye != null)
+            {
+                _crystalEye.PlayDeathShatter(() =>
+                {
+                    if (_destroyOnDeath || isBoss) Destroy(gameObject);
+                    else gameObject.SetActive(false);
+                });
+                enabled = false;
+                return;
+            }
 
             bool shouldDestroy = isBoss || _destroyOnDeath;
             EnemyCombatJuice.TriggerDeathBeat(this, _sr, isBoss, 0.30f, destroyOnComplete: shouldDestroy);
@@ -962,6 +1031,7 @@ namespace ThungLungVanMoc.Systems
 
             enabled = true;
             gameObject.SetActive(true);
+            if (_crystalEye != null) _crystalEye.ResetOnRespawn();
             EnsureMapShadowAttached();
             PlaySpawnEntrance(isBoss ? 1.05f : 0.65f);
         }
@@ -1004,6 +1074,8 @@ namespace ThungLungVanMoc.Systems
             {
                 PickupOrb.Spawn(PickupOrbType.Hp, transform.position, 0);
             }
+
+            EnemyLootSystem.GrantLootForEnemyDefeat(this);
         }
 
         private void PlayFirstValidAnim(params string[] candidateNames)

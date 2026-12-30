@@ -16,6 +16,9 @@ MonoBehaviour:
   slashSmearWideSprite: {fileID: 21300000, guid: 1ce859fff9172bd4daaaa8998768b350, type: 3}
   slashSmearHeavySprite: {fileID: 21300000, guid: a2b12527b838d364a897feb234d422dc, type: 3}
   thrustStreakSprite: {fileID: 21300000, guid: fc11e1294de82a3499d4a5ea18b32cdc, type: 3}
+  slashSmearWideEmerald: {fileID: 21300000, guid: 491e3725cc99e0945ab695d1d660ede7, type: 3}
+  slashSmearHeavyEmerald: {fileID: 21300000, guid: 2a95c89599aaa9e449fd26a751a03da7, type: 3}
+  thrustStreakEmerald: {fileID: 21300000, guid: 644ef8b5a2407374bad27511addef890, type: 3}
   swordSheathedSprite: {fileID: 1739080328, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
   swordScabbardEmptySprite: {fileID: -958511949, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}
   swordRestBackSprite: {fileID: 1739080328, guid: ff0cb419af84c6f4cb805a2926d3e372, type: 3}

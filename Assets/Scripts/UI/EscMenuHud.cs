@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using ThungLungVanMoc.Player;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.MiniBoss;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -45,7 +46,7 @@ namespace ThungLungVanMoc.UI
         private const int TabCount = 6;
 
         private static readonly string[] TabLabels = { "NHÂN VẬT", "KỸ NĂNG", "TÚI ĐỒ", "NHIỆM VỤ", "BẢN ĐỒ", "HỆ THỐNG" };
-        private static readonly string[] InvFilterNames = { "Tất cả", "Mũ", "Mặt nạ", "Giáp", "Giày", "Phụ kiện", "Tiêu hao", "Chìa khóa", "Nguyên liệu" };
+        private static readonly string[] InvFilterNames = { "Tất cả", "Trang bị", "Tiêu hao", "Nguyên liệu", "Nhiệm vụ" };
         private static readonly string[] ActiveSkillKeys = { "Q", "R", "C" };
 
         private sealed class SlotHoverHandler : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -203,11 +204,13 @@ namespace ThungLungVanMoc.UI
         private EscMenuTab _activeTab = EscMenuTab.Character;
         private readonly GameObject[] _tabPanels = new GameObject[TabCount];
 
-        // Tab 0 — NHÂN VẬT (2-col stat values + bottom shelf)
+        // Tab 0 — NHÂN VẬT (2-col stat values + 3-slot Equipment + 3+3 Skill shelf)
         private Text _charProfileText;
         private readonly Text[] _charStatValsLeft = new Text[4];
         private readonly Text[] _charStatValsRight = new Text[4];
         private Text _charHoverHintText;
+        private readonly Image[] _charEqSlotFrames = new Image[3];
+        private readonly Image[] _charEqSlotIcons = new Image[3];
         private readonly Image[] _charEqActiveIcons = new Image[3];
         private readonly Image[] _charEqPassiveIcons = new Image[3];
         private int _pendingAccessorySlotIndex = -1;
@@ -219,6 +222,10 @@ namespace ThungLungVanMoc.UI
         private Text _skCoreStatsText;
         private Text _skPoolSkillText;
         private Text _skPoolTalentText;
+        private Button _skResetBtn;
+        private Image _skResetBtnBg;
+        private Text _skResetBtnTxt;
+        private Text _skResetHintTxt;
         private readonly Image[] _activeIcons = new Image[5];
         private readonly Image[] _activeRings = new Image[5];
         private readonly GameObject[] _activeEqBadges = new GameObject[5];
@@ -244,6 +251,8 @@ namespace ThungLungVanMoc.UI
         private Button _popupBtnUpgrade;
         private Image _popupBtnUpgradeBg;
         private Button _popupBtnRefund;
+        private Image _popupBtnRefundBg;
+        private Text _popupRefundTxt;
         private Button _popupBtnEquip;
         private Text _popupUpgradeTxt;
         private Text _popupEquipTxt;
@@ -252,15 +261,30 @@ namespace ThungLungVanMoc.UI
         private bool _popupOpen;
         private bool _slotPickerOpen;
 
-        // Tab 2 — TÚI ĐỒ
+        // Tab 2 — TÚI ĐỒ (5 categories + hidden EquipSlot sub-filter + real item grid + Gold header)
         private int _invFilterIdx;
         private int _invSortIdx;
-        private readonly Image[] _invFilterFrames = new Image[9];
+        private EquipSlot _invSubEquipSlot = EquipSlot.None;
+        private string _selectedInvItemId = string.Empty;
+        private readonly Image[] _invFilterFrames = new Image[5];
         private readonly Image[] _invSortImgs = new Image[3];
+        private Image _invGoldCoinImg;
+        private Text _invGoldText;
+        private GameObject _invSubChipRoot;
+        private Text _invSubChipText;
+        private RectTransform _invScrollRt;
+        private RectTransform _invGridContent;
         private Image _invDescIcon;
         private Text _invDescTitle;
+        private Text _invDescMeta;
         private Text _invDescBody;
         private GameObject _invEmptyNotice;
+        private Button _invPrimaryActionBtn;
+        private Image _invPrimaryActionBg;
+        private Text _invPrimaryActionTxt;
+        private Button _invSecondaryActionBtn;
+        private Image _invSecondaryActionBg;
+        private Text _invSecondaryActionTxt;
 
         // Tab 3 — NHIỆM VỤ
         private GameObject _questListRoot;
@@ -276,8 +300,17 @@ namespace ThungLungVanMoc.UI
         private Text _questDetailTitle;
         private Text _questDetailType;
         private Text _questDetailReward;
+        private Button _questSummaryPinBtn;
+        private Image _questSummaryPinBg;
+        private Text _questSummaryPinTxt;
+        private Button _questSummaryDetailBtn;
+        private Button _questDetailPinBtn;
+        private Image _questDetailPinBg;
+        private Text _questDetailPinTxt;
         private Transform _questObjectivesContent;
         private string _selectedQuestId;
+        private string _lastQuestClickId;
+        private float _lastQuestClickTime = -10f;
 
         // Tab 4 — BẢN ĐỒ
         private int _selectedPinIdx;
@@ -295,6 +328,15 @@ namespace ThungLungVanMoc.UI
         private Image _mapPlayerPin;
         private RectTransform _mapImageRt;
         private Image _mapArtImg;
+        private GameObject _map1ALandmarkStrip;
+        private readonly List<GameObject> _mapSecretDots = new List<GameObject>();
+
+        // Lore Reading Scroll Modal (opened from [Đọc] inside TÚI ĐỒ)
+        private GameObject _loreModalRoot;
+        private Text _loreModalTitle;
+        private Text _loreModalBody;
+        private ScrollRect _loreModalScroll;
+        private bool _loreModalOpen;
 
         // Tab 5 — HỆ THỐNG (Thoát Game + 2-step Confirm Modal + Debug Delete Save)
         private int _sysSubIdx;
@@ -399,6 +441,21 @@ namespace ThungLungVanMoc.UI
             _instance.ShowToastInternal(message, duration);
         }
 
+        public static void ShowLootToast(string message, float duration = 2.8f)
+        {
+            PlayerStatusHud.ShowLootToast(message, duration);
+        }
+
+        public static void OpenInventoryFiltered(EquipSlot slot, int accessorySlotIndex = -1)
+        {
+            if (_instance == null) AutoBootstrap();
+            if (_instance == null) return;
+            _instance._invFilterIdx = 1; // Trang bị
+            _instance._invSubEquipSlot = slot;
+            _instance._pendingAccessorySlotIndex = slot == EquipSlot.Accessory ? accessorySlotIndex : -1;
+            _instance.OpenMenuInternal(EscMenuTab.Inventory, playOpenSfx: true);
+        }
+
         public static void HideToastImmediate()
         {
             if (_instance == null) return;
@@ -445,6 +502,7 @@ namespace ThungLungVanMoc.UI
             SceneManager.sceneLoaded += HandleSceneLoaded;
             QuestSystem.Instance.OnQuestsChanged += HandleQuestsChanged;
             PlayerProgressState.Instance.OnStatsChanged += HandleStatsChanged;
+            PlayerProgressState.Instance.OnInventoryChanged += HandleInventoryChanged;
         }
 
         private void OnDisable()
@@ -461,7 +519,11 @@ namespace ThungLungVanMoc.UI
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
             if (QuestSystem.HasInstance) QuestSystem.Instance.OnQuestsChanged -= HandleQuestsChanged;
-            if (PlayerProgressState.HasInstance) PlayerProgressState.Instance.OnStatsChanged -= HandleStatsChanged;
+            if (PlayerProgressState.HasInstance)
+            {
+                PlayerProgressState.Instance.OnStatsChanged -= HandleStatsChanged;
+                PlayerProgressState.Instance.OnInventoryChanged -= HandleInventoryChanged;
+            }
             if (IsMenuOpen) { IsMenuOpen = false; Time.timeScale = 1f; OnMenuVisibilityChanged?.Invoke(false); }
             if (_instance == this) _instance = null;
 
@@ -500,8 +562,17 @@ namespace ThungLungVanMoc.UI
             if (!IsMenuOpen) return;
             if (_activeTab == EscMenuTab.Character) RefreshCharacterTab();
             else if (_activeTab == EscMenuTab.Skills) RefreshSkillsTab();
+            else if (_activeTab == EscMenuTab.Inventory) RefreshInventoryTab();
             else if (_activeTab == EscMenuTab.Map) RefreshWorldMapTab();
             else if (_activeTab == EscMenuTab.System) RefreshSystemTab();
+        }
+
+        private void HandleInventoryChanged()
+        {
+            if (!IsMenuOpen) return;
+            if (_activeTab == EscMenuTab.Inventory) RefreshInventoryTab();
+            else if (_activeTab == EscMenuTab.Character) RefreshCharacterTab();
+            else if (_activeTab == EscMenuTab.Skills) RefreshSkillsTab();
         }
 
         private void LoadDisplayPrefs()
@@ -555,8 +626,9 @@ namespace ThungLungVanMoc.UI
             {
                 if (kb.escapeKey.wasPressedThisFrame)
                 {
-                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished || IntroCutsceneController.IsPlaying || IntroCutsceneController.RecentlyFinished || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished) return;
-                    if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
+                    if (DialogueBoxHud.IsDialogueOpen || DialogueBoxHud.RecentlyClosed || SaveSlotMenuHud.IsMenuOpen || SaveSlotMenuHud.RecentlyClosed || Map1AEconomyHud.IsOpen || Map1AEconomyHud.RecentlyClosed || SwordPullCutsceneController.IsPlaying || SwordPullCutsceneController.RecentlyFinished || IntroCutsceneController.IsPlaying || IntroCutsceneController.RecentlyFinished || ThungLungVanMoc.Systems.Map1CTempleGateController.IsAnyModalOpen || ThungLungVanMoc.Systems.Map1CTempleGateController.RecentlyClosedModal || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished) return;
+                    if (_loreModalOpen) { PlayUi(UiSfxId.Click); CloseLoreModal(); }
+                    else if (_confirmModalOpen) { PlayUi(UiSfxId.Click); CloseConfirmModal(); }
                     else if (_popupOpen) { PlayUi(UiSfxId.Click); CloseActionPopup(); }
                     else if (IsMenuOpen) CloseMenuInternal(playCloseSfx: true);
                     else OpenMenuInternal(_activeTab, playOpenSfx: true);
@@ -573,6 +645,10 @@ namespace ThungLungVanMoc.UI
                     {
                         CloseActionPopup();
                         SelectTab((EscMenuTab)(((int)_activeTab + 1) % TabCount), playTabSfx: true);
+                    }
+                    else if (_activeTab == EscMenuTab.Quests && kb.fKey.wasPressedThisFrame && !string.IsNullOrEmpty(_selectedQuestId))
+                    {
+                        TryPinQuest(_selectedQuestId);
                     }
                 }
             }
@@ -604,12 +680,15 @@ namespace ThungLungVanMoc.UI
 
         private void CloseMenuInternal(bool playCloseSfx)
         {
+            CloseLoreModal();
             CloseActionPopup();
             CloseConfirmModal();
             bool wasOpen = IsMenuOpen;
             IsMenuOpen = false;
             Time.timeScale = 1f;
             if (_menuOverlay != null) _menuOverlay.SetActive(false);
+            if (wasOpen && ArenPlayerController.Instance != null && !ArenPlayerController.Instance.IsDead)
+                ArenPlayerController.Instance.GrantInvulnerability(0.45f);
             if (wasOpen && playCloseSfx) PlayUi(UiSfxId.Menu_Close);
             OnMenuVisibilityChanged?.Invoke(false);
         }
@@ -656,6 +735,7 @@ namespace ThungLungVanMoc.UI
                 case EscMenuTab.Quests:
                     if (_questDetailRoot != null) _questDetailRoot.SetActive(false);
                     if (_questListRoot != null) _questListRoot.SetActive(true);
+                    _selectedQuestId = QuestSystem.Instance.TrackedQuestId;
                     RefreshQuestsTab();
                     break;
                 case EscMenuTab.Map: RefreshWorldMapTab(); break;
@@ -663,11 +743,13 @@ namespace ThungLungVanMoc.UI
             }
         }
 
-        private void JumpToInventoryFilter(int filterIndex, int accessorySlotIndex = -1)
+        private void JumpToInventorySubFilter(EquipSlot slot, int accessorySlotIndex = -1)
         {
             PlayUi(UiSfxId.Click);
-            _invFilterIdx = Mathf.Clamp(filterIndex, 0, InvFilterNames.Length - 1);
-            _pendingAccessorySlotIndex = accessorySlotIndex;
+            _invFilterIdx = 1; // Trang bị
+            _invSubEquipSlot = slot;
+            _pendingAccessorySlotIndex = slot == EquipSlot.Accessory ? accessorySlotIndex : -1;
+            _selectedInvItemId = string.Empty;
             SelectTab(EscMenuTab.Inventory, playTabSfx: false);
         }
 
@@ -694,16 +776,25 @@ namespace ThungLungVanMoc.UI
             PlayerProgressState s = PlayerProgressState.Instance;
             string lvlText = s.IsMaxLevel ? $"Cấp {s.Level} (MAX)" : $"Cấp {s.Level} / {s.MaxLevel}";
             string titleStr = s.HasSword ? "Kẻ Mang Kiếm Cổ" : "Lữ Khách Mộc Khê";
+            string swordLine;
+            if (!s.HasSword)
+                swordLine = "Vũ khí: Chưa nhận Kiếm Cổ";
+            else if (s.AncientSwordLevel > 0)
+                swordLine = $"Vũ khí: Kiếm Cổ +{s.AncientSwordLevel} / +{PlayerProgressState.MaxAncientSwordLevel} (+{s.AncientSwordBonusAtk} ATK)";
+            else
+                swordLine = $"Vũ khí: Kiếm Cổ (+0 / +{PlayerProgressState.MaxAncientSwordLevel})";
+
             if (_charProfileText != null)
             {
                 _charProfileText.text =
                     $"Tên: Aren\n" +
                     $"Cấp / Hạng: {lvlText}\n" +
                     $"Danh hiệu: {titleStr}\n" +
+                    $"{swordLine}\n" +
                     $"Kinh nghiệm: {(s.IsMaxLevel ? "MAX" : $"{s.CurrentExp} / {s.ExpToNextLevel}")}";
             }
 
-            // Clean 2-column × 4-row real stats
+            // Clean 2-column × 4-row real stats (includes gear, Ancient Sword & active buffs!)
             if (_charStatValsLeft[0] != null) _charStatValsLeft[0].text = $"{s.MaxHP}";
             if (_charStatValsLeft[1] != null) _charStatValsLeft[1].text = $"{Mathf.RoundToInt(s.MaxStamina)}";
             if (_charStatValsLeft[2] != null) _charStatValsLeft[2].text = $"{Mathf.RoundToInt(s.StaminaRegenPerSec)}/s";
@@ -715,7 +806,26 @@ namespace ThungLungVanMoc.UI
             if (_charStatValsRight[3] != null) _charStatValsRight[3].text = $"{s.AttackSpeedMultiplier:0.00}x";
 
             if (_charHoverHintText != null)
-                _charHoverHintText.text = "Nhấn vào ô Trang Bị để lọc nhanh Túi Đồ · Nhấn ô Kỹ Năng để mở bảng Kỹ Năng";
+                _charHoverHintText.text = "Nhấn vào ô Trang Bị để lọc nhanh Túi Đồ · Nhấn vào ô Kỹ Năng để mở bảng Kỹ Năng";
+
+            // Refresh 3 balanced Equipment slots (Bộ Giáp / PK 1 / PK 2)
+            string[] eqIds = { s.EquippedArmorSetId, s.EquippedAccessory1Id, s.EquippedAccessory2Id };
+            Sprite fallbackArmor = _theme != null ? _theme.ui_slot_icon_armor : null;
+            Sprite fallbackAcc = _theme != null ? _theme.ui_slot_icon_accessory : null;
+            Sprite[] fallbacks = { fallbackArmor, fallbackAcc, fallbackAcc };
+            for (int i = 0; i < 3; i++)
+            {
+                ItemDefinitionSO def = !string.IsNullOrEmpty(eqIds[i]) ? ItemDatabaseSO.GetItemStatic(eqIds[i]) : null;
+                bool hasItem = def != null && def.icon != null;
+                if (_charEqSlotFrames[i] != null)
+                    _charEqSlotFrames[i].sprite = hasItem ? _sprSlotSquareActive : _sprSlotSquare;
+                if (_charEqSlotIcons[i] != null)
+                {
+                    _charEqSlotIcons[i].sprite = hasItem ? def.icon : fallbacks[i];
+                    _charEqSlotIcons[i].enabled = _charEqSlotIcons[i].sprite != null;
+                    _charEqSlotIcons[i].color = hasItem ? Color.white : new Color(0.95f, 0.89f, 0.76f, 0.72f);
+                }
+            }
 
             for (int i = 0; i < 3; i++)
             {
@@ -746,6 +856,35 @@ namespace ThungLungVanMoc.UI
 
             if (_skPoolSkillText != null) _skPoolSkillText.text = $"Điểm Kỹ Năng: {s.UnspentSkillPoints}";
             if (_skPoolTalentText != null) _skPoolTalentText.text = $"Điểm Thiên Phú: {s.UnspentTalentPoints}";
+
+            // Per-click refund fee status + optional compact muted bulk-respec button
+            if (_skResetHintTxt != null)
+            {
+                int singleCost = s.GetSingleRankRefundCost();
+                _skResetHintTxt.text = $"Hoàn tác từng bậc: {singleCost} Vàng / lần\nHiện có: {s.Gold} Vàng";
+                _skResetHintTxt.color = new Color(0.92f, 0.85f, 0.70f, 1f);
+            }
+            if (_skResetBtn != null)
+            {
+                int spent = s.GetTotalSpentSkillAndTalentPoints();
+                int bulkCost = s.GetSkillResetGoldCost();
+                bool canBulk = spent > 0 && s.Gold >= bulkCost;
+
+                _skResetBtn.interactable = spent > 0;
+                if (_skResetBtnBg != null)
+                {
+                    _skResetBtnBg.color = canBulk
+                        ? new Color(0.36f, 0.25f, 0.20f, 0.96f)
+                        : new Color(0.24f, 0.20f, 0.17f, 0.86f);
+                }
+                if (_skResetBtnTxt != null)
+                {
+                    _skResetBtnTxt.text = spent <= 0 ? "Đặt lại hết" : $"Đặt lại hết ({bulkCost}g)";
+                    _skResetBtnTxt.color = canBulk
+                        ? new Color(0.92f, 0.85f, 0.74f, 1f)
+                        : (spent > 0 ? new Color(0.96f, 0.66f, 0.62f, 0.92f) : new Color(0.68f, 0.62f, 0.54f, 0.86f));
+                }
+            }
 
             for (int i = 0; i < ActiveSkillsMeta.Length; i++)
             {
@@ -862,8 +1001,21 @@ namespace ThungLungVanMoc.UI
             bool showExtended = rank >= 1;
             if (_popupBtnRefund != null)
             {
+                int singleCost = s.GetSingleRankRefundCost();
+                bool canAfford = s.Gold >= singleCost;
                 _popupBtnRefund.gameObject.SetActive(showExtended);
-                _popupBtnRefund.interactable = s.CanRefundSkill(_selectedSkillId);
+                _popupBtnRefund.interactable = showExtended; // Keep clickable so short-gold press plays Error SFX + toast
+                if (_popupBtnRefundBg != null)
+                {
+                    _popupBtnRefundBg.color = canAfford
+                        ? new Color(0.54f, 0.24f, 0.17f, 1f)
+                        : new Color(0.32f, 0.20f, 0.19f, 0.94f);
+                }
+                if (_popupRefundTxt != null)
+                {
+                    _popupRefundTxt.text = $"Hoàn Tác (-1) · {singleCost}g";
+                    _popupRefundTxt.color = canAfford ? ColCream : new Color(1.00f, 0.690f, 0.651f, 1f);
+                }
             }
             if (_popupBtnEquip != null)
             {
@@ -913,15 +1065,22 @@ namespace ThungLungVanMoc.UI
 
         private void OnPopupRefund()
         {
-            if (PlayerProgressState.Instance.RefundSkill(_selectedSkillId))
+            PlayerProgressState s = PlayerProgressState.Instance;
+            int cost = s.GetSingleRankRefundCost();
+            if (s.TryRefundSingleSkillRank(_selectedSkillId, out string errMsg))
             {
                 PlayUi(UiSfxId.Skill_Refund);
-                _slotPickerOpen = false;
+                if (s.GetSkillRank(_selectedSkillId) <= 0)
+                    _slotPickerOpen = false;
                 RefreshSkillsTab();
+                RefreshCharacterTab();
+                ShowToastInternal($"Đã hoàn tác 1 bậc (-{cost} Vàng)", 2.2f);
             }
             else
             {
                 PlayUi(UiSfxId.Error);
+                if (!string.IsNullOrEmpty(errMsg))
+                    ShowToastInternal(errMsg, 2.4f);
             }
         }
 
@@ -946,7 +1105,9 @@ namespace ThungLungVanMoc.UI
 
         private void RefreshInventoryTab()
         {
+            PlayerProgressState s = PlayerProgressState.Instance;
             string[] sNames = { "Mới", "Tốt nhất", "ABC" };
+
             for (int i = 0; i < _invFilterFrames.Length; i++)
             {
                 if (_invFilterFrames[i] == null) continue;
@@ -958,22 +1119,400 @@ namespace ThungLungVanMoc.UI
                 _invSortImgs[i].sprite = i == _invSortIdx ? _sprTabMatteActive : _sprTabMatteNormal;
             }
 
-            Sprite filterSp = _theme != null ? _theme.GetFilterIcon(_invFilterIdx) : null;
+            // Gold header display
+            ItemDatabaseSO db = ItemDatabaseSO.Instance;
+            if (_invGoldCoinImg != null)
+            {
+                Sprite coinSp = db != null ? db.goldCoinIcon : null;
+                _invGoldCoinImg.sprite = coinSp;
+                _invGoldCoinImg.enabled = coinSp != null;
+            }
+            if (_invGoldText != null)
+                _invGoldText.text = $"{s.Gold} Vàng";
+
+            // Hidden EquipSlot sub-filter chip
+            bool showSubChip = _invFilterIdx == 1 && _invSubEquipSlot != EquipSlot.None;
+            if (_invSubChipRoot != null && _invSubChipRoot.activeSelf != showSubChip)
+                _invSubChipRoot.SetActive(showSubChip);
+            if (showSubChip && _invSubChipText != null)
+            {
+                string subName = _invSubEquipSlot == EquipSlot.ArmorSet
+                    ? "Bộ Giáp"
+                    : (_pendingAccessorySlotIndex >= 0 ? $"Phụ kiện (PK {_pendingAccessorySlotIndex + 1})" : "Phụ kiện");
+                _invSubChipText.text = $"Đang lọc: {subName}";
+            }
+            if (_invScrollRt != null)
+            {
+                PlaceTopLeft(_invScrollRt, 210f, showSubChip ? -98f : -58f, 932f, showSubChip ? 356f : 396f);
+            }
+
+            // Filter owned items cleanly
+            List<ItemStackSave> filtered = new List<ItemStackSave>();
+            IReadOnlyList<ItemStackSave> inv = s.InventoryItems;
+            for (int i = 0; i < inv.Count; i++)
+            {
+                ItemStackSave st = inv[i];
+                if (st == null || string.IsNullOrEmpty(st.itemId) || st.quantity <= 0) continue;
+                ItemDefinitionSO def = db != null ? db.GetItem(st.itemId) : null;
+                if (def == null) continue;
+
+                bool match = _invFilterIdx switch
+                {
+                    0 => true,
+                    1 => def.category == ItemCategory.Equipment && (_invSubEquipSlot == EquipSlot.None || def.equipSlot == _invSubEquipSlot),
+                    2 => def.category == ItemCategory.Consumable,
+                    3 => def.category == ItemCategory.Material,
+                    4 => def.category == ItemCategory.Quest,
+                    _ => true
+                };
+                if (match) filtered.Add(st);
+            }
+
+            // Apply sort mode: 0=Mới (keep insertion order), 1=Tốt nhất (rarity/value desc), 2=ABC
+            if (_invSortIdx == 1)
+            {
+                filtered.Sort((a, b) =>
+                {
+                    ItemDefinitionSO da = db != null ? db.GetItem(a.itemId) : null;
+                    ItemDefinitionSO dbDef = db != null ? db.GetItem(b.itemId) : null;
+                    int ra = da != null ? (int)da.rarity : 0;
+                    int rb = dbDef != null ? (int)dbDef.rarity : 0;
+                    if (rb != ra) return rb.CompareTo(ra);
+                    int va = da != null ? Mathf.Max(da.buyPrice, da.sellPrice * 2) : 0;
+                    int vb = dbDef != null ? Mathf.Max(dbDef.buyPrice, dbDef.sellPrice * 2) : 0;
+                    if (vb != va) return vb.CompareTo(va);
+                    return string.Compare(da != null ? da.displayName : a.itemId, dbDef != null ? dbDef.displayName : b.itemId, StringComparison.OrdinalIgnoreCase);
+                });
+            }
+            else if (_invSortIdx == 2)
+            {
+                filtered.Sort((a, b) =>
+                {
+                    ItemDefinitionSO da = db != null ? db.GetItem(a.itemId) : null;
+                    ItemDefinitionSO dbDef = db != null ? db.GetItem(b.itemId) : null;
+                    return string.Compare(da != null ? da.displayName : a.itemId, dbDef != null ? dbDef.displayName : b.itemId, StringComparison.OrdinalIgnoreCase);
+                });
+            }
+
+            // Rebuild grid cells cleanly
+            if (_invGridContent != null)
+            {
+                for (int i = _invGridContent.childCount - 1; i >= 0; i--)
+                    Destroy(_invGridContent.GetChild(i).gameObject);
+
+                bool stillContainsSelected = false;
+                for (int i = 0; i < filtered.Count; i++)
+                {
+                    if (filtered[i].itemId == _selectedInvItemId) { stillContainsSelected = true; break; }
+                }
+                if (!stillContainsSelected)
+                    _selectedInvItemId = filtered.Count > 0 ? filtered[0].itemId : string.Empty;
+
+                int totalCells = Mathf.Max(27, ((filtered.Count + 8) / 9) * 9);
+                int rows = Mathf.CeilToInt(totalCells / 9f);
+                _invGridContent.sizeDelta = new Vector2(0f, rows * 102f + 28f);
+
+                for (int i = 0; i < totalCells; i++)
+                {
+                    if (i < filtered.Count)
+                    {
+                        ItemStackSave st = filtered[i];
+                        ItemDefinitionSO def = db != null ? db.GetItem(st.itemId) : null;
+                        bool isSel = st.itemId == _selectedInvItemId;
+                        bool isEq = def != null && def.category == ItemCategory.Equipment && s.IsItemEquipped(st.itemId);
+                        string capturedId = st.itemId;
+
+                        GameObject cell = new GameObject($"ItemCell_{i}_{capturedId}", typeof(RectTransform));
+                        cell.transform.SetParent(_invGridContent, false);
+                        Image cBg = cell.AddComponent<Image>();
+                        cBg.sprite = isSel ? _sprSlotSquareActive : _sprSlotSquare;
+                        cBg.type = Image.Type.Sliced;
+                        cBg.color = isSel ? Color.white : ItemUiHelpers.GetRarityFrameTint(def != null ? def.rarity : ItemRarity.Common);
+                        cBg.raycastTarget = true;
+
+                        Button btn = cell.AddComponent<Button>();
+                        btn.transition = Selectable.Transition.None;
+                        btn.onClick.RemoveAllListeners();
+                        btn.onClick.AddListener(() =>
+                        {
+                            PlayUi(UiSfxId.Click);
+                            _selectedInvItemId = capturedId;
+                            RefreshInventoryTab();
+                        });
+
+                        if (def != null && def.icon != null)
+                        {
+                            Image ic = CreateChildImage(cell.transform, "Icon", new Vector2(14f, -12f), new Vector2(60f, 60f), def.icon, true);
+                            ic.raycastTarget = false;
+                        }
+
+                        // Subtle consumable type micro-tag (Thuốc vs Ăn)
+                        if (def != null && def.category == ItemCategory.Consumable)
+                        {
+                            bool isPot = def.IsQuickSlotEligible;
+                            string tagTxt = isPot ? "THUỐC" : "ĂN";
+                            Color tagCol = isPot ? new Color(0.46f, 0.90f, 0.94f, 1f) : new Color(0.98f, 0.78f, 0.42f, 1f);
+                            GameObject tg = new GameObject("ConTag", typeof(RectTransform));
+                            tg.transform.SetParent(cell.transform, false);
+                            PlaceTopLeft((RectTransform)tg.transform, 4f, -4f, 44f, 16f);
+                            Image tbg = tg.AddComponent<Image>();
+                            tbg.color = new Color(0.11f, 0.07f, 0.05f, 0.85f);
+                            tbg.raycastTarget = false;
+                            Text tt = CreateText(tg.transform, "T", 9, FontStyle.Bold, TextAnchor.MiddleCenter, tagCol, tagTxt);
+                            Stretch(tt.rectTransform, 0f, 0f, 0f, 0f);
+                        }
+
+                        // Gold ĐANG MẶC badge on equipped gear
+                        if (isEq)
+                        {
+                            GameObject eb = new GameObject("EqTag", typeof(RectTransform));
+                            eb.transform.SetParent(cell.transform, false);
+                            PlaceTopLeft((RectTransform)eb.transform, 4f, -4f, 80f, 17f);
+                            Image ebg = eb.AddComponent<Image>();
+                            ebg.color = new Color(0.56f, 0.39f, 0.10f, 0.94f);
+                            ebg.raycastTarget = false;
+                            Text et = CreateText(eb.transform, "T", 9, FontStyle.Bold, TextAnchor.MiddleCenter, ColCream, "ĐANG MẶC");
+                            Stretch(et.rectTransform, 0f, 0f, 0f, 0f);
+                        }
+
+                        // Bottom-right crisp stack count (×5)
+                        if (def != null && (def.stackable || st.quantity > 1))
+                        {
+                            Text qty = CreateText(cell.transform, "Qty", 14, FontStyle.Bold, TextAnchor.LowerRight, ColCream, $"×{st.quantity}");
+                            PlaceTopLeft(qty.rectTransform, 42f, -62f, 40f, 22f);
+                        }
+                    }
+                    else
+                    {
+                        Image emptySlot = CreateChildImage(_invGridContent, $"Empty_{i}", Vector2.zero, new Vector2(88f, 88f), _sprSlotSquare, false);
+                        emptySlot.type = Image.Type.Sliced;
+                        emptySlot.color = new Color(1f, 1f, 1f, 0.45f);
+                        emptySlot.raycastTarget = false;
+                    }
+                }
+            }
+
+            bool empty = filtered.Count == 0;
+            if (_invEmptyNotice != null) _invEmptyNotice.SetActive(empty);
+
+            // Bottom Detail Card + Contextual Action Buttons
+            ItemDefinitionSO selDef = (!empty && !string.IsNullOrEmpty(_selectedInvItemId) && db != null)
+                ? db.GetItem(_selectedInvItemId)
+                : null;
+            if (_invPrimaryActionBtn != null) _invPrimaryActionBtn.gameObject.SetActive(false);
+            if (_invSecondaryActionBtn != null) _invSecondaryActionBtn.gameObject.SetActive(false);
+
+            if (selDef == null)
+            {
+                Sprite filterSp = _theme != null ? GetFiveTabFilterIcon(_invFilterIdx) : null;
+                if (_invDescIcon != null)
+                {
+                    _invDescIcon.sprite = filterSp;
+                    _invDescIcon.color = Color.white;
+                    _invDescIcon.enabled = filterSp != null;
+                }
+                if (_invDescTitle != null)
+                {
+                    _invDescTitle.color = ColInk;
+                    _invDescTitle.text = $"Túi Đồ · {InvFilterNames[Mathf.Clamp(_invFilterIdx, 0, InvFilterNames.Length - 1)]} · Sắp xếp: {sNames[_invSortIdx]}";
+                }
+                if (_invDescMeta != null) _invDescMeta.text = string.Empty;
+                if (_invDescBody != null)
+                    _invDescBody.text = "Chưa có vật phẩm nào trong mục này. Tiêu diệt quái vật để thu thập nguyên liệu và Vàng.";
+                return;
+            }
+
+            int selQty = s.GetItemCount(selDef.itemId);
             if (_invDescIcon != null)
             {
-                _invDescIcon.sprite = filterSp;
+                _invDescIcon.sprite = selDef.icon;
                 _invDescIcon.color = Color.white;
-                _invDescIcon.enabled = filterSp != null;
+                _invDescIcon.enabled = selDef.icon != null;
             }
-            if (_invEmptyNotice != null) _invEmptyNotice.SetActive(true);
-
-            string accHint = (_invFilterIdx == 5 && _pendingAccessorySlotIndex >= 0)
-                ? $" (Phụ kiện {_pendingAccessorySlotIndex + 1})"
-                : string.Empty;
             if (_invDescTitle != null)
-                _invDescTitle.text = $"Túi Đồ · Đang lọc: {InvFilterNames[_invFilterIdx]}{accHint} · Sắp xếp: {sNames[_invSortIdx]}";
+            {
+                _invDescTitle.color = ItemUiHelpers.GetRarityColor(selDef.rarity, onLightParchment: true);
+                _invDescTitle.text = $"{selDef.displayName}  [{ItemUiHelpers.GetRarityLabel(selDef.rarity)}]";
+            }
+            if (_invDescMeta != null)
+            {
+                string typeBadge = ItemUiHelpers.GetTypeBadgeText(selDef);
+                string sellTxt = selDef.IsUnsellableEffective ? "Không thể bán" : $"Bán: {selDef.sellPrice} Vàng";
+                if (selDef.category == ItemCategory.Consumable)
+                {
+                    int maxCap = s.GetMaxCarryLimit(selDef);
+                    string fullNote = selQty >= maxCap ? " (ĐÃ ĐẦY)" : string.Empty;
+                    _invDescMeta.text = $"{typeBadge}  ·  SL: {selQty}/{maxCap}{fullNote}  ·  {sellTxt}";
+                }
+                else
+                {
+                    _invDescMeta.text = $"{typeBadge}  ·  SL: {selQty}  ·  {sellTxt}";
+                }
+            }
             if (_invDescBody != null)
-                _invDescBody.text = $"Chưa có vật phẩm thuộc mục {InvFilterNames[_invFilterIdx]} trong túi. Vật phẩm tiêu hao, trang bị và nguyên liệu sẽ mở ở các chương tiếp theo.";
+            {
+                string fx = selDef.BuildCompactEffectText();
+                _invDescBody.text = !string.IsNullOrEmpty(fx) ? $"{fx}\n{selDef.description}" : selDef.description;
+            }
+
+            // Contextual Buttons (NO [Gắn ô nhanh] on Food!)
+            if (selDef.category == ItemCategory.Equipment)
+            {
+                bool isEq = _pendingAccessorySlotIndex >= 0 && selDef.equipSlot == EquipSlot.Accessory
+                    ? s.IsItemEquippedInSlot(selDef.itemId, EquipSlot.Accessory, _pendingAccessorySlotIndex)
+                    : s.IsItemEquipped(selDef.itemId);
+
+                ConfigureInvActionButton(_invPrimaryActionBtn, _invPrimaryActionBg, _invPrimaryActionTxt,
+                    isEq ? "Tháo" : "Trang bị",
+                    isEq ? new Color(0.52f, 0.24f, 0.16f, 1f) : new Color(0.20f, 0.44f, 0.24f, 1f),
+                    interactable: true,
+                    onClick: () =>
+                    {
+                        if (isEq)
+                        {
+                            if (_pendingAccessorySlotIndex >= 0 && selDef.equipSlot == EquipSlot.Accessory)
+                                s.UnequipSlot(EquipSlot.Accessory, _pendingAccessorySlotIndex);
+                            else
+                                s.UnequipItem(selDef.itemId);
+                            PlayUi(UiSfxId.Skill_Refund);
+                        }
+                        else
+                        {
+                            s.EquipItem(selDef.itemId, selDef.equipSlot == EquipSlot.Accessory ? _pendingAccessorySlotIndex : -1);
+                            PlayUi(UiSfxId.Skill_Equip);
+                        }
+                        RefreshInventoryTab();
+                        RefreshCharacterTab();
+                    });
+            }
+            else if (selDef.category == ItemCategory.Quest && !string.IsNullOrEmpty(selDef.loreBodyText))
+            {
+                ConfigureInvActionButton(_invPrimaryActionBtn, _invPrimaryActionBg, _invPrimaryActionTxt,
+                    "Đọc",
+                    new Color(0.42f, 0.28f, 0.14f, 1f),
+                    interactable: true,
+                    onClick: () =>
+                    {
+                        PlayUi(UiSfxId.Tab_Switch);
+                        s.MarkLoreDiscovered(selDef.itemId);
+                        OpenLoreModal(selDef.displayName, selDef.loreBodyText);
+                    });
+            }
+            else if (selDef.category == ItemCategory.Consumable)
+            {
+                bool isPotion = selDef.IsQuickSlotEligible;
+                ConfigureInvActionButton(_invPrimaryActionBtn, _invPrimaryActionBg, _invPrimaryActionTxt,
+                    isPotion ? "Sử dụng" : "Ăn",
+                    isPotion ? new Color(0.20f, 0.44f, 0.24f, 1f) : new Color(0.58f, 0.36f, 0.12f, 1f),
+                    interactable: true,
+                    onClick: () =>
+                    {
+                        if (s.TryUseConsumable(selDef.itemId, out string msg, allowDuringPausedMenu: true))
+                        {
+                            if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayConsumableSfx(selDef);
+                            if (!string.IsNullOrEmpty(msg)) ShowToastInternal(msg, 2.0f);
+                        }
+                        else
+                        {
+                            PlayUi(UiSfxId.Error);
+                            if (!string.IsNullOrEmpty(msg)) ShowToastInternal(msg, 2.2f);
+                        }
+                        RefreshInventoryTab();
+                    });
+
+                // STRICT RULE: [Gắn ô nhanh] appears ONLY on Potions (allowQuickSlot == true)!
+                if (isPotion)
+                {
+                    bool bound = s.QuickSlotItemId == selDef.itemId;
+                    ConfigureInvActionButton(_invSecondaryActionBtn, _invSecondaryActionBg, _invSecondaryActionTxt,
+                        bound ? "Đang gắn" : "Gắn ô nhanh",
+                        bound ? new Color(0.32f, 0.29f, 0.24f, 0.90f) : new Color(0.24f, 0.38f, 0.56f, 1f),
+                        interactable: !bound,
+                        onClick: () =>
+                        {
+                            if (s.SetQuickSlotItem(selDef.itemId))
+                            {
+                                PlayUi(UiSfxId.Skill_Equip);
+                                ShowToastInternal($"Đã gắn {selDef.displayName} vào ô nhanh [1]", 2.0f);
+                            }
+                            RefreshInventoryTab();
+                        });
+                }
+            }
+        }
+
+        private static void ConfigureInvActionButton(
+            Button btn, Image bg, Text txt, string label, Color tint, bool interactable, Action onClick)
+        {
+            if (btn == null) return;
+            btn.gameObject.SetActive(true);
+            btn.interactable = interactable;
+            if (bg != null) bg.color = tint;
+            if (txt != null)
+            {
+                txt.text = label;
+                txt.color = interactable ? ColCream : new Color(0.76f, 0.72f, 0.64f, 0.90f);
+            }
+            btn.onClick.RemoveAllListeners();
+            if (interactable && onClick != null)
+                btn.onClick.AddListener(() => onClick());
+        }
+
+        private Sprite GetFiveTabFilterIcon(int idx)
+        {
+            if (_theme == null) return null;
+            return idx switch
+            {
+                0 => _theme.ui_filter_all,
+                1 => _theme.ui_filter_armor,
+                2 => _theme.ui_filter_consumable,
+                3 => _theme.ui_filter_material,
+                4 => _theme.ui_filter_key,
+                _ => _theme.ui_filter_all
+            };
+        }
+
+        private void TryPinQuest(string questId)
+        {
+            if (string.IsNullOrEmpty(questId)) return;
+            QuestSystem qs = QuestSystem.Instance;
+            QuestEntryData q = qs.GetQuest(questId);
+            if (q == null || q.isCompleted)
+            {
+                PlayUi(UiSfxId.Error);
+                return;
+            }
+            if (qs.SetTrackedQuest(questId, playSfx: true))
+            {
+                _selectedQuestId = questId;
+                RefreshQuestsTab();
+                if (_questDetailRoot != null && _questDetailRoot.activeSelf)
+                    UpdatePinButtonVisual(_questDetailPinBtn, _questDetailPinBg, _questDetailPinTxt, q);
+            }
+        }
+
+        private static void UpdatePinButtonVisual(Button btn, Image bg, Text txt, QuestEntryData q)
+        {
+            if (btn == null) return;
+            if (q == null || q.isCompleted)
+            {
+                btn.gameObject.SetActive(true);
+                btn.interactable = false;
+                if (bg != null) bg.color = new Color(0.32f, 0.29f, 0.25f, 0.85f);
+                if (txt != null) { txt.text = "Đã hoàn thành"; txt.color = new Color(0.76f, 0.72f, 0.64f, 0.90f); }
+                return;
+            }
+
+            bool isPinned = QuestSystem.Instance.TrackedQuestId == q.questId;
+            btn.gameObject.SetActive(true);
+            btn.interactable = !isPinned;
+            if (bg != null)
+                bg.color = isPinned ? new Color(0.46f, 0.36f, 0.14f, 0.92f) : new Color(0.20f, 0.42f, 0.24f, 1f);
+            if (txt != null)
+            {
+                txt.text = isPinned ? "★ Đang theo dõi" : "Theo dõi";
+                txt.color = isPinned ? ColGold : ColCream;
+            }
         }
 
         private void RefreshQuestsTab()
@@ -982,9 +1521,12 @@ namespace ThungLungVanMoc.UI
             for (int i = _questScrollContent.childCount - 1; i >= 0; i--)
                 Destroy(_questScrollContent.GetChild(i).gameObject);
 
-            IReadOnlyList<QuestEntryData> quests = QuestSystem.Instance.AcceptedQuests;
+            QuestSystem qs = QuestSystem.Instance;
+            List<QuestEntryData> quests = qs.GetSortedQuests(out int completedDividerIdx);
             bool empty = quests.Count == 0;
             if (_questEmptyNotice != null) _questEmptyNotice.gameObject.SetActive(empty);
+            if (_questSummaryPinBtn != null) _questSummaryPinBtn.gameObject.SetActive(!empty);
+            if (_questSummaryDetailBtn != null) _questSummaryDetailBtn.gameObject.SetActive(!empty);
 
             if (empty)
             {
@@ -996,62 +1538,190 @@ namespace ThungLungVanMoc.UI
                 return;
             }
 
-            if (string.IsNullOrEmpty(_selectedQuestId)) _selectedQuestId = quests[0].questId;
+            // Default select tracked quest (or first active quest) — never default to an old completed quest!
+            QuestEntryData selectedCheck = !string.IsNullOrEmpty(_selectedQuestId) ? qs.GetQuest(_selectedQuestId) : null;
+            if (selectedCheck == null)
+            {
+                string tracked = qs.TrackedQuestId;
+                _selectedQuestId = !string.IsNullOrEmpty(tracked) ? tracked : quests[0].questId;
+            }
 
+            string trackedId = qs.TrackedQuestId;
             for (int i = 0; i < quests.Count; i++)
             {
+                if (i == completedDividerIdx)
+                {
+                    GameObject sep = new GameObject("CompletedDivider", typeof(RectTransform));
+                    sep.transform.SetParent(_questScrollContent, false);
+                    LayoutElement sle = sep.AddComponent<LayoutElement>();
+                    sle.minHeight = 28f;
+                    sle.preferredHeight = 28f;
+                    sle.flexibleWidth = 1f;
+                    Text sepTxt = CreateText(sep.transform, "Lbl", 13, FontStyle.Bold, TextAnchor.MiddleCenter,
+                        new Color(0.82f, 0.72f, 0.50f, 0.65f), "— ĐÃ HOÀN THÀNH —");
+                    Stretch(sepTxt.rectTransform, 10f, 2f, -10f, -2f);
+                }
+
                 QuestEntryData q = quests[i];
                 string qId = q.questId;
+                bool isSel = qId == _selectedQuestId;
+                bool isDone = q.isCompleted;
+                bool isPinned = !isDone && qId == trackedId;
+
                 GameObject row = new GameObject($"QuestRow_{qId}", typeof(RectTransform));
                 row.transform.SetParent(_questScrollContent, false);
                 RectTransform rrt = (RectTransform)row.transform;
+                rrt.anchorMin = new Vector2(0f, 1f);
+                rrt.anchorMax = new Vector2(1f, 1f);
+                rrt.pivot = new Vector2(0.5f, 1f);
                 rrt.sizeDelta = new Vector2(0f, 84f);
-                row.AddComponent<LayoutElement>().preferredHeight = 84f;
+                LayoutElement rle = row.AddComponent<LayoutElement>();
+                rle.minHeight = 84f;
+                rle.preferredHeight = 84f;
+                rle.flexibleWidth = 1f;
+
+                if (isDone)
+                {
+                    CanvasGroup cg = row.AddComponent<CanvasGroup>();
+                    cg.alpha = isSel ? 0.72f : 0.50f;
+                }
 
                 Image rBg = row.AddComponent<Image>();
-                ApplySliced(rBg, q.questId == _selectedQuestId ? _sprSlotSquareActive : _sprSlotSquare, Color.white);
-                row.AddComponent<Button>().onClick.AddListener(() => { PlayUi(UiSfxId.Click); _selectedQuestId = qId; OpenQuestDetail(q); });
+                rBg.raycastTarget = true;
+                ApplySliced(rBg, isSel ? _sprSlotSquareActive : _sprSlotSquare, Color.white);
+                if (isDone) rBg.color = new Color(0.82f, 0.80f, 0.76f, 1f);
 
-                Image icon = CreateChildImage(row.transform, "CatIcon", new Vector2(14f, -12f), new Vector2(60f, 60f),
-                    q.category == QuestCategory.MainCombat ? _theme?.ui_quest_icon_main : _theme?.ui_quest_icon_side, preserveAspect: true);
+                Button rBtn = row.AddComponent<Button>();
+                rBtn.transition = Selectable.Transition.None;
+                rBtn.onClick.RemoveAllListeners();
+                rBtn.onClick.AddListener(() =>
+                {
+                    float now = Time.unscaledTime;
+                    bool isDouble = (_lastQuestClickId == qId && (now - _lastQuestClickTime) <= 0.35f);
+                    _lastQuestClickId = qId;
+                    _lastQuestClickTime = now;
+                    _selectedQuestId = qId;
+
+                    if (isDouble && !q.isCompleted)
+                    {
+                        TryPinQuest(qId);
+                    }
+                    else
+                    {
+                        PlayUi(UiSfxId.Click);
+                        RefreshQuestsTab();
+                    }
+                });
+
+                // Left antique-gold accent strip for pinned active quest
+                if (isPinned)
+                {
+                    GameObject strip = new GameObject("PinnedStrip", typeof(RectTransform));
+                    strip.transform.SetParent(row.transform, false);
+                    PlaceTopLeft((RectTransform)strip.transform, 3f, -6f, 6f, 72f);
+                    Image sImg = strip.AddComponent<Image>();
+                    sImg.color = new Color(0.95f, 0.79f, 0.42f, 1f); // #F2CA6B
+                    sImg.raycastTarget = false;
+                }
+
+                Sprite catSp = _theme != null
+                    ? (q.category == QuestCategory.MainCombat ? _theme.ui_quest_icon_main : _theme.ui_quest_icon_side)
+                    : null;
+                Image icon = CreateChildImage(row.transform, "CatIcon", new Vector2(16f, -12f), new Vector2(60f, 60f), catSp, preserveAspect: true);
+                icon.type = Image.Type.Simple;
+                icon.fillAmount = 1f;
+                icon.preserveAspect = true;
+                icon.color = isDone ? new Color(0.56f, 0.53f, 0.48f, 1f) : Color.white; // #8F887A
                 icon.raycastTarget = false;
 
-                PlaceTopLeft(CreateText(row.transform, "Title", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColCream, q.title).rectTransform, 88f, -14f, 470f, 28f);
-                PlaceTopLeft(CreateText(row.transform, "Type", 13, FontStyle.Normal, TextAnchor.MiddleLeft, ColMuted,
-                    q.isCompleted ? "Đã hoàn thành" : (q.category == QuestCategory.MainCombat ? "Chính / Chiến đấu" : "Phụ / Thu hoạch")).rectTransform, 88f, -44f, 260f, 22f);
+                Color titleCol = isDone ? new Color(0.66f, 0.62f, 0.57f, 1f) : ColCream; // #A89F92
+                Color subCol = isDone ? new Color(0.58f, 0.66f, 0.51f, 1f) : ColMuted;   // #94A882
+                string subTxt = isDone ? "✓ Đã hoàn thành" : (q.category == QuestCategory.MainCombat ? "Chính / Chiến đấu" : "Phụ / Thu hoạch");
 
+                PlaceTopLeft(CreateText(row.transform, "Title", 18, FontStyle.Bold, TextAnchor.MiddleLeft, titleCol, q.title).rectTransform, 90f, -14f, 490f, 28f);
+                PlaceTopLeft(CreateText(row.transform, "Type", 13, FontStyle.Normal, TextAnchor.MiddleLeft, subCol, subTxt).rectTransform, 90f, -45f, 300f, 22f);
+
+                // Stars moved slightly left to keep clean room for the pinned badge on the right
                 for (int st = 0; st < 5; st++)
                 {
-                    Sprite stSp = st < q.difficultyStars ? _theme?.ui_quest_star_filled : _theme?.ui_quest_star_empty;
-                    Image star = CreateChildImage(row.transform, $"Star_{st}", new Vector2(660f + st * 30f, -28f), new Vector2(26f, 26f), stSp, preserveAspect: true);
+                    Sprite stSp = st < q.difficultyStars
+                        ? (_theme != null ? _theme.ui_quest_star_filled : null)
+                        : (_theme != null ? _theme.ui_quest_star_empty : null);
+                    Image star = CreateChildImage(row.transform, $"Star_{st}", new Vector2(608f + st * 28f, -29f), new Vector2(24f, 24f), stSp, preserveAspect: true);
+                    star.color = isDone ? new Color(0.68f, 0.66f, 0.62f, 0.72f) : Color.white;
                     star.raycastTarget = false;
+                }
+
+                if (isPinned)
+                {
+                    GameObject pill = new GameObject("PinnedPill", typeof(RectTransform));
+                    pill.transform.SetParent(row.transform, false);
+                    PlaceTopLeft((RectTransform)pill.transform, 782f, -27f, 198f, 30f);
+                    Image pBg = pill.AddComponent<Image>();
+                    pBg.color = new Color(0.18f, 0.13f, 0.06f, 0.92f);
+                    pBg.raycastTarget = false;
+                    Outline ol = pill.AddComponent<Outline>();
+                    ol.effectColor = new Color(0.95f, 0.79f, 0.42f, 0.92f);
+                    ol.effectDistance = new Vector2(1.5f, -1.5f);
+                    Text pTxt = CreateText(pill.transform, "Lbl", 12, FontStyle.Bold, TextAnchor.MiddleCenter,
+                        new Color(0.95f, 0.79f, 0.42f, 1f), "★ ĐANG THEO DÕI");
+                    Stretch(pTxt.rectTransform, 4f, 0f, -4f, 0f);
                 }
             }
 
-            QuestEntryData sel = QuestSystem.Instance.GetQuest(_selectedQuestId) ?? quests[0];
+            QuestEntryData sel = qs.GetQuest(_selectedQuestId) ?? quests[0];
             if (_questSummaryIconFrame != null) _questSummaryIconFrame.SetActive(true);
-            if (_questSummaryTitleRt != null) PlaceTopLeft(_questSummaryTitleRt, 108f, -18f, 960f, 30f);
-            if (_questSummaryBodyRt != null) PlaceTopLeft(_questSummaryBodyRt, 108f, -52f, 960f, 44f);
+            if (_questSummaryTitleRt != null) PlaceTopLeft(_questSummaryTitleRt, 108f, -14f, 700f, 30f);
+            if (_questSummaryBodyRt != null) PlaceTopLeft(_questSummaryBodyRt, 108f, -46f, 700f, 52f);
             if (_questSummaryTitle != null) _questSummaryTitle.text = sel.title;
             if (_questSummaryBody != null) _questSummaryBody.text = sel.summary;
             if (_questSummaryIcon != null)
             {
-                Sprite qSp = sel.category == QuestCategory.MainCombat ? _theme?.ui_quest_icon_main : _theme?.ui_quest_icon_side;
+                Sprite qSp = _theme != null
+                    ? (sel.category == QuestCategory.MainCombat ? _theme.ui_quest_icon_main : _theme.ui_quest_icon_side)
+                    : null;
                 _questSummaryIcon.sprite = qSp;
-                _questSummaryIcon.color = Color.white;
+                _questSummaryIcon.color = sel.isCompleted ? new Color(0.62f, 0.59f, 0.54f, 1f) : Color.white;
                 _questSummaryIcon.enabled = qSp != null;
+            }
+
+            UpdatePinButtonVisual(_questSummaryPinBtn, _questSummaryPinBg, _questSummaryPinTxt, sel);
+            if (_questSummaryPinBtn != null)
+            {
+                _questSummaryPinBtn.onClick.RemoveAllListeners();
+                _questSummaryPinBtn.onClick.AddListener(() => TryPinQuest(sel.questId));
+            }
+            if (_questSummaryDetailBtn != null)
+            {
+                _questSummaryDetailBtn.onClick.RemoveAllListeners();
+                _questSummaryDetailBtn.onClick.AddListener(() => { PlayUi(UiSfxId.Click); OpenQuestDetail(sel); });
             }
         }
 
         private void OpenQuestDetail(QuestEntryData q)
         {
             if (q == null) return;
-            _questListRoot?.SetActive(false);
-            _questDetailRoot?.SetActive(true);
+            if (_questListRoot != null) _questListRoot.SetActive(false);
+            if (_questDetailRoot != null) _questDetailRoot.SetActive(true);
 
             if (_questDetailTitle != null) _questDetailTitle.text = q.title;
-            if (_questDetailType != null) _questDetailType.text = q.category == QuestCategory.MainCombat ? "Chính / Chiến đấu" : "Phụ / Thu hoạch";
+            if (_questDetailType != null)
+            {
+                bool isMain = q.category == QuestCategory.MainCombat;
+                string typeLabel = isMain ? "Nhiệm vụ chính" : "Nhiệm vụ phụ";
+                _questDetailType.text = q.isCompleted ? $"{typeLabel}  ·  ✓ Đã hoàn thành" : typeLabel;
+                _questDetailType.color = isMain
+                    ? new Color(0.949f, 0.792f, 0.420f, 1f)  // #F2CA6B antique gold
+                    : new Color(0.549f, 0.788f, 0.753f, 1f); // #8CC9C0 celadon teal
+            }
             if (_questDetailReward != null) _questDetailReward.text = string.IsNullOrEmpty(q.rewardText) ? "Chưa rõ" : q.rewardText;
+
+            UpdatePinButtonVisual(_questDetailPinBtn, _questDetailPinBg, _questDetailPinTxt, q);
+            if (_questDetailPinBtn != null)
+            {
+                _questDetailPinBtn.onClick.RemoveAllListeners();
+                _questDetailPinBtn.onClick.AddListener(() => TryPinQuest(q.questId));
+            }
 
             if (_questObjectivesContent == null) return;
             for (int i = _questObjectivesContent.childCount - 1; i >= 0; i--)
@@ -1064,13 +1734,13 @@ namespace ThungLungVanMoc.UI
                 row.transform.SetParent(_questObjectivesContent, false);
                 row.AddComponent<LayoutElement>().preferredHeight = 42f;
 
-                Image chk = CreateChildImage(row.transform, "Chk", new Vector2(8f, -6f), new Vector2(30f, 30f),
-                    obj.completed ? _theme?.ui_quest_check_done : _theme?.ui_quest_check_empty, preserveAspect: true);
+                Sprite chkSp = _theme != null ? (obj.completed ? _theme.ui_quest_check_done : _theme.ui_quest_check_empty) : null;
+                Image chk = CreateChildImage(row.transform, "Chk", new Vector2(8f, -6f), new Vector2(30f, 30f), chkSp, preserveAspect: true);
                 chk.raycastTarget = false;
                 Text t = CreateText(row.transform, "Txt", 16, FontStyle.Bold, TextAnchor.MiddleLeft,
                     obj.completed ? ColInk : new Color(0.32f, 0.21f, 0.12f, 1f),
                     $"{obj.description}  ({obj.current}/{obj.required})", useOutline: false);
-                PlaceTopLeft(t.rectTransform, 48f, -6f, 700f, 30f);
+                PlaceTopLeft(t.rectTransform, 48f, -6f, 760f, 30f);
             }
         }
 
@@ -1165,6 +1835,14 @@ namespace ThungLungVanMoc.UI
             }
             if (_mapDetailTitle != null) _mapDetailTitle.text = selPin.title;
             if (_mapDetailBody != null) _mapDetailBody.text = selPin.description;
+            if (_map1ALandmarkStrip != null)
+            {
+                bool showVillagePins = string.Equals(selPin.sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase);
+                if (_map1ALandmarkStrip.activeSelf != showVillagePins)
+                    _map1ALandmarkStrip.SetActive(showVillagePins);
+            }
+
+            RefreshMapSecretMarkers(s, drawnSz);
 
             bool alreadyHere = CheckpointManager.Instance.ActiveStandingCheckpoint != null &&
                                CheckpointManager.Instance.ActiveStandingCheckpoint.CheckpointId == selPin.checkpointId;
@@ -1300,6 +1978,8 @@ namespace ThungLungVanMoc.UI
 
             _invFilterIdx = 0;
             _invSortIdx = 0;
+            _invSubEquipSlot = EquipSlot.None;
+            _selectedInvItemId = string.Empty;
             _pendingAccessorySlotIndex = -1;
             _selectedQuestId = null;
             _selectedSkillId = ActiveSkillsMeta[0].id;
@@ -1652,7 +2332,7 @@ namespace ThungLungVanMoc.UI
             shelf.transform.SetParent(parch.transform, false);
             PlaceTopLeft((RectTransform)shelf.transform, 36f, -396f, 1068f, 134f);
 
-            PlaceTopLeft(CreateText(shelf.transform, "EqHdr", 15, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "TRANG BỊ (6)", useOutline: false).rectTransform, 0f, -2f, 384f, 22f);
+            PlaceTopLeft(CreateText(shelf.transform, "EqHdr", 15, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "TRANG BỊ (3)", useOutline: false).rectTransform, 0f, -2f, 384f, 22f);
             PlaceTopLeft(CreateText(shelf.transform, "SkHdr", 15, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "KỸ NĂNG & THIÊN PHÚ", useOutline: false).rectTransform, 444f, -2f, 420f, 22f);
 
             const float slotSz = 56f;
@@ -1660,23 +2340,34 @@ namespace ThungLungVanMoc.UI
             const float slotY = -32f;
             const float lblY = -94f;
 
-            string[] eqNames = { "Giáp", "Mũ", "Mặt nạ", "Giày", "Phụ kiện 1", "Phụ kiện 2" };
-            string[] eqShort = { "Giáp", "Mũ", "Mặt nạ", "Giày", "PK 1", "PK 2" };
-            int[] eqFilterMap = { 3, 1, 2, 4, 5, 5 };
-            Sprite[] eqIcons = { _theme?.ui_slot_icon_armor, _theme?.ui_slot_icon_helmet, _theme?.ui_slot_icon_mask, _theme?.ui_slot_icon_boots, _theme?.ui_slot_icon_accessory, _theme?.ui_slot_icon_accessory };
-
-            for (int i = 0; i < 6; i++)
+            string[] eqNames = { "Bộ Giáp", "Phụ kiện 1", "Phụ kiện 2" };
+            string[] eqShort = { "Bộ Giáp", "PK 1", "PK 2" };
+            EquipSlot[] eqSlots = { EquipSlot.ArmorSet, EquipSlot.Accessory, EquipSlot.Accessory };
+            int[] accIndices = { -1, 0, 1 };
+            Sprite[] eqIcons =
             {
-                int targetFilter = eqFilterMap[i];
-                int accIdx = i == 4 ? 0 : (i == 5 ? 1 : -1);
+                _theme != null ? _theme.ui_slot_icon_armor : null,
+                _theme != null ? _theme.ui_slot_icon_accessory : null,
+                _theme != null ? _theme.ui_slot_icon_accessory : null
+            };
+            float[] eqXs = { 74f, 172f, 270f };
+
+            for (int i = 0; i < 3; i++)
+            {
+                EquipSlot targetSlot = eqSlots[i];
+                int accIdx = accIndices[i];
                 string hintLabel = eqNames[i];
-                float sx = i * (slotSz + slotGap);
+                float sx = eqXs[i];
 
                 Image sq = CreateChildImage(shelf.transform, $"EqSlot_{i}", new Vector2(sx, slotY), new Vector2(slotSz, slotSz), _sprSlotSquare, false);
                 sq.type = Image.Type.Sliced;
+                sq.raycastTarget = true;
+                _charEqSlotFrames[i] = sq;
+
                 Button eqBtn = sq.gameObject.AddComponent<Button>();
                 eqBtn.transition = Selectable.Transition.None;
-                eqBtn.onClick.AddListener(() => JumpToInventoryFilter(targetFilter, accIdx));
+                eqBtn.onClick.RemoveAllListeners();
+                eqBtn.onClick.AddListener(() => JumpToInventorySubFilter(targetSlot, accIdx));
 
                 SlotHoverHandler hover = sq.gameObject.AddComponent<SlotHoverHandler>();
                 hover.OnEnter = () =>
@@ -1686,19 +2377,18 @@ namespace ThungLungVanMoc.UI
                 };
                 hover.OnExit = () =>
                 {
-                    sq.sprite = _sprSlotSquare;
-                    if (_charHoverHintText != null) _charHoverHintText.text = "Nhấn vào ô Trang Bị để lọc nhanh Túi Đồ · Nhấn ô Kỹ Năng để mở bảng Kỹ Năng";
+                    RefreshCharacterTab();
                 };
 
-                // Normalized centered 38x38 silhouette rect (~68% of 56px slot interior, uniform warm-tan opacity)
                 Image sil = CreateChildImage(sq.transform, "Icon", new Vector2(9f, -9f), new Vector2(38f, 38f), eqIcons[i], true);
                 sil.color = new Color(0.95f, 0.89f, 0.76f, 0.72f);
                 sil.raycastTarget = false;
+                _charEqSlotIcons[i] = sil;
 
-                PlaceTopLeft(CreateText(shelf.transform, $"EqNm_{i}", 12, FontStyle.Bold, TextAnchor.MiddleCenter, ColInk, eqShort[i], useOutline: false).rectTransform, sx - 4f, lblY, slotSz + 8f, 18f);
+                PlaceTopLeft(CreateText(shelf.transform, $"EqNm_{i}", 12, FontStyle.Bold, TextAnchor.MiddleCenter, ColInk, eqShort[i], useOutline: false).rectTransform, sx - 8f, lblY, slotSz + 16f, 18f);
             }
 
-            // Subtle vertical antique-bronze divider separating TRANG BỊ (6) and KỸ NĂNG & THIÊN PHÚ
+            // Subtle vertical antique-bronze divider separating TRANG BỊ (3) and KỸ NĂNG & THIÊN PHÚ
             GameObject shelfDiv = new GameObject("Shelf_BronzeDivider", typeof(RectTransform));
             shelfDiv.transform.SetParent(shelf.transform, false);
             PlaceTopLeft((RectTransform)shelfDiv.transform, 414f, -24f, 2f, 92f);
@@ -1767,8 +2457,8 @@ namespace ThungLungVanMoc.UI
                 PlaceTopLeft(CreateText(shelf.transform, $"CharPasK_{i}", 12, FontStyle.Bold, TextAnchor.MiddleCenter, ColInk, $"TP {i + 1}", useOutline: false).rectTransform, px - 4f, lblY, slotSz + 8f, 18f);
             }
 
-            _charHoverHintText = CreateText(parch.transform, "HoverHint", 13, FontStyle.Italic, TextAnchor.MiddleCenter, ColInkMuted,
-                "Nhấn vào ô Trang Bị để lọc nhanh Túi Đồ · Nhấn ô Kỹ Năng để mở bảng Kỹ Năng", useOutline: false);
+            _charHoverHintText = CreateText(parch.transform, "HoverHint", 13, FontStyle.Italic, TextAnchor.MiddleCenter, ColInk,
+                "Nhấn vào ô Trang Bị để lọc nhanh Túi Đồ · Nhấn vào ô Kỹ Năng để mở bảng Kỹ Năng", useOutline: false);
             PlaceTopLeft(_charHoverHintText.rectTransform, 36f, -536f, 1068f, 22f);
         }
 
@@ -1796,21 +2486,79 @@ namespace ThungLungVanMoc.UI
             ApplySliced(leftCol.AddComponent<Image>(), _sprWalnutPanel, ColWoodDark);
 
             _skSidebarHeader = CreateText(leftCol.transform, "Header", 20, FontStyle.Bold, TextAnchor.MiddleCenter, ColGold, "AREN — Lv 1");
-            PlaceTopLeft(_skSidebarHeader.rectTransform, 12f, -14f, 262f, 30f);
+            PlaceTopLeft(_skSidebarHeader.rectTransform, 12f, -12f, 262f, 28f);
 
-            Image pf = CreateChildImage(leftCol.transform, "PortraitFrame", new Vector2(63f, -52f), new Vector2(160f, 174f), _sprSlotSquare, false);
+            Image pf = CreateChildImage(leftCol.transform, "PortraitFrame", new Vector2(77f, -46f), new Vector2(132f, 144f), _sprSlotSquare, false);
             pf.type = Image.Type.Sliced;
-            CreateChildImage(pf.transform, "Aren", new Vector2(10f, -10f), new Vector2(140f, 154f), _theme?.portrait_aren, true).raycastTarget = false;
+            pf.raycastTarget = false;
+            CreateChildImage(pf.transform, "Aren", new Vector2(8f, -8f), new Vector2(116f, 128f), _theme != null ? _theme.portrait_aren : null, true).raycastTarget = false;
 
-            _skHpFill = CreateMiniBar(leftCol.transform, "HP", new Vector2(22f, -242f), new Vector2(242f, 18f), new Color(0.82f, 0.23f, 0.23f, 1f));
-            _skStamFill = CreateMiniBar(leftCol.transform, "Stam", new Vector2(22f, -268f), new Vector2(242f, 14f), new Color(0.30f, 0.74f, 0.42f, 1f));
+            _skHpFill = CreateMiniBar(leftCol.transform, "HP", new Vector2(22f, -198f), new Vector2(242f, 16f), new Color(0.82f, 0.23f, 0.23f, 1f));
+            _skStamFill = CreateMiniBar(leftCol.transform, "Stam", new Vector2(22f, -220f), new Vector2(242f, 13f), new Color(0.30f, 0.74f, 0.42f, 1f));
 
             _skCoreStatsText = CreateText(leftCol.transform, "Stats", 15, FontStyle.Bold, TextAnchor.UpperLeft, ColCream, "");
-            _skCoreStatsText.lineSpacing = 1.42f;
-            PlaceTopLeft(_skCoreStatsText.rectTransform, 22f, -298f, 244f, 130f);
+            _skCoreStatsText.lineSpacing = 1.38f;
+            PlaceTopLeft(_skCoreStatsText.rectTransform, 22f, -242f, 244f, 106f);
 
-            _skPoolSkillText = CreatePointPoolPill(leftCol.transform, "PoolSkill", new Vector2(18f, -464f), ColCyanAccent, "Điểm Kỹ Năng: 0");
-            _skPoolTalentText = CreatePointPoolPill(leftCol.transform, "PoolTalent", new Vector2(18f, -512f), ColGold, "Điểm Thiên Phú: 0");
+            _skPoolSkillText = CreatePointPoolPill(leftCol.transform, "PoolSkill", new Vector2(18f, -356f), ColCyanAccent, "Điểm Kỹ Năng: 0");
+            _skPoolTalentText = CreatePointPoolPill(leftCol.transform, "PoolTalent", new Vector2(18f, -402f), ColGold, "Điểm Thiên Phú: 0");
+
+            // Per-click refund fee status line + optional compact muted bulk-respec button
+            _skResetHintTxt = CreateText(leftCol.transform, "ResetHint", 14, FontStyle.Bold, TextAnchor.UpperCenter, new Color(0.92f, 0.85f, 0.70f, 1f), "Hoàn tác từng bậc: 15 Vàng / lần");
+            _skResetHintTxt.lineSpacing = 1.28f;
+            PlaceTopLeft(_skResetHintTxt.rectTransform, 14f, -454f, 258f, 44f);
+
+            GameObject rstGo = new GameObject("Btn_ResetSkills", typeof(RectTransform));
+            rstGo.transform.SetParent(leftCol.transform, false);
+            PlaceTopLeft((RectTransform)rstGo.transform, 38f, -504f, 210f, 34f);
+            _skResetBtnBg = rstGo.AddComponent<Image>();
+            ApplySliced(_skResetBtnBg, _sprButtonBase, new Color(0.30f, 0.24f, 0.20f, 0.90f));
+            _skResetBtnBg.color = new Color(0.30f, 0.24f, 0.20f, 0.90f);
+            _skResetBtnBg.raycastTarget = true;
+            _skResetBtn = rstGo.AddComponent<Button>();
+            _skResetBtn.targetGraphic = _skResetBtnBg;
+            _skResetBtn.onClick.RemoveAllListeners();
+            _skResetBtn.onClick.AddListener(() =>
+            {
+                PlayerProgressState st = PlayerProgressState.Instance;
+                int spent = st.GetTotalSpentSkillAndTalentPoints();
+                int cost = st.GetSkillResetGoldCost();
+                if (spent <= 0)
+                {
+                    PlayUi(UiSfxId.Error);
+                    ShowToastInternal("Chưa có điểm nào để đặt lại.", 2.0f);
+                    return;
+                }
+                if (st.Gold < cost)
+                {
+                    PlayUi(UiSfxId.Error);
+                    ShowToastInternal($"Cần {cost} Vàng để đặt lại toàn bộ (hoặc hoàn tác từng bậc {st.GetSingleRankRefundCost()}g).", 2.8f);
+                    return;
+                }
+                PlayUi(UiSfxId.Click);
+                OpenConfirmModal(
+                    "ĐẶT LẠI TOÀN BỘ ĐIỂM",
+                    $"Dùng {cost} Vàng (giảm 30% so với hoàn từng bậc) để hoàn toàn bộ {spent} điểm Kỹ Năng & Thiên Phú?",
+                    "Xác nhận",
+                    new Color(0.56f, 0.20f, 0.16f, 1f),
+                    () =>
+                    {
+                        if (st.TryResetAllSkillsAndTalents(out string failReason))
+                        {
+                            PlayUi(UiSfxId.Skill_Refund);
+                            RefreshSkillsTab();
+                            RefreshCharacterTab();
+                            ShowToastInternal($"Đã đặt lại toàn bộ điểm (-{cost} Vàng)", 2.6f);
+                        }
+                        else
+                        {
+                            PlayUi(UiSfxId.Error);
+                            if (!string.IsNullOrEmpty(failReason)) ShowToastInternal(failReason, 2.4f);
+                        }
+                    });
+            });
+            _skResetBtnTxt = CreateText(rstGo.transform, "Lbl", 13, FontStyle.Bold, TextAnchor.MiddleCenter, ColMuted, "Đặt lại hết");
+            Stretch(_skResetBtnTxt.rectTransform, 6f, 2f, -6f, -2f);
 
             // KỸ NĂNG (5 circles + 3 equipped [Q][R][C])
             PlaceTopLeft(CreateText(parent, "ActHdr", 21, FontStyle.Bold, TextAnchor.MiddleLeft, ColGold, "KỸ NĂNG").rectTransform, 324f, -10f, 240f, 30f);
@@ -1965,7 +2713,7 @@ namespace ThungLungVanMoc.UI
             _actionPopupRt = (RectTransform)pop.transform;
             _actionPopupRt.anchorMin = new Vector2(0.5f, 0.5f);
             _actionPopupRt.anchorMax = new Vector2(0.5f, 0.5f);
-            _actionPopupRt.sizeDelta = new Vector2(256f, 168f);
+            _actionPopupRt.sizeDelta = new Vector2(276f, 168f);
             ApplySliced(pop.AddComponent<Image>(), _sprPopupFrame, ColWoodDark);
             Shadow popShadow = pop.AddComponent<Shadow>();
             popShadow.effectColor = new Color(0.03f, 0.02f, 0.01f, 0.65f);
@@ -1979,7 +2727,7 @@ namespace ThungLungVanMoc.UI
             pop.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             _popupBtnUpgrade = CreatePopupButton(pop.transform, "Nâng Cấp", new Color(0.24f, 0.46f, 0.28f, 1f), OnPopupUpgrade, out _popupUpgradeTxt, out _popupBtnUpgradeBg);
-            _popupBtnRefund = CreatePopupButton(pop.transform, "Hoàn Tác", new Color(0.50f, 0.24f, 0.17f, 1f), OnPopupRefund, out _, out _);
+            _popupBtnRefund = CreatePopupButton(pop.transform, "Hoàn Tác (-1) · 15g", new Color(0.54f, 0.24f, 0.17f, 1f), OnPopupRefund, out _popupRefundTxt, out _popupBtnRefundBg);
             _popupBtnEquip = CreatePopupButton(pop.transform, "Trang Bị", new Color(0.48f, 0.35f, 0.16f, 1f), OnPopupEquipToggle, out _popupEquipTxt, out _);
 
             _slotPickerRow = new GameObject("SlotPickerRow", typeof(RectTransform));
@@ -1998,40 +2746,97 @@ namespace ThungLungVanMoc.UI
 
         private void BuildInventoryTab(Transform parent)
         {
-            for (int i = 0; i < 9; i++)
+            // 5 crisp well-spaced categories inset cleanly away from wooden scroll ornaments
+            for (int i = 0; i < 5; i++)
             {
                 int idx = i;
-                float y = -16f - i * 59f;
+                float y = -28f - i * 82f;
                 GameObject fg = new GameObject($"Filter_{i}", typeof(RectTransform));
                 fg.transform.SetParent(parent, false);
-                PlaceTopLeft((RectTransform)fg.transform, 10f, y, 48f, 48f);
+                PlaceTopLeft((RectTransform)fg.transform, 16f, y, 54f, 54f);
                 Image fi = fg.AddComponent<Image>();
+                fi.raycastTarget = true;
                 ApplySliced(fi, _sprSlotSquare, Color.white);
-                fg.AddComponent<Button>().onClick.AddListener(() => { PlayUi(UiSfxId.Click); _invFilterIdx = idx; _pendingAccessorySlotIndex = -1; RefreshInventoryTab(); });
-                CreateChildImage(fg.transform, "Icon", new Vector2(6f, -6f), new Vector2(36f, 36f), _theme != null ? _theme.GetFilterIcon(i) : null, true).raycastTarget = false;
+                Button fBtn = fg.AddComponent<Button>();
+                fBtn.onClick.RemoveAllListeners();
+                fBtn.onClick.AddListener(() =>
+                {
+                    PlayUi(UiSfxId.Click);
+                    _invFilterIdx = idx;
+                    _invSubEquipSlot = EquipSlot.None;
+                    _pendingAccessorySlotIndex = -1;
+                    _selectedInvItemId = string.Empty;
+                    RefreshInventoryTab();
+                });
+                CreateChildImage(fg.transform, "Icon", new Vector2(8f, -8f), new Vector2(38f, 38f), GetFiveTabFilterIcon(i), true).raycastTarget = false;
                 _invFilterFrames[i] = fi;
-                PlaceTopLeft(CreateText(parent, $"FL_{i}", 14, FontStyle.Bold, TextAnchor.MiddleLeft, ColCream, InvFilterNames[i]).rectTransform, 66f, y - 8f, 130f, 32f);
+                PlaceTopLeft(CreateText(parent, $"FL_{i}", 15, FontStyle.Bold, TextAnchor.MiddleLeft, ColCream, InvFilterNames[i]).rectTransform, 80f, y - 10f, 120f, 34f);
             }
 
-            // Sort tabs pulled completely flush against top rim of dark grid recess (4px seamless overlap, zero gap!)
+            // Sort tabs pulled flush against top rim of dark grid recess + right-aligned Gold coin header pill
             string[] sorts = { "Mới", "Tốt nhất", "ABC" };
             for (int i = 0; i < 3; i++)
             {
                 int idx = i;
                 GameObject sg = new GameObject($"Sort_{i}", typeof(RectTransform));
                 sg.transform.SetParent(parent, false);
-                PlaceTopLeft((RectTransform)sg.transform, 210f + i * 162f, -16f, 154f, 46f);
+                PlaceTopLeft((RectTransform)sg.transform, 210f + i * 150f, -16f, 142f, 44f);
                 Image si = sg.AddComponent<Image>();
+                si.raycastTarget = true;
                 ApplySliced(si, _sprTabMatteNormal, ColWoodDark);
-                sg.AddComponent<Button>().onClick.AddListener(() => { PlayUi(UiSfxId.Click); _invSortIdx = idx; RefreshInventoryTab(); });
+                Button sBtn = sg.AddComponent<Button>();
+                sBtn.onClick.RemoveAllListeners();
+                sBtn.onClick.AddListener(() => { PlayUi(UiSfxId.Click); _invSortIdx = idx; RefreshInventoryTab(); });
                 Stretch(CreateText(sg.transform, "Txt", 16, FontStyle.Bold, TextAnchor.MiddleCenter, ColCream, sorts[i]).rectTransform, 4f, 2f, -4f, -2f);
                 _invSortImgs[i] = si;
             }
 
+            GameObject goldPill = new GameObject("Inv_GoldPill", typeof(RectTransform));
+            goldPill.transform.SetParent(parent, false);
+            PlaceTopLeft((RectTransform)goldPill.transform, 916f, -14f, 226f, 40f);
+            Image gpBg = goldPill.AddComponent<Image>();
+            ApplySliced(gpBg, _sprWalnutPanel, ColCocoa);
+            gpBg.raycastTarget = false;
+            _invGoldCoinImg = CreateChildImage(goldPill.transform, "Coin", new Vector2(14f, -8f), new Vector2(24f, 24f), null, true);
+            _invGoldCoinImg.raycastTarget = false;
+            _invGoldText = CreateText(goldPill.transform, "GoldTxt", 17, FontStyle.Bold, TextAnchor.MiddleRight, ColGold, "0 Vàng");
+            PlaceTopLeft(_invGoldText.rectTransform, 44f, -4f, 168f, 32f);
+
+            // Hidden EquipSlot sub-filter chip (shown ONLY when jumping from Bộ Giáp / PK 1 / PK 2!)
+            _invSubChipRoot = new GameObject("Inv_SubFilterChip", typeof(RectTransform));
+            _invSubChipRoot.transform.SetParent(parent, false);
+            PlaceTopLeft((RectTransform)_invSubChipRoot.transform, 210f, -62f, 320f, 32f);
+            Image scBg = _invSubChipRoot.AddComponent<Image>();
+            ApplySliced(scBg, _sprSlotSquareActive, ColWoodDark);
+            scBg.raycastTarget = false;
+            _invSubChipText = CreateText(_invSubChipRoot.transform, "Lbl", 14, FontStyle.Bold, TextAnchor.MiddleLeft, ColGold, "Đang lọc: Bộ Giáp");
+            PlaceTopLeft(_invSubChipText.rectTransform, 14f, -2f, 260f, 28f);
+
+            GameObject clearChip = new GameObject("Btn_ClearSubFilter", typeof(RectTransform));
+            clearChip.transform.SetParent(_invSubChipRoot.transform, false);
+            PlaceTopLeft((RectTransform)clearChip.transform, 282f, -3f, 28f, 26f);
+            Image ccBg = clearChip.AddComponent<Image>();
+            ccBg.color = new Color(0.54f, 0.22f, 0.16f, 0.94f);
+            ccBg.raycastTarget = true;
+            Button ccBtn = clearChip.AddComponent<Button>();
+            ccBtn.onClick.RemoveAllListeners();
+            ccBtn.onClick.AddListener(() =>
+            {
+                PlayUi(UiSfxId.Click);
+                _invSubEquipSlot = EquipSlot.None;
+                _pendingAccessorySlotIndex = -1;
+                RefreshInventoryTab();
+            });
+            Stretch(CreateText(clearChip.transform, "X", 15, FontStyle.Bold, TextAnchor.MiddleCenter, ColCream, "×").rectTransform, 0f, 0f, 0f, 0f);
+            _invSubChipRoot.SetActive(false);
+
             GameObject scrollGo = new GameObject("Inv_ScrollView", typeof(RectTransform));
             scrollGo.transform.SetParent(parent, false);
-            PlaceTopLeft((RectTransform)scrollGo.transform, 210f, -58f, 932f, 396f);
-            ApplySliced(scrollGo.AddComponent<Image>(), _sprWalnutPanel, ColCocoa);
+            _invScrollRt = (RectTransform)scrollGo.transform;
+            PlaceTopLeft(_invScrollRt, 210f, -58f, 932f, 396f);
+            Image scrBg = scrollGo.AddComponent<Image>();
+            ApplySliced(scrBg, _sprWalnutPanel, ColCocoa);
+            scrBg.raycastTarget = true;
             ScrollRect sr = scrollGo.AddComponent<ScrollRect>();
             sr.horizontal = false;
 
@@ -2043,23 +2848,17 @@ namespace ThungLungVanMoc.UI
 
             GameObject content = new GameObject("Content", typeof(RectTransform));
             content.transform.SetParent(viewport.transform, false);
-            RectTransform crt = (RectTransform)content.transform;
-            crt.anchorMin = new Vector2(0f, 1f);
-            crt.anchorMax = new Vector2(1f, 1f);
-            crt.pivot = new Vector2(0.5f, 1f);
-            crt.sizeDelta = new Vector2(0f, 520f);
+            _invGridContent = (RectTransform)content.transform;
+            _invGridContent.anchorMin = new Vector2(0f, 1f);
+            _invGridContent.anchorMax = new Vector2(1f, 1f);
+            _invGridContent.pivot = new Vector2(0.5f, 1f);
+            _invGridContent.anchoredPosition = Vector2.zero;
+            _invGridContent.sizeDelta = new Vector2(0f, 340f);
             GridLayoutGroup glg = content.AddComponent<GridLayoutGroup>();
             glg.cellSize = new Vector2(88f, 88f);
-            glg.spacing = new Vector2(14f, 14f);
-            glg.padding = new RectOffset(14, 14, 14, 14);
-            sr.content = crt;
-
-            for (int i = 0; i < 36; i++)
-            {
-                Image slot = CreateChildImage(content.transform, $"Slot_{i}", Vector2.zero, new Vector2(88f, 88f), _sprSlotSquare, false);
-                slot.type = Image.Type.Sliced;
-                slot.color = new Color(1f, 1f, 1f, 0.80f);
-            }
+            glg.spacing = new Vector2(12f, 12f);
+            glg.padding = new RectOffset(10, 10, 12, 12);
+            sr.content = _invGridContent;
 
             // Calm centered empty-state pill inside grid recess when filtered item count == 0
             _invEmptyNotice = new GameObject("Inv_EmptyNotice", typeof(RectTransform));
@@ -2078,16 +2877,44 @@ namespace ThungLungVanMoc.UI
             GameObject desc = new GameObject("Inv_Desc", typeof(RectTransform));
             desc.transform.SetParent(parent, false);
             PlaceTopLeft((RectTransform)desc.transform, 210f, -468f, 932f, 112f);
-            ApplySliced(desc.AddComponent<Image>(), _sprCreamParchment, Color.white);
+            Image dBg = desc.AddComponent<Image>();
+            ApplySliced(dBg, _sprCreamParchment, Color.white);
+            dBg.raycastTarget = false;
+
             Image invFrame = CreateChildImage(desc.transform, "Frame", new Vector2(18f, -20f), new Vector2(72f, 72f), _sprSlotSquare, false);
             invFrame.type = Image.Type.Sliced;
+            invFrame.raycastTarget = false;
             _invDescIcon = CreateChildImage(invFrame.transform, "Icon", new Vector2(10f, -10f), new Vector2(52f, 52f), null, true);
             _invDescIcon.raycastTarget = false;
 
-            _invDescTitle = CreateText(desc.transform, "Title", 19, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "", useOutline: false);
-            PlaceTopLeft(_invDescTitle.rectTransform, 106f, -16f, 804f, 30f);
-            _invDescBody = CreateText(desc.transform, "Body", 15, FontStyle.Bold, TextAnchor.UpperLeft, ColInk, "", useOutline: false);
-            PlaceTopLeft(_invDescBody.rectTransform, 106f, -50f, 804f, 48f);
+            _invDescTitle = CreateText(desc.transform, "Title", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "", useOutline: false);
+            PlaceTopLeft(_invDescTitle.rectTransform, 104f, -10f, 560f, 26f);
+            _invDescMeta = CreateText(desc.transform, "Meta", 13, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkValue, "", useOutline: false);
+            PlaceTopLeft(_invDescMeta.rectTransform, 104f, -34f, 560f, 20f);
+            _invDescBody = CreateText(desc.transform, "Body", 14, FontStyle.Normal, TextAnchor.UpperLeft, ColInk, "", useOutline: false);
+            _invDescBody.lineSpacing = 1.18f;
+            PlaceTopLeft(_invDescBody.rectTransform, 104f, -56f, 560f, 48f);
+
+            // Contextual right-side action buttons on detail card
+            _invPrimaryActionBtn = CreateInvActionButton(desc.transform, "Btn_Primary", new Vector2(680f, -16f), new Vector2(232f, 36f), out _invPrimaryActionBg, out _invPrimaryActionTxt);
+            _invSecondaryActionBtn = CreateInvActionButton(desc.transform, "Btn_Secondary", new Vector2(680f, -60f), new Vector2(232f, 36f), out _invSecondaryActionBg, out _invSecondaryActionTxt);
+        }
+
+        private Button CreateInvActionButton(Transform parent, string name, Vector2 pos, Vector2 size, out Image bgImg, out Text lblTxt)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(parent, false);
+            PlaceTopLeft((RectTransform)go.transform, pos.x, pos.y, size.x, size.y);
+            bgImg = go.AddComponent<Image>();
+            ApplySliced(bgImg, _sprButtonBase, new Color(0.20f, 0.44f, 0.24f, 1f));
+            bgImg.color = new Color(0.20f, 0.44f, 0.24f, 1f);
+            bgImg.raycastTarget = true;
+            Button btn = go.AddComponent<Button>();
+            btn.targetGraphic = bgImg;
+            lblTxt = CreateText(go.transform, "Lbl", 15, FontStyle.Bold, TextAnchor.MiddleCenter, ColCream, "");
+            Stretch(lblTxt.rectTransform, 6f, 2f, -6f, -2f);
+            go.SetActive(false);
+            return btn;
         }
 
         private void BuildQuestsTab(Transform parent)
@@ -2100,7 +2927,7 @@ namespace ThungLungVanMoc.UI
 
             GameObject scroll = new GameObject("Quest_Scroll", typeof(RectTransform));
             scroll.transform.SetParent(_questListRoot.transform, false);
-            PlaceTopLeft((RectTransform)scroll.transform, 24f, -56f, 1108f, 396f);
+            PlaceTopLeft((RectTransform)scroll.transform, 24f, -56f, 1108f, 386f);
             ApplySliced(scroll.AddComponent<Image>(), _sprWalnutPanel, ColCocoa);
             ScrollRect sr = scroll.AddComponent<ScrollRect>();
             sr.horizontal = false;
@@ -2117,10 +2944,15 @@ namespace ThungLungVanMoc.UI
             crt.anchorMin = new Vector2(0f, 1f);
             crt.anchorMax = new Vector2(1f, 1f);
             crt.pivot = new Vector2(0.5f, 1f);
+            crt.anchoredPosition = Vector2.zero;
+            crt.sizeDelta = Vector2.zero;
             VerticalLayoutGroup vlg = content.AddComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(4, 4, 4, 4);
             vlg.spacing = 10f;
+            vlg.childControlWidth = true;
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
             content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             sr.content = crt;
             _questScrollContent = crt;
@@ -2131,37 +2963,70 @@ namespace ThungLungVanMoc.UI
 
             GameObject sum = new GameObject("Quest_SummaryBar", typeof(RectTransform));
             sum.transform.SetParent(_questListRoot.transform, false);
-            PlaceTopLeft((RectTransform)sum.transform, 24f, -468f, 1108f, 112f);
-            ApplySliced(sum.AddComponent<Image>(), _sprCreamParchment, Color.white);
-            Image sf = CreateChildImage(sum.transform, "Frame", new Vector2(18f, -20f), new Vector2(72f, 72f), _sprSlotSquare, false);
+            PlaceTopLeft((RectTransform)sum.transform, 24f, -456f, 1108f, 108f);
+            Image sumBg = sum.AddComponent<Image>();
+            ApplySliced(sumBg, _sprCreamParchment, Color.white);
+            sumBg.raycastTarget = false;
+            Image sf = CreateChildImage(sum.transform, "Frame", new Vector2(18f, -18f), new Vector2(72f, 72f), _sprSlotSquare, false);
             sf.type = Image.Type.Sliced;
+            sf.raycastTarget = false;
             _questSummaryIconFrame = sf.gameObject;
             _questSummaryIcon = CreateChildImage(sf.transform, "Icon", new Vector2(7f, -7f), new Vector2(58f, 58f), null, true);
             _questSummaryIcon.raycastTarget = false;
-            _questSummaryTitle = CreateText(sum.transform, "Title", 20, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Nhật Ký Nhiệm Vụ", useOutline: false);
+            _questSummaryTitle = CreateText(sum.transform, "Title", 19, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Nhật Ký Nhiệm Vụ", useOutline: false);
             _questSummaryTitleRt = _questSummaryTitle.rectTransform;
-            PlaceTopLeft(_questSummaryTitleRt, 108f, -18f, 960f, 30f);
-            _questSummaryBody = CreateText(sum.transform, "Body", 16, FontStyle.Bold, TextAnchor.UpperLeft, ColInk, "", useOutline: false);
+            PlaceTopLeft(_questSummaryTitleRt, 108f, -14f, 700f, 30f);
+            _questSummaryBody = CreateText(sum.transform, "Body", 14, FontStyle.Bold, TextAnchor.UpperLeft, ColInk, "", useOutline: false);
+            _questSummaryBody.lineSpacing = 1.18f;
             _questSummaryBodyRt = _questSummaryBody.rectTransform;
-            PlaceTopLeft(_questSummaryBodyRt, 108f, -52f, 960f, 44f);
+            PlaceTopLeft(_questSummaryBodyRt, 108f, -46f, 700f, 52f);
+
+            _questSummaryPinBtn = CreateInvActionButton(sum.transform, "Btn_QuestPin", new Vector2(842f, -16f), new Vector2(246f, 36f), out _questSummaryPinBg, out _questSummaryPinTxt);
+            _questSummaryDetailBtn = CreateInvActionButton(sum.transform, "Btn_QuestDetail", new Vector2(842f, -58f), new Vector2(246f, 34f), out Image qdBg, out Text qdTxt);
+            qdBg.color = new Color(0.32f, 0.24f, 0.16f, 1f);
+            qdTxt.text = "Xem chi tiết";
+
+            Text footerHint = CreateText(_questListRoot.transform, "QuestFooterHint", 13, FontStyle.Normal, TextAnchor.MiddleCenter, ColMuted,
+                "[ESC] Đóng Menu · [A] / [D] Đổi Tab · [Click] Chọn · [F / Double-Click] Theo dõi");
+            PlaceTopLeft(footerHint.rectTransform, 24f, -568f, 1108f, 20f);
 
             _questDetailRoot = new GameObject("Quests_DetailView", typeof(RectTransform));
             _questDetailRoot.transform.SetParent(parent, false);
             Stretch((RectTransform)_questDetailRoot.transform, 16f, 16f, -16f, -16f);
-            ApplySliced(_questDetailRoot.AddComponent<Image>(), _sprCreamParchment, Color.white);
+            Image qdrBg = _questDetailRoot.AddComponent<Image>();
+            ApplySliced(qdrBg, _sprCreamParchment, Color.white);
+            qdrBg.raycastTarget = false;
 
             GameObject backGo = new GameObject("Btn_Back", typeof(RectTransform));
             backGo.transform.SetParent(_questDetailRoot.transform, false);
             PlaceTopLeft((RectTransform)backGo.transform, 24f, -20f, 50f, 50f);
-            backGo.AddComponent<Image>().sprite = SpriteOrNull(_theme?.ui_sys_arrow_left) ?? _whiteFallback;
-            backGo.AddComponent<Button>().onClick.AddListener(() => { PlayUi(UiSfxId.Click); _questDetailRoot.SetActive(false); _questListRoot.SetActive(true); RefreshQuestsTab(); });
+            Image bImg = backGo.AddComponent<Image>();
+            bImg.sprite = SpriteOrNull(_theme != null ? _theme.ui_sys_arrow_left : null) ?? _whiteFallback;
+            bImg.raycastTarget = true;
+            Button bBtn = backGo.AddComponent<Button>();
+            bBtn.onClick.RemoveAllListeners();
+            bBtn.onClick.AddListener(() => { PlayUi(UiSfxId.Click); _questDetailRoot.SetActive(false); _questListRoot.SetActive(true); RefreshQuestsTab(); });
 
-            _questDetailTitle = CreateText(_questDetailRoot.transform, "Title", 26, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "", useOutline: false);
-            PlaceTopLeft(_questDetailTitle.rectTransform, 92f, -24f, 980f, 42f);
+            _questDetailTitle = CreateText(_questDetailRoot.transform, "Title", 25, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "", useOutline: false);
+            PlaceTopLeft(_questDetailTitle.rectTransform, 92f, -24f, 710f, 42f);
 
-            PlaceTopLeft(CreateText(_questDetailRoot.transform, "TypeLbl", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Loại:", useOutline: false).rectTransform, 32f, -94f, 120f, 32f);
-            _questDetailType = CreateText(_questDetailRoot.transform, "TypeVal", 18, FontStyle.Bold, TextAnchor.MiddleLeft, new Color(0.45f, 0.24f, 0.08f, 1f), "", useOutline: false);
-            PlaceTopLeft(_questDetailType.rectTransform, 150f, -94f, 360f, 32f);
+            _questDetailPinBtn = CreateInvActionButton(_questDetailRoot.transform, "Btn_DetailPin", new Vector2(828f, -24f), new Vector2(256f, 42f), out _questDetailPinBg, out _questDetailPinTxt);
+
+            PlaceTopLeft(CreateText(_questDetailRoot.transform, "TypeLbl", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Loại:", useOutline: false).rectTransform, 32f, -94f, 60f, 34f);
+
+            GameObject typePill = new GameObject("TypeBadgePill", typeof(RectTransform));
+            typePill.transform.SetParent(_questDetailRoot.transform, false);
+            PlaceTopLeft((RectTransform)typePill.transform, 94f, -94f, 412f, 34f);
+            Image tpBg = typePill.AddComponent<Image>();
+            tpBg.sprite = _whiteFallback;
+            tpBg.color = new Color(0.184f, 0.129f, 0.086f, 0.94f); // warm walnut pill so #8CC9C0 / #F2CA6B pop crisply!
+            tpBg.raycastTarget = false;
+            Outline tpOl = typePill.AddComponent<Outline>();
+            tpOl.effectColor = new Color(0.62f, 0.46f, 0.24f, 0.62f);
+            tpOl.effectDistance = new Vector2(1.2f, -1.2f);
+
+            _questDetailType = CreateText(typePill.transform, "TypeVal", 17, FontStyle.Bold, TextAnchor.MiddleLeft, new Color(0.549f, 0.788f, 0.753f, 1f), "", useOutline: false);
+            Stretch(_questDetailType.rectTransform, 12f, 0f, -12f, 0f);
 
             Image rewIcon = CreateChildImage(_questDetailRoot.transform, "RewIcon", new Vector2(540f, -88f), new Vector2(44f, 44f), _theme?.ui_quest_icon_reward, true);
             rewIcon.raycastTarget = false;
@@ -2174,8 +3039,10 @@ namespace ThungLungVanMoc.UI
             PlaceTopLeft((RectTransform)objList.transform, 32f, -198f, 1020f, 320f);
             VerticalLayoutGroup ovlg = objList.AddComponent<VerticalLayoutGroup>();
             ovlg.spacing = 8f;
+            ovlg.childControlWidth = true;
             ovlg.childControlHeight = false;
             ovlg.childForceExpandWidth = true;
+            ovlg.childForceExpandHeight = false;
             _questObjectivesContent = objList.transform;
             _questDetailRoot.SetActive(false);
         }
@@ -2265,6 +3132,58 @@ namespace ThungLungVanMoc.UI
             _mapPlayerPin.sprite = _theme?.ui_minimap_pin_player;
             _mapPlayerPin.preserveAspect = true;
             _mapPlayerPin.raycastTarget = false;
+
+            // Compact 2x3 Map 1A Village Landmarks Strip pinned inside bottom margin (zero overlap on world map art!)
+            _map1ALandmarkStrip = new GameObject("Map1A_LandmarkStrip", typeof(RectTransform));
+            _map1ALandmarkStrip.transform.SetParent(mapFrame.transform, false);
+            RectTransform lrt = (RectTransform)_map1ALandmarkStrip.transform;
+            lrt.anchorMin = new Vector2(0f, 0f);
+            lrt.anchorMax = new Vector2(1f, 0f);
+            lrt.pivot = new Vector2(0.5f, 0f);
+            lrt.offsetMin = new Vector2(14f, 12f);
+            lrt.offsetMax = new Vector2(-14f, 80f);
+            Image lBg = _map1ALandmarkStrip.AddComponent<Image>();
+            lBg.color = new Color(0.14f, 0.09f, 0.06f, 0.90f);
+            lBg.raycastTarget = false;
+            Outline lOl = _map1ALandmarkStrip.AddComponent<Outline>();
+            lOl.effectColor = new Color(0.82f, 0.65f, 0.34f, 0.72f);
+            lOl.effectDistance = new Vector2(1.2f, -1.2f);
+
+            Text lHdr = CreateText(_map1ALandmarkStrip.transform, "Hdr", 11, FontStyle.Bold, TextAnchor.MiddleLeft, ColGold, "ĐỊA ĐIỂM LÀNG MỘC KHÊ");
+            PlaceTopLeft(lHdr.rectTransform, 14f, -4f, 360f, 18f);
+
+            (string label, Color col)[] villageMarks =
+            {
+                ("Nhà Elen (Tây-Bắc) & Quán Trọ (ĐB)", new Color(0.95f, 0.79f, 0.42f, 1f)),
+                ("Lò Rèn Bram (Đông-Bắc)",       new Color(0.96f, 0.56f, 0.24f, 1f)),
+                ("Dược Sư Lyra (Tây)",           new Color(0.48f, 0.88f, 0.62f, 1f)),
+                ("Khu Chợ Mộc Khê (Đông)",       new Color(0.92f, 0.74f, 0.38f, 1f)),
+                ("Lối sang Rừng Kiếm (Đông)",    new Color(0.54f, 0.92f, 0.88f, 1f)),
+                ("Cổng Đền phía Bắc (Bắc)",      new Color(0.76f, 0.56f, 0.96f, 1f))
+            };
+            for (int m = 0; m < villageMarks.Length; m++)
+            {
+                int colIdx = m % 3;
+                int rowIdx = m / 3;
+                float mx = 14f + colIdx * 268f;
+                float my = -24f - rowIdx * 21f;
+
+                GameObject dot = new GameObject($"Dot_{m}", typeof(RectTransform));
+                dot.transform.SetParent(_map1ALandmarkStrip.transform, false);
+                RectTransform drt = (RectTransform)dot.transform;
+                PlaceTopLeft(drt, mx, my + 5f, 8f, 8f);
+                drt.pivot = new Vector2(0.5f, 0.5f);
+                drt.anchoredPosition = new Vector2(mx + 4f, my - 9f);
+                drt.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                Image dImg = dot.AddComponent<Image>();
+                dImg.color = villageMarks[m].col;
+                dImg.raycastTarget = false;
+
+                Text mt = CreateText(_map1ALandmarkStrip.transform, $"Mark_{m}", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColCream, villageMarks[m].label);
+                mt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                PlaceTopLeft(mt.rectTransform, mx + 15f, my, 250f, 18f);
+            }
+            _map1ALandmarkStrip.SetActive(false);
 
             GameObject desc = new GameObject("Map_DescBar", typeof(RectTransform));
             desc.transform.SetParent(parent, false);
@@ -3262,6 +4181,182 @@ namespace ThungLungVanMoc.UI
                 img.color = fallbackColor;
                 img.enabled = true;
             }
+        }
+
+        private void OpenLoreModal(string title, string body)
+        {
+            BuildLoreModalIfNeeded();
+            if (GameAudioManager.Instance != null)
+                GameAudioManager.Instance.PlayWorldSfx(WorldSfxId.PageTurn, 0.86f, 0.96f, 1.04f);
+            if (_loreModalTitle != null) _loreModalTitle.text = title ?? string.Empty;
+            if (_loreModalBody != null) _loreModalBody.text = body ?? string.Empty;
+            _loreModalOpen = true;
+            if (_loreModalRoot != null)
+            {
+                _loreModalRoot.SetActive(true);
+                _loreModalRoot.transform.SetAsLastSibling();
+            }
+            if (_loreModalScroll != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                _loreModalScroll.verticalNormalizedPosition = 1f;
+            }
+        }
+
+        private void CloseLoreModal()
+        {
+            _loreModalOpen = false;
+            if (_loreModalRoot != null) _loreModalRoot.SetActive(false);
+        }
+
+        private void BuildLoreModalIfNeeded()
+        {
+            if (_loreModalRoot != null || _canvas == null) return;
+
+            _loreModalRoot = new GameObject("Lore_ReadingModal", typeof(RectTransform));
+            _loreModalRoot.transform.SetParent(_canvas.transform, false);
+            Stretch((RectTransform)_loreModalRoot.transform, 0f, 0f, 0f, 0f);
+            Image dim = _loreModalRoot.AddComponent<Image>();
+            dim.sprite = _whiteFallback;
+            dim.color = new Color(0.05f, 0.03f, 0.02f, 0.72f);
+            dim.raycastTarget = true;
+
+            // Dark-walnut framed scroll window (#3D2A1A / #F0E1BE parchment)
+            GameObject frame = new GameObject("ScrollFrame", typeof(RectTransform));
+            frame.transform.SetParent(_loreModalRoot.transform, false);
+            RectTransform frt = (RectTransform)frame.transform;
+            frt.anchorMin = new Vector2(0.5f, 0.5f);
+            frt.anchorMax = new Vector2(0.5f, 0.5f);
+            frt.sizeDelta = new Vector2(720f, 540f);
+            ApplySliced(frame.AddComponent<Image>(), _sprWalnutPanel, ColWoodDark);
+            Shadow fSh = frame.AddComponent<Shadow>();
+            fSh.effectColor = new Color(0.02f, 0.01f, 0.01f, 0.85f);
+            fSh.effectDistance = new Vector2(8f, -10f);
+
+            GameObject parch = new GameObject("ParchmentBody", typeof(RectTransform));
+            parch.transform.SetParent(frame.transform, false);
+            Stretch((RectTransform)parch.transform, 22f, 22f, -22f, -22f);
+            Image pBg = parch.AddComponent<Image>();
+            pBg.sprite = _whiteFallback;
+            pBg.color = new Color(0.941f, 0.882f, 0.745f, 0.99f); // #F0E1BE
+            pBg.raycastTarget = false;
+            Outline pOl = parch.AddComponent<Outline>();
+            pOl.effectColor = new Color(0.54f, 0.39f, 0.22f, 0.88f);
+            pOl.effectDistance = new Vector2(2f, -2f);
+
+            Color inkDark = new Color(0.239f, 0.165f, 0.102f, 1f); // #3D2A1A
+            _loreModalTitle = CreateText(parch.transform, "Title", 24, FontStyle.Bold, TextAnchor.MiddleCenter, inkDark, "", useOutline: false);
+            PlaceTopLeft(_loreModalTitle.rectTransform, 24f, -18f, 628f, 40f);
+
+            GameObject div = new GameObject("Divider", typeof(RectTransform));
+            div.transform.SetParent(parch.transform, false);
+            PlaceTopLeft((RectTransform)div.transform, 52f, -64f, 572f, 2f);
+            Image dImg = div.AddComponent<Image>();
+            dImg.color = new Color(0.45f, 0.31f, 0.18f, 0.55f);
+            dImg.raycastTarget = false;
+
+            GameObject scrollGo = new GameObject("LoreScroll", typeof(RectTransform));
+            scrollGo.transform.SetParent(parch.transform, false);
+            PlaceTopLeft((RectTransform)scrollGo.transform, 28f, -76f, 620f, 344f);
+            _loreModalScroll = scrollGo.AddComponent<ScrollRect>();
+            _loreModalScroll.horizontal = false;
+
+            GameObject vp = new GameObject("Viewport", typeof(RectTransform));
+            vp.transform.SetParent(scrollGo.transform, false);
+            Stretch((RectTransform)vp.transform, 4f, 4f, -4f, -4f);
+            vp.AddComponent<RectMask2D>();
+            _loreModalScroll.viewport = (RectTransform)vp.transform;
+
+            GameObject content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(vp.transform, false);
+            RectTransform crt = (RectTransform)content.transform;
+            crt.anchorMin = new Vector2(0f, 1f);
+            crt.anchorMax = new Vector2(1f, 1f);
+            crt.pivot = new Vector2(0.5f, 1f);
+            crt.anchoredPosition = Vector2.zero;
+            crt.sizeDelta = new Vector2(0f, 240f);
+            VerticalLayoutGroup vlg = content.AddComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(10, 10, 8, 12);
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = true;
+            content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            _loreModalBody = CreateText(content.transform, "Body", 17, FontStyle.Normal, TextAnchor.UpperLeft, inkDark, "", useOutline: false);
+            _loreModalBody.font = GameFontProvider.UiBoldFont;
+            _loreModalBody.lineSpacing = 1.42f;
+            _loreModalBody.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _loreModalBody.verticalOverflow = VerticalWrapMode.Overflow;
+            _loreModalScroll.content = crt;
+
+            GameObject closeGo = new GameObject("Btn_CloseLore", typeof(RectTransform));
+            closeGo.transform.SetParent(parch.transform, false);
+            PlaceTopLeft((RectTransform)closeGo.transform, 238f, -432f, 200f, 46f);
+            Image cBg = closeGo.AddComponent<Image>();
+            ApplySliced(cBg, _sprButtonBase, new Color(0.42f, 0.26f, 0.16f, 1f));
+            cBg.color = new Color(0.42f, 0.26f, 0.16f, 1f);
+            cBg.raycastTarget = true;
+            Button cBtn = closeGo.AddComponent<Button>();
+            cBtn.targetGraphic = cBg;
+            cBtn.onClick.RemoveAllListeners();
+            cBtn.onClick.AddListener(() => { PlayUi(UiSfxId.Click); CloseLoreModal(); });
+            Stretch(CreateText(closeGo.transform, "Txt", 17, FontStyle.Bold, TextAnchor.MiddleCenter, ColCream, "Đóng").rectTransform, 6f, 2f, -6f, -2f);
+
+            _loreModalRoot.SetActive(false);
+        }
+
+        private void RefreshMapSecretMarkers(PlayerProgressState s, Vector2 drawnSz)
+        {
+            if (_mapArtImg == null || s == null) return;
+            for (int i = 0; i < _mapSecretDots.Count; i++)
+            {
+                if (_mapSecretDots[i] != null) Destroy(_mapSecretDots[i]);
+            }
+            _mapSecretDots.Clear();
+
+            // Subtle antique-gold dots ONLY for ALREADY OPENED chests (never spoil unopened!)
+            (string id, Vector2 norm)[] chestPins =
+            {
+                ("chest_1a_windmill",       new Vector2(0.165f, 0.435f)),
+                ("chest_1b_grove_west",     new Vector2(0.460f, 0.660f)),
+                ("chest_1b_altar_back",     new Vector2(0.545f, 0.665f)),
+                ("chest_1c_blossom_secret", new Vector2(0.855f, 0.505f)),
+                ("chest_1c_mist_hollow",    new Vector2(0.768f, 0.495f))
+            };
+            Color antiqueGold = new Color(0.95f, 0.78f, 0.36f, 0.94f);
+            for (int i = 0; i < chestPins.Length; i++)
+            {
+                if (!s.IsChestOpened(chestPins[i].id)) continue;
+                SpawnMapSecretDot($"OpenedChest_{chestPins[i].id}", chestPins[i].norm, drawnSz, 9f, antiqueGold, rotDeg: 45f);
+            }
+
+            // Show Chiến Lang Hắc Sương marker ONLY once encountered or defeated!
+            if (ShadowFangMiniBossController.HasEncounteredOrDefeated)
+            {
+                bool dead = s.IsMiniBossDefeated(ShadowFangMiniBossController.MiniBossId);
+                Color wolfCol = dead ? new Color(0.56f, 0.50f, 0.64f, 0.85f) : new Color(0.76f, 0.36f, 0.98f, 0.98f);
+                SpawnMapSecretDot("MiniBoss_ShadowFang", new Vector2(0.595f, 0.595f), drawnSz, 13f, wolfCol, rotDeg: 45f);
+            }
+        }
+
+        private void SpawnMapSecretDot(string name, Vector2 normPos, Vector2 drawnSz, float size, Color color, float rotDeg)
+        {
+            GameObject dot = new GameObject(name, typeof(RectTransform));
+            dot.transform.SetParent(_mapArtImg.transform, false);
+            RectTransform rt = (RectTransform)dot.transform;
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(size, size);
+            rt.anchoredPosition = new Vector2((normPos.x - 0.5f) * drawnSz.x, (normPos.y - 0.5f) * drawnSz.y);
+            rt.localRotation = Quaternion.Euler(0f, 0f, rotDeg);
+            Image img = dot.AddComponent<Image>();
+            img.sprite = _whiteFallback;
+            img.color = color;
+            img.raycastTarget = false;
+            Outline ol = dot.AddComponent<Outline>();
+            ol.effectColor = new Color(0.10f, 0.06f, 0.04f, 0.92f);
+            ol.effectDistance = new Vector2(1.2f, -1.2f);
+            _mapSecretDots.Add(dot);
         }
 
         private static Sprite SpriteOrNull(Sprite sp) => sp != null ? sp : null;

@@ -28,9 +28,19 @@ namespace ThungLungVanMoc.UI
         private RectTransform _expandedRt;
         private Text _headerTagText;
         private Text _titleText;
+        private RectTransform _titleRt;
+        private RectTransform _dividerRt;
         private Text _stepText;
         private RectTransform _stepTextRt;
+        private Text _subHintText;
+        private RectTransform _subHintRt;
         private Button _minimizeBtn;
+
+        // Snapshot to eliminate stale HUD tracker displays!
+        private string _lastTrackedId = string.Empty;
+        private int _lastStepIdx = -2;
+        private int _lastStepCur = -1;
+        private bool _lastStarterHint;
 
         // Collapsed compact pill UI
         private GameObject _collapsedPill;
@@ -137,7 +147,7 @@ namespace ThungLungVanMoc.UI
 
             string scene = SceneManager.GetActiveScene().name;
             bool onGameplay = GameSaveSystem.IsGameplayScene(scene);
-            bool hideForOverlay = EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying;
+            bool hideForOverlay = EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || Map1AEconomyHud.IsOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsPlayingCutscene;
 
             QuestEntryData tracked = QuestSystem.HasInstance ? QuestSystem.Instance.GetPrimaryTrackedQuest() : null;
             bool showStarterHint = tracked == null &&
@@ -157,9 +167,29 @@ namespace ThungLungVanMoc.UI
                 _rootRt.anchoredPosition = new Vector2(-24f, clockShowing ? -108f : -22f);
             }
 
-            if (_dirty)
+            string tId = tracked != null ? tracked.questId : string.Empty;
+            int stepIdx = -1;
+            int stepCur = 0;
+            if (tracked != null && tracked.objectives != null)
+            {
+                for (int i = 0; i < tracked.objectives.Count; i++)
+                {
+                    if (tracked.objectives[i] != null && !tracked.objectives[i].completed)
+                    {
+                        stepIdx = i;
+                        stepCur = tracked.objectives[i].current;
+                        break;
+                    }
+                }
+            }
+
+            if (_dirty || tId != _lastTrackedId || stepIdx != _lastStepIdx || stepCur != _lastStepCur || showStarterHint != _lastStarterHint)
             {
                 _dirty = false;
+                _lastTrackedId = tId;
+                _lastStepIdx = stepIdx;
+                _lastStepCur = stepCur;
+                _lastStarterHint = showStarterHint;
                 RebuildContent(tracked, showStarterHint);
             }
         }
@@ -169,8 +199,8 @@ namespace ThungLungVanMoc.UI
             if (quest == null && starterHint)
             {
                 _headerTagText.text = "NHIỆM VỤ CHÍNH · CHƯƠNG 1";
-                _titleText.text = "Ngôi Làng Bị Lãng Quên";
-                SetStepText("◆ Nói chuyện với Trưởng làng Elen ở Quảng Trường [E]", isTurnInStep: false);
+                _headerTagText.color = new Color(0.95f, 0.79f, 0.42f, 1f); // #F2CA6B
+                LayoutTrackerCard("Ngôi Làng Bị Lãng Quên", "◆ Nói chuyện với Trưởng làng Elen ở Quảng Trường [E]", string.Empty, isTurnInStep: false);
                 _collapsedLabelText.text = "◆ Nhiệm vụ (Mới)   +";
                 ApplyCollapsedVisual();
                 return;
@@ -190,16 +220,16 @@ namespace ThungLungVanMoc.UI
                 }
             }
 
-            string catPrefix = quest.category == QuestCategory.MainCombat
-                ? "NHIỆM VỤ CHÍNH"
-                : "NHIỆM VỤ PHỤ";
-
-            _titleText.text = quest.title;
+            bool isMain = quest.category == QuestCategory.MainCombat;
+            string catPrefix = isMain ? "NHIỆM VỤ CHÍNH" : "NHIỆM VỤ PHỤ";
+            _headerTagText.color = isMain
+                ? new Color(0.95f, 0.79f, 0.42f, 1f)  // #F2CA6B
+                : new Color(0.55f, 0.79f, 0.75f, 1f); // #8CC9C0
 
             if (totalSteps == 0 || activeIdx < 0)
             {
-                _headerTagText.text = $"{catPrefix} · HOÀN TẤT";
-                SetStepText("✓ Nhiệm vụ đã hoàn thành", isTurnInStep: true);
+                _headerTagText.text = catPrefix;
+                LayoutTrackerCard(quest.title, "✓ Nhiệm vụ đã hoàn thành", string.Empty, isTurnInStep: true);
                 _collapsedLabelText.text = "✓ Nhiệm vụ   +";
                 ApplyCollapsedVisual();
                 return;
@@ -209,13 +239,20 @@ namespace ThungLungVanMoc.UI
             bool isTurnIn = totalSteps > 1 && activeIdx == totalSteps - 1;
             int stepNumber = activeIdx + 1;
 
-            _headerTagText.text = isTurnIn
-                ? $"{catPrefix} · BƯỚC {stepNumber}/{totalSteps} (TRẢ NV)"
-                : $"{catPrefix} · BƯỚC {stepNumber}/{totalSteps}";
+            if (isMain && totalSteps > 0)
+                _headerTagText.text = isTurnIn
+                    ? $"{catPrefix} · BƯỚC {stepNumber}/{totalSteps}"
+                    : $"{catPrefix} · BƯỚC {stepNumber}/{totalSteps}";
+            else
+                _headerTagText.text = catPrefix;
 
             string prefix = isTurnIn ? "★" : "◆";
             string counter = currentObj.required > 1 ? $" ({currentObj.current}/{currentObj.required})" : string.Empty;
-            SetStepText($"{prefix} {currentObj.description}{counter}", isTurnInStep: isTurnIn);
+            string subHint = (quest.questId == QuestSystem.QuestCh1TempleBoss && isTurnIn)
+                ? "Tùy chọn: Về Làng Mộc Khê báo tin cho Trưởng làng Elen"
+                : string.Empty;
+
+            LayoutTrackerCard(quest.title, $"{prefix} {currentObj.description}{counter}", subHint, isTurnInStep: isTurnIn);
 
             _collapsedLabelText.text = isTurnIn
                 ? $"★ Nhiệm vụ ({stepNumber}/{totalSteps})   +"
@@ -224,18 +261,67 @@ namespace ThungLungVanMoc.UI
             ApplyCollapsedVisual();
         }
 
-        private void SetStepText(string text, bool isTurnInStep)
+        private void LayoutTrackerCard(string title, string stepStr, string subHintStr, bool isTurnInStep)
         {
-            _stepText.text = text;
+            const float cardW = 412f;
+            const float padX = 16f;
+            const float headerMaxW = cardW - padX - 48f; // generous room before minimize button
+            const float textMaxW = cardW - padX * 2f;
+
+            _titleText.text = title ?? string.Empty;
+            _stepText.text = stepStr ?? string.Empty;
             _stepText.color = isTurnInStep
                 ? new Color(1.00f, 0.88f, 0.48f, 1f)
                 : new Color(0.96f, 0.94f, 0.88f, 1f);
 
-            // Dynamically fit 1-line vs 2-line wrapped active step so the tracker stays ultra-compact
-            int approxLines = text.Length > 40 ? 2 : 1;
-            float stepHeight = approxLines == 1 ? 26f : 48f;
-            _stepTextRt.sizeDelta = new Vector2(336f, stepHeight);
-            _expandedRt.sizeDelta = new Vector2(368f, 76f + stepHeight);
+            bool hasSub = !string.IsNullOrEmpty(subHintStr);
+            if (_subHintText != null)
+            {
+                _subHintText.gameObject.SetActive(hasSub);
+                _subHintText.text = subHintStr ?? string.Empty;
+            }
+
+            // Compute exact wrapped heights for ALL 4 labels (header + title + step + optional subhint)
+            RectTransform headerRt = _headerTagText.rectTransform;
+            float headerH = Mathf.Max(18f, MeasureWrappedHeight(_headerTagText, headerMaxW) + 2f);
+            float titleH = Mathf.Max(24f, MeasureWrappedHeight(_titleText, headerMaxW) + 3f);
+            float stepH = Mathf.Max(22f, MeasureWrappedHeight(_stepText, textMaxW) + 4f);
+            float subH = hasSub ? Mathf.Max(18f, MeasureWrappedHeight(_subHintText, textMaxW) + 3f) : 0f;
+
+            float y = 11f;
+            headerRt.anchoredPosition = new Vector2(padX, -y);
+            headerRt.sizeDelta = new Vector2(headerMaxW, headerH);
+            y += headerH + 3f;
+
+            _titleRt.anchoredPosition = new Vector2(padX, -y);
+            _titleRt.sizeDelta = new Vector2(headerMaxW, titleH);
+            y += titleH + 6f;
+
+            _dividerRt.anchoredPosition = new Vector2(0f, -y);
+            y += 2f + 7f;
+
+            _stepTextRt.anchoredPosition = new Vector2(padX, -y);
+            _stepTextRt.sizeDelta = new Vector2(textMaxW, stepH);
+            y += stepH;
+
+            if (hasSub && _subHintRt != null)
+            {
+                y += 4f;
+                _subHintRt.anchoredPosition = new Vector2(padX, -y);
+                _subHintRt.sizeDelta = new Vector2(textMaxW, subH);
+                y += subH;
+            }
+
+            y += 12f;
+            _expandedRt.sizeDelta = new Vector2(cardW, y);
+            _rootRt.sizeDelta = new Vector2(cardW, y);
+        }
+
+        private static float MeasureWrappedHeight(Text t, float maxWidth)
+        {
+            if (t == null || string.IsNullOrEmpty(t.text)) return 0f;
+            TextGenerationSettings settings = t.GetGenerationSettings(new Vector2(maxWidth, 0f));
+            return Mathf.Ceil(t.cachedTextGeneratorForLayout.GetPreferredHeight(t.text, settings) / Mathf.Max(0.01f, t.pixelsPerUnit));
         }
 
         private void ApplyCollapsedVisual()
@@ -300,9 +386,14 @@ namespace ThungLungVanMoc.UI
             bg.raycastTarget = false;
 
             _headerTagText = CreateTopLabel(_expandedPanel.transform, "HeaderTag", boldFont, 12,
-                new Vector2(16f, -10f), new Vector2(302f, 18f), new Color(0.94f, 0.78f, 0.40f, 0.96f));
-            _titleText = CreateTopLabel(_expandedPanel.transform, "QuestTitle", displayFont, 19,
-                new Vector2(16f, -29f), new Vector2(302f, 26f), new Color(1.0f, 0.96f, 0.84f, 1f));
+                new Vector2(16f, -11f), new Vector2(348f, 18f), new Color(0.95f, 0.79f, 0.42f, 1f));
+            _headerTagText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _headerTagText.verticalOverflow = VerticalWrapMode.Truncate;
+            _titleText = CreateTopLabel(_expandedPanel.transform, "QuestTitle", displayFont, 18,
+                new Vector2(16f, -32f), new Vector2(348f, 26f), new Color(1.0f, 0.96f, 0.84f, 1f));
+            _titleText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _titleText.verticalOverflow = VerticalWrapMode.Truncate;
+            _titleRt = _titleText.rectTransform;
 
             // Tactile Minimize Button ('−') at top-right of tracker
             GameObject minGo = new GameObject("Btn_MinimizeQuest", typeof(RectTransform));
@@ -346,25 +437,25 @@ namespace ThungLungVanMoc.UI
             // Hairline gold divider
             GameObject div = new GameObject("Divider", typeof(RectTransform));
             div.transform.SetParent(_expandedPanel.transform, false);
-            RectTransform drt = (RectTransform)div.transform;
-            drt.anchorMin = new Vector2(0f, 1f);
-            drt.anchorMax = new Vector2(1f, 1f);
-            drt.pivot = new Vector2(0.5f, 1f);
-            drt.anchoredPosition = new Vector2(0f, -59f);
-            drt.sizeDelta = new Vector2(-32f, 1.5f);
+            _dividerRt = (RectTransform)div.transform;
+            _dividerRt.anchorMin = new Vector2(0f, 1f);
+            _dividerRt.anchorMax = new Vector2(1f, 1f);
+            _dividerRt.pivot = new Vector2(0.5f, 1f);
+            _dividerRt.anchoredPosition = new Vector2(0f, -61f);
+            _dividerRt.sizeDelta = new Vector2(-32f, 1.5f);
             Image dImg = div.AddComponent<Image>();
             dImg.color = new Color(0.84f, 0.67f, 0.34f, 0.38f);
             dImg.raycastTarget = false;
 
-            // Single active objective step text
+            // Single active objective step text (dynamic wrapped height, zero overlap!)
             GameObject stepGo = new GameObject("ActiveObjectiveStep", typeof(RectTransform));
             stepGo.transform.SetParent(_expandedPanel.transform, false);
             _stepTextRt = (RectTransform)stepGo.transform;
             _stepTextRt.anchorMin = new Vector2(0f, 1f);
             _stepTextRt.anchorMax = new Vector2(0f, 1f);
             _stepTextRt.pivot = new Vector2(0f, 1f);
-            _stepTextRt.anchoredPosition = new Vector2(16f, -66f);
-            _stepTextRt.sizeDelta = new Vector2(336f, 28f);
+            _stepTextRt.anchoredPosition = new Vector2(16f, -69f);
+            _stepTextRt.sizeDelta = new Vector2(356f, 28f);
 
             CrispUiText st = stepGo.AddComponent<CrispUiText>();
             st.font = bodyFont;
@@ -372,7 +463,7 @@ namespace ThungLungVanMoc.UI
             st.fontStyle = FontStyle.Normal;
             st.alignment = TextAnchor.UpperLeft;
             st.horizontalOverflow = HorizontalWrapMode.Wrap;
-            st.verticalOverflow = VerticalWrapMode.Overflow;
+            st.verticalOverflow = VerticalWrapMode.Truncate;
             st.lineSpacing = 1.18f;
             st.color = new Color(0.96f, 0.94f, 0.88f, 1f);
             st.raycastTarget = false;
@@ -381,6 +472,29 @@ namespace ThungLungVanMoc.UI
             ssh.effectColor = new Color(0.04f, 0.03f, 0.02f, 0.90f);
             ssh.effectDistance = new Vector2(1.1f, -1.1f);
             _stepText = st;
+
+            // Optional secondary post-boss turn-in hint
+            GameObject subGo = new GameObject("OptionalSubHint", typeof(RectTransform));
+            subGo.transform.SetParent(_expandedPanel.transform, false);
+            _subHintRt = (RectTransform)subGo.transform;
+            _subHintRt.anchorMin = new Vector2(0f, 1f);
+            _subHintRt.anchorMax = new Vector2(0f, 1f);
+            _subHintRt.pivot = new Vector2(0f, 1f);
+            _subHintRt.anchoredPosition = new Vector2(16f, -100f);
+            _subHintRt.sizeDelta = new Vector2(356f, 22f);
+
+            CrispUiText sbt = subGo.AddComponent<CrispUiText>();
+            sbt.font = bodyFont;
+            sbt.fontSize = 12;
+            sbt.fontStyle = FontStyle.Italic;
+            sbt.alignment = TextAnchor.UpperLeft;
+            sbt.horizontalOverflow = HorizontalWrapMode.Wrap;
+            sbt.verticalOverflow = VerticalWrapMode.Truncate;
+            sbt.lineSpacing = 1.12f;
+            sbt.color = new Color(0.84f, 0.78f, 0.64f, 0.86f);
+            sbt.raycastTarget = false;
+            _subHintText = sbt;
+            subGo.SetActive(false);
         }
 
         private void BuildCollapsedPill(Transform parent)

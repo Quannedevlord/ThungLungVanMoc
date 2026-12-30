@@ -70,9 +70,20 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
+        private bool _onValidateQueued;
+
         private void OnValidate()
         {
-            ApplySettings();
+#if UNITY_EDITOR
+            if (_onValidateQueued) return;
+            _onValidateQueued = true;
+            UnityEditor.EditorApplication.delayCall += () =>
+            {
+                _onValidateQueued = false;
+                if (this == null) return;
+                ApplySettings();
+            };
+#endif
         }
 
         /// <summary>

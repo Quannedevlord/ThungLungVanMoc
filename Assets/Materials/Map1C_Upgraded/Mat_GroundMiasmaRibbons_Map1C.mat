@@ -34,7 +34,7 @@ Material:
     m_Colors:
     - _DriftSpeed: {r: 0.3, g: -0.04, b: 0, a: 0}
     - _EdgeAccent: {r: 0.18, g: 0.34, b: 0.52, a: 1}
-    - _MapHalfSize: {r: 18, g: 13, b: 0, a: 0}
+    - _MapHalfSize: {r: 23, g: 17, b: 0, a: 0}
     - _PlazaCenter: {r: 0.5, g: -0.5, b: 0, a: 0}
     - _RibbonColor: {r: 0.36, g: 0.22, b: 0.5, a: 1}
   m_BuildTextureStacks: []

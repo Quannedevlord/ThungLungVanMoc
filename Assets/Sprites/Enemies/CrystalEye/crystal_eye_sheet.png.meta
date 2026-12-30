@@ -1,0 +1,1070 @@
+fileFormatVersion: 2
+guid: d40fa7972632c904f8ea9707029fae83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7370329862445255630
+    second: crystal_eye_sheet_0
+  - first:
+      213: 866063250062106483
+    second: crystal_eye_sheet_1
+  - first:
+      213: -2777106842046450511
+    second: crystal_eye_sheet_2
+  - first:
+      213: 7587263329297717408
+    second: crystal_eye_sheet_3
+  - first:
+      213: -7414610477586889798
+    second: crystal_eye_sheet_4
+  - first:
+      213: 6851591713323636883
+    second: crystal_eye_sheet_5
+  - first:
+      213: 4015849800715935856
+    second: crystal_eye_sheet_6
+  - first:
+      213: -2281645015912391290
+    second: crystal_eye_sheet_7
+  - first:
+      213: -4025384500949914731
+    second: crystal_eye_sheet_8
+  - first:
+      213: 5401609953688566823
+    second: crystal_eye_sheet_9
+  - first:
+      213: -2855027494681574881
+    second: crystal_eye_sheet_10
+  - first:
+      213: 5946801508465286130
+    second: crystal_eye_sheet_11
+  - first:
+      213: 7069495981019279311
+    second: crystal_eye_sheet_12
+  - first:
+      213: -2331140848026855162
+    second: crystal_eye_sheet_13
+  - first:
+      213: 7239009514209846897
+    second: crystal_eye_sheet_14
+  - first:
+      213: -8357032732644144447
+    second: crystal_eye_sheet_15
+  - first:
+      213: 8076730275868168664
+    second: crystal_eye_sheet_16
+  - first:
+      213: -572449413703357308
+    second: crystal_eye_sheet_17
+  - first:
+      213: -7050337773466373311
+    second: crystal_eye_sheet_18
+  - first:
+      213: 5734592041733429777
+    second: crystal_eye_sheet_19
+  - first:
+      213: -4977826009103571073
+    second: crystal_eye_sheet_20
+  - first:
+      213: 2919592125414963130
+    second: crystal_eye_sheet_21
+  - first:
+      213: -3154321154802846281
+    second: crystal_eye_sheet_22
+  - first:
+      213: -2437157924860104428
+    second: crystal_eye_sheet_23
+  - first:
+      213: 8868169305975979094
+    second: crystal_eye_sheet_24
+  - first:
+      213: -3603793729197721639
+    second: crystal_eye_sheet_25
+  - first:
+      213: -7364525827683676997
+    second: crystal_eye_sheet_26
+  - first:
+      213: -6680234122754408722
+    second: crystal_eye_sheet_27
+  - first:
+      213: 682351186307193953
+    second: crystal_eye_sheet_28
+  - first:
+      213: 4457527031761279158
+    second: crystal_eye_sheet_29
+  - first:
+      213: 9020473653460514579
+    second: crystal_eye_sheet_30
+  - first:
+      213: -3839552990820540724
+    second: crystal_eye_sheet_31
+  - first:
+      213: 4755231227840373507
+    second: crystal_eye_sheet_32
+  - first:
+      213: 6877007622665505487
+    second: crystal_eye_sheet_33
+  - first:
+      213: -3450519179908623155
+    second: crystal_eye_sheet_34
+  - first:
+      213: -5507146527392716135
+    second: crystal_eye_sheet_35
+  - first:
+      213: 6737205785209568702
+    second: crystal_eye_sheet_36
+  - first:
+      213: -5573799966502349626
+    second: crystal_eye_sheet_37
+  - first:
+      213: 4181182119611643807
+    second: crystal_eye_sheet_38
+  - first:
+      213: -302868684006034510
+    second: crystal_eye_sheet_39
+  - first:
+      213: -3127017043264390080
+    second: crystal_eye_sheet_40
+  - first:
+      213: -9192593981814486335
+    second: crystal_eye_sheet_41
+  - first:
+      213: -2761475175027170815
+    second: crystal_eye_sheet_42
+  - first:
+      213: 3035503139583913055
+    second: crystal_eye_sheet_43
+  - first:
+      213: -5512792127163928256
+    second: crystal_eye_sheet_44
+  - first:
+      213: -6113771569187318677
+    second: crystal_eye_sheet_45
+  - first:
+      213: -4341576843006271677
+    second: crystal_eye_sheet_46
+  - first:
+      213: 7400384913964847598
+    second: crystal_eye_sheet_47
+  - first:
+      213: 1862882245254963642
+    second: crystal_eye_sheet_48
+  - first:
+      213: 7647907614183433225
+    second: crystal_eye_sheet_49
+  - first:
+      213: 178247305954600989
+    second: crystal_eye_sheet_50
+  - first:
+      213: 5744988153283226680
+    second: crystal_eye_sheet_51
+  - first:
+      213: -3135951512685634147
+    second: crystal_eye_sheet_52
+  - first:
+      213: 8284887256482338664
+    second: crystal_eye_sheet_53
+  - first:
+      213: 6115683537503198850
+    second: crystal_eye_sheet_54
+  - first:
+      213: -3755655483634704776
+    second: crystal_eye_sheet_55
+  - first:
+      213: 1619830824380278352
+    second: crystal_eye_sheet_56
+  - first:
+      213: 8019211872312324849
+    second: crystal_eye_sheet_57
+  - first:
+      213: -6037172524483500626
+    second: crystal_eye_sheet_58
+  - first:
+      213: 3519983580309178324
+    second: crystal_eye_sheet_59
+  - first:
+      213: 6368722764409153467
+    second: crystal_eye_sheet_60
+  - first:
+      213: -4673609137786851827
+    second: crystal_eye_sheet_61
+  - first:
+      213: -1589248893096569603
+    second: crystal_eye_sheet_62
+  - first:
+      213: -5071934698955722229
+    second: crystal_eye_sheet_63
+  - first:
+      213: -4419253835891425817
+    second: crystal_eye_sheet_64
+  - first:
+      213: -4231263548722366838
+    second: crystal_eye_sheet_65
+  - first:
+      213: -8444260999858229726
+    second: crystal_eye_sheet_66
+  - first:
+      213: 1316147866293425766
+    second: crystal_eye_sheet_67
+  - first:
+      213: -6768033441946612827
+    second: crystal_eye_sheet_68
+  - first:
+      213: 4420695441567531228
+    second: crystal_eye_sheet_69
+  - first:
+      213: -2799192009435546826
+    second: crystal_eye_sheet_70
+  - first:
+      213: 2892310030762304488
+    second: crystal_eye_sheet_71
+  - first:
+      213: -5613493472361520480
+    second: crystal_eye_sheet_72
+  - first:
+      213: -5656518266983888039
+    second: crystal_eye_sheet_73
+  - first:
+      213: -1962413792668792078
+    second: crystal_eye_sheet_74
+  - first:
+      213: 7661721017997809091
+    second: crystal_eye_sheet_75
+  - first:
+      213: 1132981198814178944
+    second: crystal_eye_sheet_76
+  - first:
+      213: 6427602642192519417
+    second: crystal_eye_sheet_77
+  - first:
+      213: 427110600119111200
+    second: crystal_eye_sheet_78
+  - first:
+      213: -1492510031856683975
+    second: crystal_eye_sheet_79
+  - first:
+      213: -3869694089942508915
+    second: crystal_eye_sheet_80
+  - first:
+      213: -715983187312676817
+    second: crystal_eye_sheet_81
+  - first:
+      213: 7911007385500073186
+    second: crystal_eye_sheet_82
+  - first:
+      213: 2479827781066452362
+    second: crystal_eye_sheet_83
+  - first:
+      213: -7895900991649629363
+    second: crystal_eye_sheet_84
+  - first:
+      213: -7256568448247135709
+    second: crystal_eye_sheet_85
+  - first:
+      213: 9167841646987764322
+    second: crystal_eye_sheet_86
+  - first:
+      213: 4714105884793805012
+    second: crystal_eye_sheet_87
+  - first:
+      213: -8372555720426663216
+    second: crystal_eye_sheet_88
+  - first:
+      213: -4272863724394951184
+    second: crystal_eye_sheet_89
+  - first:
+      213: -9218226603691159190
+    second: crystal_eye_sheet_90
+  - first:
+      213: -8228495781420063953
+    second: crystal_eye_sheet_91
+  - first:
+      213: 6220393105587574625
+    second: crystal_eye_sheet_92
+  - first:
+      213: 7466089498697907728
+    second: crystal_eye_sheet_93
+  - first:
+      213: 3387087655099201090
+    second: crystal_eye_sheet_94
+  - first:
+      213: -5369177158375858555
+    second: crystal_eye_sheet_95
+  - first:
+      213: -6376201460430854627
+    second: crystal_eye_sheet_96
+  - first:
+      213: 5780748678800944723
+    second: crystal_eye_sheet_97
+  - first:
+      213: 1770462765182379345
+    second: crystal_eye_sheet_98
+  - first:
+      213: 7112025661184073089
+    second: crystal_eye_sheet_99
+  - first:
+      213: 4482428010915258276
+    second: crystal_eye_sheet_100
+  - first:
+      213: -8207066853939278404
+    second: crystal_eye_sheet_101
+  - first:
+      213: -3361948408966724819
+    second: crystal_eye_sheet_102
+  - first:
+      213: -2501100093103657186
+    second: crystal_eye_sheet_103
+  - first:
+      213: 3076515644561745844
+    second: crystal_eye_sheet_104
+  - first:
+      213: -7803088553241982074
+    second: crystal_eye_sheet_105
+  - first:
+      213: 2546124500579438495
+    second: crystal_eye_sheet_106
+  - first:
+      213: -5415172951778851375
+    second: crystal_eye_sheet_107
+  - first:
+      213: -487925565082214854
+    second: crystal_eye_sheet_108
+  - first:
+      213: 8596814357202135056
+    second: crystal_eye_sheet_109
+  - first:
+      213: 1785254388143689633
+    second: crystal_eye_sheet_110
+  - first:
+      213: 5399832497600674271
+    second: crystal_eye_sheet_111
+  - first:
+      213: 2670143057362433148
+    second: crystal_eye_sheet_112
+  - first:
+      213: -8717336147424508913
+    second: crystal_eye_sheet_113
+  - first:
+      213: -1750130223667059085
+    second: crystal_eye_sheet_114
+  - first:
+      213: 8585067965353978324
+    second: crystal_eye_sheet_115
+  - first:
+      213: 193922083283852687
+    second: crystal_eye_sheet_116
+  - first:
+      213: -7394301813328556409
+    second: crystal_eye_sheet_117
+  - first:
+      213: 4082215093530295525
+    second: crystal_eye_sheet_118
+  - first:
+      213: 2436385842452932795
+    second: crystal_eye_sheet_119
+  - first:
+      213: 8363349486390257623
+    second: crystal_eye_sheet_120
+  - first:
+      213: 1026550367506276763
+    second: crystal_eye_sheet_121
+  - first:
+      213: 7380187881596405078
+    second: crystal_eye_sheet_122
+  - first:
+      213: -1234858626763542144
+    second: crystal_eye_sheet_123
+  - first:
+      213: 8338369854144231325
+    second: crystal_eye_sheet_124
+  - first:
+      213: -554233690154967901
+    second: crystal_eye_sheet_125
+  - first:
+      213: 1649907142081541660
+    second: crystal_eye_sheet_126
+  - first:
+      213: 1329045351845222623
+    second: crystal_eye_sheet_127
+  - first:
+      213: 5181690012584758770
+    second: crystal_eye_sheet_128
+  - first:
+      213: -2797324926482462565
+    second: crystal_eye_sheet_129
+  - first:
+      213: 3145025971670008716
+    second: crystal_eye_sheet_130
+  - first:
+      213: -6335556714795110511
+    second: crystal_eye_sheet_131
+  - first:
+      213: 1505123277088120573
+    second: crystal_eye_sheet_132
+  - first:
+      213: -5589086044078601935
+    second: crystal_eye_sheet_133
+  - first:
+      213: 2872393088932093111
+    second: crystal_eye_sheet_134
+  - first:
+      213: -1638493040715207592
+    second: crystal_eye_sheet_135
+  - first:
+      213: -9100165161964014893
+    second: crystal_eye_sheet_136
+  - first:
+      213: 5950952853405193195
+    second: crystal_eye_sheet_137
+  - first:
+      213: -5687995966558804071
+    second: crystal_eye_sheet_138
+  - first:
+      213: 2125424055558180499
+    second: crystal_eye_sheet_139
+  - first:
+      213: -7182583889489001630
+    second: crystal_eye_sheet_140
+  - first:
+      213: -5223876528534651798
+    second: crystal_eye_sheet_141
+  - first:
+      213: 6316330062401493806
+    second: crystal_eye_sheet_142
+  - first:
+      213: -1086080345859399057
+    second: crystal_eye_sheet_143
+  - first:
+      213: -1497819487942512085
+    second: crystal_eye_sheet_144
+  - first:
+      213: 4286428468925528118
+    second: crystal_eye_sheet_145
+  - first:
+      213: 2704295387109680017
+    second: crystal_eye_sheet_146
+  - first:
+      213: -1576854631363918527
+    second: crystal_eye_sheet_147
+  - first:
+      213: 1723186201252782927
+    second: crystal_eye_sheet_148
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crystal_eye_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b07495831eb9754e8ac880769f67801
+      internalID: -197173586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_idle_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e770783e070876498ac5ef789477bbf
+      internalID: 475274635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_idle_2
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea1e9582f4d26945b4993a774b2c539
+      internalID: 135811143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_idle_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e232dfb1bfc338b4286c7ffb85666dc1
+      internalID: -2130203497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_idle_4
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34a8176c4716cfa47ab51f541307ca7f
+      internalID: -1404421087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_idle_5
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 300
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b356749c68a0f0d4d8e82c5fa765773c
+      internalID: 756641010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ebf880201666b43a17f7bc5e9f9001
+      internalID: -1992062728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca21916818a9d534bac94e0b24ccd74c
+      internalID: 1563843016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_2
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a763530053b3145a04e9b06c908dd3
+      internalID: -1487172707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6338951e9b4bad44f94e00bbb3e78ba8
+      internalID: -1655700657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_4
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96c9d874a9dd1d64688b66cddf4a81ff
+      internalID: -1842489284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_attack_5
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 200
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11b4f6006b9922c4fa9a5ff4730b39f2
+      internalID: 1461316343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_hurt_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 100
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ce04320e78ab294b98ab5bedf66b503
+      internalID: 1308262072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_hurt_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 100
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7af14d87ae4e7e343b9d54ac594b1080
+      internalID: -160918653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_hurt_2
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 100
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edb6e7ff7477b714e9476fae715d91b5
+      internalID: 582224736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_hurt_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 100
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82a7e063004b61f44a4411e686c6aa50
+      internalID: -1853825996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c85620568943cf4499cd1f1729f0a4ff
+      internalID: -958806949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f6e987cb8831e440b65284e2f0713c8
+      internalID: -1286624399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_2
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f90da03731a56447a549cec67844ffc
+      internalID: -1468321703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b8f5e4c4e3b0f14da9694dad6c93eec
+      internalID: -1327583880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_4
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61bab3addce8fd45a595569505ad988
+      internalID: -1671012382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crystal_eye_death_5
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4ba58a5ef070934a91038da25d3f1da
+      internalID: -690896971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 71a812dbbc7526d46be52a3f8b49c30e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crystal_eye_attack_0: -1992062728
+      crystal_eye_attack_1: 1563843016
+      crystal_eye_attack_2: -1487172707
+      crystal_eye_attack_3: -1655700657
+      crystal_eye_attack_4: -1842489284
+      crystal_eye_attack_5: 1461316343
+      crystal_eye_death_0: -958806949
+      crystal_eye_death_1: -1286624399
+      crystal_eye_death_2: -1468321703
+      crystal_eye_death_3: -1327583880
+      crystal_eye_death_4: -1671012382
+      crystal_eye_death_5: -690896971
+      crystal_eye_hurt_0: 1308262072
+      crystal_eye_hurt_1: -160918653
+      crystal_eye_hurt_2: 582224736
+      crystal_eye_hurt_3: -1853825996
+      crystal_eye_idle_0: -197173586
+      crystal_eye_idle_1: 475274635
+      crystal_eye_idle_2: 135811143
+      crystal_eye_idle_3: -2130203497
+      crystal_eye_idle_4: -1404421087
+      crystal_eye_idle_5: 756641010
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

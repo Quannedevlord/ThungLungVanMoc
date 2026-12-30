@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f767904209d544aa72706243f8c88f, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDatabaseSO
+  goldCoinIcon: {fileID: 21300000, guid: 2accdd6eaa98d0b4da951cf67bfb965b, type: 3}
+  items:
+  - {fileID: 11400000, guid: 631e3fbfc7581b842bcd0bfdddd1f3fe, type: 2}
+  - {fileID: 11400000, guid: 1ff3ccdaf636c1b4dacd53ec311cdd62, type: 2}
+  - {fileID: 11400000, guid: be829129c37bcbb4fa4b59435d548e2a, type: 2}
+  - {fileID: 11400000, guid: 4531b7ea2df7bc14d81f9fa618499678, type: 2}
+  - {fileID: 11400000, guid: 33605268a710f7a4cb8e04bd54989e55, type: 2}
+  - {fileID: 11400000, guid: 727c70d60b4edb349ad05a1a96196b5b, type: 2}
+  - {fileID: 11400000, guid: 345cd6820a4269548a4800c9ddf36bcc, type: 2}
+  - {fileID: 11400000, guid: c6205c683b66de64491254391a751050, type: 2}
+  - {fileID: 11400000, guid: 933734baed294b24dbfffc7a9e080eb6, type: 2}
+  - {fileID: 11400000, guid: 20a961be69e9d1c41a6b0923f3f168e1, type: 2}
+  - {fileID: 11400000, guid: 51429e8aa67d2cf45802027ef49a5aa5, type: 2}
+  - {fileID: 11400000, guid: 90b447525078ac747a078587708d16da, type: 2}
+  - {fileID: 11400000, guid: cdf04dc8ae0ffbb4e91e06613f0d986d, type: 2}
+  - {fileID: 11400000, guid: 677d14ec1c38b10479452237f3ee6ee6, type: 2}
+  - {fileID: 11400000, guid: 7b74ebd0efc8fee41a6f066170e5e194, type: 2}
+  - {fileID: 11400000, guid: e792d46c48374aa43af771932c24438d, type: 2}
+  - {fileID: 11400000, guid: 69690594831607e41a635751d79cb708, type: 2}
+  - {fileID: 11400000, guid: 063b953d6e74ed446bfb48e594616c55, type: 2}
+  - {fileID: 11400000, guid: 16c227dc95194a948892d623789d40d3, type: 2}
+  - {fileID: 11400000, guid: 3b3d737872f872a40a77e40bc9c5dc62, type: 2}
+  - {fileID: 11400000, guid: 942e9896d7a1c7f49b366dc5ca74aa4c, type: 2}
+  - {fileID: 11400000, guid: d92597843916aab4cae7b914bba1d215, type: 2}
+  - {fileID: 11400000, guid: f2646305152e47141b712bd43be39a93, type: 2}
+  recipes:
+  - {fileID: 11400000, guid: 1c694f120422c034ba510e306f8d9e9f, type: 2}
+  - {fileID: 11400000, guid: 630dba3a889b5064098e98859492c9be, type: 2}
+  - {fileID: 11400000, guid: fe90ca5505c9e6540bcf2937c3f316de, type: 2}

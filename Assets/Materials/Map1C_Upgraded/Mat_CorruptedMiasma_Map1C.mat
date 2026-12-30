@@ -36,9 +36,9 @@ Material:
     - _Threshold: 0.42
     - _VeilOpacity: 0.64
     m_Colors:
-    - _BlossomCenter: {r: 14.6, g: 3.5, b: 0, a: 0}
+    - _BlossomCenter: {r: 17.6, g: 4, b: 0, a: 0}
     - _DriftSpeed: {r: 0.22, g: 0.05, b: 0, a: 0}
-    - _MapHalfSize: {r: 18, g: 13, b: 0, a: 0}
+    - _MapHalfSize: {r: 23, g: 17, b: 0, a: 0}
     - _MiasmaTint: {r: 0.48, g: 0.28, b: 0.62, a: 1}
     - _PlazaCenter: {r: 0.5, g: -0.5, b: 0, a: 0}
     - _VeilColor: {r: 0.28, g: 0.2, b: 0.36, a: 1}

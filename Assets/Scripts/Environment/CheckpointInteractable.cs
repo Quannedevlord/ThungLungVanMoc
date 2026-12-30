@@ -137,7 +137,7 @@ namespace ThungLungVanMoc.Systems
                 }
             }
 
-            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying;
+            bool shouldShow = Application.isPlaying && _playerInRange && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying && !SwordPullCutsceneController.IsPlaying && !Map1CTempleGateController.IsPlayingCutscene && !Map1CTempleGateController.IsAnyModalOpen;
             if (shouldShow)
             {
                 ShowPromptPill();
@@ -264,13 +264,30 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished;
+            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !DialogueBoxHud.IsDialogueOpen && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished && !SwordPullCutsceneController.IsPlaying && !Map1CTempleGateController.IsPlayingCutscene;
 
-        public string GetInteractPrompt() => _unlocked ? "[E] Nghỉ, Lưu / Tải & Dịch chuyển" : "[E] Đốt lửa trại & Nghỉ";
+        public string GetInteractPrompt()
+        {
+            if (Map1BSwordGladeController.IsActiveTrialLockingCampfire)
+                return "[Khóa] Không thể nghỉ khi đang thử thách";
+            if (Map1CTempleGateController.IsCampfireLockedInMap1C)
+                return "[Khóa] Không thể nghỉ khi đang chiến đấu";
+            return _unlocked ? "[E] Nghỉ, Lưu / Tải & Dịch chuyển" : "[E] Đốt lửa trại & Nghỉ";
+        }
 
         public void Interact(ArenPlayerController player)
         {
             if (!CanInteract(player)) return;
+            if (Map1BSwordGladeController.IsActiveTrialLockingCampfire || Map1CTempleGateController.IsCampfireLockedInMap1C)
+            {
+                if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayUiSfx(UiSfxId.Error);
+                EscMenuHud.ShowToast(
+                    Map1CTempleGateController.IsCampfireLockedInMap1C
+                        ? "Không thể nghỉ hoặc lưu khi đang chiến đấu!"
+                        : "Không thể nghỉ hoặc lưu khi đang thử thách / chiến đấu!",
+                    2.4f);
+                return;
+            }
             CheckpointManager.Instance.RestAtCheckpoint(this);
             RefreshVisualState();
         }
@@ -503,14 +520,16 @@ namespace ThungLungVanMoc.Systems
                 glowLight.pointLightInnerRadius = 0.25f;
                 glowLight.pointLightOuterRadius = 3.45f;
                 glowLight.falloffIntensity = 0.68f;
-                lightFlicker = lightGo.GetComponent<Light2DFlicker>() ?? lightGo.AddComponent<Light2DFlicker>();
+                if (!lightGo.TryGetComponent<Light2DFlicker>(out lightFlicker))
+                    lightFlicker = lightGo.AddComponent<Light2DFlicker>();
                 lightFlicker.Configure(0.22f, 0.34f, 7.2f, alwaysLitFire: true);
                 glowLight.enabled = false;
                 lightFlicker.enabled = false;
             }
             else if (lightFlicker == null)
             {
-                lightFlicker = glowLight.GetComponent<Light2DFlicker>() ?? glowLight.gameObject.AddComponent<Light2DFlicker>();
+                if (!glowLight.TryGetComponent<Light2DFlicker>(out lightFlicker))
+                    lightFlicker = glowLight.gameObject.AddComponent<Light2DFlicker>();
                 lightFlicker.Configure(0.22f, 0.34f, 7.2f, alwaysLitFire: true);
             }
 
@@ -522,7 +541,9 @@ namespace ThungLungVanMoc.Systems
                 if (existingFx == null) fxGo.transform.SetParent(transform, false);
                 fxGo.transform.localPosition = flameLocal;
 
-                ParticleSystem emberPs = fxGo.GetComponent<ParticleSystem>() ?? fxGo.AddComponent<ParticleSystem>();
+                ParticleSystem emberPs;
+                if (!fxGo.TryGetComponent<ParticleSystem>(out emberPs))
+                    emberPs = fxGo.AddComponent<ParticleSystem>();
                 ParticleSystemRenderer psr = fxGo.GetComponent<ParticleSystemRenderer>();
                 if (psr != null)
                 {
@@ -536,7 +557,9 @@ namespace ThungLungVanMoc.Systems
                 GameObject smokeGo = existingSmoke != null ? existingSmoke.gameObject : new GameObject("Checkpoint_Smoke");
                 if (existingSmoke == null) smokeGo.transform.SetParent(fxGo.transform, false);
                 smokeGo.transform.localPosition = Vector3.zero;
-                ParticleSystem smokePs = smokeGo.GetComponent<ParticleSystem>() ?? smokeGo.AddComponent<ParticleSystem>();
+                ParticleSystem smokePs;
+                if (!smokeGo.TryGetComponent<ParticleSystem>(out smokePs))
+                    smokePs = smokeGo.AddComponent<ParticleSystem>();
                 ParticleSystemRenderer smokePsr = smokeGo.GetComponent<ParticleSystemRenderer>();
                 if (smokePsr != null)
                 {
@@ -548,7 +571,8 @@ namespace ThungLungVanMoc.Systems
                     smokePsr.sortingOrder = 6;
                 }
 
-                embersFx = fxGo.GetComponent<CampfireEmbersFX>() ?? fxGo.AddComponent<CampfireEmbersFX>();
+                if (!fxGo.TryGetComponent<CampfireEmbersFX>(out embersFx))
+                    embersFx = fxGo.AddComponent<CampfireEmbersFX>();
                 embersFx.SetSmokeSystem(smokePs);
                 embersFx.SetEmitting(false);
             }

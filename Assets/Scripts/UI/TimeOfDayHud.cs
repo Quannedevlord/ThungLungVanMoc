@@ -64,7 +64,7 @@ namespace ThungLungVanMoc.UI
         private void RefreshDisplay(bool force)
         {
             GameTimeOfDayManager mgr = GameTimeOfDayManager.Instance;
-            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying && !IntroCutsceneController.IsPlaying && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying && GameSettingsManager.ShowClockHud;
+            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying && !IntroCutsceneController.IsPlaying && !Map1BSwordGladeController.IsPlayingEruptionCutscene && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying && !ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsPlayingCutscene && GameSettingsManager.ShowClockHud;
             if (_panelRoot.activeSelf != visible)
                 _panelRoot.SetActive(visible);
             if (!visible) return;
@@ -95,8 +95,10 @@ namespace ThungLungVanMoc.UI
             if (force || paused != _lastPaused)
             {
                 _lastPaused = paused;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
                 if (_hintText != null)
                     _hintText.text = paused ? "Tạm dừng · F9 tiếp tục" : "F5-F8 đổi giờ · F9 dừng";
+#endif
             }
         }
 
@@ -123,7 +125,11 @@ namespace ThungLungVanMoc.UI
             rt.anchorMax = new Vector2(1f, 1f);
             rt.pivot = new Vector2(1f, 1f);
             rt.anchoredPosition = new Vector2(-24f, -20f);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             rt.sizeDelta = new Vector2(252f, 74f);
+#else
+            rt.sizeDelta = new Vector2(252f, 56f);
+#endif
 
             Image frameImg = _panelRoot.AddComponent<Image>();
             frameImg.sprite = BuildMedievalBadgeSprite();
@@ -154,9 +160,13 @@ namespace ThungLungVanMoc.UI
             _clockText = CreateLabel(_panelRoot.transform, "Clock_Label", uiBoldFont, 20, FontStyle.Normal,
                 new Vector2(162f, -9f), new Vector2(78f, 32f), TextAnchor.MiddleRight, new Color(0.97f, 0.94f, 0.86f, 1f), 0f, 0f, usePixelSpacing: false);
 
-            // Crisp readable hotkey hint line in Roboto Medium
+            // Crisp readable hotkey hint line strictly in Editor / Development builds
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
             _hintText = CreateLabel(_panelRoot.transform, "Hint_Label", uiBodyFont, 14, FontStyle.Normal,
                 new Vector2(66f, -43f), new Vector2(178f, 20f), TextAnchor.MiddleLeft, new Color(0.88f, 0.86f, 0.82f, 0.96f), 0f, 0f, usePixelSpacing: false);
+#else
+            _hintText = null;
+#endif
         }
 
         private static Text CreateLabel(

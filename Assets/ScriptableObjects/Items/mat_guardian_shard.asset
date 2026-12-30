@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: mat_guardian_shard
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: mat_guardian_shard
+  displayName: "M\u1EA3nh L\xF5i C\u1ED5 \u0110i\u1EC7n"
+  description: "M\u1EA3nh tinh th\u1EC3 t\xEDm-v\xE0ng r\u01A1i ra t\u1EEB H\u1ED9
+    V\u1EC7 C\u1ED5 \u0110i\u1EC7n. D\xF9ng r\xE8n Ki\u1EBFm C\u1ED5 +2 v\xE0 \u0111\xE1nh
+    th\u1EE9c Ki\u1EBFm Kh\xED Xanh L\u1EE5c."
+  category: 2
+  equipSlot: 0
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 3
+  icon: {fileID: 21300000, guid: a73d66f6358150f42b605a88c1bf5f09, type: 3}
+  stackable: 1
+  maxStack: 99
+  buyPrice: 0
+  sellPrice: 0
+  unsellable: 1
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: 
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

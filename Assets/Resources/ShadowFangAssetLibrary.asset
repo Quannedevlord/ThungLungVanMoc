@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0427a8f4441974999f8f393a77ece8, type: 3}
+  m_Name: ShadowFangAssetLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.MiniBoss.ShadowFangAssetLibrary
+  portrait: {fileID: 21300000, guid: 4844d085ac7afe24193228fc1f43070a, type: 3}
+  idleFront4:
+  - {fileID: -687406384, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: 2113141367, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -638333468, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -381287476, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  idleRight4:
+  - {fileID: -1649556405, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: 1528101126, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -1178937188, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -560052288, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  idleBack4:
+  - {fileID: 1499210312, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -1915814364, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: 226796761, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  - {fileID: -1943958235, guid: 7853c4ddfa00f5847b99e552bff3066e, type: 3}
+  runFront6:
+  - {fileID: -533482861, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 1097094477, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -1621654856, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 921655896, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 844061069, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -1239904032, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  runRight6:
+  - {fileID: 1477038740, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -410432304, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 331641052, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 157536593, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -2083192466, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 666619433, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  runBack6:
+  - {fileID: 1199202165, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 1035864639, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 435386712, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -1764892270, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: -678380002, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  - {fileID: 1362689711, guid: c0ada8080ac03524e81da1bb42929094, type: 3}
+  biteClaw6:
+  - {fileID: -1584108776, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  - {fileID: 1476330701, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  - {fileID: 1785047921, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  - {fileID: -2013907111, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  - {fileID: -551665244, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  - {fileID: 252902391, guid: 0be0902a857344b43abd44e98d72855c, type: 3}
+  pounce6:
+  - {fileID: 2053362623, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  - {fileID: -525698598, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  - {fileID: 1118604198, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  - {fileID: 1094127773, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  - {fileID: -1245406471, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  - {fileID: 1171577691, guid: a77edd61bda6cee4b8bf5a5b9999a1ba, type: 3}
+  mistDash6:
+  - {fileID: 747886743, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  - {fileID: -1762395306, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  - {fileID: -295595183, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  - {fileID: 1337699681, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  - {fileID: -1298927663, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  - {fileID: 380370305, guid: 83eda7dd44d284e4e9431da4fd13e283, type: 3}
+  fangWave6:
+  - {fileID: -927139041, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  - {fileID: -16269551, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  - {fileID: 694416469, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  - {fileID: 1273043107, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  - {fileID: 1597820837, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  - {fileID: 2033057052, guid: aa552510b68fc6d4c8e03a8db891fab6, type: 3}
+  howl6:
+  - {fileID: 1583595160, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  - {fileID: -964156672, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  - {fileID: 233812146, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  - {fileID: -1960027093, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  - {fileID: 1707233380, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  - {fileID: 1187910910, guid: 37eab088bdd35d04e9120cbb4c4de316, type: 3}
+  hurtFall4:
+  - {fileID: -177321586, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: -2010914729, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: 1532947454, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: -1867205243, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  dissolve4:
+  - {fileID: -1675121898, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: -674867621, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: 596885389, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  - {fileID: 790910897, guid: c3bee23de8e9bae43a33f997a3bde260, type: 3}
+  vfxCrescentWave: {fileID: -1694601560, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  vfxTripleClaw: {fileID: -746665811, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  vfxShockwaveRing: {fileID: -1351957480, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  vfxSlamBurst: {fileID: -1898893307, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  vfxCursedRuneAltar: {fileID: -1887811613, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  vfxMistWispOrb: {fileID: 237296711, guid: b00cb75fe8c5ed24a890cd2e1ad05c15, type: 3}
+  sfxIntroHowl: {fileID: 8300000, guid: 41b0fb5f33615f94eb56b4d29baef569, type: 3}
+  sfxHowlPhase2: {fileID: 8300000, guid: fcca462f93f48da4fafd2ba60a8304e0, type: 3}
+  sfxGrowl: {fileID: 8300000, guid: bcc8327f857687444ba87883afa49949, type: 3}
+  sfxBiteSnarl: {fileID: 8300000, guid: 814c8c245641b924db872bb9c8284847, type: 3}
+  sfxClawSlash: {fileID: 8300000, guid: 15bde831645c2764b8f2015e96762dd4, type: 3}
+  sfxPounceSlam: {fileID: 8300000, guid: 7148669ffb4a7b44cbc69f9916b388be, type: 3}
+  sfxMistDash: {fileID: 8300000, guid: 0600893e1f53daf459de1465fcca4985, type: 3}
+  sfxHowl: {fileID: 8300000, guid: 41b0fb5f33615f94eb56b4d29baef569, type: 3}
+  sfxBite: {fileID: 8300000, guid: 814c8c245641b924db872bb9c8284847, type: 3}
+  sfxPounce: {fileID: 8300000, guid: 7148669ffb4a7b44cbc69f9916b388be, type: 3}
+  sfxDash: {fileID: 8300000, guid: 0600893e1f53daf459de1465fcca4985, type: 3}
+  sfxWave: {fileID: 8300000, guid: 15bde831645c2764b8f2015e96762dd4, type: 3}
+  sfxDeath: {fileID: 8300000, guid: fcca462f93f48da4fafd2ba60a8304e0, type: 3}

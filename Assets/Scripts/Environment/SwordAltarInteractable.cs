@@ -26,6 +26,9 @@ namespace ThungLungVanMoc.Systems
         public Animator swordPullVfxAnimator;
         public Light2D altarPointLight;
 
+        [Header("Map 1B Trial Integration (Optional)")]
+        public Map1BSwordGladeController trialController;
+
         [Header("State")]
         public bool isSwordPulled;
 
@@ -33,8 +36,27 @@ namespace ThungLungVanMoc.Systems
         private bool _isCeremonyPlaying;
         private GUIStyle _promptStyle;
 
+        public bool IsPlayerInRange => _playerInRange;
+
+        private void Awake()
+        {
+            if (trialController == null)
+            {
+                trialController = FindFirstObjectByType<Map1BSwordGladeController>();
+            }
+        }
+
         private void OnEnable()
         {
+            if (trialController == null)
+            {
+                trialController = FindFirstObjectByType<Map1BSwordGladeController>();
+            }
+            if (trialController != null)
+            {
+                // Trial controller owns the ruined -> purified visual crossfade & cleared state
+                return;
+            }
             if (Application.isPlaying && PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasSword)
             {
                 SetSwordPulledVisual(true);
@@ -67,14 +89,33 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        public bool CanInteract(ArenPlayerController player) =>
-            !isSwordPulled && !_isCeremonyPlaying && !SwordPullCutsceneController.IsPlaying &&
-            !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen;
+        public bool CanInteract(ArenPlayerController player)
+        {
+            if (trialController != null)
+            {
+                return trialController.CanInteractWithPedestal(player);
+            }
+            return !isSwordPulled && !_isCeremonyPlaying && !SwordPullCutsceneController.IsPlaying &&
+                !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen;
+        }
 
-        public string GetInteractPrompt() => "[E] Rút Kiếm Cổ";
+        public string GetInteractPrompt()
+        {
+            if (trialController != null)
+            {
+                return trialController.GetPedestalInteractPrompt();
+            }
+            return "[E] Rút Kiếm Cổ";
+        }
 
         public void Interact(ArenPlayerController player)
         {
+            if (trialController != null)
+            {
+                trialController.OnPedestalInteracted(player);
+                return;
+            }
+
             if (!CanInteract(player)) return;
 
             _isCeremonyPlaying = true;
@@ -99,6 +140,55 @@ namespace ThungLungVanMoc.Systems
                 player,
                 onSwordUnlocked: () => UnlockSwordProgress(player, unlockWeapon),
                 onCutsceneFinished: FinishSwordCutscene);
+        }
+
+        public void InvokeLegacyCutsceneForTrial(
+            ArenPlayerController player,
+            Sprite pedestalAfterExtractSprite,
+            System.Action onSwordExtracted,
+            System.Action onSwordUnlockedExternal,
+            System.Action onCutsceneFinishedExternal,
+            float skipGraceSeconds = 0.35f,
+            Sprite levitateSwordOverride = null)
+        {
+            _isCeremonyPlaying = true;
+            isSwordPulled = true;
+            _playerInRange = false;
+
+            Vector3 pedestalOrigin = altarRenderer != null
+                ? altarRenderer.transform.position
+                : transform.position + new Vector3(0f, -0.40f, 0f);
+
+            Sprite unlockWeapon = weaponHandSprite != null ? weaponHandSprite : ancientSwordSprite;
+            Sprite levitateVisual = levitateSwordOverride != null ? levitateSwordOverride : (ancientSwordSprite != null ? ancientSwordSprite : unlockWeapon);
+            Sprite emptyAfter = pedestalAfterExtractSprite != null ? pedestalAfterExtractSprite : pedestalEmptySprite;
+
+            SwordPullCutsceneController.Play(
+                pedestalOrigin,
+                altarRenderer,
+                emptyAfter,
+                levitateVisual,
+                swordGlowAuraObject,
+                altarPointLight,
+                swordPullVfxAnimator,
+                player,
+                onSwordUnlocked: () =>
+                {
+                    UnlockSwordProgress(player, unlockWeapon);
+                    if (onSwordUnlockedExternal != null) onSwordUnlockedExternal.Invoke();
+                },
+                onCutsceneFinished: () =>
+                {
+                    _isCeremonyPlaying = false;
+                    if (swordPullVfxAnimator != null)
+                    {
+                        swordPullVfxAnimator.gameObject.SetActive(false);
+                    }
+                    if (onCutsceneFinishedExternal != null) onCutsceneFinishedExternal.Invoke();
+                },
+                onSwordExtracted: onSwordExtracted,
+                skipGraceSeconds: skipGraceSeconds,
+                keepAltarLightWarm: true);
         }
 
         private void UnlockSwordProgress(ArenPlayerController player, Sprite unlockWeapon)
@@ -139,6 +229,7 @@ namespace ThungLungVanMoc.Systems
 
         private void OnGUI()
         {
+            if (trialController != null) return;
             if (!Application.isPlaying || !_playerInRange || isSwordPulled || SwordPullCutsceneController.IsPlaying || EscMenuHud.IsMenuOpen || SaveSlotMenuHud.IsMenuOpen) return;
 
             if (_promptStyle == null)

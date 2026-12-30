@@ -19,7 +19,10 @@ namespace ThungLungVanMoc.EditorTools
     public sealed class SkillVfxAssetPostprocessor : AssetPostprocessor
     {
         private const string SkillVfxFolder = "Assets/Sprites/VFX/Skills";
+        private const string EmeraldVfxFolder = "Assets/Sprites/VFX/SwordTiers/Emerald_Lv2";
         private const string SkillVfxLibraryPath = "Assets/Resources/SkillVfxLibrary.asset";
+        private const string ArenChibiResourcesPath = "Assets/_Game/Resources/ArenChibiResources.asset";
+        private const string ArenChibiResourcesAltPath = "Assets/Resources/ArenChibiResources.asset";
         private const string SkillSfxPrefix = "Assets/Audio/SFX/Combat/SFX_Skill_";
         private const float TargetPpu = 32f;
 
@@ -33,14 +36,20 @@ namespace ThungLungVanMoc.EditorTools
         private void OnPreprocessTexture()
         {
             string p = assetPath.Replace('\\', '/');
-            if (!p.StartsWith(SkillVfxFolder + "/", StringComparison.OrdinalIgnoreCase)) return;
+            bool isSkillVfx = p.StartsWith(SkillVfxFolder + "/", StringComparison.OrdinalIgnoreCase);
+            bool isEmeraldVfx = p.StartsWith(EmeraldVfxFolder + "/", StringComparison.OrdinalIgnoreCase);
+            if (!isSkillVfx && !isEmeraldVfx) return;
 
             TextureImporter imp = assetImporter as TextureImporter;
             if (imp == null) return;
 
+            string fileName = Path.GetFileName(p);
+            bool isMeleeTierSprite = isEmeraldVfx && fileName.StartsWith("aren_", StringComparison.OrdinalIgnoreCase);
+            bool isThrustStreak = isEmeraldVfx && fileName.Equals("aren_thrust_streak_emerald.png", StringComparison.OrdinalIgnoreCase);
+
             imp.textureType = TextureImporterType.Sprite;
             imp.spriteImportMode = SpriteImportMode.Single;
-            imp.spritePixelsPerUnit = TargetPpu;
+            imp.spritePixelsPerUnit = isMeleeTierSprite ? 64f : TargetPpu;
             imp.filterMode = FilterMode.Point;
             imp.textureCompression = TextureImporterCompression.Uncompressed;
             imp.mipmapEnabled = false;
@@ -50,7 +59,16 @@ namespace ThungLungVanMoc.EditorTools
             TextureImporterSettings settings = new TextureImporterSettings();
             imp.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
-            settings.spriteAlignment = (int)SpriteAlignment.Center;
+            if (isThrustStreak)
+            {
+                settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                settings.spritePivot = new Vector2(0.09375f, 0.5f);
+            }
+            else
+            {
+                settings.spriteAlignment = (int)SpriteAlignment.Center;
+                settings.spritePivot = new Vector2(0.5f, 0.5f);
+            }
             imp.SetTextureSettings(settings);
         }
 
@@ -78,6 +96,7 @@ namespace ThungLungVanMoc.EditorTools
             {
                 string p = importedAssets[i].Replace('\\', '/');
                 if (p.StartsWith(SkillVfxFolder, StringComparison.OrdinalIgnoreCase) ||
+                    p.StartsWith(EmeraldVfxFolder, StringComparison.OrdinalIgnoreCase) ||
                     p.StartsWith(SkillSfxPrefix, StringComparison.OrdinalIgnoreCase))
                 {
                     relevant = true;
@@ -186,6 +205,34 @@ namespace ThungLungVanMoc.EditorTools
             vfxLib.critSpark = LoadSprite("vfx_crit_spark.png");
             vfxLib.lifestealSpark = LoadSprite("vfx_lifesteal_spark.png");
 
+            // Wire dedicated Emerald Lv2 Sword Tier skill VFX sprites
+            if (Directory.Exists(EmeraldVfxFolder))
+            {
+                ReimportEmeraldFolderIfNeeded();
+                vfxLib.piercingLanceFramesEmerald = new[]
+                {
+                    LoadEmeraldSprite("vfx_piercing_lance_0_emerald.png"),
+                    LoadEmeraldSprite("vfx_piercing_lance_1_emerald.png")
+                };
+                vfxLib.whirlwindRingFramesEmerald = new[]
+                {
+                    LoadEmeraldSprite("vfx_whirlwind_ring_0_emerald.png"),
+                    LoadEmeraldSprite("vfx_whirlwind_ring_1_emerald.png"),
+                    LoadEmeraldSprite("vfx_whirlwind_ring_2_emerald.png")
+                };
+                vfxLib.leapSlashArcEmerald = LoadEmeraldSprite("vfx_leap_slash_arc_emerald.png");
+                vfxLib.swordWaveFramesEmerald = new[]
+                {
+                    LoadEmeraldSprite("vfx_sword_wave_0_emerald.png"),
+                    LoadEmeraldSprite("vfx_sword_wave_1_emerald.png"),
+                    LoadEmeraldSprite("vfx_sword_wave_2_emerald.png")
+                };
+                vfxLib.swordWaveImpactEmerald = LoadEmeraldSprite("vfx_sword_wave_impact_emerald.png");
+                vfxLib.critSparkEmerald = LoadEmeraldSprite("vfx_crit_spark_emerald.png");
+
+                SyncEmeraldMeleeVfxOntoChibiResources();
+            }
+
             EditorUtility.SetDirty(vfxLib);
 
             // Also wire the 5 new Combat Skill SFX into Chapter1AudioLibrary.asset cleanly
@@ -229,6 +276,68 @@ namespace ThungLungVanMoc.EditorTools
         private static Sprite LoadSprite(string fileName)
         {
             return AssetDatabase.LoadAssetAtPath<Sprite>($"{SkillVfxFolder}/{fileName}");
+        }
+
+        private static Sprite LoadEmeraldSprite(string fileName)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>($"{EmeraldVfxFolder}/{fileName}");
+        }
+
+        public static void SyncEmeraldMeleeVfxOntoChibiResources()
+        {
+            if (!Directory.Exists(EmeraldVfxFolder)) return;
+            ReimportEmeraldFolderIfNeeded();
+
+            ArenChibiResources res = AssetDatabase.LoadAssetAtPath<ArenChibiResources>(ArenChibiResourcesPath);
+            if (res == null) res = AssetDatabase.LoadAssetAtPath<ArenChibiResources>(ArenChibiResourcesAltPath);
+            if (res == null)
+            {
+                string[] guids = AssetDatabase.FindAssets("t:ArenChibiResources");
+                if (guids != null && guids.Length > 0)
+                    res = AssetDatabase.LoadAssetAtPath<ArenChibiResources>(AssetDatabase.GUIDToAssetPath(guids[0]));
+            }
+            if (res == null) return;
+
+            Sprite wide = LoadEmeraldSprite("aren_slash_smear_wide_emerald.png");
+            Sprite heavy = LoadEmeraldSprite("aren_slash_smear_heavy_emerald.png");
+            Sprite thrust = LoadEmeraldSprite("aren_thrust_streak_emerald.png");
+            bool dirty = false;
+            if (wide != null && res.slashSmearWideEmerald != wide) { res.slashSmearWideEmerald = wide; dirty = true; }
+            if (heavy != null && res.slashSmearHeavyEmerald != heavy) { res.slashSmearHeavyEmerald = heavy; dirty = true; }
+            if (thrust != null && res.thrustStreakEmerald != thrust) { res.thrustStreakEmerald = thrust; dirty = true; }
+            if (dirty) EditorUtility.SetDirty(res);
+        }
+
+        private static void ReimportEmeraldFolderIfNeeded()
+        {
+            if (!Directory.Exists(EmeraldVfxFolder)) return;
+            string[] pngs = Directory.GetFiles(EmeraldVfxFolder, "*.png", SearchOption.TopDirectoryOnly);
+            for (int i = 0; i < pngs.Length; i++)
+            {
+                string path = pngs[i].Replace('\\', '/');
+                TextureImporter imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp == null) continue;
+                string fileName = Path.GetFileName(path);
+                float expectedPpu = fileName.StartsWith("aren_", StringComparison.OrdinalIgnoreCase) ? 64f : TargetPpu;
+                bool isThrust = fileName.Equals("aren_thrust_streak_emerald.png", StringComparison.OrdinalIgnoreCase);
+
+                TextureImporterSettings tis = new TextureImporterSettings();
+                imp.ReadTextureSettings(tis);
+                bool pivotDirty = isThrust
+                    ? (tis.spriteAlignment != (int)SpriteAlignment.Custom || Mathf.Abs(tis.spritePivot.x - 0.09375f) > 0.002f)
+                    : (tis.spriteAlignment != (int)SpriteAlignment.Center);
+
+                bool dirty =
+                    imp.textureType != TextureImporterType.Sprite ||
+                    imp.spriteImportMode != SpriteImportMode.Single ||
+                    Mathf.Abs(imp.spritePixelsPerUnit - expectedPpu) > 0.01f ||
+                    imp.filterMode != FilterMode.Point ||
+                    imp.textureCompression != TextureImporterCompression.Uncompressed ||
+                    imp.mipmapEnabled ||
+                    !imp.alphaIsTransparency ||
+                    pivotDirty;
+                if (dirty) imp.SaveAndReimport();
+            }
         }
 
         private static bool AssignIfDifferent(ref AudioClip field, string path)

@@ -72,14 +72,25 @@ namespace ThungLungVanMoc.Systems
             RefreshProperties(force: true);
         }
 
+        private bool _onValidateQueued;
+
         private void OnValidate()
         {
-            CacheSource();
-            if (shadowRenderer != null)
+#if UNITY_EDITOR
+            if (_onValidateQueued) return;
+            _onValidateQueued = true;
+            UnityEditor.EditorApplication.delayCall += () =>
             {
-                ApplyStaticRendererSettings();
-                RefreshProperties(force: true);
-            }
+                _onValidateQueued = false;
+                if (this == null) return;
+                CacheSource();
+                if (shadowRenderer != null)
+                {
+                    ApplyStaticRendererSettings();
+                    RefreshProperties(force: true);
+                }
+            };
+#endif
         }
 
         private void LateUpdate()

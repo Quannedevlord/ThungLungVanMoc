@@ -35,3 +35,17 @@ MonoBehaviour:
   swordWaveImpact: {fileID: 21300000, guid: c7a6d06ca9a3a0a4a938b0cb8c98cc9d, type: 3}
   critSpark: {fileID: 21300000, guid: ccac7ab6445e6a84d8cc45e9ad5a0b5b, type: 3}
   lifestealSpark: {fileID: 21300000, guid: 496fa70be2bf0c7469d128e4e1fc56cc, type: 3}
+  piercingLanceFramesEmerald:
+  - {fileID: 21300000, guid: 33c6d59d2cb41804b8458bf1afd9ecc6, type: 3}
+  - {fileID: 21300000, guid: 7a474c6be07835b4d81ba7923159e21b, type: 3}
+  whirlwindRingFramesEmerald:
+  - {fileID: 21300000, guid: bee2c06043864a44981a1c914a3d866d, type: 3}
+  - {fileID: 21300000, guid: 7b0cdcb0789833b45aaacb0695611974, type: 3}
+  - {fileID: 21300000, guid: 31a79550669acc34bab88b1192ab48b1, type: 3}
+  leapSlashArcEmerald: {fileID: 21300000, guid: b05bb053c79f7b846a885f3253253224, type: 3}
+  swordWaveFramesEmerald:
+  - {fileID: 21300000, guid: 37dabb02969147a48830c2efca61459c, type: 3}
+  - {fileID: 21300000, guid: 48f5f8da03b3eb742842a9cf7f2d063c, type: 3}
+  - {fileID: 21300000, guid: a4dd6bed809ea7946ab8a0153145ad4f, type: 3}
+  swordWaveImpactEmerald: {fileID: 21300000, guid: 253f61040dd69ec47b15fae6f965bdaf, type: 3}
+  critSparkEmerald: {fileID: 21300000, guid: 53a2287f519a4e447be560bf35a5a9f9, type: 3}

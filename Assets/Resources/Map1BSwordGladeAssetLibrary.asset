@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce5b3b9086914c94d9f07cc0b4fe5fa8, type: 3}
+  m_Name: Map1BSwordGladeAssetLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.Map1BSwordGladeAssetLibrary
+  swordPedestalRuined: {fileID: 21300000, guid: c1467a9f0a3dca58253baacfdeee7878, type: 3}
+  swordPedestalPurified: {fileID: 21300000, guid: bff6f58ff61c3d065e1319726f4fc6cb, type: 3}
+  pedestalGroundRuined: {fileID: 21300000, guid: 534fbaf01d51cb5bba5d916467ef8888, type: 3}
+  pedestalGroundPurified: {fileID: 21300000, guid: e212c617133b2315ca1cdb94f6aba46b, type: 3}
+  vfxMistBarrier: {fileID: 21300000, guid: 7628374c837f8a6f50f6b91fc080edd0, type: 3}
+  vfxPurifyMote: {fileID: 21300000, guid: cfdf1a74d2df813cf9fd4a66faa1850b, type: 3}
+  vfxPurifyShockwave: {fileID: 21300000, guid: 3cb2d378441f1ce3a8e36e7603c39a7e, type: 3}
+  swordSealedDormant: {fileID: 21300000, guid: 5d7aeda40b5465361e2efdb1c572680e, type: 3}
+  swordAwakeningCracked: {fileID: 21300000, guid: f73377334d2724c6bcb2137532663869, type: 3}
+  swordPurifiedGleam: {fileID: 21300000, guid: db5ae5dc51b6f1cb46269c82144e72cc, type: 3}
+  vfxMoteStar: {fileID: 21300000, guid: 4c071d0b7181a4ced183b93b757633b6, type: 3}
+  vfxSacredPetal: {fileID: 21300000, guid: c24434b434cf550fb4298b0207b4b74b, type: 3}
+  vfxVoidMistWisp: {fileID: 21300000, guid: ca7de9e66dcfc36bf54088b83fb0c62f, type: 3}
+  vfxVoidRootBarrier: {fileID: 21300000, guid: 40ee410c41781bec5c7ce33a445f00a3, type: 3}
+  decalGladeBloom: {fileID: 21300000, guid: 5c5ca15efa4c20679ac4d2789feeb74e, type: 3}
+  vfxVoidChainLink: {fileID: 21300000, guid: a92c384c4608d432ee04febdcd4cd487, type: 3}
+  vfxSunbeamShaft: {fileID: 21300000, guid: cd2f346948d630e145d4531890564fed, type: 3}
+  vfxBarrierRuneStake: {fileID: 21300000, guid: 2890518e8d76fc94ab9620e12cecc225, type: 3}
+  vfxRitualRingCrisp: {fileID: 21300000, guid: 9e8b2bd1b38ff6f42a8dcce68372ca92, type: 3}
+  vfxRitualTargetRing: {fileID: 21300000, guid: 90c86c1c740c57a479dae6d895e3b847, type: 3}
+  vfxVoidShockwaveRing: {fileID: 21300000, guid: e3121d42928a75644a801429f9b25922, type: 3}
+  vfxNorthSealSigil: {fileID: 21300000, guid: 66f6ad7f6732f7e4a860e4667f5f107d, type: 3}
+  vfxNorthGuideChevron: {fileID: 21300000, guid: 0de82cf793ba5b4449b611de3abae06a, type: 3}
+  vfxSanctuaryRadialGlow: {fileID: 21300000, guid: ec18fbe18b749c6488d4f68a5e4cdedc, type: 3}
+  vfxGroundFissureCrack: {fileID: 21300000, guid: 0c9f54fa10314c64780a08d3db93e254, type: 3}
+  vfxTaperedSlashCrescent: {fileID: 21300000, guid: 636cff42d2e0ea8429d1e516302a9a54, type: 3}
+  vfxVolumetricLightShaft: {fileID: 21300000, guid: 5016af3230170fc4ea83bd9412236409, type: 3}
+  vfxSwirlVortexFog: {fileID: 21300000, guid: 95e28debc630fb346b3eef122833f004, type: 3}
+  vfxStonePebble: {fileID: 21300000, guid: a88b183c03e8f9c498aec1622c21c7cb, type: 3}
+  vfxSoftSparkDiamond: {fileID: 21300000, guid: 9a27b519cd9ab1c4ea9b48fdae4492a7, type: 3}
+  vfxWolfClawTelegraph: {fileID: 21300000, guid: 5584c678c34470842842cbf5fc8259d9, type: 3}
+  bossRuneRingSprite: {fileID: 21300000, guid: 2381acb778e7e604da388f4cd7b97e2d, type: 3}
+  standaloneSwordSprite: {fileID: 1684966923, guid: efb8be28d281f9849954a5efac242278, type: 3}

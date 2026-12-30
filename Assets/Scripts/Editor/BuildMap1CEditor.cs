@@ -53,7 +53,33 @@ namespace ThungLungVanMoc.EditorTools
         private const string VfxParticlesPath     = UpgradedVfxFolder + "/vfx_1c_particles_32px.png";
         private const string VfxGlowDiscPath      = UpgradedVfxFolder + "/vfx_1c_glow_disc_64.png";
 
-        // Landmark anchor arrays shared across layers
+        // Dedicated Map 1C new sprite assets (processed outside Assets/ into Assets/Sprites/Map1C/)
+        private const string Map1CNewSpritesFolder   = "Assets/Sprites/Map1C";
+        private const string Map1CAssetLibPath       = "Assets/Resources/Map1CAssetLibrary.asset";
+        private const string GuardianStatuePngPath   = Map1CNewSpritesFolder + "/temple_guardian_statue.png";
+        private const string SealCrystalActivePath   = Map1CNewSpritesFolder + "/seal_crystal_active.png";
+        private const string SealCrystalBrokenPath   = Map1CNewSpritesFolder + "/seal_crystal_shattered.png";
+        private const string SealShieldRingPath      = Map1CNewSpritesFolder + "/vfx_seal_shield_ring.png";
+        private const string SoftSparkDiamondPath    = Map1CNewSpritesFolder + "/vfx_soft_spark_diamond.png";
+        private const string Ch2PortalSwirlPath      = Map1CNewSpritesFolder + "/vfx_ch2_portal_swirl.png";
+        private const string ParchmentSealPath       = Map1CNewSpritesFolder + "/vfx_parchment_seal.png";
+        private const string ExpandedGroundPath      = Map1CNewSpritesFolder + "/map1c_ground_expanded_64px.png";
+        private const string ExpandedCliffPath       = Map1CNewSpritesFolder + "/map1c_cliff_expanded_64px.png";
+        private const string GateCrestSealPath       = Map1CNewSpritesFolder + "/gate_guardian_crest_seal.png";
+        private const string GateDoorwayOpenPath     = Map1CNewSpritesFolder + "/gate_ch2_doorway_open.png";
+        private const string VfxWardShardPath        = Map1CNewSpritesFolder + "/vfx_ward_shard.png";
+        private const string VfxMistPuddlePath       = Map1CNewSpritesFolder + "/vfx_mist_puddle.png";
+        private const string AltarSealPillarPath     = Map1CNewSpritesFolder + "/altar_seal_shackle_pillar.png";
+        private const string AltarSealDomePath       = Map1CNewSpritesFolder + "/altar_seal_dome.png";
+
+        // Reusable Crystal Eye enemy assets (also ready for Map 2 Rừng Thì Thầm!)
+        private const string CrystalEyeFolder        = "Assets/Sprites/Enemies/CrystalEye";
+        private const string CrystalEyeSheetPath     = CrystalEyeFolder + "/crystal_eye_sheet.png";
+        private const string CrystalEyeFxPath        = CrystalEyeFolder + "/crystal_eye_fx.png";
+        private const string CrystalEyePrefabDir     = "Assets/Prefabs/Enemies";
+        private const string CrystalEyePrefabPath    = CrystalEyePrefabDir + "/Enemy_CrystalEye.prefab";
+
+        // Landmark anchor arrays shared across layers (expanded 46 x 34 bounds: X=-23..23, Y=-17..17)
         private static readonly Vector3[] CrystalPositions =
         {
             new Vector3(-2.35f,  4.05f, 0f),
@@ -85,14 +111,25 @@ namespace ThungLungVanMoc.EditorTools
             "Assets/Sprites/Environment/EnvironmentFX/atmosphere_canopy_overlays_32px.png"
         };
 
-        // Exact Map 1C landmarks & anchors (36 x 26 grid -> world X=-18..18, Y=-13..13)
-        private static readonly Vector3 GuardianStatueFootPos = new Vector3(3.9f, -1.25f, 0f);
+        // Exact Map 1C landmarks & anchors (expanded 46 x 34 grid -> world X=-23..23, Y=-17..17)
+        private static readonly Vector3 GuardianStatueFootPos = new Vector3(4.10f, -1.30f, 0f);
         private static readonly Vector3 TeleportDaisCenterPos = new Vector3(0.5f, -0.5f, 0f);
         private static readonly Vector3 NorthGatePos          = new Vector3(0.5f,  7.0f, 0f);
         private static readonly Vector3 SouthGatePos          = new Vector3(0.5f, -9.2f, 0f);
         private static readonly Vector3 WestPoolPos           = new Vector3(-13.2f, -1.8f, 0f);
         private static readonly Vector3 EastPoolPos           = new Vector3( 13.8f, -1.8f, 0f);
-        private static readonly Vector3 BlossomGrovePos       = new Vector3( 14.6f,  3.5f, 0f);
+        private static readonly Vector3 BlossomGrovePos       = new Vector3( 17.6f,  4.0f, 0f);
+        private static readonly Vector3 PrepCampfirePos       = new Vector3( 3.35f, -10.85f, 0f);
+        private static readonly Vector3 MiraBackpackPos       = new Vector3(-0.85f, -11.45f, 0f);
+        private static readonly Vector3 MiraJournalPos        = new Vector3(-0.10f, -11.75f, 0f);
+
+        private static readonly Vector3[] SealClusterPositions =
+        {
+            new Vector3(-13.4f, -5.6f, 0f), // 0: West Glowing Pond clearing
+            new Vector3( 14.0f, -5.6f, 0f), // 1: East Glowing Pond clearing
+            new Vector3( 16.6f,  3.9f, 0f), // 2: NE Pink-Blossom Grove clearing (shifted deeper right/NE beneath canopy!)
+            new Vector3(-12.6f,  3.3f, 0f)  // 3: NW Dark Forest clearing (Trũng Sương Cổ)
+        };
 
         private struct SliceSpec
         {
@@ -117,10 +154,7 @@ namespace ThungLungVanMoc.EditorTools
         private static HashSet<string> _missingSprites;
 
         // Scene wiring references
-        private static GameObject _bossGuardianInstanceRef;
         private static GameObject _dormantStatueRef;
-        private static GameObject _awakeningStatueRef;
-        private static GameObject _emptyPedestalRef;
         private static SpriteRenderer _teleportDaisRendererRef;
         private static SpriteRenderer _magicCircleRendererRef;
         private static SpriteRenderer _shockwaveRendererRef;
@@ -130,6 +164,23 @@ namespace ThungLungVanMoc.EditorTools
         private static CorruptedAmbientParticlesFX _ambientFxRef;
         private static SpriteRenderer _miraBackpackRendererRef;
         private static SpriteRenderer _journalPageRendererRef;
+        private static Map1CAssetLibrary _assetLibRef;
+        private static Map1CGuardianStatueInteractable _guardianStatueRef;
+        private static GameObject _northGateSealedRef;
+        private static GameObject _northGateCrestRef;
+        private static GameObject _northGateDoorwayOpenRef;
+        private static GameObject _northGateSealFxRef;
+        private static GameObject _northGateFogRibbonRef;
+        private static Light2D _northGateLightRef;
+
+        /// <summary>
+        /// Batchmode idempotency test: invokes BuildMap1C() twice cleanly.
+        /// </summary>
+        public static void VerifyBuildMap1CIdempotencyForBatch()
+        {
+            BuildMap1C();
+            BuildMap1C();
+        }
 
         [MenuItem("ThungLungVanMoc/4. Build Map 1C (Temple Gate)", priority = 4)]
         public static void BuildMap1C()
@@ -139,14 +190,13 @@ namespace ThungLungVanMoc.EditorTools
                 EditorUtility.DisplayProgressBar("Build Map 1C (Temple Gate)", "Importing & slicing upgraded Map 1C 64px assets...", 0.10f);
                 EnsureFolderPath(UpgradedMatFolder);
                 EnsureFolderPath("Assets/Scenes");
+                EnsureFolderPath("Assets/Resources");
                 EnsureMap1CUpgradedAssetsImportedAndSliced();
+                _assetLibRef = SyncMap1CAssetLibrary();
 
                 _sprites = LoadAllSprites();
                 _missingSprites = new HashSet<string>(StringComparer.Ordinal);
-                _bossGuardianInstanceRef = null;
                 _dormantStatueRef = null;
-                _awakeningStatueRef = null;
-                _emptyPedestalRef = null;
                 _teleportDaisRendererRef = null;
                 _magicCircleRendererRef = null;
                 _shockwaveRendererRef = null;
@@ -156,6 +206,13 @@ namespace ThungLungVanMoc.EditorTools
                 _ambientFxRef = null;
                 _miraBackpackRendererRef = null;
                 _journalPageRendererRef = null;
+                _guardianStatueRef = null;
+                _northGateSealedRef = null;
+                _northGateCrestRef = null;
+                _northGateDoorwayOpenRef = null;
+                _northGateSealFxRef = null;
+                _northGateFogRibbonRef = null;
+                _northGateLightRef = null;
 
                 bool prefabsMissing =
                     AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.TeleportPortalVfxPrefabPath) == null ||
@@ -164,9 +221,7 @@ namespace ThungLungVanMoc.EditorTools
 
                 if (prefabsMissing)
                 {
-                    Debug.Log("[BuildMap1CEditor] Missing Chapter 1 prefabs -> Running PixelArtSetupTool...");
-                    PixelArtSetupTool.RunSetupAll();
-                    _sprites = LoadAllSprites();
+                    Debug.LogWarning("[BuildMap1CEditor] Missing Chapter 1 prefabs; skipping PixelArtSetupTool auto-run per guardrails.");
                 }
 
                 PixelArtSetupTool.ConfigureSortingLayers();
@@ -301,6 +356,162 @@ namespace ThungLungVanMoc.EditorTools
                 new SliceSpec("brazier_1c_flame_3", 192, 0, 64, 64, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f)),
             });
             ConfigureParticleStripTexture(VfxParticlesPath);
+
+            // New Map 1C assets (Guardian Statue from Docs/Ref, Seal Crystals, VFX & Expanded 46x34 Canvases)
+            ConfigureCustomMap1CTexture(GuardianStatuePngPath, 64f, FilterMode.Point, 512, SpriteAlignment.Custom, new Vector2(0.5f, 0.04f));
+            ConfigureCustomMap1CTexture(SealCrystalActivePath, 64f, FilterMode.Point, 256, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
+            ConfigureCustomMap1CTexture(SealCrystalBrokenPath, 64f, FilterMode.Point, 256, SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
+            ConfigureCustomMap1CTexture(SealShieldRingPath,    128f, FilterMode.Bilinear, 512, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(SoftSparkDiamondPath,  64f, FilterMode.Bilinear, 128, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(Ch2PortalSwirlPath,    128f, FilterMode.Bilinear, 512, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(ParchmentSealPath,     64f, FilterMode.Point, 128, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(ExpandedGroundPath,    64f, FilterMode.Point, 4096, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(ExpandedCliffPath,     64f, FilterMode.Point, 4096, SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(GateCrestSealPath,     64f, FilterMode.Point, 256,  SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(GateDoorwayOpenPath,   64f, FilterMode.Point, 256,  SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(VfxWardShardPath,      64f, FilterMode.Point, 64,   SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(VfxMistPuddlePath,     64f, FilterMode.Point, 128,  SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+            ConfigureCustomMap1CTexture(AltarSealPillarPath,   64f, FilterMode.Point, 128,  SpriteAlignment.BottomCenter, new Vector2(0.5f, 0f));
+            ConfigureCustomMap1CTexture(AltarSealDomePath,     64f, FilterMode.Point, 256,  SpriteAlignment.Center, new Vector2(0.5f, 0.5f));
+
+            // Slice core-anchored Crystal Eye sheets (6/6/4/6 body + 3 FX sprites, Point, Uncompressed, 64 PPU)
+            List<SliceSpec> eyeSpecs = new List<SliceSpec>();
+            Vector2 eyePivot = new Vector2(0.5f, 0.56f); // exact core anchor (76, 44) inside 152x100 cell!
+            for (int c = 0; c < 6; c++) eyeSpecs.Add(new SliceSpec($"crystal_eye_idle_{c}",   c * 152,   0, 152, 100, SpriteAlignment.Custom, eyePivot));
+            for (int c = 0; c < 6; c++) eyeSpecs.Add(new SliceSpec($"crystal_eye_attack_{c}", c * 152, 100, 152, 100, SpriteAlignment.Custom, eyePivot));
+            for (int c = 0; c < 4; c++) eyeSpecs.Add(new SliceSpec($"crystal_eye_hurt_{c}",   c * 152, 200, 152, 100, SpriteAlignment.Custom, eyePivot));
+            for (int c = 0; c < 6; c++) eyeSpecs.Add(new SliceSpec($"crystal_eye_death_{c}",  c * 152, 300, 152, 100, SpriteAlignment.Custom, eyePivot));
+            SliceSheet(CrystalEyeSheetPath, 912, 400, 1024, eyeSpecs.ToArray());
+
+            SliceSheet(CrystalEyeFxPath, 228, 52, 512, new[]
+            {
+                new SliceSpec("crystal_eye_bolt",          0,   0, 76, 52, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("crystal_eye_muzzle_vortex", 76,  0, 76, 52, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("crystal_eye_impact_star",   152, 0, 76, 52, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+            });
+        }
+
+        private static GameObject EnsureCrystalEyePrefab()
+        {
+            EnsureFolderPath(CrystalEyePrefabDir);
+            Dictionary<string, Sprite> eyeMap = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            LoadSpritesFromSheet(CrystalEyeSheetPath, eyeMap);
+            LoadSpritesFromSheet(CrystalEyeFxPath, eyeMap);
+
+            Sprite[] idle = new Sprite[6];
+            Sprite[] atk  = new Sprite[6];
+            Sprite[] hurt = new Sprite[4];
+            Sprite[] dead = new Sprite[6];
+            for (int i = 0; i < 6; i++) eyeMap.TryGetValue($"crystal_eye_idle_{i}", out idle[i]);
+            for (int i = 0; i < 6; i++) eyeMap.TryGetValue($"crystal_eye_attack_{i}", out atk[i]);
+            for (int i = 0; i < 4; i++) eyeMap.TryGetValue($"crystal_eye_hurt_{i}", out hurt[i]);
+            for (int i = 0; i < 6; i++) eyeMap.TryGetValue($"crystal_eye_death_{i}", out dead[i]);
+            eyeMap.TryGetValue("crystal_eye_bolt", out Sprite bolt);
+            eyeMap.TryGetValue("crystal_eye_muzzle_vortex", out Sprite vortex);
+            eyeMap.TryGetValue("crystal_eye_impact_star", out Sprite impact);
+
+            GameObject temp = new GameObject("Enemy_CrystalEye");
+            SpriteRenderer sr = temp.AddComponent<SpriteRenderer>();
+            sr.sprite = idle[0];
+            sr.sortingLayerName = "Y_Sorted";
+            sr.sortingOrder = 0;
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
+            Material litMat = AssetDatabase.LoadAssetAtPath<Material>("Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat");
+            if (litMat != null) sr.sharedMaterial = litMat;
+
+            CircleCollider2D col = temp.AddComponent<CircleCollider2D>();
+            col.radius = 0.42f;
+            col.offset = new Vector2(0f, 0.25f);
+
+            Rigidbody2D rb = temp.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Dynamic;
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.mass = 8f;
+            rb.linearDamping = 6f;
+
+            RpgEnemyController ctrl = temp.AddComponent<RpgEnemyController>();
+            ctrl.ConfigurePreset(115, 1.95f, 8.4f, 6.4f, 13, false);
+            ctrl.SetExpDropRange(44, 50);
+            ctrl.ConfigureArchetype(EnemyArchetype.CrystalEye, playSpawnRift: false, destroyWhenDead: false);
+
+            CrystalEyeEnemyBehavior eye = temp.AddComponent<CrystalEyeEnemyBehavior>();
+            eye.ConfigureSprites(idle, atk, hurt, dead, bolt, vortex, impact);
+            eye.ConfigureCombat(1.95f, 13, 2.2f);
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(temp, CrystalEyePrefabPath);
+            UnityEngine.Object.DestroyImmediate(temp);
+
+            GameEnemyConfig cfg = AssetDatabase.LoadAssetAtPath<GameEnemyConfig>(GameEnemyConfig.AssetPath);
+            if (cfg != null && cfg.crystalEyePrefab != prefab)
+            {
+                cfg.crystalEyePrefab = prefab;
+                EditorUtility.SetDirty(cfg);
+            }
+            return prefab;
+        }
+
+        private static void ConfigureCustomMap1CTexture(string assetPath, float ppu, FilterMode filter, int maxSize, SpriteAlignment alignment, Vector2 pivot)
+        {
+            if (AssetDatabase.LoadAssetAtPath<Texture2D>(assetPath) == null)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            }
+            TextureImporter imp = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (imp == null) return;
+
+            bool dirty = false;
+            if (imp.textureType != TextureImporterType.Sprite) { imp.textureType = TextureImporterType.Sprite; dirty = true; }
+            if (imp.spriteImportMode != SpriteImportMode.Single) { imp.spriteImportMode = SpriteImportMode.Single; dirty = true; }
+            if (Mathf.Abs(imp.spritePixelsPerUnit - ppu) > 0.001f) { imp.spritePixelsPerUnit = ppu; dirty = true; }
+            if (imp.filterMode != filter) { imp.filterMode = filter; dirty = true; }
+            if (imp.textureCompression != TextureImporterCompression.Uncompressed) { imp.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
+            if (imp.mipmapEnabled) { imp.mipmapEnabled = false; dirty = true; }
+            if (!imp.alphaIsTransparency) { imp.alphaIsTransparency = true; dirty = true; }
+            if (imp.wrapMode != TextureWrapMode.Clamp) { imp.wrapMode = TextureWrapMode.Clamp; dirty = true; }
+            if (imp.npotScale != TextureImporterNPOTScale.None) { imp.npotScale = TextureImporterNPOTScale.None; dirty = true; }
+            if (imp.maxTextureSize < maxSize) { imp.maxTextureSize = maxSize; dirty = true; }
+
+            TextureImporterSettings tis = new TextureImporterSettings();
+            imp.ReadTextureSettings(tis);
+            if (tis.spriteMeshType != SpriteMeshType.FullRect || tis.spriteAlignment != (int)alignment || (tis.spritePivot - pivot).sqrMagnitude > 0.0001f)
+            {
+                tis.spriteMeshType = SpriteMeshType.FullRect;
+                tis.spriteAlignment = (int)alignment;
+                tis.spritePivot = pivot;
+                imp.SetTextureSettings(tis);
+                dirty = true;
+            }
+            if (dirty) imp.SaveAndReimport();
+        }
+
+        private static Map1CAssetLibrary SyncMap1CAssetLibrary()
+        {
+            Map1CAssetLibrary lib = AssetDatabase.LoadAssetAtPath<Map1CAssetLibrary>(Map1CAssetLibPath);
+            if (lib == null)
+            {
+                lib = ScriptableObject.CreateInstance<Map1CAssetLibrary>();
+                AssetDatabase.CreateAsset(lib, Map1CAssetLibPath);
+            }
+            lib.templeGuardianStatue = AssetDatabase.LoadAssetAtPath<Sprite>(GuardianStatuePngPath);
+            lib.sealCrystalActive    = AssetDatabase.LoadAssetAtPath<Sprite>(SealCrystalActivePath);
+            lib.sealCrystalShattered = AssetDatabase.LoadAssetAtPath<Sprite>(SealCrystalBrokenPath);
+            lib.sealShieldRing       = AssetDatabase.LoadAssetAtPath<Sprite>(SealShieldRingPath);
+            lib.softSparkDiamond     = AssetDatabase.LoadAssetAtPath<Sprite>(SoftSparkDiamondPath);
+            lib.ch2PortalSwirl       = AssetDatabase.LoadAssetAtPath<Sprite>(Ch2PortalSwirlPath);
+            lib.parchmentWaxSeal     = AssetDatabase.LoadAssetAtPath<Sprite>(ParchmentSealPath);
+            lib.expandedGroundCanvas = AssetDatabase.LoadAssetAtPath<Sprite>(ExpandedGroundPath);
+            lib.expandedCliffStrip   = AssetDatabase.LoadAssetAtPath<Sprite>(ExpandedCliffPath);
+            lib.gateGuardianCrestSeal = AssetDatabase.LoadAssetAtPath<Sprite>(GateCrestSealPath);
+            lib.gateCh2DoorwayOpen    = AssetDatabase.LoadAssetAtPath<Sprite>(GateDoorwayOpenPath);
+            lib.vfxWardShard          = AssetDatabase.LoadAssetAtPath<Sprite>(VfxWardShardPath);
+            lib.vfxMistPuddle         = AssetDatabase.LoadAssetAtPath<Sprite>(VfxMistPuddlePath);
+            lib.altarSealShacklePillar = AssetDatabase.LoadAssetAtPath<Sprite>(AltarSealPillarPath);
+            lib.altarSealDome          = AssetDatabase.LoadAssetAtPath<Sprite>(AltarSealDomePath);
+            lib.crystalEyePrefab      = EnsureCrystalEyePrefab();
+            EditorUtility.SetDirty(lib);
+            AssetDatabase.SaveAssets();
+            return lib;
         }
 
         private static void ConfigureSingleCanvasTexturePivot(string assetPath, int maxSize, SpriteAlignment alignment, Vector2 pivot)
@@ -510,7 +721,7 @@ namespace ThungLungVanMoc.EditorTools
             camData.renderType = CameraRenderType.Base;
             camData.volumeLayerMask = LayerMask.GetMask("Default");
             CameraFollow2D camFollow = camObj.AddComponent<CameraFollow2D>();
-            camFollow.ConfigureBounds(new Vector2(-18.0f, -13.0f), new Vector2(18.0f, 13.0f));
+            camFollow.ConfigureBounds(new Vector2(-23.0f, -17.0f), new Vector2(23.0f, 17.0f));
 
             // Moodier dusty-plum twilight Global Light 2D so colored Point Light 2Ds & emissives pop vividly
             GameObject globalLightObj = new GameObject("Global Light 2D");
@@ -586,8 +797,9 @@ namespace ThungLungVanMoc.EditorTools
 
         private static void BuildTerrainCliffAndPlaza(Transform parent)
         {
-            // Seamless blighted plum-charcoal soil canvas (36x26 exact world bounds -18..18, -13..13)
-            Sprite groundSp = AssetDatabase.LoadAssetAtPath<Sprite>(GroundCanvasPath);
+            // Expanded seamless blighted plum-charcoal soil canvas (46x34 world bounds -23..23, -17..17)
+            Sprite groundSp = AssetDatabase.LoadAssetAtPath<Sprite>(ExpandedGroundPath);
+            if (groundSp == null) groundSp = AssetDatabase.LoadAssetAtPath<Sprite>(GroundCanvasPath);
             if (groundSp != null)
             {
                 GameObject groundObj = new GameObject("Map1C_Ground_Canvas");
@@ -600,11 +812,12 @@ namespace ThungLungVanMoc.EditorTools
             }
             else
             {
-                Debug.LogError($"[BuildMap1CEditor] Ground canvas missing: {GroundCanvasPath}");
+                Debug.LogError($"[BuildMap1CEditor] Ground canvas missing: {ExpandedGroundPath}");
             }
 
-            // Sculpted burgundy-plum northern cliff strip (36x5 exact world Y=5.0..10.0)
-            Sprite cliffSp = AssetDatabase.LoadAssetAtPath<Sprite>(CliffStripPath);
+            // Expanded sculpted burgundy-plum northern cliff strip (46x5 exact world Y=5.0..10.0)
+            Sprite cliffSp = AssetDatabase.LoadAssetAtPath<Sprite>(ExpandedCliffPath);
+            if (cliffSp == null) cliffSp = AssetDatabase.LoadAssetAtPath<Sprite>(CliffStripPath);
             if (cliffSp != null)
             {
                 GameObject cliffObj = new GameObject("Map1C_NorthCliff_Strip");
@@ -617,15 +830,15 @@ namespace ThungLungVanMoc.EditorTools
             }
             else
             {
-                Debug.LogError($"[BuildMap1CEditor] Cliff strip missing: {CliffStripPath}");
+                Debug.LogError($"[BuildMap1CEditor] Cliff strip missing: {ExpandedCliffPath}");
             }
 
-            // Deterministic solid cliff-face colliders matching the sculpted promontories (gate bay X=-1.8..2.8 open)
+            // Deterministic solid cliff-face colliders matching expanded promontories (gate bay X=-1.8..2.8 open)
             Transform cliffCols = CreateGroup(parent, "NorthCliff_Colliders");
-            CreateSolidBoundary(cliffCols, "Cliff_FarWest",  new Vector3(-15.8f, 7.1f, 0f), new Vector2(4.6f, 2.2f));
+            CreateSolidBoundary(cliffCols, "Cliff_FarWest",  new Vector3(-18.2f, 7.1f, 0f), new Vector2(9.6f, 2.2f));
             CreateSolidBoundary(cliffCols, "Cliff_MidWest",  new Vector3( -6.8f, 7.1f, 0f), new Vector2(7.4f, 2.2f));
             CreateSolidBoundary(cliffCols, "Cliff_MidEast",  new Vector3(  7.8f, 7.1f, 0f), new Vector2(7.4f, 2.2f));
-            CreateSolidBoundary(cliffCols, "Cliff_FarEast",  new Vector3( 15.8f, 7.1f, 0f), new Vector2(4.6f, 2.2f));
+            CreateSolidBoundary(cliffCols, "Cliff_FarEast",  new Vector3( 18.2f, 7.1f, 0f), new Vector2(9.6f, 2.2f));
             CreateSolidBoundary(cliffCols, "Cliff_GapWest",  new Vector3(-11.8f, 8.0f, 0f), new Vector2(3.8f, 1.8f));
             CreateSolidBoundary(cliffCols, "Cliff_GapEast",  new Vector3( 12.2f, 8.0f, 0f), new Vector2(3.8f, 1.8f));
             CreateSolidBoundary(cliffCols, "Cliff_GateBackL",new Vector3( -2.4f, 8.6f, 0f), new Vector2(2.0f, 1.8f));
@@ -658,27 +871,56 @@ namespace ThungLungVanMoc.EditorTools
             // 1. North monumental Temple Gate (sealed + inactive purified-open sibling) & South ruined arch
             Transform gates = CreateGroup(parent, "Temple_Gates");
 
-            PlaceSprite(gates, "Gate_Chapter2_Sealed", "gate_1c_temple_north_sealed",
+            _northGateSealedRef = PlaceSprite(gates, "Gate_Chapter2_Sealed", "gate_1c_temple_north_sealed",
                 NorthGatePos, "Y_Sorted", 0, true, new Vector2(3.8f, 1.5f), new Vector2(0f, 0.85f));
-
-            GameObject purifiedGate = PlaceSprite(gates, "Gate_Chapter2_PurifiedOpen", "gate_1c_temple_north_open",
-                NorthGatePos, "Y_Sorted", 0, false);
-            if (purifiedGate != null)
+            if (_northGateSealedRef != null)
             {
-                CreateSolidBoundary(purifiedGate.transform, "PurifiedGate_Pillar_L", new Vector3(-1.35f, 0.85f, 0f), new Vector2(1.1f, 1.5f));
-                CreateSolidBoundary(purifiedGate.transform, "PurifiedGate_Pillar_R", new Vector3( 1.35f, 0.85f, 0f), new Vector2(1.1f, 1.5f));
-                purifiedGate.SetActive(false);
+                // SortingGroup ensures flush door overlays (order 1) & lintel rune pips (order 4)
+                // ALWAYS draw crisp in front of the stone door while sorting cleanly against Aren at Y=7.0!
+                SortingGroup sg = _northGateSealedRef.AddComponent<SortingGroup>();
+                sg.sortingLayerName = "Y_Sorted";
+                sg.sortingOrder = 0;
+
+                // Stage B: Carved bronze-indigo horned-knight Guardian crest flush on solid stone door
+                Sprite crestSp = _assetLibRef != null ? _assetLibRef.gateGuardianCrestSeal : null;
+                if (crestSp != null)
+                {
+                    GameObject crestGo = new GameObject("Gate_GuardianCrest_Overlay");
+                    crestGo.transform.SetParent(_northGateSealedRef.transform, false);
+                    crestGo.transform.localPosition = new Vector3(0f, 1.32f, 0f);
+                    SpriteRenderer csr = crestGo.AddComponent<SpriteRenderer>();
+                    csr.sprite = crestSp;
+                    csr.sortingLayerName = "Y_Sorted";
+                    csr.sortingOrder = 1;
+                    crestGo.SetActive(false);
+                    _northGateCrestRef = crestGo;
+                }
+
+                // Stage C: Recessed emerald-violet Whispering Forest doorway flush inside stone arch
+                Sprite openDoorSp = _assetLibRef != null ? _assetLibRef.gateCh2DoorwayOpen : null;
+                if (openDoorSp != null)
+                {
+                    GameObject openGo = new GameObject("Gate_Ch2_DoorwayOpen_Overlay");
+                    openGo.transform.SetParent(_northGateSealedRef.transform, false);
+                    openGo.transform.localPosition = new Vector3(0f, 1.32f, 0f);
+                    SpriteRenderer osr = openGo.AddComponent<SpriteRenderer>();
+                    osr.sprite = openDoorSp;
+                    osr.sortingLayerName = "Y_Sorted";
+                    osr.sortingOrder = 1;
+                    openGo.SetActive(false);
+                    _northGateDoorwayOpenRef = openGo;
+                }
             }
 
-            // Ominous Northern Temple Gate seal, rune leak & spilling corrupted fog ribbon
+            // Ominous Northern Temple Gate seal, rune leak & spilling corrupted fog ribbon (Stage A only, subdued!)
             Sprite gateSealSp = AssetDatabase.LoadAssetAtPath<Sprite>(VfxGateSealPath);
             Material gateSealMat = GetOrCreateMap1CMaterial("Mat_GateSeal_Map1C", "ThungLungVanMoc/2D/Map1C_FissurePulse");
             if (gateSealMat != null)
             {
-                gateSealMat.SetColor("_TintColor", new Color(0.86f, 0.34f, 1.0f, 1f));
-                gateSealMat.SetFloat("_BaseIntensity", 0.95f);
-                gateSealMat.SetFloat("_PulseAmp", 0.36f);
-                gateSealMat.SetFloat("_PulsePeriod", 4.4f);
+                gateSealMat.SetColor("_TintColor", new Color(0.58f, 0.34f, 0.80f, 1f));
+                gateSealMat.SetFloat("_BaseIntensity", 0.56f);
+                gateSealMat.SetFloat("_PulseAmp", 0.22f);
+                gateSealMat.SetFloat("_PulsePeriod", 4.6f);
                 EditorUtility.SetDirty(gateSealMat);
             }
             if (gateSealSp != null && gateSealMat != null)
@@ -691,6 +933,7 @@ namespace ThungLungVanMoc.EditorTools
                 sr.sharedMaterial = gateSealMat;
                 sr.sortingLayerName = "Y_Sorted";
                 sr.sortingOrder = 2;
+                _northGateSealFxRef = sealObj;
             }
             Sprite pillarSpForGate = AssetDatabase.LoadAssetAtPath<Sprite>(VfxPillarBeamPath);
             Material gateFogMat = GetOrCreateMap1CMaterial("Mat_GateFogRibbon_Map1C", "ThungLungVanMoc/2D/Map1C_EnergyPillar");
@@ -711,10 +954,11 @@ namespace ThungLungVanMoc.EditorTools
                 fsr.sharedMaterial = gateFogMat;
                 fsr.sortingLayerName = "GroundDetail";
                 fsr.sortingOrder = 4;
+                _northGateFogRibbonRef = fogRibbon;
             }
 
             // Ominous pulsing magenta-violet seal glow on the North Temple Gate
-            CreatePointLight(gates, "NorthGate_SealLight2D", NorthGatePos + new Vector3(0f, 1.35f, 0f),
+            _northGateLightRef = CreatePointLight(gates, "NorthGate_SealLight2D", NorthGatePos + new Vector3(0f, 1.35f, 0f),
                 new Color(0.82f, 0.32f, 1.0f, 1f), 0.72f, 0.35f, 3.8f, 0.68f, true, 0.08f, 0.12f, 0.52f);
 
             // South ruined arch (open central walkway)
@@ -921,30 +1165,37 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(pillars, "Pillar_Temple_SW", "obelisk_1c_rune_b", new Vector3(-4.95f, -3.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.50f), new Vector2(0f, 0.28f));
             PlaceSprite(pillars, "Pillar_Temple_SE", "obelisk_1c_rune_a", new Vector3( 5.95f, -3.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.50f), new Vector2(0f, 0.28f));
 
-            // 6. Guardian Statue (3 states + inactive Boss_Guardian prefab)
+            // 6. Upgraded Courtyard Guardian Statue (processed from Docs/Ref/guardian_statue_ref.png!)
+            //    Tight stone-plinth collider, Y-sorted, 148 deg down-right cast shadow, [E] Quan sát & 4/4 glow hook.
             Transform guardianGroup = CreateGroup(parent, "Guardian_Statue_And_Boss");
-            _dormantStatueRef = PlaceSprite(guardianGroup, "Statue_Guardian_Dormant", "statue_1c_guardian_dormant",
-                GuardianStatueFootPos, "Y_Sorted", 0, true, new Vector2(1.45f, 0.90f), new Vector2(0f, 0.48f));
-
-            _awakeningStatueRef = PlaceSprite(guardianGroup, "Statue_Guardian_Awakening", "statue_1c_guardian_awakening",
-                GuardianStatueFootPos, "Y_Sorted", 0, true, new Vector2(1.45f, 0.90f), new Vector2(0f, 0.48f));
-            if (_awakeningStatueRef != null) _awakeningStatueRef.SetActive(false);
-
-            _emptyPedestalRef = PlaceSprite(guardianGroup, "Statue_Pedestal_Empty", "statue_1c_pedestal_empty",
-                GuardianStatueFootPos, "Y_Sorted", 0, true, new Vector2(1.45f, 0.75f), new Vector2(0f, 0.40f));
-            if (_emptyPedestalRef != null) _emptyPedestalRef.SetActive(false);
-
-            GameObject bossPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.BossGuardianPrefabPath);
-            if (bossPrefab != null)
+            Sprite newStatueSp = (_assetLibRef != null && _assetLibRef.templeGuardianStatue != null)
+                ? _assetLibRef.templeGuardianStatue
+                : AssetDatabase.LoadAssetAtPath<Sprite>(GuardianStatuePngPath);
+            if (newStatueSp != null)
             {
-                GameObject bossInst = PrefabUtility.InstantiatePrefab(bossPrefab, guardianGroup) as GameObject;
-                if (bossInst != null)
-                {
-                    bossInst.name = "Boss_Guardian";
-                    bossInst.transform.position = GuardianStatueFootPos;
-                    bossInst.SetActive(false);
-                    _bossGuardianInstanceRef = bossInst;
-                }
+                GameObject stGo = new GameObject("Statue_Guardian_Courtyard");
+                stGo.transform.SetParent(guardianGroup, false);
+                stGo.transform.position = GuardianStatueFootPos;
+                SpriteRenderer stSr = stGo.AddComponent<SpriteRenderer>();
+                stSr.sprite = newStatueSp;
+                stSr.sortingLayerName = "Y_Sorted";
+                stSr.sortingOrder = 0;
+                stSr.spriteSortPoint = SpriteSortPoint.Pivot;
+
+                // Tight BoxCollider2D hugging ONLY the stone pedestal base (Aren walks freely behind horns/halberd!)
+                BoxCollider2D stCol = stGo.AddComponent<BoxCollider2D>();
+                stCol.isTrigger = false;
+                stCol.size = new Vector2(1.65f, 0.56f);
+                stCol.offset = new Vector2(0f, 0.24f);
+
+                _guardianStatueRef = stGo.AddComponent<Map1CGuardianStatueInteractable>();
+                _dormantStatueRef = stGo;
+            }
+            else
+            {
+                // Fallback if source image missing
+                _dormantStatueRef = PlaceSprite(guardianGroup, "Statue_Guardian_Dormant", "statue_1c_guardian_dormant",
+                    GuardianStatueFootPos, "Y_Sorted", 0, true, new Vector2(1.45f, 0.90f), new Vector2(0f, 0.48f));
             }
         }
 
@@ -1096,7 +1347,9 @@ namespace ThungLungVanMoc.EditorTools
             Transform trees = CreateGroup(parent, "Corrupted_Dead_Forest");
             (float x, float y, string sp, float scale)[] treeSpots =
             {
-                // North plateau back row (Y = 11.4..12.3, framing top crest behind cliff)
+                // Expanded North plateau back row (Y = 11.4..12.3, framing top crest behind expanded cliff)
+                (-21.6f, 11.6f, "tree_1c_void_pine_3x3",        1.22f),
+                (-19.5f, 12.1f, "tree_1c_void_pine_narrow_2x3", 1.18f),
                 (-17.4f, 11.6f, "tree_1c_void_pine_3x3",        1.22f),
                 (-15.5f, 12.1f, "tree_1c_void_pine_narrow_2x3", 1.18f),
                 (-13.5f, 11.5f, "tree_1c_void_pine_3x3",        1.24f),
@@ -1110,8 +1363,11 @@ namespace ThungLungVanMoc.EditorTools
                 ( 12.5f, 12.0f, "tree_1c_dead_gnarled_2x3",     1.12f),
                 ( 14.6f, 11.5f, "tree_1c_void_pine_3x3",        1.20f),
                 ( 16.9f, 11.9f, "tree_1c_void_pine_narrow_2x3", 1.22f),
+                ( 19.3f, 11.6f, "tree_1c_void_pine_3x3",        1.22f),
+                ( 21.5f, 12.0f, "tree_1c_void_pine_narrow_2x3", 1.18f),
 
                 // North plateau front row (Y = 9.9..10.9, staggered between back trunks, gate X=-3.2..4.2 open!)
+                (-20.4f, 10.2f, "tree_1c_void_pine_narrow_2x3", 1.14f),
                 (-16.5f, 10.0f, "tree_1c_void_pine_narrow_2x3", 1.14f),
                 (-14.5f, 10.5f, "tree_1c_void_pine_3x3",        1.16f),
                 (-12.3f,  9.9f, "tree_1c_void_pine_narrow_2x3", 1.10f),
@@ -1125,59 +1381,52 @@ namespace ThungLungVanMoc.EditorTools
                 ( 11.4f, 10.0f, "tree_1c_void_pine_3x3",        1.18f),
                 ( 13.7f, 10.5f, "tree_1c_void_pine_narrow_2x3", 1.12f),
                 ( 15.8f,  9.9f, "tree_1c_void_pine_3x3",        1.16f),
-                ( 17.5f, 10.3f, "tree_1c_void_pine_narrow_2x3", 1.12f),
+                ( 18.2f, 10.4f, "tree_1c_void_pine_narrow_2x3", 1.14f),
+                ( 20.6f, 10.1f, "tree_1c_void_pine_3x3",        1.16f),
 
-                // Dense West border (double-layered conifer & dead tree wall hiding left edge!)
-                (-17.4f,  6.2f, "tree_1c_void_pine_3x3",        1.20f),
-                (-16.1f,  5.2f, "tree_1c_void_pine_narrow_2x3", 1.12f),
-                (-14.2f,  4.7f, "tree_1c_dead_gnarled_2x3",     1.08f),
-                (-11.4f,  4.9f, "tree_1c_void_pine_narrow_2x3", 1.08f),
-                (-17.5f,  3.4f, "tree_1c_void_pine_3x3",        1.18f),
-                (-16.4f,  1.8f, "tree_1c_void_pine_narrow_2x3", 1.14f),
-                (-17.4f,  0.1f, "tree_1c_void_pine_3x3",        1.22f),
-                (-16.0f, -1.6f, "tree_1c_dead_gnarled_2x3",     1.06f),
-                (-17.4f, -3.2f, "tree_1c_void_pine_3x3",        1.20f),
-                (-16.3f, -4.9f, "tree_1c_void_pine_narrow_2x3", 1.16f),
-                (-17.5f, -6.7f, "tree_1c_void_pine_3x3",        1.22f),
-                (-14.4f, -6.3f, "tree_1c_void_pine_narrow_2x3", 1.10f),
-                (-16.4f, -8.5f, "tree_1c_void_pine_3x3",        1.24f),
-                (-17.5f,-10.4f, "tree_1c_void_pine_narrow_2x3", 1.18f),
-                (-14.0f, -9.8f, "tree_1c_dead_gnarled_2x3",     1.08f),
-                (-11.5f,-10.1f, "tree_1c_void_pine_3x3",        1.16f),
+                // Expanded West border (shifted out to X = -20.5..-22.0 -> spacious >= 4.5u combat room around NW & West Pond!)
+                (-21.8f,  6.2f, "tree_1c_void_pine_3x3",        1.20f),
+                (-20.4f,  5.0f, "tree_1c_void_pine_narrow_2x3", 1.12f),
+                (-21.9f,  3.2f, "tree_1c_void_pine_3x3",        1.18f),
+                (-20.6f,  1.5f, "tree_1c_dead_gnarled_2x3",     1.08f),
+                (-21.8f, -0.4f, "tree_1c_void_pine_3x3",        1.22f),
+                (-20.5f, -2.4f, "tree_1c_void_pine_narrow_2x3", 1.14f),
+                (-21.8f, -4.4f, "tree_1c_void_pine_3x3",        1.20f),
+                (-20.6f, -6.5f, "tree_1c_void_pine_narrow_2x3", 1.16f),
+                (-21.8f, -8.5f, "tree_1c_void_pine_3x3",        1.22f),
+                (-20.2f,-10.6f, "tree_1c_dead_gnarled_2x3",     1.08f),
+                (-21.9f,-12.6f, "tree_1c_void_pine_3x3",        1.24f),
+                (-19.5f,-13.6f, "tree_1c_void_pine_narrow_2x3", 1.16f),
 
-                // South border double-staggered wall (leaves South entrance road X = -2.2..3.2 clear!)
-                (-15.8f,-11.7f, "tree_1c_void_pine_3x3",        1.20f),
-                (-13.2f,-12.0f, "tree_1c_void_pine_narrow_2x3", 1.16f),
-                (-10.4f,-11.7f, "tree_1c_void_pine_3x3",        1.18f),
-                ( -8.5f,-11.0f, "tree_1c_void_pine_3x3",        1.14f),
-                ( -6.8f,-11.9f, "tree_1c_void_pine_narrow_2x3", 1.16f),
-                ( -4.9f,-11.2f, "tree_1c_void_pine_3x3",        1.14f),
-                ( -3.1f,-11.8f, "tree_1c_dead_gnarled_2x3",     1.05f),
-                (  3.9f,-11.8f, "tree_1c_dead_gnarled_2x3",     1.05f),
-                (  5.7f,-11.3f, "tree_1c_void_pine_3x3",        1.14f),
-                (  7.6f,-12.0f, "tree_1c_void_pine_narrow_2x3", 1.16f),
-                (  9.4f,-11.0f, "tree_1c_void_pine_3x3",        1.16f),
-                ( 11.4f,-11.8f, "tree_1c_void_pine_3x3",        1.20f),
-                ( 13.8f,-12.1f, "tree_1c_void_pine_narrow_2x3", 1.18f),
-                ( 16.0f,-11.6f, "tree_1c_void_pine_3x3",        1.22f),
+                // Expanded South border (shifted down to Y = -14.8..-15.8, leaving South road X = -2.2..3.2 wide open!)
+                (-17.8f,-14.8f, "tree_1c_void_pine_3x3",        1.20f),
+                (-15.2f,-15.3f, "tree_1c_void_pine_narrow_2x3", 1.16f),
+                (-12.4f,-14.9f, "tree_1c_void_pine_3x3",        1.18f),
+                ( -9.6f,-15.2f, "tree_1c_void_pine_3x3",        1.14f),
+                ( -6.8f,-14.9f, "tree_1c_void_pine_narrow_2x3", 1.16f),
+                ( -4.2f,-15.2f, "tree_1c_dead_gnarled_2x3",     1.05f),
+                (  4.9f,-15.2f, "tree_1c_dead_gnarled_2x3",     1.05f),
+                (  7.6f,-14.9f, "tree_1c_void_pine_3x3",        1.14f),
+                ( 10.4f,-15.2f, "tree_1c_void_pine_narrow_2x3", 1.16f),
+                ( 13.2f,-14.9f, "tree_1c_void_pine_3x3",        1.18f),
+                ( 16.0f,-15.3f, "tree_1c_void_pine_narrow_2x3", 1.18f),
+                ( 18.6f,-14.8f, "tree_1c_void_pine_3x3",        1.22f),
 
-                // Dense East border + Fuller Pale-Barked Pink-Magenta Spirit Blossom Grove!
-                ( 11.4f,  4.7f, "tree_1c_dead_gnarled_2x3",     1.08f),
-                ( 13.5f,  2.6f, "tree_1c_spirit_blossom_2x3",   1.16f),
-                ( 15.5f,  4.1f, "tree_1c_spirit_blossom_2x3",   1.22f),
-                ( 12.1f,  2.9f, "tree_1c_spirit_sapling_1x2",   1.10f),
-                ( 17.5f,  5.9f, "tree_1c_void_pine_3x3",        1.20f),
-                ( 17.4f,  3.1f, "tree_1c_void_pine_narrow_2x3", 1.18f),
-                ( 16.9f,  1.2f, "tree_1c_void_pine_3x3",        1.16f),
-                ( 17.5f, -0.9f, "tree_1c_void_pine_narrow_2x3", 1.18f),
-                ( 16.6f, -3.1f, "tree_1c_dead_gnarled_2x3",     1.08f),
-                ( 17.4f, -4.8f, "tree_1c_void_pine_3x3",        1.22f),
-                ( 16.3f, -6.9f, "tree_1c_void_pine_narrow_2x3", 1.16f),
-                ( 17.5f, -8.5f, "tree_1c_void_pine_3x3",        1.24f),
-                ( 14.1f, -8.7f, "tree_1c_void_pine_narrow_2x3", 1.10f),
-                ( 17.4f,-10.6f, "tree_1c_void_pine_narrow_2x3", 1.18f),
-                ( 11.7f,-10.0f, "tree_1c_void_pine_3x3",        1.16f),
-                ( 14.4f,-10.2f, "tree_1c_dead_gnarled_2x3",     1.06f)
+                // Expanded East border + Lush Pink-Magenta Spirit Blossom Grove enveloping NE Seal Cluster (clear of 16.6, 3.9!)
+                ( 15.0f,  5.8f, "tree_1c_spirit_blossom_2x3",   1.18f),
+                ( 17.4f,  6.2f, "tree_1c_spirit_sapling_1x2",   1.12f),
+                ( 19.2f,  3.0f, "tree_1c_spirit_blossom_2x3",   1.22f),
+                ( 19.6f,  5.5f, "tree_1c_spirit_sapling_1x2",   1.16f),
+                ( 21.8f,  6.1f, "tree_1c_void_pine_3x3",        1.20f),
+                ( 21.6f,  3.2f, "tree_1c_void_pine_narrow_2x3", 1.18f),
+                ( 20.6f,  1.0f, "tree_1c_void_pine_3x3",        1.16f),
+                ( 21.8f, -1.2f, "tree_1c_void_pine_narrow_2x3", 1.18f),
+                ( 20.5f, -3.5f, "tree_1c_dead_gnarled_2x3",     1.08f),
+                ( 21.8f, -5.6f, "tree_1c_void_pine_3x3",        1.22f),
+                ( 20.6f, -7.9f, "tree_1c_void_pine_narrow_2x3", 1.16f),
+                ( 21.8f,-10.2f, "tree_1c_void_pine_3x3",        1.24f),
+                ( 20.4f,-12.5f, "tree_1c_void_pine_narrow_2x3", 1.18f),
+                ( 17.2f,-13.0f, "tree_1c_dead_gnarled_2x3",     1.06f)
             };
 
             for (int i = 0; i < treeSpots.Length; i++)
@@ -1317,19 +1566,22 @@ namespace ThungLungVanMoc.EditorTools
         {
             Transform miraClues = CreateGroup(parent, "Mira_Storytelling_Clues");
             GameObject bpGo = PlaceSprite(miraClues, "Prop_Mira_Backpack", "prop_1c_mira_backpack_64",
-                new Vector3(-2.35f, -2.55f, 0f), "Y_Sorted", 0, false);
+                MiraBackpackPos, "Y_Sorted", 0, false);
             _miraBackpackRendererRef = bpGo != null ? bpGo.GetComponent<SpriteRenderer>() : null;
             GameObject jpGo = PlaceSprite(miraClues, "Prop_Journal_Page", "prop_1c_journal_page_64",
-                new Vector3(-1.55f, -2.95f, 0f), "Props_Low", 5, false);
+                MiraJournalPos, "Props_Low", 5, false);
             _journalPageRendererRef = jpGo != null ? jpGo.GetComponent<SpriteRenderer>() : null;
 
             PlaceSprite(miraClues, "Courtyard_Rubble_NW", "rubble_1c_blocks_64", new Vector3(-2.5f,  1.6f, 0f), "Props_Low", 4, false);
             PlaceSprite(miraClues, "Courtyard_Rubble_SE", "rubble_1c_blocks_64", new Vector3( 3.2f, -3.1f, 0f), "Props_Low", 4, false);
 
+            // RandomEnemySpawner disabled in favor of 4 handcrafted Void Seal Clusters (which respawn farm packs on Campfire rest/re-entry!)
             GameObject spawnerGo = new GameObject("RandomEnemySpawner_Map1C");
             spawnerGo.transform.SetParent(parent, false);
             RandomEnemySpawner spawner = spawnerGo.AddComponent<RandomEnemySpawner>();
             spawner.ConfigureForMap1C();
+            spawner.enabled = false;
+            spawnerGo.SetActive(false);
         }
 
         #endregion
@@ -1440,7 +1692,7 @@ namespace ThungLungVanMoc.EditorTools
                 miasmaMat.SetFloat("_Threshold", 0.42f);
                 miasmaMat.SetFloat("_Softness", 0.22f);
                 miasmaMat.SetFloat("_EdgeShade", 0.16f);
-                miasmaMat.SetVector("_MapHalfSize", new Vector4(18f, 13f, 0f, 0f));
+                miasmaMat.SetVector("_MapHalfSize", new Vector4(23f, 17f, 0f, 0f));
                 miasmaMat.SetFloat("_EdgeClipFeather", 0.95f);
                 miasmaMat.SetVector("_PlazaCenter", new Vector4(TeleportDaisCenterPos.x, TeleportDaisCenterPos.y, 0f, 0f));
                 miasmaMat.SetVector("_BlossomCenter", new Vector4(BlossomGrovePos.x, BlossomGrovePos.y, 0f, 0f));
@@ -1449,7 +1701,7 @@ namespace ThungLungVanMoc.EditorTools
                 GameObject veilObj = new GameObject("Map1C_Corrupted_Miasma_Veil");
                 veilObj.transform.SetParent(parent, false);
                 veilObj.transform.position = Vector3.zero;
-                veilObj.transform.localScale = new Vector3(36f, 26f, 1f);
+                veilObj.transform.localScale = new Vector3(46f, 34f, 1f);
                 SpriteRenderer sr = veilObj.AddComponent<SpriteRenderer>();
                 sr.sprite = whiteSp;
                 sr.sharedMaterial = miasmaMat;
@@ -1467,14 +1719,14 @@ namespace ThungLungVanMoc.EditorTools
                 ribbonMat.SetFloat("_MaxAlpha", 0.30f);
                 ribbonMat.SetFloat("_NoiseScale", 0.13f);
                 ribbonMat.SetVector("_DriftSpeed", new Vector4(0.30f, -0.04f, 0f, 0f));
-                ribbonMat.SetVector("_MapHalfSize", new Vector4(18f, 13f, 0f, 0f));
+                ribbonMat.SetVector("_MapHalfSize", new Vector4(23f, 17f, 0f, 0f));
                 ribbonMat.SetVector("_PlazaCenter", new Vector4(TeleportDaisCenterPos.x, TeleportDaisCenterPos.y, 0f, 0f));
                 EditorUtility.SetDirty(ribbonMat);
 
                 GameObject ribObj = new GameObject("Map1C_Ground_Miasma_Ribbons");
                 ribObj.transform.SetParent(parent, false);
                 ribObj.transform.position = Vector3.zero;
-                ribObj.transform.localScale = new Vector3(36f, 26f, 1f);
+                ribObj.transform.localScale = new Vector3(46f, 34f, 1f);
                 SpriteRenderer rsr = ribObj.AddComponent<SpriteRenderer>();
                 rsr.sprite = whiteSp;
                 rsr.sharedMaterial = ribbonMat;
@@ -1706,33 +1958,140 @@ namespace ThungLungVanMoc.EditorTools
         private static void BuildInteractablesAndSpawns(Transform parent)
         {
             Transform spawns = CreateGroup(parent, "Player_Spawns");
-            CreateMarker(spawns, "Spawn_FromSouth", new Vector3(0.5f, -9.8f, 0f));
+            CreateMarker(spawns, "Spawn_FromSouth", new Vector3(0.5f, -13.4f, 0f));
             // Return spawn offset clearly outside TeleportPedestalInteractable's 1.65 radius
             GameObject spawnFrom1D = CreateMarker(spawns, "Spawn_FromMap1D", new Vector3(0.5f, -3.15f, 0f));
             spawnFrom1D.AddComponent<Map1CReturnSpawnAnchor>();
-            CreateMarker(spawns, "Spawn_Checkpoint_Map1C", new Vector3(2.15f, -4.20f, 0f));
+            CreateMarker(spawns, "Spawn_Checkpoint_Map1C", new Vector3(PrepCampfirePos.x, PrepCampfirePos.y - 0.82f, 0f));
 
+            // Safe Prep Campfire cleanly along the southern stone approach (clear of road & all 4 cluster aggro zones)
             GameObject cp1C = new GameObject("Checkpoint_cp_map1c_preboss");
             cp1C.transform.SetParent(parent, false);
-            cp1C.transform.position = new Vector3(2.15f, -3.65f, 0f);
+            cp1C.transform.position = PrepCampfirePos;
             cp1C.AddComponent<CheckpointInteractable>().Configure(
                 CheckpointManager.PreBossCheckpointId, "Cổng Đền (Trước Boss)", "Map1C_TempleGate", "Spawn_Checkpoint_Map1C", 1.65f, true);
 
-            Transform bossSpawns = CreateGroup(parent, "Boss_Spawns");
-            GameObject bossMarkerObj = CreateMarker(bossSpawns, "Boss_Guardian_Spawn", GuardianStatueFootPos);
-            BossGuardianSpawnMarker bossMarker = bossMarkerObj.AddComponent<BossGuardianSpawnMarker>();
-            bossMarker.bossGuardianInstance = _bossGuardianInstanceRef;
-            bossMarker.dormantStatueObject = _dormantStatueRef;
-            bossMarker.awakeningStatueObject = _awakeningStatueRef;
-            bossMarker.emptyPedestalObject = _emptyPedestalRef;
+            // 4 Handcrafted Hybrid Void Seal Anchor Clusters (Story-only EXP budget = 1,644 EXP -> Lv 10 arrival vs Boss 2000 HP!)
+            Transform clustersRoot = CreateGroup(parent, "Void_Seal_Clusters");
+            Map1CSealCluster[] builtClusters = new Map1CSealCluster[4];
+            string[] clusterTitles =
+            {
+                "Ấn Tây · Hồ Nước Xanh Tây",
+                "Ấn Đông · Hồ Nước Xanh Đông",
+                "Ấn Đông Bắc · Rừng Cây Tán Hồng",
+                "Ấn Tây Bắc · Trũng Sương Cổ"
+            };
+            Color[] clusterAccents =
+            {
+                new Color(0.56f, 0.42f, 0.80f, 1f), // West Pond: misty violet
+                new Color(0.36f, 0.66f, 0.82f, 1f), // East Pond: cool cyan-indigo
+                new Color(0.80f, 0.46f, 0.68f, 1f), // NE Pink Grove: rose-amethyst
+                new Color(0.42f, 0.30f, 0.60f, 1f)  // NW Dark Forest: deep obsidian-plum
+            };
+            int[] crystalHp  = { 130, 120, 145, 160 };
+            int[] crystalExp = { 110, 120, 150, 140 };
+            SealClusterMobSpec[][] clusterPacks =
+            {
+                // Cluster 0: West Pond (Ranged + Slowing Mist: 2 Crystal Eye + 2 Slime Sương = 160 + 110 crystal = 270 EXP)
+                new[]
+                {
+                    new SealClusterMobSpec(EnemyArchetype.CrystalEye,  MobVariantKind.Standard,  new Vector2(-1.8f,  1.6f), 115, 13, 1.95f, 46),
+                    new SealClusterMobSpec(EnemyArchetype.CrystalEye,  MobVariantKind.Standard,  new Vector2( 1.9f, -1.2f), 115, 13, 1.95f, 46),
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime, MobVariantKind.MistSlime, new Vector2(-1.8f, -1.2f), 125, 12, 1.72f, 34),
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime, MobVariantKind.MistSlime, new Vector2( 1.6f,  0.9f), 125, 12, 1.72f, 34)
+                },
+                // Cluster 1: East Pond (Warm-Up melee pack: 2 Slime + 2 Sói = 132 + 120 crystal = 252 EXP)
+                new[]
+                {
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime,   MobVariantKind.Standard, new Vector2(-1.8f,  0.6f), 105, 11, 1.75f, 26),
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime,   MobVariantKind.Standard, new Vector2( 1.7f, -1.3f), 105, 11, 1.75f, 26),
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.Standard, new Vector2( 0.1f, -1.9f), 155, 15, 2.80f, 40),
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.Standard, new Vector2( 1.8f,  0.8f), 155, 15, 2.80f, 40)
+                },
+                // Cluster 2: NE Pink-Blossom Grove (Mini-Elite Climax: 1 Alpha Wolf + 1 Crystal Eye + 1 Wolf = 172 + 150 crystal = 322 EXP)
+                new[]
+                {
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.AlphaWolf, new Vector2(-0.2f, -1.8f), 275, 20, 3.05f, 84),
+                    new SealClusterMobSpec(EnemyArchetype.CrystalEye,    MobVariantKind.Standard,  new Vector2( 1.8f,  0.9f), 125, 14, 2.00f, 48),
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.Standard,  new Vector2(-2.0f,  0.4f), 165, 16, 2.85f, 40)
+                },
+                // Cluster 3: NW Trũng Sương Cổ (2-Wave Escalation Finale - Wave 1: 1 Crystal Eye + 1 Slime Sương + 1 Sói = 120 EXP)
+                new[]
+                {
+                    new SealClusterMobSpec(EnemyArchetype.CrystalEye,    MobVariantKind.Standard,  new Vector2(-1.8f,  1.0f), 115, 13, 1.95f, 46),
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime,   MobVariantKind.MistSlime, new Vector2( 1.5f, -1.4f), 125, 12, 1.72f, 34),
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.Standard,  new Vector2(-1.4f, -1.4f), 160, 16, 2.85f, 40)
+                }
+            };
+            SealClusterMobSpec[][] clusterWave2 =
+            {
+                null,
+                null,
+                null,
+                // Cluster 3 Wave 2 ambush at 50% crystal HP: 1 Crystal Eye + 1 Sói + 1 Slime Sương = 120 EXP (+ 140 crystal = 380 EXP total!)
+                new[]
+                {
+                    new SealClusterMobSpec(EnemyArchetype.CrystalEye,    MobVariantKind.Standard,  new Vector2( 1.8f,  1.1f), 115, 13, 1.95f, 46),
+                    new SealClusterMobSpec(EnemyArchetype.CorruptedWolf, MobVariantKind.Standard,  new Vector2( 0.0f, -2.0f), 160, 16, 2.90f, 40),
+                    new SealClusterMobSpec(EnemyArchetype.ForestSlime,   MobVariantKind.MistSlime, new Vector2(-1.6f,  0.5f), 125, 12, 1.72f, 34)
+                }
+            };
+
+            Sprite cryActiveSp = _assetLibRef != null ? _assetLibRef.sealCrystalActive : null;
+            Sprite glowSp      = AssetDatabase.LoadAssetAtPath<Sprite>(VfxGlowDiscPath);
+            for (int i = 0; i < 4; i++)
+            {
+                GameObject cGo = new GameObject($"SealCluster_{i}");
+                cGo.transform.SetParent(clustersRoot, false);
+                cGo.transform.position = SealClusterPositions[i];
+
+                // Tight solid plinth base collider
+                BoxCollider2D cCol = cGo.AddComponent<BoxCollider2D>();
+                cCol.isTrigger = false;
+                cCol.size = new Vector2(1.05f, 0.45f);
+                cCol.offset = new Vector2(0f, 0.22f);
+
+                SpriteRenderer crySr = cGo.AddComponent<SpriteRenderer>();
+                crySr.sprite = cryActiveSp;
+                crySr.sortingLayerName = "Y_Sorted";
+                crySr.sortingOrder = 0;
+                crySr.spriteSortPoint = SpriteSortPoint.Pivot;
+                crySr.color = Color.Lerp(Color.white, clusterAccents[i], 0.34f);
+
+                // Soft curved pulsing arcane ground aura under crystal (NO flat hexagonal polygon!)
+                GameObject grGo = new GameObject("SealGroundRune");
+                grGo.transform.SetParent(cGo.transform, false);
+                grGo.transform.localPosition = new Vector3(0f, 0.08f, 0f);
+                grGo.transform.localScale = new Vector3(2.3f, 1.65f, 1f);
+                SpriteRenderer grSr = grGo.AddComponent<SpriteRenderer>();
+                grSr.sprite = glowSp;
+                grSr.sortingLayerName = "Props_Low";
+                grSr.sortingOrder = 4;
+                Color gc = clusterAccents[i];
+                gc.a = 0.44f;
+                grSr.color = gc;
+
+                Light2D cLight = CreatePointLight(cGo.transform, "SealCrystal_Light2D", new Vector3(0f, 0.90f, 0f),
+                    Color.Lerp(new Color(0.45f, 0.86f, 0.86f, 1f), clusterAccents[i], 0.45f), 0.38f, 0.22f, 2.8f, 0.72f, false, 0f, 0f, 0f);
+
+                Map1CSealCluster cluster = cGo.AddComponent<Map1CSealCluster>();
+                cluster.Configure(i, clusterTitles[i], clusterAccents[i], crystalHp[i], crystalExp[i], clusterPacks[i], clusterWave2[i], crySr, grSr, cLight);
+                builtClusters[i] = cluster;
+            }
 
             Transform interactables = CreateGroup(parent, "Interactables");
-            GameObject bpInteract = CreateTriggerZone(interactables, "Interact_MiraBackpack", new Vector3(-2.35f, -2.55f, 0f), new Vector2(1.5f, 1.5f));
+            GameObject bpInteract = CreateTriggerZone(interactables, "Interact_MiraBackpack", MiraBackpackPos, new Vector2(1.5f, 1.5f));
             bpInteract.AddComponent<StoryClueInteractable>().Configure(StoryClueKind.MiraBackpack, _miraBackpackRendererRef);
-            GameObject jpInteract = CreateTriggerZone(interactables, "Interact_JournalPage",  new Vector3(-1.55f, -2.95f, 0f), new Vector2(1.4f, 1.4f));
+            GameObject jpInteract = CreateTriggerZone(interactables, "Interact_JournalPage",  MiraJournalPos, new Vector2(1.4f, 1.4f));
             jpInteract.AddComponent<StoryClueInteractable>().Configure(StoryClueKind.MiraJournalPage, _journalPageRendererRef);
 
-            // Walk-on Central Teleport Pedestal: CircleCollider2D trigger (NO auto-teleport, press [E]!)
+            // Physical Seal Cage enclosing the Central Boss Teleport Altar until 4/4 outer Seal Crystals break!
+            GameObject cageGo = new GameObject("CentralAltar_SealCage");
+            cageGo.transform.SetParent(interactables, false);
+            cageGo.transform.position = TeleportDaisCenterPos;
+            Map1CAltarSealCage altarCage = cageGo.AddComponent<Map1CAltarSealCage>();
+
+            // Walk-on Central Teleport Pedestal: locked behind 4/4 seals, acts as unlocked shortcut after 4/4!
             GameObject daisInteract = new GameObject("Interact_TeleportDais");
             daisInteract.transform.SetParent(interactables, false);
             daisInteract.transform.position = TeleportDaisCenterPos;
@@ -1752,19 +2111,93 @@ namespace ThungLungVanMoc.EditorTools
                 _ambientFxRef);
 
             Transform portals = CreateGroup(parent, "Scene_Portals");
-            GameObject portalSouth = CreateTriggerZone(portals, "Portal_To_South", new Vector3(0.5f, -12.4f, 0f), new Vector2(2.8f, 1.2f));
+            GameObject portalSouth = CreateTriggerZone(portals, "Portal_To_South", new Vector3(0.5f, -15.8f, 0f), new Vector2(3.2f, 1.2f));
             portalSouth.AddComponent<ScenePortalTrigger>().Configure("Map1A_MocKhe", "Spawn_FromMap1C");
 
-            // North Temple Gate reserved exclusively for Chapter 2 (Map1D portal moved to central Teleport Pedestal!)
-            CreateTriggerZone(portals, "Portal_To_Chapter2", new Vector3(0.5f, 8.8f, 0f), new Vector2(2.8f, 1.4f));
+            // Northern Boss Gate archway (PRIMARY Boss transition once 4/4 Seal Crystals shatter!)
+            GameObject portalNorthGate = CreateTriggerZone(portals, "Portal_To_Map1D_Gate", new Vector3(0.5f, 6.25f, 0f), new Vector2(3.2f, 1.6f));
+            portalNorthGate.AddComponent<Map1CNorthBossGateInteractable>();
 
+            // Central Map 1C Controller + HUD
+            GameObject ctrlGo = new GameObject("Map1C_TempleGate_Controller");
+            ctrlGo.transform.SetParent(parent, false);
+            Map1CTempleGateController ctrl = ctrlGo.AddComponent<Map1CTempleGateController>();
+            ctrlGo.AddComponent<Map1CTempleGateHud>();
+            ctrl.ConfigureReferences(
+                _assetLibRef, builtClusters, _guardianStatueRef, altarCage,
+                _northGateSealedRef, _northGateCrestRef, _northGateDoorwayOpenRef, _northGateSealFxRef, _northGateFogRibbonRef, _northGateLightRef);
+
+            // Expanded WorldBounds Colliders (46 x 34 units: X=-23..23, Y=-17..17)
             Transform bounds = CreateGroup(parent, "WorldBounds_Colliders");
-            CreateSolidBoundary(bounds, "Bound_West_Sealed",  new Vector3(-17.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
-            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3( 17.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
-            CreateSolidBoundary(bounds, "Bound_North_Left",   new Vector3( -9.5f, 12.8f, 0f), new Vector2(17.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_North_Right",  new Vector3( 10.5f, 12.8f, 0f), new Vector2(16.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_South_Left",   new Vector3( -9.5f,-13.3f, 0f), new Vector2(17.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_South_Right",  new Vector3( 10.5f,-13.3f, 0f), new Vector2(16.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_West_Sealed",  new Vector3(-22.5f, -0.5f, 0f), new Vector2(1.0f, 36.0f));
+            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3( 22.5f, -0.5f, 0f), new Vector2(1.0f, 36.0f));
+            CreateSolidBoundary(bounds, "Bound_North_Left",   new Vector3(-11.5f, 16.3f, 0f), new Vector2(22.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_North_Right",  new Vector3( 12.5f, 16.3f, 0f), new Vector2(20.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_South_Left",   new Vector3(-11.5f,-16.8f, 0f), new Vector2(22.0f, 1.0f));
+            CreateSolidBoundary(bounds, "Bound_South_Right",  new Vector3( 12.5f,-16.8f, 0f), new Vector2(20.0f, 1.0f));
+
+            // === Exploration Secrets: 2 Curated Hidden Chests & 12 Breakable Pots / Minor Crystals ===
+            Sprite chestClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_closed.png");
+            Sprite chestOpen   = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_open.png");
+            Sprite potSp       = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/prop_clay_pot.png");
+            Sprite crystalSp   = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/prop_minor_crystal.png");
+
+            Transform secrets1C = CreateGroup(parent, "Exploration_Secrets");
+
+            // 1. chest_1c_blossom_secret (behind NE Blossom Grove near (17.6, 4.0), clear of SealCluster 2 (16.6, 3.9))
+            GameObject cBlossom = new GameObject("TreasureChest_chest_1c_blossom_secret");
+            cBlossom.transform.SetParent(secrets1C, false);
+            cBlossom.transform.position = new Vector3(18.55f, 4.75f, 0f);
+            cBlossom.AddComponent<TreasureChestInteractable>().Configure(
+                "chest_1c_blossom_secret", "Rương Dưới Tán Anh Đào", 140,
+                new List<ChestItemReward>
+                {
+                    new ChestItemReward("mat_crystal_shard", 2),
+                    new ChestItemReward("lore_mira_note_2", 1)
+                },
+                chestClosed, chestOpen);
+
+            // 2. chest_1c_mist_hollow (NW recess beyond SealCluster 3 (-12.6, 3.3))
+            GameObject cHollow = new GameObject("TreasureChest_chest_1c_mist_hollow");
+            cHollow.transform.SetParent(secrets1C, false);
+            cHollow.transform.position = new Vector3(-16.8f, 4.65f, 0f);
+            cHollow.AddComponent<TreasureChestInteractable>().Configure(
+                "chest_1c_mist_hollow", "Rương Trũng Sương Cổ", 160,
+                new List<ChestItemReward>
+                {
+                    new ChestItemReward("mat_crystal_core", 1),
+                    new ChestItemReward("con_atk_tonic", 1),
+                    new ChestItemReward("lore_temple_seal", 1)
+                },
+                chestClosed, chestOpen);
+
+            // 3. 12 Breakable Clay Pots & Minor Crystals clear of paths, Seal Clusters & South Campfire
+            (Vector3 pos, BreakablePropKind kind)[] breakables =
+            {
+                (new Vector3( -5.2f,  4.8f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3(  6.4f,  4.9f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3( -5.0f, -7.2f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3(  6.2f, -7.1f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3( -8.6f, -9.8f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3( 11.2f, -9.6f, 0f), BreakablePropKind.ClayPot),
+                (new Vector3(-15.6f, -1.8f, 0f), BreakablePropKind.MinorCrystal),
+                (new Vector3( 16.4f, -1.2f, 0f), BreakablePropKind.MinorCrystal),
+                (new Vector3(-10.8f,  4.6f, 0f), BreakablePropKind.MinorCrystal),
+                (new Vector3( 13.6f,  4.2f, 0f), BreakablePropKind.MinorCrystal),
+                (new Vector3(-10.4f, -6.2f, 0f), BreakablePropKind.MinorCrystal),
+                (new Vector3( 11.4f, -6.0f, 0f), BreakablePropKind.MinorCrystal)
+            };
+            Transform brkGrp = CreateGroup(secrets1C, "Breakable_Props_Map1C");
+            for (int i = 0; i < breakables.Length; i++)
+            {
+                GameObject bp = new GameObject($"Breakable_{breakables[i].kind}_{i:00}");
+                bp.transform.SetParent(brkGrp, false);
+                bp.transform.position = breakables[i].pos;
+                bp.AddComponent<BreakableProp>().Configure(
+                    breakables[i].kind,
+                    breakables[i].kind == BreakablePropKind.ClayPot ? potSp : crystalSp,
+                    1);
+            }
         }
 
         #endregion

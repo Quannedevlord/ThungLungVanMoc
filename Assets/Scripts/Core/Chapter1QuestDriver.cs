@@ -68,6 +68,8 @@ namespace ThungLungVanMoc.Systems
             {
                 PlayerProgressState.Instance.OnSwordAcquired -= HandleSwordAcquired;
                 PlayerProgressState.Instance.OnSwordAcquired += HandleSwordAcquired;
+                PlayerProgressState.Instance.OnStatsChanged -= HandleStatsChanged;
+                PlayerProgressState.Instance.OnStatsChanged += HandleStatsChanged;
             }
             SyncRetroactiveProgress();
         }
@@ -76,7 +78,16 @@ namespace ThungLungVanMoc.Systems
         {
             SceneManager.sceneLoaded -= HandleSceneLoaded;
             if (QuestSystem.HasInstance) QuestSystem.Instance.OnQuestsChanged -= HandleQuestsChanged;
-            if (PlayerProgressState.HasInstance) PlayerProgressState.Instance.OnSwordAcquired -= HandleSwordAcquired;
+            if (PlayerProgressState.HasInstance)
+            {
+                PlayerProgressState.Instance.OnSwordAcquired -= HandleSwordAcquired;
+                PlayerProgressState.Instance.OnStatsChanged -= HandleStatsChanged;
+            }
+        }
+
+        private void HandleStatsChanged()
+        {
+            SyncRetroactiveProgress();
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -138,6 +149,22 @@ namespace ThungLungVanMoc.Systems
                     {
                         qs.SetObjectiveCompleted(QuestSystem.QuestCh1Awakening, 1);
                     }
+                    if (stats != null && (stats.Map1BCleared || stats.DefeatedMonsters >= 3))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh1Awakening, 2);
+                    }
+                }
+
+                if (stats != null && stats.BossMap1DDefeated)
+                {
+                    if (qs.IsQuestActive(QuestSystem.QuestCh1TempleSeals))
+                    {
+                        qs.CompleteQuest(QuestSystem.QuestCh1TempleSeals);
+                    }
+                    if (!qs.HasQuest(QuestSystem.QuestCh1TempleBoss))
+                    {
+                        qs.AcceptQuest(QuestSystem.QuestCh1TempleBoss);
+                    }
                 }
 
                 if (qs.IsQuestActive(QuestSystem.QuestCh1TempleBoss))
@@ -147,11 +174,11 @@ namespace ThungLungVanMoc.Systems
                     {
                         qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 0);
                     }
-                    if (_backpackInspectedSession)
+                    if (_backpackInspectedSession || (stats != null && stats.Map1CMiraDiaryFound))
                     {
                         qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 1);
                     }
-                    if (_journalInspectedSession)
+                    if (_journalInspectedSession || (stats != null && stats.Map1CMiraDiaryFound))
                     {
                         qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 2);
                     }
@@ -161,6 +188,28 @@ namespace ThungLungVanMoc.Systems
                         qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 3);
                     }
                 }
+
+                // Side Quest: Dấu Hiệu Lạ Ở Đài Kiếm (retroactively syncs if Shadow Fang was already defeated!)
+                if (qs.IsQuestActive(QuestSystem.QuestSideAltarAnomaly) && stats != null)
+                {
+                    if (stats.IsMiniBossDefeated(ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.MiniBossId))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestSideAltarAnomaly, 0);
+                        qs.SetObjectiveCompleted(QuestSystem.QuestSideAltarAnomaly, 1);
+                    }
+                }
+
+                // Legacy completed/active fallback if old save kept q_side_ancient_echoes
+                if (qs.IsQuestActive(QuestSystem.QuestSideAncientEchoes) && stats != null)
+                {
+                    int loreCount = Mathf.Min(2, stats.DiscoveredLoreCount);
+                    QuestEntryData aq = qs.GetQuest(QuestSystem.QuestSideAncientEchoes);
+                    if (aq != null && aq.objectives != null && aq.objectives.Count > 0 && aq.objectives[0].current < loreCount)
+                    {
+                        int delta = loreCount - aq.objectives[0].current;
+                        qs.AdvanceObjective(QuestSystem.QuestSideAncientEchoes, 0, delta);
+                    }
+                }
             }
             finally
             {
@@ -168,16 +217,51 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        public static void NotifyBossDefeated(string bossId = "boss_guardian_map1d")
+        public static void NotifyShadowFangEncounterStarted()
         {
             if (!Application.isPlaying) return;
             _ = Instance;
             QuestSystem qs = QuestSystem.Instance;
+            if (qs.IsQuestActive(QuestSystem.QuestSideAltarAnomaly))
+            {
+                qs.SetObjectiveCompleted(QuestSystem.QuestSideAltarAnomaly, 0);
+            }
+        }
+
+        public static void NotifyShadowFangDefeated()
+        {
+            if (!Application.isPlaying) return;
+            Chapter1QuestDriver drv = Instance;
+            QuestSystem qs = QuestSystem.Instance;
+            if (qs.IsQuestActive(QuestSystem.QuestSideAltarAnomaly))
+            {
+                qs.SetObjectiveCompleted(QuestSystem.QuestSideAltarAnomaly, 0);
+                qs.SetObjectiveCompleted(QuestSystem.QuestSideAltarAnomaly, 1);
+                EscMenuHud.ShowToast("Đã hạ gục Chiến Lang Hắc Sương! Hãy quay lại báo cho Trinh sát Sylvi.", 3.2f);
+            }
+            drv.SyncRetroactiveProgress();
+        }
+
+        public static void NotifyBossDefeated(string bossId = "boss_guardian_map1d")
+        {
+            if (!Application.isPlaying) return;
+            Chapter1QuestDriver drv = Instance;
+            QuestSystem qs = QuestSystem.Instance;
+            if (qs.IsQuestActive(QuestSystem.QuestCh1TempleSeals))
+            {
+                qs.CompleteQuest(QuestSystem.QuestCh1TempleSeals);
+            }
+            if (!qs.HasQuest(QuestSystem.QuestCh1TempleBoss))
+            {
+                qs.AcceptQuest(QuestSystem.QuestCh1TempleBoss);
+            }
             if (qs.IsQuestActive(QuestSystem.QuestCh1TempleBoss))
             {
+                qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 0);
                 qs.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 3);
-                EscMenuHud.ShowToast("Đã hạ Thủ Vệ Tha Hóa! Hãy về báo tin cho Trưởng làng Elen.", 3.2f);
             }
+            drv.SyncRetroactiveProgress();
+            // Note: do NOT pop a contradictory "report to Elen" toast — Map 1C's NorthGateOpenCutscene guides Aren cleanly!
         }
 
         public static void NotifyEnemyDefeated(RpgEnemyController enemy)

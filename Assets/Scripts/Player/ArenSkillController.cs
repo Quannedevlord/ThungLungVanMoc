@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ThungLungVanMoc.CombatFeel;
 using ThungLungVanMoc.Systems;
 using ThungLungVanMoc.Systems.Boss;
+using ThungLungVanMoc.Systems.MiniBoss;
 using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -279,8 +280,11 @@ namespace ThungLungVanMoc.Player
             GameAudioManager.Instance?.PlaySkillSfx(spec.id);
             CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.06f, 0f), -aimDir, count: 6, sizeMult: 0.78f);
 
-            // Spawn pointed pixel-art thrust-lance smear aligned to dash direction
-            Sprite[] frames = _vfx != null ? _vfx.piercingLanceFrames : null;
+            // Spawn pointed pixel-art thrust-lance smear aligned to dash direction (tier-aware: Emerald at +2!)
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite[] frames = _vfx != null
+                ? CombatFeelManager.GetSwordTierFrames(_vfx.piercingLanceFrames, swordLvl, _vfx.piercingLanceFramesEmerald)
+                : null;
             if (frames != null && frames.Length > 0 && frames[0] != null)
             {
                 float angle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg;
@@ -317,12 +321,16 @@ namespace ThungLungVanMoc.Player
         {
             _castElapsed += dt;
 
-            // 3 fading warm-gold afterimages along the dash trail
+            // 3 fading afterimages along the dash trail (emerald-jade glow when Ancient Sword >= +2!)
             _afterimageTimer -= dt;
             if (_afterimagesSpawned < 3 && _afterimageTimer <= 0f)
             {
                 float[] alphas = { 0.50f, 0.34f, 0.18f };
-                _visuals?.SpawnDashAfterimage(new Color(0.98f, 0.84f, 0.48f, alphas[_afterimagesSpawned]), 0.18f);
+                int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+                Color afterTint = CombatFeelManager.GetSwordVfxTier(swordLvl) >= 1
+                    ? new Color(0.32f, 0.92f, 0.58f, alphas[_afterimagesSpawned])
+                    : new Color(0.98f, 0.84f, 0.48f, alphas[_afterimagesSpawned]);
+                _visuals?.SpawnDashAfterimage(afterTint, 0.18f);
                 _afterimagesSpawned++;
                 _afterimageTimer = _castDuration * 0.28f;
             }
@@ -361,7 +369,10 @@ namespace ThungLungVanMoc.Player
 
             GameAudioManager.Instance?.PlaySkillSfx(spec.id);
 
-            Sprite[] frames = _vfx != null ? _vfx.whirlwindRingFrames : null;
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite[] frames = _vfx != null
+                ? CombatFeelManager.GetSwordTierFrames(_vfx.whirlwindRingFrames, swordLvl, _vfx.whirlwindRingFramesEmerald)
+                : null;
             if (frames != null && frames.Length > 0 && frames[0] != null)
             {
                 float ringScale = Mathf.Clamp(spec.radius / 0.92f, 1.55f, 2.25f);
@@ -484,13 +495,17 @@ namespace ThungLungVanMoc.Player
             CombatFeelManager.Instance.TriggerCameraShake(Vector2.down, 0.15f, 0.14f);
             CombatFeelManager.Instance.SpawnDustBurst(slamCenter + new Vector3(0f, 0.06f, 0f), Vector2.up, count: 10, sizeMult: 0.95f);
 
-            // 1. Heavy downward pixel slash arc above landing point
-            if (_vfx != null && _vfx.leapSlashArc != null)
+            // 1. Heavy downward pixel slash arc above landing point (tier-aware: Emerald at +2!)
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite leapArcSp = _vfx != null
+                ? CombatFeelManager.GetSwordTierSprite(_vfx.leapSlashArc, swordLvl, _vfx.leapSlashArcEmerald)
+                : null;
+            if (leapArcSp != null)
             {
                 float slashAngle = Mathf.Atan2(_castDir.y, _castDir.x) * Mathf.Rad2Deg;
                 SpawnAnimatedVfx(
                     "VFX_LeapSlashArc",
-                    new[] { _vfx.leapSlashArc },
+                    new[] { leapArcSp },
                     slamCenter + new Vector3(0f, 0.36f, 0f),
                     slashAngle,
                     sortingLayer: "Props_High",
@@ -674,7 +689,10 @@ namespace ThungLungVanMoc.Player
             go.transform.localScale = new Vector3(scale, scale, 1f);
 
             SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-            Sprite[] frames = _vfx != null ? _vfx.swordWaveFrames : null;
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite[] frames = _vfx != null
+                ? CombatFeelManager.GetSwordTierFrames(_vfx.swordWaveFrames, swordLvl, _vfx.swordWaveFramesEmerald)
+                : null;
             if (frames != null && frames.Length > 0) sr.sprite = frames[0];
             sr.sortingLayerName = "Props_High";
             sr.sortingOrder = 2;
@@ -768,11 +786,15 @@ namespace ThungLungVanMoc.Player
 
         private void SpawnSwordWaveImpact(Vector3 worldPos)
         {
-            if (_vfx != null && _vfx.swordWaveImpact != null)
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite impactSp = _vfx != null
+                ? CombatFeelManager.GetSwordTierSprite(_vfx.swordWaveImpact, swordLvl, _vfx.swordWaveImpactEmerald)
+                : null;
+            if (impactSp != null)
             {
                 SpawnAnimatedVfx(
                     "VFX_SwordWaveImpact",
-                    new[] { _vfx.swordWaveImpact },
+                    new[] { impactSp },
                     worldPos,
                     angleDeg: Random.Range(0f, 360f),
                     sortingLayer: "Props_High",
@@ -870,6 +892,40 @@ namespace ThungLungVanMoc.Player
                 return true;
             }
 
+            Map1CSealCluster seal = col.GetComponentInParent<Map1CSealCluster>();
+            if (seal != null && !seal.IsBroken)
+            {
+                int dmg = SkillCatalog.RollDamage(stats, baseAtk, damageMultiplier, out bool isCrit);
+                seal.TakeHit(dmg, forceHeavyFeedback || isCrit);
+                return true;
+            }
+
+            ShadowFangMiniBossController miniBoss = col.GetComponentInParent<ShadowFangMiniBossController>();
+            if (miniBoss != null && !miniBoss.IsDead)
+            {
+                Vector2 kbDir = ((Vector2)miniBoss.transform.position - (Vector2)attackerPos);
+                kbDir = kbDir.sqrMagnitude > 0.001f ? kbDir.normalized : (hitDir.sqrMagnitude > 0.001f ? hitDir.normalized : Vector2.down);
+                int dmg = SkillCatalog.RollDamage(stats, baseAtk, damageMultiplier, out bool isCrit);
+                bool heavyOrCrit = forceHeavyFeedback || isCrit;
+                miniBoss.TakeMiniBossDamage(dmg, attackerPos, kbDir * knockback, heavyOrCrit);
+                GameAudioManager.Instance?.PlayCombatHit(heavyOrCrit);
+                if (isCrit) SpawnCritSparkVfx(miniBoss.transform.position + new Vector3(0f, 0.85f, 0f));
+                if (stats != null)
+                {
+                    int healed = stats.ApplyBloodbladeLifesteal(dmg);
+                    if (healed > 0) SpawnLifestealSparkVfx(transform.position + new Vector3(Random.Range(-0.18f, 0.18f), 0.56f, 0f));
+                }
+                return true;
+            }
+
+            // Destructible props: NO lifesteal, NO hitstop inflation!
+            BreakableProp breakable = col.GetComponentInParent<BreakableProp>();
+            if (breakable != null && !breakable.IsBroken)
+            {
+                breakable.TakePropHit(hitDir);
+                return true;
+            }
+
             return false;
         }
 
@@ -901,16 +957,45 @@ namespace ThungLungVanMoc.Player
                 return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
             }
 
+            Map1CSealCluster seal = col.GetComponentInParent<Map1CSealCluster>();
+            if (seal != null && !seal.IsBroken)
+            {
+                int id = seal.GetInstanceID();
+                if (!hitIds.Add(id)) return false;
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
+            }
+
+            ShadowFangMiniBossController miniBoss = col.GetComponentInParent<ShadowFangMiniBossController>();
+            if (miniBoss != null && !miniBoss.IsDead)
+            {
+                int id = miniBoss.GetInstanceID();
+                if (!hitIds.Add(id)) return false;
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
+            }
+
+            BreakableProp breakable = col.GetComponentInParent<BreakableProp>();
+            if (breakable != null && !breakable.IsBroken)
+            {
+                int id = breakable.GetInstanceID();
+                if (!hitIds.Add(id)) return false;
+                breakable.TakePropHit(hitDir);
+                return true;
+            }
+
             return false;
         }
 
         public void SpawnCritSparkVfx(Vector3 worldPos)
         {
             EnsureVfxLoaded();
-            if (_vfx == null || _vfx.critSpark == null) return;
+            int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+            Sprite sparkSp = _vfx != null
+                ? CombatFeelManager.GetSwordTierSprite(_vfx.critSpark, swordLvl, _vfx.critSparkEmerald)
+                : null;
+            if (sparkSp == null) return;
             SpawnAnimatedVfx(
                 "VFX_CritSpark",
-                new[] { _vfx.critSpark },
+                new[] { sparkSp },
                 worldPos,
                 angleDeg: Random.Range(-22f, 22f),
                 sortingLayer: "Props_High",

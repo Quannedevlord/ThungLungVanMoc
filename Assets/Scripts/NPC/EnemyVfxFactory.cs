@@ -55,7 +55,8 @@ namespace ThungLungVanMoc.Systems
             {
                 if (_unlitSpriteMat == null)
                 {
-                    Shader s = Shader.Find("Sprites/Default");
+                    Shader s = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+                    if (s == null) s = Shader.Find("Sprites/Default");
                     if (s != null) _unlitSpriteMat = new Material(s);
                 }
                 return _unlitSpriteMat;
@@ -65,8 +66,22 @@ namespace ThungLungVanMoc.Systems
         public static Sprite PixelDotSprite => _pixelDotSprite != null ? _pixelDotSprite : (_pixelDotSprite = BuildPixelDot());
         private static Sprite CircleOutlineSprite => _circleOutlineSprite != null ? _circleOutlineSprite : (_circleOutlineSprite = BuildDashedCircleSprite(64, isFill: false));
         private static Sprite CircleFillSprite => _circleFillSprite != null ? _circleFillSprite : (_circleFillSprite = BuildDashedCircleSprite(64, isFill: true));
-        private static Sprite LaneOutlineSprite => _laneOutlineSprite != null ? _laneOutlineSprite : (_laneOutlineSprite = BuildLaneSprite(64, 32, isFill: false));
-        private static Sprite LaneFillSprite => _laneFillSprite != null ? _laneFillSprite : (_laneFillSprite = BuildLaneSprite(64, 32, isFill: true));
+        private static Sprite LaneOutlineSprite
+        {
+            get
+            {
+                if (_laneOutlineSprite == null)
+                {
+                    Map1BSwordGladeAssetLibrary lib = Map1BSwordGladeAssetLibrary.LoadOptional();
+                    if (lib != null && lib.vfxWolfClawTelegraph != null)
+                        _laneOutlineSprite = lib.vfxWolfClawTelegraph;
+                    else
+                        _laneOutlineSprite = BuildLaneSprite(128, 48, isFill: false);
+                }
+                return _laneOutlineSprite;
+            }
+        }
+        private static Sprite LaneFillSprite => _laneFillSprite != null ? _laneFillSprite : (_laneFillSprite = BuildLaneSprite(128, 48, isFill: true));
         private static Sprite ShockwaveRingSprite => _shockwaveRingSprite != null ? _shockwaveRingSprite : (_shockwaveRingSprite = BuildShockwaveRingSprite(96));
         private static Sprite ClawArcSprite => _clawArcSprite != null ? _clawArcSprite : (_clawArcSprite = BuildClawSlashSprite(64));
         private static Sprite SpikeShardSprite => _spikeShardSprite != null ? _spikeShardSprite : (_spikeShardSprite = BuildSpikeShardSprite(16));
@@ -222,37 +237,57 @@ namespace ThungLungVanMoc.Systems
 
         private static Sprite BuildLaneSprite(int widthPx, int heightPx, bool isFill)
         {
+            // Refined ground-etched deep-crimson directional claw/dash streak telegraph (NO flat pale-pink sticky note!)
             Texture2D tex = new Texture2D(widthPx, heightPx, TextureFormat.RGBA32, false);
             Color[] cols = new Color[widthPx * heightPx];
+            float cy = (heightPx - 1) * 0.5f;
 
             for (int y = 0; y < heightPx; y++)
             {
+                float ny = (y - cy) / Mathf.Max(1f, heightPx * 0.44f);
+                float ady = Mathf.Abs(ny);
                 for (int x = 0; x < widthPx; x++)
                 {
-                    bool border = x <= 1 || x >= widthPx - 2 || y <= 1 || y >= heightPx - 2;
-                    // Subtle chevron tip indicator pointing +X inside outline
-                    float tipDist = Mathf.Abs((y - (heightPx - 1) * 0.5f)) / (heightPx * 0.5f);
-                    int chevX = Mathf.RoundToInt(widthPx - 6 - tipDist * 8f);
-                    bool chevron = !isFill && Mathf.Abs(x - chevX) <= 1 && x >= widthPx - 16 && y >= 3 && y <= heightPx - 4;
+                    float nx = x / (float)(widthPx - 1);
+                    float baseTaper = Mathf.SmoothStep(0f, 0.10f, nx);
+                    float tipTaper = Mathf.SmoothStep(1f, 0.80f, nx);
+                    float halfBand = Mathf.Lerp(0.55f, 0.90f, Mathf.SmoothStep(0f, 0.24f, nx))
+                                   * Mathf.Lerp(1.0f, 0.34f, Mathf.SmoothStep(0.76f, 1.0f, nx));
 
                     Color c = Color.clear;
-                    if (isFill)
+                    if (ady <= halfBand + 0.10f)
                     {
-                        if (!border)
+                        if (isFill)
                         {
-                            float grad = Mathf.Lerp(0.32f, 0.72f, (float)x / widthPx);
-                            c = new Color(1f, 1f, 1f, grad);
-                        }
-                    }
-                    else
-                    {
-                        if (border || chevron)
-                        {
-                            c = new Color(1f, 1f, 1f, border ? 0.94f : 0.85f);
+                            float inner = Mathf.SmoothStep(halfBand, halfBand * 0.25f, ady);
+                            float a = inner * Mathf.Lerp(0.18f, 0.44f, nx) * baseTaper * tipTaper;
+                            if (a > 0.01f) c = new Color(1f, 1f, 1f, a);
                         }
                         else
                         {
-                            c = new Color(1f, 1f, 1f, 0.14f);
+                            // 3 tapered claw-dash streaks + subtle dark ground etch + fang chevron tip
+                            float clawA = 0f;
+                            float[] lanes = { -0.44f, 0f, 0.44f };
+                            for (int l = 0; l < lanes.Length; l++)
+                            {
+                                float ly = lanes[l] * Mathf.Lerp(0.65f, 1f, nx) * Mathf.Lerp(1f, 0.28f, Mathf.SmoothStep(0.74f, 1f, nx));
+                                float dc = Mathf.Abs(ny - ly);
+                                float cw = (l == 1 ? 0.075f : 0.055f);
+                                float cv = Mathf.Exp(-Mathf.Pow(dc / cw, 2f)) * baseTaper * Mathf.SmoothStep(0.99f, 0.84f, nx);
+                                if (cv > clawA) clawA = cv;
+                            }
+                            float bd = Mathf.Abs(ady - halfBand * 0.88f);
+                            float borderA = Mathf.Exp(-Mathf.Pow(bd / 0.06f, 2f)) * 0.72f * baseTaper * Mathf.SmoothStep(1f, 0.86f, nx);
+                            float chevX = 0.94f - ady * 0.22f;
+                            float chevA = nx > 0.70f ? Mathf.Exp(-Mathf.Pow((nx - chevX) / 0.025f, 2f)) * 0.92f * Mathf.SmoothStep(0.72f, 0f, ady) : 0f;
+                            float etch = Mathf.SmoothStep(halfBand + 0.06f, halfBand * 0.30f, ady) * 0.24f * baseTaper * tipTaper;
+                            float a = Mathf.Clamp01(etch + clawA * 0.72f + borderA * 0.70f + chevA);
+                            if (a > 0.01f)
+                            {
+                                float hot = Mathf.Clamp01(chevA * 0.9f + clawA * 0.65f);
+                                Color col = Color.Lerp(new Color(0.16f, 0.06f, 0.18f, 1f), Color.Lerp(new Color(0.74f, 0.15f, 0.25f, 1f), new Color(1f, 0.44f, 0.52f, 1f), hot), Mathf.Clamp01(clawA + borderA + chevA + 0.15f));
+                                c = new Color(col.r, col.g, col.b, a);
+                            }
                         }
                     }
                     cols[y * widthPx + x] = c;
@@ -260,8 +295,13 @@ namespace ThungLungVanMoc.Systems
             }
 
             tex.SetPixels(cols);
-            // Pivot at left-center (0, 0.5), PPU = widthPx for X (unit length = 1.0 when scale.x = length, scale.y = width * widthPx/heightPx)
-            return MakeSprite(tex, new Vector2(0f, 0.5f), widthPx);
+            tex.filterMode = FilterMode.Bilinear;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.Apply(false, true);
+            Sprite sp = Sprite.Create(tex, new Rect(0, 0, widthPx, heightPx), new Vector2(0f, 0.5f), widthPx, 0, SpriteMeshType.FullRect);
+            _ownedTextures.Add(tex);
+            _ownedSprites.Add(sp);
+            return sp;
         }
 
         private static Sprite BuildShockwaveRingSprite(int size)
@@ -510,9 +550,10 @@ namespace ThungLungVanMoc.Systems
                 Vector2 dir = direction.sqrMagnitude > 0.001f ? direction.normalized : Vector2.right;
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0f, 0f, angle);
-                // Lane texture is 64x32 at PPU=64 -> world size (1.0 x 0.5) at scale (1,1)
-                outGo.transform.localScale = new Vector3(_radiusOrLength, _width * 2f, 1f);
-                fillGo.transform.localScale = new Vector3(0.04f, _width * 2f, 1f);
+                float outNativeH = outlineSp != null ? (outlineSp.rect.height / Mathf.Max(1f, outlineSp.pixelsPerUnit)) : 0.375f;
+                float fillNativeH = fillSp != null ? (fillSp.rect.height / Mathf.Max(1f, fillSp.pixelsPerUnit)) : 0.375f;
+                outGo.transform.localScale = new Vector3(_radiusOrLength, _width / Mathf.Max(0.05f, outNativeH), 1f);
+                fillGo.transform.localScale = new Vector3(0.04f, _width / Mathf.Max(0.05f, fillNativeH), 1f);
             }
 
             UpdateVisual(0f);
@@ -561,26 +602,47 @@ namespace ThungLungVanMoc.Systems
             if (_outlineSr == null || _fillSr == null) return;
 
             bool finalFlash = t >= 0.82f;
+            if (_shape == EnemyTelegraphShape.LungeLane)
+            {
+                // Preserve refined ground-etched deep-crimson claw streak colors (ZERO harsh pink sticky-note box!)
+                Color streakTint = finalFlash
+                    ? Color.Lerp(Color.white, new Color(1.0f, 0.82f, 0.84f, 1f), (t - 0.82f) / 0.18f)
+                    : Color.white;
+                streakTint.a = Mathf.Lerp(0.76f, 0.96f, t);
+                _outlineSr.color = streakTint;
+
+                Color washCol = finalFlash
+                    ? new Color(0.84f, 0.18f, 0.28f, 0.38f)
+                    : new Color(0.58f, 0.10f, 0.20f, Mathf.Lerp(0.14f, 0.30f, t));
+                _fillSr.color = washCol;
+
+                float eased = t * t;
+                float fillNativeH = _fillSr.sprite != null ? (_fillSr.sprite.rect.height / Mathf.Max(1f, _fillSr.sprite.pixelsPerUnit)) : 0.375f;
+                float curLen = Mathf.Lerp(0.12f, _radiusOrLength, eased);
+                _fillSr.transform.localScale = new Vector3(curLen, _width / Mathf.Max(0.05f, fillNativeH), 1f);
+                return;
+            }
+
+            // Refined deep-crimson ground-etched circle telegraph
+            Color crispBase = new Color(
+                Mathf.Max(_baseColor.r * 0.82f, 0.72f),
+                Mathf.Min(_baseColor.g, 0.16f),
+                Mathf.Min(_baseColor.b, 0.26f),
+                1f);
             Color rimCol = finalFlash
-                ? Color.Lerp(_baseColor, new Color(1f, 0.96f, 0.72f, 1f), (t - 0.82f) / 0.18f)
-                : _baseColor;
-            rimCol.a = Mathf.Lerp(0.55f, 0.96f, t);
+                ? Color.Lerp(crispBase, new Color(1f, 0.56f, 0.62f, 1f), (t - 0.82f) / 0.18f)
+                : crispBase;
+            rimCol.a = Mathf.Lerp(0.74f, 0.94f, t);
             _outlineSr.color = rimCol;
 
-            Color fillCol = finalFlash ? new Color(1f, 0.82f, 0.55f, 0.52f) : new Color(_baseColor.r, _baseColor.g, _baseColor.b, Mathf.Lerp(0.22f, 0.46f, t));
+            Color fillCol = finalFlash
+                ? new Color(0.86f, 0.18f, 0.28f, 0.42f)
+                : new Color(crispBase.r, crispBase.g, crispBase.b, Mathf.Lerp(0.18f, 0.34f, t));
             _fillSr.color = fillCol;
 
-            float eased = t * t;
-            if (_shape == EnemyTelegraphShape.Circle)
-            {
-                float curD = Mathf.Lerp(0.18f, _radiusOrLength * 2f, eased);
-                _fillSr.transform.localScale = new Vector3(curD, curD * 0.82f, 1f);
-            }
-            else
-            {
-                float curLen = Mathf.Lerp(0.08f, _radiusOrLength, eased);
-                _fillSr.transform.localScale = new Vector3(curLen, _width * 2f, 1f);
-            }
+            float easedC = t * t;
+            float curD = Mathf.Lerp(0.18f, _radiusOrLength * 2f, easedC);
+            _fillSr.transform.localScale = new Vector3(curD, curD * 0.82f, 1f);
         }
     }
 

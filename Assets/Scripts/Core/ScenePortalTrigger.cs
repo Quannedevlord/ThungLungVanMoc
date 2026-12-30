@@ -144,14 +144,38 @@ namespace ThungLungVanMoc.Systems
             TriggerTransition();
         }
 
+        private const string ElenTurnInGateMessage =
+            "Hãy quay lại gặp Trưởng làng Elen ở Làng Mộc Khê trước khi tiến lên Cổng Đền phía Bắc!";
+
+        private static bool IsNorthGateBlockedByElen(string targetScene, bool requiresSword)
+        {
+            if (!requiresSword || !string.Equals(targetScene, "Map1C_TempleGate", System.StringComparison.OrdinalIgnoreCase))
+                return false;
+            if (!PlayerProgressState.HasInstance || !PlayerProgressState.Instance.HasSword)
+                return false;
+
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            if (stats.Map1CMiraDiaryFound || stats.Map1CBrokenSealCount > 0 || stats.BossMap1DDefeated || stats.Chapter1Cleared)
+                return false;
+
+            if (QuestSystem.HasInstance &&
+                (QuestSystem.Instance.IsQuestCompleted(QuestSystem.QuestCh1Awakening) ||
+                 QuestSystem.Instance.HasQuest(QuestSystem.QuestCh1TempleBoss)))
+                return false;
+
+            return true;
+        }
+
         private void OnTriggerEnter2D(Collider2D other)
         {
-            ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
+            ArenPlayerController player = other.GetComponent<ArenPlayerController>();
+            if (player == null) player = other.GetComponentInParent<ArenPlayerController>();
             if (player == null) return;
 
             _playerInRange = true;
             if (requireInteract) return;
             if (_requireExitBeforeTrigger || _triggered || EscMenuHud.IsMenuOpen) return;
+            if (ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsEngagedInCombat) return;
             if (Time.unscaledTime < _globalReadyTime) return;
             if (string.IsNullOrEmpty(targetSceneName)) return;
             if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword)
@@ -160,6 +184,16 @@ namespace ThungLungVanMoc.Systems
                 {
                     _lastLockedHintTime = Time.unscaledTime;
                     EscMenuHud.ShowToast("Cổng Bắc phủ dày Sương Rỗng! Hãy sang Kiếm Tràng phía Đông rút Thanh Kiếm Cổ trước.", 3.0f);
+                }
+                return;
+            }
+            if (IsNorthGateBlockedByElen(targetSceneName, requireSwordUnlocked))
+            {
+                if (Time.unscaledTime - _lastLockedHintTime >= 2.6f)
+                {
+                    _lastLockedHintTime = Time.unscaledTime;
+                    GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Error);
+                    EscMenuHud.ShowToast(ElenTurnInGateMessage, 3.6f);
                 }
                 return;
             }
@@ -170,10 +204,12 @@ namespace ThungLungVanMoc.Systems
         private void OnTriggerStay2D(Collider2D other)
         {
             if (requireInteract || _triggered || _requireExitBeforeTrigger || EscMenuHud.IsMenuOpen) return;
+            if (ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsEngagedInCombat) return;
             if (Time.unscaledTime < _globalReadyTime) return;
             if (string.IsNullOrEmpty(targetSceneName)) return;
 
-            ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
+            ArenPlayerController player = other.GetComponent<ArenPlayerController>();
+            if (player == null) player = other.GetComponentInParent<ArenPlayerController>();
             if (player == null) return;
             if (requireSwordUnlocked && !PlayerProgressState.Instance.HasSword)
             {
@@ -184,13 +220,24 @@ namespace ThungLungVanMoc.Systems
                 }
                 return;
             }
+            if (IsNorthGateBlockedByElen(targetSceneName, requireSwordUnlocked))
+            {
+                if (Time.unscaledTime - _lastLockedHintTime >= 2.6f)
+                {
+                    _lastLockedHintTime = Time.unscaledTime;
+                    GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Error);
+                    EscMenuHud.ShowToast(ElenTurnInGateMessage, 3.6f);
+                }
+                return;
+            }
 
             TriggerTransition();
         }
 
         private void OnTriggerExit2D(Collider2D other)
         {
-            ArenPlayerController player = other.GetComponent<ArenPlayerController>() ?? other.GetComponentInParent<ArenPlayerController>();
+            ArenPlayerController player = other.GetComponent<ArenPlayerController>();
+            if (player == null) player = other.GetComponentInParent<ArenPlayerController>();
             if (player == null) return;
 
             _playerInRange = false;

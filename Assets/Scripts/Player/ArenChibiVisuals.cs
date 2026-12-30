@@ -93,6 +93,36 @@ namespace ThungLungVanMoc.CombatFeel
         private Transform _bodyPartsTransform;
         private ProjectedSpriteShadow _legacyCastShadow;
 
+        // Cached default smooth & sprint/roll sprites for instant, lossless armor set swap/unequip
+        private bool _defaultSprintRollCached;
+        private Sprite[] _defaultDownIdle4;
+        private Sprite[] _defaultDownRun6;
+        private Sprite[] _defaultDownAttack4;
+        private Sprite[] _defaultDownDash2;
+        private Sprite[] _defaultDownSprint6;
+        private Sprite[] _defaultDownRoll4;
+
+        private Sprite[] _defaultRightIdle4;
+        private Sprite[] _defaultRightRun6;
+        private Sprite[] _defaultRightAttack4;
+        private Sprite[] _defaultRightDash2;
+        private Sprite[] _defaultRightSprint6;
+        private Sprite[] _defaultRightRoll4;
+
+        private Sprite[] _defaultUpIdle4;
+        private Sprite[] _defaultUpRun6;
+        private Sprite[] _defaultUpAttack4;
+        private Sprite[] _defaultUpDash2;
+        private Sprite[] _defaultUpSprint6;
+        private Sprite[] _defaultUpRoll4;
+
+        private string _appliedArmorSetId = string.Empty;
+        private bool _inventoryHooked;
+        private PlayerProgressState _hookedProgressState;
+        private Sprite[] _activeOverrideSprites;
+        private Sprite[] _activeOverrideSprintRollSprites;
+        private MaterialPropertyBlock _clearMpb;
+
         private bool _modeInitialized;
         private bool _appliedSmooth;
         private float _bobPhase;
@@ -173,25 +203,234 @@ namespace ThungLungVanMoc.CombatFeel
         private void OnEnable()
         {
             CacheReferences();
+            CacheDefaultSprintRollIfNeeded();
             LoadSwordPoseFallbacks();
             EnsureContactShadowRuntime();
             EnsureBackScabbardRuntime();
             EnsureAttackSwordOverlayRuntime();
+            HookArmorInventoryEvents();
+            SyncEquippedArmorVisuals(force: true);
             ApplyVisualMode(force: true);
         }
 
+        private bool _onValidateQueued;
+
         private void OnValidate()
         {
-            CacheReferences();
-            ApplyVisualMode(force: true);
+#if UNITY_EDITOR
+            if (_onValidateQueued) return;
+            _onValidateQueued = true;
+            UnityEditor.EditorApplication.delayCall += () =>
+            {
+                _onValidateQueued = false;
+                if (this == null) return;
+                CacheReferences();
+                ApplyVisualMode(force: true);
+            };
+#endif
         }
 
         private void OnDisable()
         {
+            UnhookArmorInventoryEvents();
             ResetBodyPartsTransform();
             if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
             if (backScabbardSR != null) backScabbardSR.enabled = false;
             SetVisualAlpha(1f);
+        }
+
+        private void CacheDefaultSprintRollIfNeeded()
+        {
+            if (_defaultSprintRollCached) return;
+            _defaultDownIdle4 = CloneSpriteArray(downIdle4);
+            _defaultDownRun6 = CloneSpriteArray(downRun6);
+            _defaultDownAttack4 = CloneSpriteArray(downAttack4);
+            _defaultDownDash2 = CloneSpriteArray(downDash2);
+            _defaultDownSprint6 = CloneSpriteArray(downSprint6);
+            _defaultDownRoll4 = CloneSpriteArray(downRoll4);
+
+            _defaultRightIdle4 = CloneSpriteArray(rightIdle4);
+            _defaultRightRun6 = CloneSpriteArray(rightRun6);
+            _defaultRightAttack4 = CloneSpriteArray(rightAttack4);
+            _defaultRightDash2 = CloneSpriteArray(rightDash2);
+            _defaultRightSprint6 = CloneSpriteArray(rightSprint6);
+            _defaultRightRoll4 = CloneSpriteArray(rightRoll4);
+
+            _defaultUpIdle4 = CloneSpriteArray(upIdle4);
+            _defaultUpRun6 = CloneSpriteArray(upRun6);
+            _defaultUpAttack4 = CloneSpriteArray(upAttack4);
+            _defaultUpDash2 = CloneSpriteArray(upDash2);
+            _defaultUpSprint6 = CloneSpriteArray(upSprint6);
+            _defaultUpRoll4 = CloneSpriteArray(upRoll4);
+            _defaultSprintRollCached = true;
+        }
+
+        private static Sprite[] CloneSpriteArray(Sprite[] src)
+        {
+            if (src == null) return null;
+            Sprite[] copy = new Sprite[src.Length];
+            System.Array.Copy(src, copy, src.Length);
+            return copy;
+        }
+
+        private void HookArmorInventoryEvents()
+        {
+            if (!Application.isPlaying) return;
+            if (!PlayerProgressState.HasInstance) return;
+            PlayerProgressState ps = PlayerProgressState.Instance;
+            if (_inventoryHooked && _hookedProgressState == ps) return;
+            UnhookArmorInventoryEvents();
+            _hookedProgressState = ps;
+            _hookedProgressState.OnInventoryChanged += HandleInventoryChangedForArmor;
+            _hookedProgressState.OnStatsChanged += HandleInventoryChangedForArmor;
+            _inventoryHooked = true;
+        }
+
+        private void UnhookArmorInventoryEvents()
+        {
+            if (_inventoryHooked && _hookedProgressState != null)
+            {
+                _hookedProgressState.OnInventoryChanged -= HandleInventoryChangedForArmor;
+                _hookedProgressState.OnStatsChanged -= HandleInventoryChangedForArmor;
+            }
+            _inventoryHooked = false;
+            _hookedProgressState = null;
+        }
+
+        private void HandleInventoryChangedForArmor()
+        {
+            SyncEquippedArmorVisuals(force: false);
+        }
+
+        /// <summary>
+        /// Swaps Aren's armor visuals cleanly when an ArmorSet is equipped/unequipped:
+        /// - Sprint &amp; Roll use the real hand-drawn ItemDefinitionSO.overrideSprintRollSprites (30 slices: 10x3).
+        /// - Idle / Walk / Attack / Dash use the real 48-frame ItemDefinitionSO.overrideSprites (48 slices: 16x3).
+        /// - STRICTLY NO silent cloak-only tint fallback! If set_moc_khe_guardian is missing overrideSprites, logs a loud error.
+        /// - Unequipping restores ALL default ArenSmooth sprites instantaneously.
+        /// </summary>
+        public void SyncEquippedArmorVisuals(bool force = false)
+        {
+            CacheDefaultSprintRollIfNeeded();
+            if (!_inventoryHooked && Application.isPlaying && PlayerProgressState.HasInstance)
+            {
+                HookArmorInventoryEvents();
+            }
+
+            string equippedId = (Application.isPlaying && PlayerProgressState.HasInstance)
+                ? (PlayerProgressState.Instance.EquippedArmorSetId ?? string.Empty)
+                : string.Empty;
+
+            if (!force && string.Equals(_appliedArmorSetId, equippedId, System.StringComparison.Ordinal))
+                return;
+
+            _appliedArmorSetId = equippedId;
+            ItemDefinitionSO armorDef = !string.IsNullOrEmpty(equippedId)
+                ? ItemDatabaseSO.GetItemStatic(equippedId)
+                : null;
+
+            // 1. Sprint & Roll (real hand-drawn overrideSprintRollSprites — 30 slices, numeric grid order!)
+            Sprite[] ovrSprintRoll = armorDef != null ? armorDef.overrideSprintRollSprites : null;
+            bool hasFull30 = ValidateSpriteArrayComplete(ovrSprintRoll, 30);
+
+            if (hasFull30)
+            {
+                _activeOverrideSprintRollSprites = ovrSprintRoll;
+                downSprint6 = SliceRange(ovrSprintRoll, 0, 6);
+                downRoll4 = SliceRange(ovrSprintRoll, 6, 4);
+                rightSprint6 = SliceRange(ovrSprintRoll, 10, 6);
+                rightRoll4 = SliceRange(ovrSprintRoll, 16, 4);
+                upSprint6 = SliceRange(ovrSprintRoll, 20, 6);
+                upRoll4 = SliceRange(ovrSprintRoll, 26, 4);
+            }
+            else
+            {
+                _activeOverrideSprintRollSprites = null;
+                if (armorDef != null && string.Equals(equippedId, "set_moc_khe_guardian", System.StringComparison.Ordinal))
+                {
+                    Debug.LogError($"[ArenChibiVisuals] Armor '{equippedId}' missing valid 30-frame overrideSprintRollSprites (len={(ovrSprintRoll != null ? ovrSprintRoll.Length : 0)})! Run 'ThungLungVanMoc/Setup Phase 1 Item Database'.");
+                }
+                downSprint6 = CloneSpriteArray(_defaultDownSprint6);
+                downRoll4 = CloneSpriteArray(_defaultDownRoll4);
+                rightSprint6 = CloneSpriteArray(_defaultRightSprint6);
+                rightRoll4 = CloneSpriteArray(_defaultRightRoll4);
+                upSprint6 = CloneSpriteArray(_defaultUpSprint6);
+                upRoll4 = CloneSpriteArray(_defaultUpRoll4);
+            }
+
+            // 2. Idle / Walk / Attack / Dash (48-frame full overrideSprites — 16x3, numeric grid order! ZERO silent cloak-tint fallback!)
+            Sprite[] ovrBase = armorDef != null ? armorDef.overrideSprites : null;
+            bool hasFull48 = ValidateSpriteArrayComplete(ovrBase, 48);
+
+            if (hasFull48)
+            {
+                _activeOverrideSprites = ovrBase;
+                downIdle4 = SliceRange(ovrBase, 0, 4);
+                downRun6 = SliceRange(ovrBase, 4, 6);
+                downAttack4 = SliceRange(ovrBase, 10, 4);
+                downDash2 = SliceRange(ovrBase, 14, 2);
+
+                rightIdle4 = SliceRange(ovrBase, 16, 4);
+                rightRun6 = SliceRange(ovrBase, 20, 6);
+                rightAttack4 = SliceRange(ovrBase, 26, 4);
+                rightDash2 = SliceRange(ovrBase, 30, 2);
+
+                upIdle4 = SliceRange(ovrBase, 32, 4);
+                upRun6 = SliceRange(ovrBase, 36, 6);
+                upAttack4 = SliceRange(ovrBase, 42, 4);
+                upDash2 = SliceRange(ovrBase, 46, 2);
+            }
+            else
+            {
+                _activeOverrideSprites = null;
+                if (armorDef != null && string.Equals(equippedId, "set_moc_khe_guardian", System.StringComparison.Ordinal))
+                {
+                    Debug.LogError($"[ArenChibiVisuals] Armor '{equippedId}' missing valid 48-frame overrideSprites (len={(ovrBase != null ? ovrBase.Length : 0)})! Refusing silent cloak-only tint fallback — run 'ThungLungVanMoc/Setup Phase 1 Item Database'.");
+                }
+                downIdle4 = CloneSpriteArray(_defaultDownIdle4);
+                downRun6 = CloneSpriteArray(_defaultDownRun6);
+                downAttack4 = CloneSpriteArray(_defaultDownAttack4);
+                downDash2 = CloneSpriteArray(_defaultDownDash2);
+
+                rightIdle4 = CloneSpriteArray(_defaultRightIdle4);
+                rightRun6 = CloneSpriteArray(_defaultRightRun6);
+                rightAttack4 = CloneSpriteArray(_defaultRightAttack4);
+                rightDash2 = CloneSpriteArray(_defaultRightDash2);
+
+                upIdle4 = CloneSpriteArray(_defaultUpIdle4);
+                upRun6 = CloneSpriteArray(_defaultUpRun6);
+                upAttack4 = CloneSpriteArray(_defaultUpAttack4);
+                upDash2 = CloneSpriteArray(_defaultUpDash2);
+            }
+
+            // Clear any stale color/tint override on smoothBodySR so hand-drawn armor renders pure true-color
+            if (smoothBodySR != null)
+            {
+                Color c = smoothBodySR.color;
+                smoothBodySR.color = new Color(1f, 1f, 1f, c.a);
+                if (_clearMpb == null) _clearMpb = new MaterialPropertyBlock();
+                smoothBodySR.GetPropertyBlock(_clearMpb);
+                _clearMpb.SetColor("_Color", Color.white);
+                smoothBodySR.SetPropertyBlock(_clearMpb);
+            }
+        }
+
+        private static bool ValidateSpriteArrayComplete(Sprite[] arr, int requiredLength)
+        {
+            if (arr == null || arr.Length < requiredLength) return false;
+            for (int i = 0; i < requiredLength; i++)
+            {
+                if (arr[i] == null) return false;
+            }
+            return true;
+        }
+
+        private static Sprite[] SliceRange(Sprite[] src, int start, int count)
+        {
+            Sprite[] dst = new Sprite[count];
+            for (int i = 0; i < count; i++)
+                dst[i] = src[start + i];
+            return dst;
         }
 
         private void CacheReferences()
@@ -202,7 +441,8 @@ namespace ThungLungVanMoc.CombatFeel
                 _legacyCastShadow = _legacyEquipment.bodySR.GetComponent<ProjectedSpriteShadow>();
             if (contactShadowSR == null)
             {
-                Transform existing = transform.Find("ArenContactShadow") ?? transform.Find("ChibiContactShadow");
+                Transform existing = transform.Find("ArenContactShadow");
+                if (existing == null) existing = transform.Find("ChibiContactShadow");
                 if (existing != null) contactShadowSR = existing.GetComponent<SpriteRenderer>();
             }
             if (backScabbardSR == null && _bodyPartsTransform != null)
@@ -498,6 +738,29 @@ namespace ThungLungVanMoc.CombatFeel
 
         private Sprite ResolveSmoothSprite(int stateCode, int facingDir, int subIndex)
         {
+            if (Application.isPlaying && (!_inventoryHooked || !string.Equals(_appliedArmorSetId, PlayerProgressState.HasInstance ? (PlayerProgressState.Instance.EquippedArmorSetId ?? string.Empty) : string.Empty, System.StringComparison.Ordinal)))
+            {
+                SyncEquippedArmorVisuals(force: false);
+            }
+
+            // Direct numeric grid resolution when an armor override sheet is active (dirRow: 0=Down, 1=Right, 2=Up)
+            int dirRow = facingDir == 2 ? 2 : (facingDir == 1 ? 1 : 0);
+            if ((stateCode == 4 || stateCode == 5) && _activeOverrideSprintRollSprites != null && _activeOverrideSprintRollSprites.Length >= 30)
+            {
+                int col = stateCode == 5 ? (6 + (Mathf.Abs(subIndex) % 4)) : (Mathf.Abs(subIndex) % 6);
+                Sprite ov = _activeOverrideSprintRollSprites[dirRow * 10 + col];
+                if (ov != null) return ov;
+            }
+            if ((stateCode == 0 || stateCode == 1 || stateCode == 2 || stateCode == 3) && _activeOverrideSprites != null && _activeOverrideSprites.Length >= 48)
+            {
+                int col = stateCode == 0 ? (Mathf.Abs(subIndex) % 4)
+                        : stateCode == 1 ? (4 + (Mathf.Abs(subIndex) % 6))
+                        : stateCode == 3 ? (10 + (Mathf.Abs(subIndex) % 4))
+                        : (14 + (Mathf.Abs(subIndex) % 2));
+                Sprite ov = _activeOverrideSprites[dirRow * 16 + col];
+                if (ov != null) return ov;
+            }
+
             Sprite[] arr;
             switch (facingDir)
             {
@@ -870,6 +1133,18 @@ namespace ThungLungVanMoc.CombatFeel
                     attackSwordOverlaySR.flipX = false;
                     attackSwordOverlaySR.sortingLayerName = "Props_High";
                     attackSwordOverlaySR.sortingOrder = 3;
+                    int swordLvl = PlayerProgressState.HasInstance ? PlayerProgressState.Instance.AncientSwordLevel : 0;
+                    Color ovCol = attackSwordOverlaySR.color;
+                    if (CombatFeelManager.GetSwordVfxTier(swordLvl) >= 1)
+                    {
+                        CombatFeelManager.ResolveSwordSlashColors(swordLvl, out _, out Color coreTint);
+                        Color bladeTint = Color.Lerp(Color.white, coreTint, 0.34f);
+                        attackSwordOverlaySR.color = new Color(bladeTint.r, bladeTint.g, bladeTint.b, ovCol.a);
+                    }
+                    else
+                    {
+                        attackSwordOverlaySR.color = new Color(1f, 1f, 1f, ovCol.a);
+                    }
                     attackSwordOverlaySR.transform.position = wsr.transform.position;
                     attackSwordOverlaySR.transform.rotation = wsr.transform.rotation;
                     attackSwordOverlaySR.transform.localScale = new Vector3(activeScale, activeScale, 1f);
@@ -886,7 +1161,7 @@ namespace ThungLungVanMoc.CombatFeel
                 if (attackSwordOverlaySR != null) attackSwordOverlaySR.enabled = false;
                 wsr.enabled = true;
                 float sm = _resheathBlend * _resheathBlend * (3f - 2f * _resheathBlend);
-                wsr.sprite = sm > 0.45f ? (_lastDrawnSprite ?? poseSp) : sheathedSp;
+                wsr.sprite = sm > 0.45f ? (_lastDrawnSprite != null ? _lastDrawnSprite : poseSp) : sheathedSp;
                 wsr.transform.localPosition = Vector3.Lerp(tuckPos, _lastHandLocalPos, sm);
                 wsr.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.LerpAngle(tuckAngle, _lastHandLocalAngle, sm));
                 wsr.transform.localScale = Vector3.one * Mathf.Lerp(restBaseScale, _lastDrawnScaleMult, sm);

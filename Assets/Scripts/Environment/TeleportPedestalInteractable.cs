@@ -81,7 +81,8 @@ namespace ThungLungVanMoc.Systems
 
         private void Update()
         {
-            float target = (_playerInRange || _isTeleporting) ? 1f : 0f;
+            bool bossDone = PlayerProgressState.HasInstance && PlayerProgressState.Instance.BossMap1DDefeated;
+            float target = (!bossDone && (_playerInRange || _isTeleporting)) ? 1f : 0f;
             _occupiedBlend = Mathf.MoveTowards(_occupiedBlend, target, Time.deltaTime * 3.8f);
 
             ApplyBoost(daisRenderer);
@@ -91,8 +92,16 @@ namespace ThungLungVanMoc.Systems
 
             if (pedestalPointLight != null && !_isTeleporting)
             {
-                float targetIntensity = Mathf.Lerp(idleLightIntensity, occupiedLightIntensity, _occupiedBlend);
-                pedestalPointLight.intensity = Mathf.Lerp(pedestalPointLight.intensity, targetIntensity, Time.deltaTime * 4.5f);
+                if (bossDone)
+                {
+                    pedestalPointLight.color = Color.Lerp(pedestalPointLight.color, new Color(0.36f, 0.62f, 0.66f, 1f), Time.deltaTime * 2.5f);
+                    pedestalPointLight.intensity = Mathf.Lerp(pedestalPointLight.intensity, 0.26f, Time.deltaTime * 2.5f);
+                }
+                else
+                {
+                    float targetIntensity = Mathf.Lerp(idleLightIntensity, occupiedLightIntensity, _occupiedBlend);
+                    pedestalPointLight.intensity = Mathf.Lerp(pedestalPointLight.intensity, targetIntensity, Time.deltaTime * 4.5f);
+                }
             }
         }
 
@@ -128,9 +137,26 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !_isTeleporting && !EscMenuHud.IsMenuOpen && Time.unscaledTime >= _interactReadyTime && !string.IsNullOrEmpty(targetSceneName);
+            !_isTeleporting && !EscMenuHud.IsMenuOpen && !Map1CTempleGateController.IsPlayingCutscene &&
+            !Map1CTempleGateController.IsAnyModalOpen && Time.unscaledTime >= _interactReadyTime && !string.IsNullOrEmpty(targetSceneName);
 
-        public string GetInteractPrompt() => promptText;
+        public string GetInteractPrompt()
+        {
+            Map1CTempleGateController ctrl = Map1CTempleGateController.ActiveInstance;
+            if (ctrl != null && !ctrl.AreAllSealsBroken)
+            {
+                return $"[Phong Ấn] Còn {ctrl.RemainingSealCount}/4 Ấn Tinh Thể";
+            }
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.BossMap1DDefeated)
+            {
+                return "[E] Quan sát Trận Đồ";
+            }
+            if (ctrl != null && ctrl.AreAllSealsBroken)
+            {
+                return "[E] Khiêu chiến Hộ Vệ Cổ Điện";
+            }
+            return promptText;
+        }
 
         public void RefreshPlayerOverlap()
         {
@@ -165,7 +191,41 @@ namespace ThungLungVanMoc.Systems
 
         public void Interact(ArenPlayerController player)
         {
-            if (_isTeleporting || EscMenuHud.IsMenuOpen || Time.unscaledTime < _interactReadyTime || string.IsNullOrEmpty(targetSceneName)) return;
+            if (_isTeleporting || EscMenuHud.IsMenuOpen || Map1CTempleGateController.IsPlayingCutscene ||
+                Map1CTempleGateController.IsAnyModalOpen || Time.unscaledTime < _interactReadyTime || string.IsNullOrEmpty(targetSceneName)) return;
+
+            Map1CTempleGateController ctrl = Map1CTempleGateController.ActiveInstance;
+            if (ctrl != null && !ctrl.AreAllSealsBroken)
+            {
+                if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayUiSfx(UiSfxId.Error);
+                EscMenuHud.ShowToast($"Phong ấn còn {ctrl.RemainingSealCount}/4 Ấn Tinh Thể — hãy phá đủ 4 ấn quanh hai hồ xanh và rừng phía Bắc!", 3.2f);
+                return;
+            }
+
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.BossMap1DDefeated)
+            {
+                GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Click);
+                EscMenuHud.ShowToast("Trận Đồ đã lắng dịu — Hộ Vệ Cổ Điện đã yên nghỉ. Hãy tiến lên Cổng Đền phía Bắc.", 4.2f);
+                return;
+            }
+
+            // Pre-Boss Low-HP Confirmation Prompt (HP < 85%)
+            PlayerProgressState stats = PlayerProgressState.HasInstance ? PlayerProgressState.Instance : null;
+            if (ctrl != null && stats != null && stats.MaxHP > 0 && ((float)stats.CurrentHp / stats.MaxHP) < 0.85f)
+            {
+                ctrl.ShowLowHpPreBossConfirm(stats.CurrentHp, stats.MaxHP,
+                    onEnterNow: () =>
+                    {
+                        _interactReadyTime = Time.unscaledTime + 1.0f;
+                        StartCoroutine(ActivateAndLoadRoutine());
+                    },
+                    onPrepareMore: () =>
+                    {
+                        _interactReadyTime = Time.unscaledTime + 1.0f;
+                    });
+                return;
+            }
+
             StartCoroutine(ActivateAndLoadRoutine());
         }
 
@@ -257,7 +317,8 @@ namespace ThungLungVanMoc.Systems
                 GUI.color = prev;
             }
 
-            if (!_playerInRange || _isTeleporting || EscMenuHud.IsMenuOpen) return;
+            if (!_playerInRange || _isTeleporting || EscMenuHud.IsMenuOpen ||
+                Map1CTempleGateController.IsPlayingCutscene || Map1CTempleGateController.IsAnyModalOpen) return;
 
             if (_promptStyle == null)
             {
@@ -271,7 +332,7 @@ namespace ThungLungVanMoc.Systems
                 _promptStyle.normal.textColor = new Color(1f, 0.96f, 0.78f, 1f);
             }
 
-            float w = 248f;
+            float w = 340f;
             float h = 34f;
             GUI.Box(new Rect((Screen.width - w) * 0.5f, Screen.height - 76f, w, h), GetInteractPrompt(), _promptStyle);
         }

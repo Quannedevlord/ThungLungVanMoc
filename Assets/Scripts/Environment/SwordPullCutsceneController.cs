@@ -45,7 +45,10 @@ namespace ThungLungVanMoc.Systems
             Animator altarVfxAnimator,
             ArenPlayerController player,
             Action onSwordUnlocked,
-            Action onCutsceneFinished)
+            Action onCutsceneFinished,
+            Action onSwordExtracted = null,
+            float skipGraceSeconds = 0.35f,
+            bool keepAltarLightWarm = false)
         {
             if (_activeInstance != null) return _activeInstance;
 
@@ -55,7 +58,7 @@ namespace ThungLungVanMoc.Systems
             ctrl.Begin(
                 altarPos, altarRenderer, pedestalEmptySprite, levitateSwordSprite,
                 swordGlowAuraObject, altarLight, altarVfxAnimator, player,
-                onSwordUnlocked, onCutsceneFinished);
+                onSwordUnlocked, onCutsceneFinished, onSwordExtracted, skipGraceSeconds, keepAltarLightWarm);
             return ctrl;
         }
 
@@ -82,6 +85,11 @@ namespace ThungLungVanMoc.Systems
         private CameraFollow2D _camFollow;
         private Action _onSwordUnlocked;
         private Action _onCutsceneFinished;
+        private Action _onSwordExtracted;
+        private float _skipGraceSeconds = 0.35f;
+        private bool _keepAltarLightWarm;
+        private bool _skipRequireKeyReleaseFirst;
+        private bool _swordExtractedNotified;
 
         // State flags
         private float _elapsed;
@@ -106,6 +114,9 @@ namespace ThungLungVanMoc.Systems
         private SpriteRenderer _starFlareSr;
         private SpriteRenderer _waveOuterSr;
         private SpriteRenderer _waveInnerSr;
+        private SpriteRenderer _heroAuraSr;
+        private SpriteRenderer _heroRimGlowSr;
+        private float _initialAltarLightIntensity = 0.08f;
 
         private Transform[] _sparks;
         private SpriteRenderer[] _sparkSrs;
@@ -141,7 +152,10 @@ namespace ThungLungVanMoc.Systems
             Animator altarVfxAnimator,
             ArenPlayerController player,
             Action onSwordUnlocked,
-            Action onCutsceneFinished)
+            Action onCutsceneFinished,
+            Action onSwordExtracted,
+            float skipGraceSeconds,
+            bool keepAltarLightWarm)
         {
             _activeInstance = this;
             _altarPos = altarPos;
@@ -154,10 +168,25 @@ namespace ThungLungVanMoc.Systems
             _player = player;
             _onSwordUnlocked = onSwordUnlocked;
             _onCutsceneFinished = onCutsceneFinished;
+            _onSwordExtracted = onSwordExtracted;
+            _skipGraceSeconds = Mathf.Max(0.25f, skipGraceSeconds);
+            _keepAltarLightWarm = keepAltarLightWarm;
+            _swordExtractedNotified = false;
 
-            _arenApproachPos = _altarPos + new Vector3(0f, -0.82f, 0f);
-            _arenPullPos = _altarPos + new Vector3(0f, -0.34f, 0f);
+            // Require held pull/skip keys to release first before Hold-to-Skip can engage
+            Keyboard kbInit = Keyboard.current;
+            bool skipKeyHeldOnStart = kbInit != null && (kbInit.spaceKey.isPressed || kbInit.escapeKey.isPressed);
+            if (!skipKeyHeldOnStart && Gamepad.current != null)
+            {
+                skipKeyHeldOnStart = Gamepad.current.buttonEast.isPressed || Gamepad.current.startButton.isPressed;
+            }
+            _skipRequireKeyReleaseFirst = skipKeyHeldOnStart;
+
+            // Position Aren clearly on the front-left stone steps facing the sword (never tucked behind lower dark trim!)
+            _arenApproachPos = _altarPos + new Vector3(-0.54f, -0.60f, 0f);
+            _arenPullPos = _altarPos + new Vector3(-0.36f, -0.24f, 0f);
             _swordZenithPos = _altarPos + new Vector3(0f, 1.82f, 0f);
+            _initialAltarLightIntensity = _altarLight != null ? Mathf.Clamp(_altarLight.intensity, 0.05f, 0.65f) : 0.08f;
 
             // Close any open overlays cleanly
             if (EscMenuHud.IsMenuOpen) EscMenuHud.CloseMenu(playCloseSfx: false);
@@ -226,11 +255,19 @@ namespace ThungLungVanMoc.Systems
         {
             float t = Mathf.Clamp01(_elapsed / Act1End);
 
-            // Gently dim surrounding glade on Canopy layer so Altar cyan-gold glow pops dramatically
-            SetVeilAlpha(Mathf.Lerp(0f, 0.30f, SmoothStep(Mathf.Clamp01(t * 1.6f))));
+            // Gently dim surrounding glade on Canopy layer (restrained so Aren stays crisp & full-contrast!)
+            SetVeilAlpha(Mathf.Lerp(0f, 0.22f, SmoothStep(Mathf.Clamp01(t * 1.6f))));
 
-            // Aren walks gracefully onto the stone dais directly before the pedestal, then gazes up at the Ancient Sword
-            _player?.DriveCutsceneMove(_arenApproachPos, speed: 2.25f, faceDir: Vector2.up, dt: dt);
+            // Aren walks gracefully onto the front-left stone steps before the pedestal, clearly visible against warm rim glow
+            _player?.DriveCutsceneMove(_arenApproachPos, speed: 2.25f, faceDir: new Vector2(0.35f, 0.94f), dt: dt);
+
+            if (_heroRimGlowSr != null && _player != null)
+            {
+                _heroRimGlowSr.transform.position = _player.transform.position + new Vector3(0f, 0.44f, 0f);
+                float rSc = 0.88f + Mathf.Sin(_elapsed * 3.0f) * 0.06f;
+                _heroRimGlowSr.transform.localScale = new Vector3(rSc, rSc * 1.12f, 1f);
+                _heroRimGlowSr.color = new Color(0.95f, 0.80f, 0.45f, Mathf.Lerp(0f, 0.30f, SmoothStep(t)));
+            }
 
             // Soft mystical ground rune ring beginning to awaken & gently breathe
             if (_groundRingSr != null)
@@ -256,9 +293,9 @@ namespace ThungLungVanMoc.Systems
 
             if (_altarLight != null)
             {
-                float breathe = Mathf.Sin(_elapsed * 3.0f) * 0.08f;
-                _altarLight.intensity = Mathf.Lerp(0.62f, 1.12f, SmoothStep(t)) + breathe;
-                _altarLight.pointLightOuterRadius = Mathf.Lerp(4.8f, 5.9f, SmoothStep(t));
+                float breathe = Mathf.Sin(_elapsed * 3.0f) * 0.05f;
+                _altarLight.intensity = Mathf.Lerp(_initialAltarLightIntensity, 0.82f, SmoothStep(t)) + breathe;
+                _altarLight.pointLightOuterRadius = Mathf.Lerp(2.8f, 5.2f, SmoothStep(t));
             }
         }
 
@@ -273,8 +310,8 @@ namespace ThungLungVanMoc.Systems
                 _camFollow.UpdateCinematicOverride(_altarPos + new Vector3(0f, 0.44f, 0f), Mathf.Lerp(0.79f, 0.71f, SmoothStep(t)), panSpeed: 2.2f);
             }
 
-            // Deepen twilight veil around forest so glowing runes & blade pop vividly
-            SetVeilAlpha(Mathf.Lerp(0.30f, 0.48f, SmoothStep(t)));
+            // Keep twilight veil restrained so Aren stays crisp & full-contrast during extraction
+            SetVeilAlpha(Mathf.Lerp(0.22f, 0.34f, SmoothStep(t)));
 
             // Fire layered Altar Sword Pull SFX at exact 5.55s so its 1.85s crescendo lands right on Climax (7.40s)!
             if (!_audioFired && _elapsed >= AudioStartTime)
@@ -288,16 +325,27 @@ namespace ThungLungVanMoc.Systems
                 }
             }
 
-            // Aren steps right up to grip the hilt, then vibrates subtly with mounting pulling effort!
+            // Aren steps right up to front-left steps to grip the hilt, then vibrates subtly with mounting pulling effort!
             if (_player != null)
             {
-                bool arrived = _player.DriveCutsceneMove(_arenPullPos, speed: 1.45f, faceDir: Vector2.up, dt: dt);
+                bool arrived = _player.DriveCutsceneMove(_arenPullPos, speed: 1.45f, faceDir: new Vector2(0.35f, 0.94f), dt: dt);
                 if (arrived && t > 0.18f)
                 {
                     float pullStrength = Mathf.Clamp01((t - 0.18f) * 1.25f);
                     float pullShake = Mathf.Sin(_elapsed * 52f) * 0.024f * pullStrength;
                     _player.transform.position = _arenPullPos + new Vector3(pullShake, 0f, 0f);
                 }
+            }
+
+            if (_heroRimGlowSr != null && _player != null)
+            {
+                _heroRimGlowSr.transform.position = _player.transform.position + new Vector3(0f, 0.44f, 0f);
+                float rSc = Mathf.Lerp(0.90f, 1.18f, SmoothStep(t)) + Mathf.Sin(_elapsed * 5.2f) * 0.05f;
+                _heroRimGlowSr.transform.localScale = new Vector3(rSc, rSc * 1.14f, 1f);
+                _heroRimGlowSr.color = Color.Lerp(
+                    new Color(0.95f, 0.80f, 0.45f, 0.30f),
+                    new Color(0.54f, 0.96f, 0.80f, 0.44f),
+                    SmoothStep(t));
             }
 
             // Expanding, accelerating sacred rune circle shifting from cyan to radiant gold
@@ -321,6 +369,16 @@ namespace ThungLungVanMoc.Systems
                 _sparkSrs[i].color = c;
             }
 
+            // Keep Aren visibly framed with a crisp subtle warm-emerald aura strictly BELOW Aren's sorting layer!
+            if (_heroAuraSr != null && _player != null)
+            {
+                _heroAuraSr.transform.position = _player.transform.position + new Vector3(0f, 0.14f, 0f);
+                float hs = 1.15f + Mathf.Sin(_elapsed * 6.5f) * 0.10f + t * 0.28f;
+                _heroAuraSr.transform.localScale = new Vector3(hs, hs * 0.68f, 1f);
+                _heroAuraSr.transform.Rotate(0f, 0f, -65f * dt);
+                _heroAuraSr.color = new Color(0.42f, 0.88f, 0.72f, Mathf.Lerp(0.18f, 0.48f, SmoothStep(t)));
+            }
+
             // Rising stone-unseal rumble as blade begins breaking free
             if (t > 0.32f && CombatFeelManager.Instance != null)
             {
@@ -336,6 +394,7 @@ namespace ThungLungVanMoc.Systems
                     if (_altarRenderer != null && _pedestalEmptySprite != null) _altarRenderer.sprite = _pedestalEmptySprite;
                     if (_swordGlowAura != null) _swordGlowAura.SetActive(false);
                     if (_swordSr != null) _swordSr.gameObject.SetActive(true);
+                    NotifySwordExtractedOnce();
                 }
 
                 float liftT = Mathf.Clamp01((_elapsed - SwordLiftStart) / (ClimaxTime - SwordLiftStart));
@@ -351,19 +410,18 @@ namespace ThungLungVanMoc.Systems
 
                     if (_swordGlowSr != null)
                     {
-                        float gs = Mathf.Lerp(0.65f, 1.75f, liftT);
+                        float gs = Mathf.Lerp(0.32f, 0.56f, liftT);
                         _swordGlowSr.transform.localScale = new Vector3(gs, gs, 1f);
-                        _swordGlowSr.transform.Rotate(0f, 0f, -125f * dt);
-                        _swordGlowSr.color = new Color(0.92f, 0.99f, 1.0f, Mathf.Lerp(0.45f, 1.0f, liftT));
+                        _swordGlowSr.color = new Color(0.68f, 0.96f, 0.90f, Mathf.Lerp(0.08f, 0.22f, liftT));
                     }
                 }
             }
 
             if (_altarLight != null)
             {
-                _altarLight.intensity = Mathf.Lerp(1.12f, 2.85f, easeIn);
-                _altarLight.pointLightOuterRadius = Mathf.Lerp(5.9f, 8.8f, t);
-                _altarLight.color = Color.Lerp(new Color(0.43f, 0.96f, 0.93f, 1f), new Color(1.0f, 0.95f, 0.74f, 1f), t * 0.78f);
+                _altarLight.intensity = Mathf.Lerp(0.82f, 1.55f, easeIn);
+                _altarLight.pointLightOuterRadius = Mathf.Lerp(5.2f, 7.2f, t);
+                _altarLight.color = Color.Lerp(new Color(0.43f, 0.92f, 0.86f, 1f), new Color(1.0f, 0.93f, 0.70f, 1f), t * 0.72f);
             }
         }
 
@@ -376,6 +434,7 @@ namespace ThungLungVanMoc.Systems
                 if (_altarRenderer != null && _pedestalEmptySprite != null) _altarRenderer.sprite = _pedestalEmptySprite;
                 if (_swordGlowAura != null) _swordGlowAura.SetActive(false);
                 if (_swordSr != null) _swordSr.gameObject.SetActive(true);
+                NotifySwordExtractedOnce();
             }
             if (_swordSr != null) _swordZenithPos = _swordSr.transform.position;
 
@@ -424,16 +483,16 @@ namespace ThungLungVanMoc.Systems
                 _camFollow.UpdateCinematicOverride(_altarPos + new Vector3(0f, 0.34f, 0f), Mathf.Lerp(0.71f, 0.85f, SmoothStep(t)), panSpeed: 2.0f);
             }
 
-            // Towering 2D Pixel Holy Light Pillar with graceful lingering glow!
+            // Vertical Cutscene_HolyPillar intentionally omitted (no vertical translucent rectangle over rear monolith!)
             if (_pillarSr != null)
             {
-                float w = Mathf.Lerp(2.55f, 0.60f, burstT);
-                float h = Mathf.Lerp(1.6f, 5.4f, easeOut);
-                _pillarSr.transform.localScale = new Vector3(w, h, 1f);
-                float a = burstT < 0.16f
-                    ? Mathf.Lerp(0.68f, 0.98f, burstT / 0.16f)
-                    : Mathf.Lerp(0.98f, 0.0f, (burstT - 0.16f) / 0.84f);
-                _pillarSr.color = Color.Lerp(new Color(1.0f, 0.98f, 0.86f, a), new Color(0.48f, 0.98f, 0.96f, a), burstT);
+                _pillarSr.color = Color.clear;
+            }
+
+            if (_heroRimGlowSr != null && _player != null)
+            {
+                _heroRimGlowSr.transform.position = _player.transform.position + new Vector3(0f, 0.44f, 0f);
+                _heroRimGlowSr.color = new Color(0.98f, 0.88f, 0.56f, Mathf.Clamp01(1f - burstT * 0.72f) * 0.42f);
             }
 
             // 8-point starburst flash at zenith
@@ -465,6 +524,15 @@ namespace ThungLungVanMoc.Systems
                 Color c = _groundRingSr.color;
                 c.a = Mathf.Clamp01(1f - burstT * 1.12f);
                 _groundRingSr.color = c;
+            }
+
+            if (_heroAuraSr != null && _player != null)
+            {
+                _heroAuraSr.transform.position = _player.transform.position + new Vector3(0f, 0.14f, 0f);
+                float hs = Mathf.Lerp(1.45f, 2.15f, easeOut);
+                _heroAuraSr.transform.localScale = new Vector3(hs, hs * 0.68f, 1f);
+                _heroAuraSr.transform.Rotate(0f, 0f, -90f * dt);
+                _heroAuraSr.color = new Color(0.48f, 0.92f, 0.78f, Mathf.Clamp01(1f - burstT * 0.90f) * 0.56f);
             }
 
             // Exploding starlight shards radiating outward
@@ -578,10 +646,15 @@ namespace ThungLungVanMoc.Systems
                 _sparkSrs[i].color = c;
             }
 
+            if (_heroRimGlowSr != null) _heroRimGlowSr.color = Color.clear;
+
             if (_altarLight != null)
             {
-                _altarLight.intensity = Mathf.Lerp(0.90f, 0.18f, SmoothStep(t));
-                _altarLight.pointLightOuterRadius = Mathf.Lerp(7.2f, 3.2f, SmoothStep(t));
+                float nightAmt = Mathf.Clamp01(Shader.GetGlobalFloat("_GlobalNightAmount"));
+                float targetIntensity = _keepAltarLightWarm ? Mathf.Lerp(0.10f, 0.38f, nightAmt) : 0.10f;
+                float targetRadius = _keepAltarLightWarm ? Mathf.Lerp(2.8f, 5.0f, nightAmt) : 2.8f;
+                _altarLight.intensity = Mathf.Lerp(0.65f, targetIntensity, SmoothStep(t));
+                _altarLight.pointLightOuterRadius = Mathf.Lerp(5.4f, targetRadius, SmoothStep(t));
             }
 
             _player?.TickCutsceneShowcaseSlash(dt);
@@ -658,14 +731,20 @@ namespace ThungLungVanMoc.Systems
 
         private void HandleHoldToSkip(float dt)
         {
-            if (_elapsed < 0.25f) return;
-
             Keyboard kb = Keyboard.current;
             bool held = kb != null && (kb.spaceKey.isPressed || kb.escapeKey.isPressed);
             if (!held && Gamepad.current != null)
             {
                 held = Gamepad.current.buttonEast.isPressed || Gamepad.current.startButton.isPressed;
             }
+
+            if (_skipRequireKeyReleaseFirst)
+            {
+                if (!held) _skipRequireKeyReleaseFirst = false;
+                return;
+            }
+
+            if (_elapsed < _skipGraceSeconds) return;
 
             if (held)
             {
@@ -687,6 +766,13 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
+        private void NotifySwordExtractedOnce()
+        {
+            if (_swordExtractedNotified) return;
+            _swordExtractedNotified = true;
+            _onSwordExtracted?.Invoke();
+        }
+
         public void ForceSkipImmediate()
         {
             if (!_completed) CompleteCutscene(skipped: true);
@@ -698,6 +784,7 @@ namespace ThungLungVanMoc.Systems
             _completed = true;
 
             // Guarantee EVERY gameplay state change happens identically even if skipped!
+            NotifySwordExtractedOnce();
             if (_altarRenderer != null && _pedestalEmptySprite != null)
                 _altarRenderer.sprite = _pedestalEmptySprite;
             if (_swordGlowAura != null)
@@ -706,8 +793,9 @@ namespace ThungLungVanMoc.Systems
                 _altarVfxAnim.gameObject.SetActive(false);
             if (_altarLight != null)
             {
-                _altarLight.intensity = 0.18f;
-                _altarLight.pointLightOuterRadius = 3.2f;
+                float nightAmt = Mathf.Clamp01(Shader.GetGlobalFloat("_GlobalNightAmount"));
+                _altarLight.intensity = _keepAltarLightWarm ? Mathf.Lerp(0.10f, 0.38f, nightAmt) : 0.10f;
+                _altarLight.pointLightOuterRadius = _keepAltarLightWarm ? Mathf.Lerp(2.8f, 5.0f, nightAmt) : 2.8f;
             }
 
             RepelNearbyEnemiesFromDais();
@@ -721,6 +809,12 @@ namespace ThungLungVanMoc.Systems
             if (_player != null)
             {
                 _player.EndCutsceneChoreography();
+                ArenChibiVisuals vis = _player.GetComponent<ArenChibiVisuals>();
+                if (vis != null)
+                {
+                    vis.SetVisualAlpha(1f);
+                    vis.SetTint(Color.white);
+                }
             }
 
             if (_camFollow != null)
@@ -798,7 +892,7 @@ namespace ThungLungVanMoc.Systems
             _twilightVeilSr.sortingOrder = 14;
             _twilightVeilSr.color = new Color(0.05f, 0.06f, 0.14f, 0f);
 
-            // 2. Rotating sacred pixel rune ring on stone dais
+            // 2. Rotating sacred pixel rune ring on stone dais (strictly BELOW Y_Sorted Aren!)
             GameObject ringGo = new GameObject("Cutscene_SacredDaisRing");
             ringGo.transform.SetParent(transform, false);
             ringGo.transform.localPosition = new Vector3(0f, 0.08f, 0f);
@@ -806,7 +900,7 @@ namespace ThungLungVanMoc.Systems
             _groundRingSr.sprite = SwordPullCeremonyVfx.SacredRingSprite;
             _groundRingSr.sharedMaterial = mat;
             _groundRingSr.sortingLayerName = "Props_Low";
-            _groundRingSr.sortingOrder = 12;
+            _groundRingSr.sortingOrder = 10;
             _groundRingSr.color = Color.clear;
 
             // 3. Levitating Ancient Sword (hidden until SwordLiftStart)
@@ -822,27 +916,43 @@ namespace ThungLungVanMoc.Systems
                 _swordSr.sortingOrder = 15;
                 _swordSr.color = Color.white;
 
+                // Soft radial halo behind rising sword (NO StarFlare vertical spike strip!)
+                Map1BSwordGladeAssetLibrary map1bLibPre = Map1BSwordGladeAssetLibrary.LoadOptional();
                 GameObject glowGo = new GameObject("BladeHaloFlare");
                 glowGo.transform.SetParent(swordGo.transform, false);
                 _swordGlowSr = glowGo.AddComponent<SpriteRenderer>();
-                _swordGlowSr.sprite = SwordPullCeremonyVfx.StarFlareSprite;
-                _swordGlowSr.sharedMaterial = mat;
+                _swordGlowSr.sprite = (map1bLibPre != null && map1bLibPre.vfxSanctuaryRadialGlow != null)
+                    ? map1bLibPre.vfxSanctuaryRadialGlow
+                    : Map1BTelegraphVfx.GetSoftDiscSprite();
+                _swordGlowSr.sharedMaterial = Map1BTelegraphVfx.SoftAdditiveMat;
                 _swordGlowSr.sortingLayerName = "AtmosphereFX";
                 _swordGlowSr.sortingOrder = 14;
-                _swordGlowSr.color = new Color(0.75f, 0.98f, 1.0f, 0.8f);
+                _swordGlowSr.color = new Color(0.68f, 0.96f, 0.90f, 0.14f);
                 swordGo.SetActive(false);
             }
 
-            // 4. Towering 2D Pixel Holy Light Pillar
+            // 4. Vertical pillar permanently disabled so no translucent vertical band ever crosses the rear monolith
+            Map1BSwordGladeAssetLibrary map1bLib = Map1BSwordGladeAssetLibrary.LoadOptional();
             GameObject pillarGo = new GameObject("Cutscene_HolyPillar");
             pillarGo.transform.SetParent(transform, false);
             pillarGo.transform.localPosition = new Vector3(0f, 0.14f, 0f);
             _pillarSr = pillarGo.AddComponent<SpriteRenderer>();
-            _pillarSr.sprite = SwordPullCeremonyVfx.HolyPillarSprite;
-            _pillarSr.sharedMaterial = mat;
-            _pillarSr.sortingLayerName = "AtmosphereFX";
-            _pillarSr.sortingOrder = 13;
+            _pillarSr.sprite = null;
             _pillarSr.color = Color.clear;
+            _pillarSr.enabled = false;
+            pillarGo.SetActive(false);
+
+            // Subtle warm golden-jade rim glow behind Aren (Props_Low order 9 — strictly BELOW Y_Sorted Aren!)
+            GameObject heroRimGo = new GameObject("Cutscene_HeroRimGlow");
+            heroRimGo.transform.SetParent(transform, false);
+            _heroRimGlowSr = heroRimGo.AddComponent<SpriteRenderer>();
+            _heroRimGlowSr.sprite = (map1bLib != null && map1bLib.vfxSanctuaryRadialGlow != null)
+                ? map1bLib.vfxSanctuaryRadialGlow
+                : Map1BTelegraphVfx.GetSoftDiscSprite();
+            _heroRimGlowSr.sharedMaterial = Map1BTelegraphVfx.SoftAdditiveMat;
+            _heroRimGlowSr.sortingLayerName = "Props_Low";
+            _heroRimGlowSr.sortingOrder = 9;
+            _heroRimGlowSr.color = Color.clear;
 
             // 5. Blazing 8-point starburst flare
             GameObject flareGo = new GameObject("Cutscene_Starburst");
@@ -855,9 +965,17 @@ namespace ThungLungVanMoc.Systems
             _starFlareSr.sortingOrder = 16;
             _starFlareSr.color = Color.clear;
 
-            // 6. Dual concentric shockwaves
-            _waveOuterSr = CreateWorldRing("Cutscene_WaveCyan", mat, 13);
-            _waveInnerSr = CreateWorldRing("Cutscene_WaveGold", mat, 14);
+            // 6. Dual concentric shockwaves & Hero Aura pulse — ALL on Props_Low strictly BELOW Y_Sorted Aren!
+            _waveOuterSr = CreateWorldRing("Cutscene_WaveCyan", mat, 8);
+            _waveInnerSr = CreateWorldRing("Cutscene_WaveGold", mat, 9);
+            GameObject heroAuraGo = new GameObject("Cutscene_HeroAwakenAura");
+            heroAuraGo.transform.SetParent(transform, false);
+            _heroAuraSr = heroAuraGo.AddComponent<SpriteRenderer>();
+            _heroAuraSr.sprite = SwordPullCeremonyVfx.SacredRingSprite;
+            _heroAuraSr.sharedMaterial = Map1BTelegraphVfx.UnlitMat;
+            _heroAuraSr.sortingLayerName = "Props_Low";
+            _heroAuraSr.sortingOrder = 11;
+            _heroAuraSr.color = Color.clear;
 
             // 7. 28 Starlight spirit motes
             const int count = 28;
@@ -1033,9 +1151,9 @@ namespace ThungLungVanMoc.Systems
             sbsh.effectColor = new Color(0.02f, 0.03f, 0.04f, 0.95f);
             sbsh.effectDistance = new Vector2(1.4f, -1.4f);
 
-            // 6. Hold-to-Skip Hint (bottom-right inside lower letterbox)
+            // 6. Hold-to-Skip Hint (top-right inside upper letterbox — never collides with bottom subtitles!)
             GameObject skipGo = new GameObject("HoldSkipHint", typeof(RectTransform));
-            skipGo.transform.SetParent(_botBarRt, false);
+            skipGo.transform.SetParent(_topBarRt, false);
             RectTransform skrt = (RectTransform)skipGo.transform;
             skrt.anchorMin = new Vector2(1f, 0.5f);
             skrt.anchorMax = new Vector2(1f, 0.5f);

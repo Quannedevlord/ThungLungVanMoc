@@ -20,9 +20,20 @@ namespace ThungLungVanMoc.Systems
             ApplyUVRect();
         }
 
+        private bool _onValidateQueued;
+
         private void OnValidate()
         {
-            ApplyUVRect();
+#if UNITY_EDITOR
+            if (_onValidateQueued) return;
+            _onValidateQueued = true;
+            UnityEditor.EditorApplication.delayCall += () =>
+            {
+                _onValidateQueued = false;
+                if (this == null) return;
+                ApplyUVRect();
+            };
+#endif
         }
 
         public void ApplyUVRect()

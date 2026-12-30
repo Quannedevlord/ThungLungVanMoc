@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba1ed2577d31ec94fafdc952416825b9, type: 3}
+  m_Name: recipe_acc_guardian_pendant
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.CraftingRecipeSO
+  recipeId: recipe_acc_guardian_pendant
+  displayName: "D\xE2y Chuy\u1EC1n C\u1ED5 \u0110i\u1EC7n"
+  isSwordUpgrade: 0
+  targetSwordLevel: 0
+  resultItemId: acc_guardian_pendant
+  goldCost: 180
+  bonusAtkGrant: 0
+  ingredients:
+  - itemId: mat_guardian_core
+    quantity: 1
+  - itemId: mat_crystal_core
+    quantity: 2
+  notes: "Di v\u1EADt r\xE8n duy nh\u1EA5t t\u1EEB 1 \xD7 L\xF5i C\u1ED5 \u0110i\u1EC7n."

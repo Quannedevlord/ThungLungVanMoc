@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: lore_valley_chronicle
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: lore_valley_chronicle
+  displayName: "Bi\xEAn Ni\xEAn Thung L\u0169ng"
+  description: "Cu\u1ED9n gi\u1EA5y ng\u1EA3 v\xE0ng ghi l\u1EA1i bu\u1ED5i \u0111\u1EA7u
+    th\xE0nh l\u1EADp l\xE0ng M\u1ED9c Kh\xEA b\xEAn h\u1ED3 linh."
+  category: 3
+  equipSlot: 0
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 0
+  icon: {fileID: 21300000, guid: 8aafbab9edaae144d8d8057850cd776a, type: 3}
+  stackable: 0
+  maxStack: 1
+  buyPrice: 0
+  sellPrice: 0
+  unsellable: 1
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: "BI\xCAN NI\xCAN THUNG L\u0168NG M\u1ED8C KH\xCA\n\nN\u0103m \u0111\u1EA7u
+    sau C\u01A1n S\u01B0\u01A1ng Tr\u1EAFng, ba gia t\u1ED9c d\u1EF1ng n\xEAn c\u1ED1i
+    xay gi\xF3 ph\xEDa T\xE2y v\xE0 kh\u01A1i d\xF2ng su\u1ED1i t\u1EEB \u0111\u1EC9nh
+    \u0111\xE1 v\u1EC1 h\u1ED3 linh. H\u1ECD kh\u1EAFc giao \u01B0\u1EDBc gi\u1EEF
+    y\xEAn v\xF9ng \u0111\u1EA5t chuy\u1EC3n giao: ph\xEDa \u0110\xF4ng l\xE0 Ki\u1EBFm
+    Tr\xE0ng, n\u01A1i c\u1EAFm thanh c\u1ED5 ki\u1EBFm phong \u1EA5n m\u1EA1ch s\u01B0\u01A1ng
+    r\u1ED7ng.\n\nNg\u01B0\u1EDDi ch\xE9p s\u1EED gi\xE0 d\u1EB7n l\u1EA1i: \"Khi
+    gi\xF3 B\u1EAFc mang theo m\xF9i ph\u1EA5n t\xEDm t\u1EEB C\u1ED5ng \u0110\u1EC1n,
+    h\xE3y t\xECm chi\u1EBFc h\u1ED9p s\u1EAFt c\u0169 b\xEAn c\u1ED1i xay gi\xF3.
+    \u0110\u1EEBng qu\xEAn r\u1EB1ng m\u1ED9t ng\xF4i l\xE0ng b\xECnh y\xEAn ch\u1EC9
+    \u0111\u1EE9ng v\u1EEFng nh\u1EDD nh\u1EEFng ng\u01B0\u1EDDi d\xE1m b\u01B0\u1EDBc
+    qua m\xE0n s\u01B0\u01A1ng.\""
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

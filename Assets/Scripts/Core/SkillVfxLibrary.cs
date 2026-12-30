@@ -34,6 +34,14 @@ namespace ThungLungVanMoc.CombatFeel
         public Sprite critSpark;
         public Sprite lifestealSpark;
 
+        [Header("Ancient Sword +2 Emerald Tier Skill VFX")]
+        public Sprite[] piercingLanceFramesEmerald;
+        public Sprite[] whirlwindRingFramesEmerald;
+        public Sprite leapSlashArcEmerald;
+        public Sprite[] swordWaveFramesEmerald;
+        public Sprite swordWaveImpactEmerald;
+        public Sprite critSparkEmerald;
+
         private static SkillVfxLibrary _cached;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

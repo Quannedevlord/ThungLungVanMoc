@@ -13,6 +13,7 @@ namespace ThungLungVanMoc.EditorTools
     public static class Chapter1AudioSetupEditor
     {
         public const string MusicFolder = "Assets/Audio/Music";
+        public const string AmbienceFolder = "Assets/Audio/Ambience";
         public const string SfxFolder = "Assets/Audio/SFX";
         public const string LibraryAssetPath = "Assets/Resources/Chapter1AudioLibrary.asset";
 
@@ -28,6 +29,7 @@ namespace ThungLungVanMoc.EditorTools
         public static Chapter1AudioLibrary EnsureAudioAssetsConfiguredAndLibrary()
         {
             ConfigureMusicImporters();
+            ConfigureAmbienceImporters();
             ConfigureSfxImporters();
 
             EnsureFolderPath("Assets/Resources");
@@ -103,6 +105,26 @@ namespace ThungLungVanMoc.EditorTools
             lib.sfxUiCampfireSave = LoadClip($"{SfxFolder}/UI/SFX_UI_Campfire_Save.wav");
             lib.sfxUiTeleport     = LoadClip($"{SfxFolder}/UI/SFX_UI_Teleport.wav");
 
+            // Seamless Ambience Loops (4)
+            lib.ambFireplaceHearth = LoadClip($"{AmbienceFolder}/amb_fireplace_hearth.wav");
+            lib.ambCauldronSimmer  = LoadClip($"{AmbienceFolder}/amb_cauldron_simmer.wav");
+            lib.ambVillageDay      = LoadClip($"{AmbienceFolder}/amb_village_day.wav");
+            lib.ambVillageNight    = LoadClip($"{AmbienceFolder}/amb_village_night.wav");
+
+            // World & Economy Foley SFX (12)
+            lib.sfxAnvilForge      = LoadClip($"{SfxFolder}/World/sfx_anvil_forge.wav");
+            lib.sfxAnvilMasterwork = LoadClip($"{SfxFolder}/World/sfx_anvil_masterwork.wav");
+            lib.sfxPotionSip       = LoadClip($"{SfxFolder}/World/sfx_potion_sip.wav");
+            lib.sfxFoodCrunch      = LoadClip($"{SfxFolder}/World/sfx_food_crunch.wav");
+            lib.sfxTeaChime        = LoadClip($"{SfxFolder}/World/sfx_tea_chime.wav");
+            lib.sfxCoinClink       = LoadClip($"{SfxFolder}/World/sfx_coin_clink.wav");
+            lib.sfxChestOpen       = LoadClip($"{SfxFolder}/World/sfx_chest_open.wav");
+            lib.sfxLockRattle      = LoadClip($"{SfxFolder}/World/sfx_lock_rattle.wav");
+            lib.sfxPropBreakWood   = LoadClip($"{SfxFolder}/World/sfx_prop_break_wood.wav");
+            lib.sfxWellWish        = LoadClip($"{SfxFolder}/World/sfx_well_wish.wav");
+            lib.sfxInnMorning      = LoadClip($"{SfxFolder}/World/sfx_inn_morning.wav");
+            lib.sfxPageTurn        = LoadClip($"{SfxFolder}/World/sfx_page_turn.wav");
+
             EditorUtility.SetDirty(lib);
             return lib;
         }
@@ -123,7 +145,8 @@ namespace ThungLungVanMoc.EditorTools
             GameObject existing = GameObject.Find("Game_Audio_System");
             if (existing != null)
             {
-                GameAudioManager existingMgr = existing.GetComponent<GameAudioManager>() ?? existing.AddComponent<GameAudioManager>();
+                if (!existing.TryGetComponent<GameAudioManager>(out GameAudioManager existingMgr))
+                    existingMgr = existing.AddComponent<GameAudioManager>();
                 existingMgr.SetLibrary(lib);
                 EditorUtility.SetDirty(existingMgr);
                 return existing;
@@ -160,6 +183,32 @@ namespace ThungLungVanMoc.EditorTools
             }
         }
 
+        private static void ConfigureAmbienceImporters()
+        {
+            if (!Directory.Exists(AmbienceFolder)) return;
+            string[] files = Directory.GetFiles(AmbienceFolder, "*.wav", SearchOption.TopDirectoryOnly);
+            for (int i = 0; i < files.Length; i++)
+            {
+                string path = files[i].Replace('\\', '/');
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                AudioImporter imp = AssetImporter.GetAtPath(path) as AudioImporter;
+                if (imp == null) continue;
+
+                AudioImporterSampleSettings s = imp.defaultSampleSettings;
+                bool dirty = false;
+                if (!imp.forceToMono) { imp.forceToMono = true; dirty = true; }
+                if (s.loadType != AudioClipLoadType.CompressedInMemory) { s.loadType = AudioClipLoadType.CompressedInMemory; dirty = true; }
+                if (s.compressionFormat != AudioCompressionFormat.Vorbis) { s.compressionFormat = AudioCompressionFormat.Vorbis; dirty = true; }
+                if (Mathf.Abs(s.quality - 1.0f) > 0.01f) { s.quality = 1.0f; dirty = true; }
+
+                if (dirty)
+                {
+                    imp.defaultSampleSettings = s;
+                    imp.SaveAndReimport();
+                }
+            }
+        }
+
         private static void ConfigureSfxImporters()
         {
             if (!Directory.Exists(SfxFolder)) return;
@@ -176,6 +225,7 @@ namespace ThungLungVanMoc.EditorTools
                 if (imp.loadInBackground) { imp.loadInBackground = false; dirty = true; }
                 if (s.loadType != AudioClipLoadType.DecompressOnLoad) { s.loadType = AudioClipLoadType.DecompressOnLoad; dirty = true; }
                 if (s.compressionFormat != AudioCompressionFormat.PCM) { s.compressionFormat = AudioCompressionFormat.PCM; dirty = true; }
+                if (Mathf.Abs(s.quality - 1.0f) > 0.01f) { s.quality = 1.0f; dirty = true; }
 
                 if (dirty)
                 {

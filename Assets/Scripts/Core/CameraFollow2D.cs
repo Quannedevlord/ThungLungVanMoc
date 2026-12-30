@@ -18,6 +18,9 @@ namespace ThungLungVanMoc.Systems
         [SerializeField] private Vector2 minBounds = new Vector2(-19.5f, -15.5f);
         [SerializeField] private Vector2 maxBounds = new Vector2(19.5f, 15.5f);
 
+        public Vector2 WorldBoundsMin => minBounds;
+        public Vector2 WorldBoundsMax => maxBounds;
+
         [Header("Pixel-Perfect Anti-Blur (64 PPU)")]
         [SerializeField] private int assetsPPU = 64;
         [SerializeField] private int targetReferenceHeight = 540;
@@ -49,7 +52,7 @@ namespace ThungLungVanMoc.Systems
         {
             _cinematicActive = true;
             _cinematicFocusPos = focusWorldPos;
-            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.25f);
             _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
             _targetLookAheadOffset = Vector2.zero;
         }
@@ -61,7 +64,7 @@ namespace ThungLungVanMoc.Systems
             if (_cam == null) return;
             _cinematicActive = true;
             _cinematicFocusPos = focusWorldPos;
-            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.25f);
             _cinematicCurrentZoom = _cinematicTargetZoom;
             UpdatePixelPerfectOrthoSize();
             transform.position = ComputeClampedTargetPos(focusWorldPos);
@@ -71,7 +74,7 @@ namespace ThungLungVanMoc.Systems
         {
             if (!_cinematicActive) _cinematicActive = true;
             _cinematicFocusPos = focusWorldPos;
-            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.15f);
+            _cinematicTargetZoom = Mathf.Clamp(zoomMultiplier, 0.58f, 1.25f);
             _cinematicSpeed = Mathf.Max(0.5f, panSpeed);
         }
 

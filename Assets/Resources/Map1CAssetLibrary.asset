@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6429f4c07ff4f1343b8f8c13880d570d, type: 3}
+  m_Name: Map1CAssetLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.Map1CAssetLibrary
+  templeGuardianStatue: {fileID: 21300000, guid: f378d30c5840e0b4e8334286ed1d7866, type: 3}
+  sealCrystalActive: {fileID: 21300000, guid: 02bbadfb2616e2a498f551e0d3c91863, type: 3}
+  sealCrystalShattered: {fileID: 21300000, guid: bf36459d26b2b014fb7ea4691c93f77f, type: 3}
+  sealShieldRing: {fileID: 21300000, guid: 4e2d9544f2cce8c43b4d8208441f3f47, type: 3}
+  softSparkDiamond: {fileID: 21300000, guid: 99748c3e3893c93499d8b57708fc89c7, type: 3}
+  parchmentWaxSeal: {fileID: 21300000, guid: 0aa435579a60f844299fca86f4b39566, type: 3}
+  ch2PortalSwirl: {fileID: 21300000, guid: c2c8bd7c663eefb4a917a465221d44b6, type: 3}
+  gateGuardianCrestSeal: {fileID: 21300000, guid: 528acb03ddfa7944e925d31fa359eeba, type: 3}
+  gateCh2DoorwayOpen: {fileID: 21300000, guid: 2355c756e1752554e8a8fb8a53252339, type: 3}
+  vfxWardShard: {fileID: 21300000, guid: 67df76f2586877840a18b8c370808f2e, type: 3}
+  vfxMistPuddle: {fileID: 21300000, guid: 1d49346b5f8340e4fa5562213a7d1b32, type: 3}
+  crystalEyePrefab: {fileID: 3898117899853532793, guid: b7d2a009514e07e4b9186814b6a18bc9, type: 3}
+  altarSealShacklePillar: {fileID: 21300000, guid: 974fc8363db8bda4185c817072172774, type: 3}
+  altarSealDome: {fileID: 21300000, guid: 2602490f99bd9a1439f49f9a6b261cb1, type: 3}
+  expandedGroundCanvas: {fileID: 21300000, guid: 6d8f96812e69b194aadd2a8eeb1c76f2, type: 3}
+  expandedCliffStrip: {fileID: 21300000, guid: 59fa9878c563dc342acd285127908f27, type: 3}

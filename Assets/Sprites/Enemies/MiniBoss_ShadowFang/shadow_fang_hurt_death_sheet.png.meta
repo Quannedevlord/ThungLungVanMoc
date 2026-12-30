@@ -1,0 +1,388 @@
+fileFormatVersion: 2
+guid: c3bee23de8e9bae43a33f997a3bde260
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5916326253185654278
+    second: shadow_fang_hurt_death_sheet_0
+  - first:
+      213: -8643593029572189664
+    second: shadow_fang_hurt_death_sheet_1
+  - first:
+      213: -8368592914848325177
+    second: shadow_fang_hurt_death_sheet_2
+  - first:
+      213: 1999309862320334400
+    second: shadow_fang_hurt_death_sheet_3
+  - first:
+      213: -3468514270231056669
+    second: shadow_fang_hurt_death_sheet_4
+  - first:
+      213: -7727182756752434595
+    second: shadow_fang_hurt_death_sheet_5
+  - first:
+      213: -6455937502711096762
+    second: shadow_fang_hurt_death_sheet_6
+  - first:
+      213: 3608015025117929844
+    second: shadow_fang_hurt_death_sheet_7
+  - first:
+      213: -8533044155711094058
+    second: shadow_fang_hurt_death_sheet_8
+  - first:
+      213: 5877904306586602393
+    second: shadow_fang_hurt_death_sheet_9
+  - first:
+      213: 7578645110325026483
+    second: shadow_fang_hurt_death_sheet_10
+  - first:
+      213: 4440408931657507929
+    second: shadow_fang_hurt_death_sheet_11
+  - first:
+      213: 4713292075787328325
+    second: shadow_fang_hurt_death_sheet_12
+  - first:
+      213: -8250320830220150671
+    second: shadow_fang_hurt_death_sheet_13
+  - first:
+      213: -4106100302373136238
+    second: shadow_fang_hurt_death_sheet_14
+  - first:
+      213: 2212795339336097282
+    second: shadow_fang_hurt_death_sheet_15
+  - first:
+      213: 4016609922155226386
+    second: shadow_fang_hurt_death_sheet_16
+  - first:
+      213: -5338610662928369743
+    second: shadow_fang_hurt_death_sheet_17
+  - first:
+      213: -2355177059568370065
+    second: shadow_fang_hurt_death_sheet_18
+  - first:
+      213: -5082609345137727832
+    second: shadow_fang_hurt_death_sheet_19
+  - first:
+      213: 8480398550127895902
+    second: shadow_fang_hurt_death_sheet_20
+  - first:
+      213: 4555669094579344548
+    second: shadow_fang_hurt_death_sheet_21
+  - first:
+      213: -7707128298102070917
+    second: shadow_fang_hurt_death_sheet_22
+  - first:
+      213: -6896152063299559726
+    second: shadow_fang_hurt_death_sheet_23
+  - first:
+      213: 5377426936909843442
+    second: shadow_fang_hurt_death_sheet_24
+  - first:
+      213: 994909995355272998
+    second: shadow_fang_hurt_death_sheet_25
+  - first:
+      213: 5908694937748014208
+    second: shadow_fang_hurt_death_sheet_26
+  - first:
+      213: 6031480417798135335
+    second: shadow_fang_hurt_death_sheet_27
+  - first:
+      213: 5414112255640454008
+    second: shadow_fang_hurt_death_sheet_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sf_hd_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5b8ec27ec9c06e4dbc3aa8d0bec2e7d
+      internalID: -177321586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 134b51c3e785e3d4b9cb6485bd5213de
+      internalID: -2010914729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 160
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378905d4f4cbd164089e26486a414d06
+      internalID: 1532947454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 160
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2317ec9302796044792c90894b99dc05
+      internalID: -1867205243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bd3fb267925cbe49b2913a146093c68
+      internalID: -1675121898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2656160318fe88b43891627275b960b9
+      internalID: -674867621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_6
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde0984e2c6c8834980b946433cff1e4
+      internalID: 596885389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sf_hd_7
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca11a1de61b82cc44a0c6117ff726064
+      internalID: 790910897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5011659cde56cd943bbc1e7087322abf
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sf_hd_0: -177321586
+      sf_hd_1: -2010914729
+      sf_hd_2: 1532947454
+      sf_hd_3: -1867205243
+      sf_hd_4: -1675121898
+      sf_hd_5: -674867621
+      sf_hd_6: 596885389
+      sf_hd_7: 790910897
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

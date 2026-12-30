@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: set_moc_khe_guardian
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: set_moc_khe_guardian
+  displayName: "B\u1ED9 H\u1ED9 V\u1EC7 M\u1ED9c Kh\xEA"
+  description: "Chi\u1EBFn l\u1EE3i ph\u1EA9m \u0111\u1ED9c quy\u1EC1n t\u1EEB Chi\u1EBFn
+    Lang H\u1EAFc S\u01B0\u01A1ng t\u1EA1i R\u1EEBng Ki\u1EBFm. \xC1o cho\xE0ng xanh
+    l\u1EE5c b\u1EA3o v\u1EC7 ng\u01B0\u1EDDi th\u1EEBa k\u1EBF M\u1ED9c Kh\xEA."
+  category: 0
+  equipSlot: 1
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 1
+  icon: {fileID: 21300000, guid: 734f0bde05b59c3418e22a1856e33cd3, type: 3}
+  stackable: 0
+  maxStack: 1
+  buyPrice: 0
+  sellPrice: 100
+  unsellable: 0
+  maxHp: 45
+  maxStamina: 15
+  staminaRegen: 0
+  damageReductionPct: 7
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0.05
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites:
+  - {fileID: 964441538, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 126130006, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1385679119, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1772010078, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1263542660, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1518079069, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -242675482, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1902710624, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 85890257, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 312344057, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1326395781, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1045561564, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -60156271, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -80717965, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 314883977, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1073178459, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -551985811, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1697258627, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1712868148, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1514757151, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1321895658, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -166714200, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1573378822, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1074277586, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 4487396, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1776681563, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 2039994320, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1555859400, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1338767964, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 181290132, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 539491508, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1626097350, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 861020465, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 914868730, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1111566107, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -471157173, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -2115093374, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 578569269, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 862358096, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1862942878, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 151340780, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 749376519, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -309445227, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 598539306, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -740075609, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: 1672026165, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -1331465308, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  - {fileID: -463792247, guid: 68d6e654f6fd9214dbeb0bf97753f324, type: 3}
+  overrideSprintRollSprites:
+  - {fileID: -627502199, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1212423404, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -76738167, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1673537625, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1149353430, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1684925832, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1097568498, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1469621907, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 194279103, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -2082917115, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1149997504, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1745205978, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -144212878, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1790136730, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 147728900, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1381451315, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -951217477, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 627825846, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 689771503, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 873120697, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 171082711, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 939227507, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1955228915, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1771417154, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -111610827, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 223005459, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 525369218, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 411960591, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: 1701702222, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  - {fileID: -1314371219, guid: 90adf2b8c22d041479bf28efe3685550, type: 3}
+  overrideAnimator: {fileID: 0}
+  loreBodyText: 
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

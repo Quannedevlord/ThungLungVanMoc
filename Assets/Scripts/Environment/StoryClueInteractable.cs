@@ -44,17 +44,27 @@ namespace ThungLungVanMoc.Systems
             Transform existing = transform.Find("_ClueSparkle");
             GameObject go = existing != null ? existing.gameObject : new GameObject("_ClueSparkle");
             go.transform.SetParent(transform, false);
-            go.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+            go.transform.localPosition = new Vector3(0f, 0.34f, 0f);
             _beaconTf = go.transform;
 
             _beaconSr = go.GetComponent<SpriteRenderer>();
             if (_beaconSr == null) _beaconSr = go.AddComponent<SpriteRenderer>();
-            _beaconSr.sprite = EnemyVfxFactory.PixelDotSprite;
+            Map1CAssetLibrary lib1C = Map1CAssetLibrary.LoadOptional();
+            if (lib1C != null && lib1C.softSparkDiamond != null)
+            {
+                _beaconSr.sprite = lib1C.softSparkDiamond;
+                go.transform.localScale = new Vector3(0.42f, 0.42f, 1f);
+            }
+            else
+            {
+                _beaconSr.sprite = EnemyVfxFactory.PixelDotSprite;
+                go.transform.localScale = new Vector3(0.75f, 0.75f, 1f);
+            }
             _beaconSr.sharedMaterial = EnemyVfxFactory.UnlitSpriteMaterial;
-            _beaconSr.sortingLayerName = "AtmosphereFX";
-            _beaconSr.sortingOrder = 18;
-            _beaconSr.color = new Color(1.0f, 0.90f, 0.45f, 0.92f);
-            go.transform.localScale = new Vector3(0.85f, 0.85f, 1f);
+            // Strict sorting order strictly BELOW Y_Sorted Aren (no blinding neon over character!)
+            _beaconSr.sortingLayerName = "Props_Low";
+            _beaconSr.sortingOrder = 7;
+            _beaconSr.color = new Color(0.95f, 0.79f, 0.42f, 0.78f);
         }
 
         private void Update()
@@ -72,15 +82,24 @@ namespace ThungLungVanMoc.Systems
                     _beaconTf.gameObject.SetActive(showBeacon);
                 if (showBeacon)
                 {
-                    float pulse = 0.75f + Mathf.Sin(Time.time * 4.5f) * 0.25f;
-                    _beaconTf.localPosition = new Vector3(0f, 0.68f + Mathf.Sin(Time.time * 3.2f) * 0.08f, 0f);
-                    _beaconTf.localScale = new Vector3(pulse * 0.95f, pulse * 0.95f, 1f);
+                    float pulse = 0.65f + Mathf.Sin(Time.time * 3.0f) * 0.25f;
+                    _beaconTf.localPosition = new Vector3(0f, 0.34f + Mathf.Sin(Time.time * 2.4f) * 0.06f, 0f);
+                    float sc = _beaconSr.sprite == EnemyVfxFactory.PixelDotSprite ? 0.75f : 0.42f;
+                    _beaconTf.localScale = new Vector3(pulse * sc, pulse * sc, 1f);
+                    Color c = _beaconSr.color;
+                    c.a = Mathf.Lerp(0.32f, 0.76f, pulse);
+                    _beaconSr.color = c;
                 }
             }
         }
 
         private bool ShouldShowQuestBeacon()
         {
+            if (Map1CTempleGateController.ActiveInstance != null &&
+                (clueKind == StoryClueKind.MiraBackpack || clueKind == StoryClueKind.MiraJournalPage))
+            {
+                return !PlayerProgressState.HasInstance || !PlayerProgressState.Instance.Map1CMiraDiaryFound;
+            }
             if (!QuestSystem.HasInstance) return false;
             QuestEntryData q = QuestSystem.Instance.GetQuest(QuestSystem.QuestCh1TempleBoss);
             if (q == null || q.isCompleted) return false;
@@ -89,18 +108,34 @@ namespace ThungLungVanMoc.Systems
         }
 
         public bool CanInteract(ArenPlayerController player) =>
-            !EscMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished;
+            !EscMenuHud.IsMenuOpen && !DialogueBoxHud.IsDialogueOpen && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.IsMenuOpen && !SaveSlotMenuHud.RecentlyClosed && !IntroCutsceneController.IsPlaying && !IntroCutsceneController.RecentlyFinished && !Map1CTempleGateController.IsPlayingCutscene;
 
-        public string GetInteractPrompt() => clueKind switch
+        public string GetInteractPrompt()
         {
-            StoryClueKind.MiraBackpack => "[E] Kiểm tra Túi hành trang của Mira",
-            StoryClueKind.MiraJournalPage => "[E] Đọc Trang nhật ký của Mira",
-            _ => "[E] Đọc Bảng Thông Báo Làng"
-        };
+            if (Map1CTempleGateController.ActiveInstance != null &&
+                (clueKind == StoryClueKind.MiraBackpack || clueKind == StoryClueKind.MiraJournalPage))
+            {
+                bool readBefore = PlayerProgressState.HasInstance && PlayerProgressState.Instance.Map1CMiraDiaryFound;
+                return readBefore ? "[E] Đọc lại Nhật ký Mira" : "[E] Kiểm tra";
+            }
+            return clueKind switch
+            {
+                StoryClueKind.MiraBackpack => "[E] Kiểm tra Túi hành trang của Mira",
+                StoryClueKind.MiraJournalPage => "[E] Đọc Trang nhật ký của Mira",
+                _ => "[E] Đọc Bảng Thông Báo Làng"
+            };
+        }
 
         public void Interact(ArenPlayerController player)
         {
             if (!CanInteract(player)) return;
+
+            if (Map1CTempleGateController.ActiveInstance != null &&
+                (clueKind == StoryClueKind.MiraBackpack || clueKind == StoryClueKind.MiraJournalPage))
+            {
+                Map1CTempleGateController.ActiveInstance.InteractMiraSatchelOrDiary(player);
+                return;
+            }
 
             Sprite portrait = linkedPropRenderer != null ? linkedPropRenderer.sprite : null;
             if (clueKind == StoryClueKind.MiraBackpack)
@@ -151,7 +186,7 @@ namespace ThungLungVanMoc.Systems
 
         private void OnGUI()
         {
-            if (!Application.isPlaying || !_playerInRange || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || IntroCutsceneController.IsPlaying) return;
+            if (!Application.isPlaying || !_playerInRange || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || IntroCutsceneController.IsPlaying || Map1CTempleGateController.IsPlayingCutscene || Map1CTempleGateController.IsAnyModalOpen) return;
 
             if (_promptStyle == null)
             {

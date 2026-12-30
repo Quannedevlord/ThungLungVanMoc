@@ -498,6 +498,7 @@ namespace ThungLungVanMoc.Systems
 
         private static Sprite BuildHolyPillarSprite(int w, int h)
         {
+            // Soft tapered volumetric sanctuary light shaft (Bilinear, smooth Gaussian horizontal fade -> ZERO rigid rectangle!)
             Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
             Color[] cols = new Color[w * h];
             float halfX = (w - 1) * 0.5f;
@@ -505,29 +506,36 @@ namespace ThungLungVanMoc.Systems
             for (int y = 0; y < h; y++)
             {
                 float ny = (float)y / (h - 1);
-                float vFade = Mathf.Clamp01(ny * 8f) * Mathf.Clamp01(1f - Mathf.Pow(ny, 1.55f));
+                float vFade = Mathf.SmoothStep(0f, 0.16f, ny) * Mathf.Pow(Mathf.SmoothStep(1f, 0.08f, ny), 1.35f);
+                float sigma = Mathf.Lerp(0.52f, 0.22f, Mathf.Pow(ny, 0.75f));
                 for (int x = 0; x < w; x++)
                 {
                     float nx = Mathf.Abs(x - halfX) / halfX;
-                    Color c = Color.clear;
-                    if (nx < 0.92f)
+                    float edgeClamp = Mathf.SmoothStep(1f, 0.45f, nx);
+                    float core = Mathf.Exp(-(nx * nx) / (2f * (sigma * 0.45f) * (sigma * 0.45f)));
+                    float outer = Mathf.Exp(-(nx * nx) / (2f * sigma * sigma));
+                    float a = Mathf.Clamp01((core * 0.62f + outer * 0.44f) * vFade * edgeClamp);
+                    if (a > 0.008f)
                     {
-                        float core = Mathf.Clamp01(1f - nx / 0.34f);
-                        float mid = Mathf.Clamp01(1f - nx / 0.72f);
-                        float edgeStreak = Mathf.Abs(nx - 0.62f) < 0.06f ? 0.45f : 0f;
-                        float a = Mathf.Clamp01((core * 0.75f + mid * 0.52f + edgeStreak) * vFade);
-                        Color tint = core > 0.2f
-                            ? Color.Lerp(new Color(1f, 0.94f, 0.66f, 1f), Color.white, core)
-                            : new Color(0.48f, 0.98f, 0.96f, 1f);
+                        Color tint = Color.Lerp(new Color(0.435f, 0.839f, 0.702f, 1f), new Color(0.973f, 0.957f, 0.890f, 1f), Mathf.Clamp01(core * 0.85f + (1f - ny) * 0.2f));
                         tint.a = a;
-                        c = tint;
+                        cols[y * w + x] = tint;
                     }
-                    cols[y * w + x] = c;
+                    else
+                    {
+                        cols[y * w + x] = Color.clear;
+                    }
                 }
             }
 
             tex.SetPixels(cols);
-            return MakeSprite(tex, new Vector2(0.5f, 0f), 48f);
+            tex.filterMode = FilterMode.Bilinear;
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.Apply(false, true);
+            Sprite sp = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0f), 48f, 0, SpriteMeshType.FullRect);
+            _ownedTextures.Add(tex);
+            _ownedSprites.Add(sp);
+            return sp;
         }
 
         private static Sprite BuildSacredRingSprite(int size)

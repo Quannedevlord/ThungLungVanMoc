@@ -381,7 +381,7 @@ namespace ThungLungVanMoc.Systems.Boss
             _phase2AuraSr = FindOrCreatePartSprite(_visualRoot, "Phase2Aura", "Y_Sorted", -1, new Vector3(0f, 1.08f, 0f));
             _phase2AuraSr.sprite = BossTelegraphVfx.GetSoftAuraSprite();
             _phase2AuraSr.transform.localScale = new Vector3(2.85f, 3.10f, 1f);
-            _phase2AuraSr.color = new Color(0.68f, 0.14f, 0.56f, 0.30f);
+            _phase2AuraSr.color = new Color(0.56f, 0.11f, 0.23f, 0.28f); // #8F1D3A rich wine-crimson
             if (EnemyVfxFactory.UnlitSpriteMaterial != null) _phase2AuraSr.sharedMaterial = EnemyVfxFactory.UnlitSpriteMaterial;
             _phase2AuraSr.gameObject.SetActive(false);
 
@@ -1291,7 +1291,7 @@ namespace ThungLungVanMoc.Systems.Boss
                     _attackTimer = _config.runeSlamWindup;
                     _activeRuneTelegraph = BossTelegraphVfx.SpawnRuneCircleTelegraph(
                         transform, transform.position, _config.runeSlamRadius, _attackTimer,
-                        new Color(1.0f, 0.24f, 0.52f, 1f), new Color(1.0f, 0.84f, 0.96f, 1f), _config);
+                        new Color(0.56f, 0.11f, 0.23f, 1f), new Color(0.95f, 0.80f, 0.84f, 1f), _config);
                     break;
 
                 case AttackType.LaserThrust:
@@ -1311,14 +1311,14 @@ namespace ThungLungVanMoc.Systems.Boss
                     _attackTimer = _config.scytheWindup1 * speedFactor;
                     _activeConeTelegraph = BossTelegraphVfx.SpawnConeSectorTelegraph(
                         transform, transform.position, _attackDir, _config.scytheRange, _config.scytheArcDegrees,
-                        _attackTimer, new Color(1.0f, 0.20f, 0.54f, 0.92f));
+                        _attackTimer, new Color(0.66f, 0.20f, 0.36f, 0.90f));
                     break;
 
                 case AttackType.TendrilFanSweep:
                     _attackTimer = _config.tendrilFanWindup * speedFactor;
                     _activeConeTelegraph = BossTelegraphVfx.SpawnConeSectorTelegraph(
                         transform, transform.position, _attackDir, _config.tendrilFanRange, _config.tendrilFanArcDegrees,
-                        _attackTimer, new Color(0.95f, 0.16f, 0.52f, 0.92f));
+                        _attackTimer, new Color(0.56f, 0.11f, 0.23f, 0.90f));
                     break;
 
                 case AttackType.TargetLockedRuneBurst:
@@ -1506,7 +1506,7 @@ namespace ThungLungVanMoc.Systems.Boss
                     if (hitWall)
                     {
                         BossTelegraphVfx.SpawnBossShockwaveVfx(transform.position + (Vector3)(_attackDir * 0.7f), 1.8f,
-                            new Color(1f, 0.45f, 0.65f, 0.85f), new Color(1f, 0.90f, 0.95f, 0.8f), 0.12f, _config);
+                            new Color(0.66f, 0.20f, 0.36f, 0.85f), new Color(0.95f, 0.84f, 0.88f, 0.8f), 0.12f, _config);
                     }
                     _attackSubPhase = AttackSubPhase.Recovery;
                     _attackTimer = _config.laserThrustRecovery;
@@ -1571,7 +1571,7 @@ namespace ThungLungVanMoc.Systems.Boss
                     // Hit 1: forward step + huge ferocious crimson crescent sweep with magenta echo
                     MoveSafely(_attackDir, 10.5f, 0.08f);
                     BossTelegraphVfx.SpawnCrescentArcVfx(transform.position, _attackDir, _config.scytheRange * 1.12f, flipArc: false,
-                        new Color(1.0f, 0.20f, 0.56f, 1f), new Color(1f, 0.94f, 0.98f, 1f), _config, isPhase2Echo: true);
+                        new Color(0.56f, 0.11f, 0.23f, 1f), new Color(0.95f, 0.84f, 0.88f, 1f), _config, isPhase2Echo: true);
                     PlayBossSfx(_config.sfxHeavySlash, fallbackHeavySlash: true, vol: 0.96f);
                     ApplyConeDamageToPlayer(player, _attackDir, _config.scytheRange, _config.scytheArcDegrees, _config.scytheComboDamage1, 7.6f);
 
@@ -2025,10 +2025,10 @@ namespace ThungLungVanMoc.Systems.Boss
                 }
                 if (_auraLight != null)
                 {
-                    _auraLight.color = Color.Lerp(new Color(1f, 0.24f, 0.56f, 1f), new Color(1f, 0.92f, 0.78f, 1f), progress);
+                    _auraLight.color = Color.Lerp(new Color(0.56f, 0.11f, 0.23f, 1f), new Color(1f, 0.92f, 0.78f, 1f), progress);
                     _auraLight.intensity = Mathf.Lerp(1.2f, 3.4f, progress);
                 }
-                SetAllVisualAlphaAndTint(Color.Lerp(Color.white, new Color(1f, 0.75f, 0.88f, 1f), progress), 1f);
+                SetAllVisualAlphaAndTint(Color.Lerp(Color.white, new Color(0.92f, 0.76f, 0.82f, 1f), progress), 1f);
 
                 if (_stateTimer >= 1.35f)
                 {

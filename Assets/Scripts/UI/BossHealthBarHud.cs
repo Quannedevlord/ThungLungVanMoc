@@ -43,12 +43,12 @@ namespace ThungLungVanMoc.UI
         private bool _wasPhase2;
 
         private static readonly Color Phase1FillColor = new Color(0.74f, 0.14f, 0.24f, 1f);
-        private static readonly Color Phase2FillColor = new Color(0.86f, 0.14f, 0.44f, 1f);
+        private static readonly Color Phase2FillColor = new Color(0.659f, 0.196f, 0.361f, 1f); // #A8325C rich wine-crimson
         private static readonly Color GhostBarColor = new Color(0.96f, 0.78f, 0.36f, 0.92f);
         private static readonly Color Phase1BorderColor = new Color(0.68f, 0.54f, 0.32f, 0.96f);
-        private static readonly Color Phase2BorderColor = new Color(0.88f, 0.28f, 0.62f, 0.98f);
+        private static readonly Color Phase2BorderColor = new Color(0.420f, 0.247f, 0.627f, 0.98f); // #6B3FA0 deep royal plum
         private static readonly Color Phase1TitleColor = new Color(0.98f, 0.92f, 0.78f, 1f);
-        private static readonly Color Phase2TitleColor = new Color(1.0f, 0.74f, 0.90f, 1f);
+        private static readonly Color Phase2TitleColor = new Color(0.95f, 0.80f, 0.84f, 1f);
 
         private const float BarWidth = 860f;
         private const float BarHeight = 22f;
@@ -109,7 +109,7 @@ namespace ThungLungVanMoc.UI
             _transitionFlashTimer = 0f;
             _wasPhase2 = false;
             if (_rootGroup != null) _rootGroup.alpha = 0f;
-            if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, 0f);
+            if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(0.56f, 0.11f, 0.23f, 0f);
             if (_containerRt != null) _containerRt.localScale = Vector3.one;
         }
 
@@ -243,7 +243,7 @@ namespace ThungLungVanMoc.UI
                 if (isTransitioning)
                 {
                     float pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 14f);
-                    baseFill = Color.Lerp(baseFill, new Color(1f, 0.72f, 0.90f, 1f), pulse * 0.55f);
+                    baseFill = Color.Lerp(baseFill, new Color(0.88f, 0.52f, 0.62f, 1f), pulse * 0.45f);
                 }
                 _hpFillImg.color = baseFill;
             }
@@ -251,7 +251,7 @@ namespace ThungLungVanMoc.UI
             {
                 _ghostFillImg.fillAmount = Mathf.Max(hpRatio, _ghostRatio);
                 _ghostFillImg.color = (isPhase2 && isDying)
-                    ? new Color(0.86f, 0.24f, 0.56f, 0.86f)
+                    ? new Color(0.56f, 0.11f, 0.23f, 0.86f)
                     : GhostBarColor;
             }
 
@@ -326,7 +326,7 @@ namespace ThungLungVanMoc.UI
             }
             else
             {
-                if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(1f, 0.44f, 0.78f, 0f);
+                if (_flashOverlayImg != null) _flashOverlayImg.color = new Color(0.56f, 0.11f, 0.23f, 0f);
                 if (_containerRt != null) _containerRt.localScale = Vector3.one;
             }
         }

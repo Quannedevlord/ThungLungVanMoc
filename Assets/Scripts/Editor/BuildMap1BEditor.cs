@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using ThungLungVanMoc.Systems;
+using ThungLungVanMoc.Systems.MiniBoss;
 using ThungLungVanMoc.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -109,13 +110,8 @@ namespace ThungLungVanMoc.EditorTools
 
                 if (prefabsMissing)
                 {
-                    Debug.Log("[BuildMap1BEditor] Missing Chapter 1 monster/VFX prefabs -> Running PixelArtSetupTool...");
-                    PixelArtSetupTool.RunSetupAll();
-                    _sprites = LoadAllSprites();
+                    Debug.LogWarning("[BuildMap1BEditor] Missing one or more Chapter 1 monster/VFX prefabs; skipping PixelArtSetupTool auto-run per project guardrails.");
                 }
-
-                PixelArtSetupTool.ConfigureSortingLayers();
-                PixelArtSetupTool.ConfigureYSorting();
 
                 EditorUtility.DisplayProgressBar("Build Map 1B (Sword Glade)", "Creating scene & enchanted glade lighting...", 0.22f);
                 Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -160,6 +156,11 @@ namespace ThungLungVanMoc.EditorTools
                 timeSysGo.AddComponent<GameTimeOfDayManager>();
                 timeSysGo.AddComponent<TimeOfDayHud>();
                 Chapter1AudioSetupEditor.AttachAudioSystemToActiveScene();
+
+                // Chain upgraded 5-stage Map 1B Sword Glade trial, ruined/purified shrine, collider tightening & controller wiring
+                EditorUtility.DisplayProgressBar("Build Map 1B (Sword Glade)", "Applying upgraded 5-stage Sword Glade trial & ruined/purified shrine...", 0.98f);
+                Map1BSwordGladeSetupEditor.SyncAssetLibrary(logResult: true);
+                Map1BSwordGladeSetupEditor.ApplySurgicalUpgradeToActiveScene(scene);
 
                 AssetDatabase.SaveAssets();
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -532,36 +533,22 @@ namespace ThungLungVanMoc.EditorTools
                 _altarRendererRef = altarObj.GetComponent<SpriteRenderer>();
             }
 
-            // Soft pixel aura ring & vertical cyan filaments over the sword
-            _altarGlowAuraRef = PlaceOverlay(shrine, "Altar_Sword_GlowAura", "shrine_sword_aura_64",
-                AltarWorldPos, "AtmosphereFX", 11, new Color(1f, 1f, 1f, 0.86f), Vector3.one);
+            // Legacy vertical beam (Altar_Sword_GlowAura) & animated VFX_SwordPull prefab intentionally omitted
+            // so zero vertical translucent blue-white rectangle ever spawns over the pedestal/obelisk.
+            _altarGlowAuraRef = null;
+            _altarVfxAnimatorRef = null;
 
-            // Existing animated Sword Pull VFX prefab (read-only reuse)
-            GameObject vfxPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.SwordPullVfxPrefabPath);
-            if (vfxPrefab != null)
-            {
-                GameObject vfxInst = PrefabUtility.InstantiatePrefab(vfxPrefab, shrine) as GameObject;
-                if (vfxInst != null)
-                {
-                    vfxInst.name = "VFX_SwordPull";
-                    vfxInst.transform.position = new Vector3(8.5f, 3.55f, 0f);
-                    _altarVfxAnimatorRef = vfxInst.GetComponent<Animator>();
-                }
-            }
-
-            // Sacred cyan-azure PointLight2D with subtle breathing flicker
+            // Restrained dormant Altar PointLight2D (NO Light2DFlicker fighting Map1BSwordGladeController!)
             GameObject altarLightObj = new GameObject("Altar_PointLight2D");
             altarLightObj.transform.SetParent(shrine, false);
             altarLightObj.transform.position = new Vector3(8.5f, 3.25f, 0f);
             Light2D altarLight = altarLightObj.AddComponent<Light2D>();
             altarLight.lightType = Light2D.LightType.Point;
-            altarLight.color = new Color(110f / 255f, 245f / 255f, 238f / 255f, 1f); // #6EF5EE
-            altarLight.intensity = 0.62f;
-            altarLight.pointLightInnerRadius = 0.65f;
-            altarLight.pointLightOuterRadius = 4.8f;
-            altarLight.falloffIntensity = 0.62f;
-            Light2DFlicker flicker = altarLightObj.AddComponent<Light2DFlicker>();
-            flicker.Configure(0.025f, 0.06f, 0.65f, alwaysLitFire: true); // Very slow calm breathing, stays glowing 24/7
+            altarLight.color = new Color(0.28f, 0.20f, 0.44f, 1f);
+            altarLight.intensity = 0.05f;
+            altarLight.pointLightInnerRadius = 0.40f;
+            altarLight.pointLightOuterRadius = 2.40f;
+            altarLight.falloffIntensity = 0.65f;
             _altarPointLightRef = altarLight;
 
             // Flanking inscribed tablet & standing menhir runestones
@@ -705,15 +692,18 @@ namespace ThungLungVanMoc.EditorTools
                 ( 2.6f,  3.9f, "tree_glade_oak_golden_3x3"),
                 ( 1.2f,  2.8f, "tree_pine_sapling_1x2"),
 
-                // East sealed forest border (X = 12..17.6, Y = -12..5.2) — rich emerald/gnarled/pines
+                // Solid East forest border framing the wide open glade cleanly
                 (12.6f,  4.9f, "tree_pine_wide_3x3"),
                 (14.9f,  4.6f, "tree_glade_gnarled_2x3"),
                 (17.1f,  4.4f, "tree_pine_wide_3x3"),
-                (16.6f,  2.2f, "tree_pine_narrow_2x3"),
-                (14.6f,  1.8f, "tree_glade_oak_ancient_3x3"),
-                (17.2f, -0.1f, "tree_pine_wide_3x3"),
-                (15.2f, -0.9f, "tree_glade_oak_ancient_3x3"),
-                (13.2f, -2.0f, "tree_pine_sapling_1x2"),
+                (16.6f,  2.55f, "tree_pine_narrow_2x3"),
+                (14.6f,  2.45f, "tree_glade_oak_ancient_3x3"),
+                (17.2f,  2.85f, "tree_pine_wide_3x3"),
+                (16.8f,  0.75f, "tree_glade_gnarled_2x3"),
+                (15.6f, -0.55f, "tree_pine_wide_3x3"),
+                (17.1f, -1.55f, "tree_pine_narrow_2x3"),
+                (15.2f, -2.55f, "tree_glade_oak_ancient_3x3"),
+                (13.2f, -2.75f, "tree_pine_sapling_1x2"),
                 (15.8f, -3.4f, "tree_pine_wide_3x3"),
                 (13.0f, -4.0f, "tree_glade_gnarled_2x3"),
                 (16.8f, -5.8f, "tree_pine_narrow_2x3"),
@@ -1053,9 +1043,9 @@ namespace ThungLungVanMoc.EditorTools
             if (runeShimmerMat != null)
             {
                 runeShimmerMat.SetFloat("_StripBakedShadow", 0f);
-                runeShimmerMat.SetColor("_RuneBoostColor", new Color(0.45f, 0.96f, 0.92f, 1f));
-                runeShimmerMat.SetFloat("_RuneBoostStrength", 0.28f);
-                runeShimmerMat.SetFloat("_PulseSpeed", 0.85f);
+                runeShimmerMat.SetColor("_RuneBoostColor", new Color(0.42f, 0.88f, 0.80f, 1f));
+                runeShimmerMat.SetFloat("_RuneBoostStrength", 0.07f);
+                runeShimmerMat.SetFloat("_PulseSpeed", 0.75f);
                 EditorUtility.SetDirty(runeShimmerMat);
             }
 
@@ -1093,15 +1083,15 @@ namespace ThungLungVanMoc.EditorTools
                     Material target = cleanLitMat;
 
                     if (spLower.StartsWith("tree_", StringComparison.Ordinal) || spLower.StartsWith("bush_", StringComparison.Ordinal))
-                        target = swayTreesMat ?? cleanLitMat;
+                        target = swayTreesMat != null ? swayTreesMat : cleanLitMat;
                     else if (spLower.StartsWith("fern_", StringComparison.Ordinal) || spLower.StartsWith("tallgrass_", StringComparison.Ordinal))
-                        target = swayUnderMat ?? cleanLitMat;
+                        target = swayUnderMat != null ? swayUnderMat : cleanLitMat;
                     else if (spLower.StartsWith("shrine_dais", StringComparison.Ordinal) ||
                              spLower.StartsWith("shrine_altar", StringComparison.Ordinal) ||
                              spLower.StartsWith("shrine_obelisk", StringComparison.Ordinal) ||
                              spLower.StartsWith("shrine_tablet", StringComparison.Ordinal) ||
                              spLower.StartsWith("shrine_runestone", StringComparison.Ordinal))
-                        target = runeShimmerMat ?? cleanLitMat;
+                        target = runeShimmerMat != null ? runeShimmerMat : cleanLitMat;
 
                     if (target != null)
                     {
@@ -1147,28 +1137,11 @@ namespace ThungLungVanMoc.EditorTools
         {
             Sprite whiteSp = AssetDatabase.LoadAssetAtPath<Sprite>(WhiteOverlayPath);
 
-            // 1. Mystic cyan-azure Sword Altar halos (reuses WarmGlowHalo.shader read-only!)
-            Transform halos = CreateGroup(parent, "Altar_Cyan_Glow_Halos");
-            Material cyanHaloMat = GetOrCreateMap1BMaterial("Mat_GlowAltarCyan_Map1B", "ThungLungVanMoc/2D/WarmGlowHalo");
-            if (cyanHaloMat != null && whiteSp != null)
-            {
-                cyanHaloMat.SetColor("_GlowColor", new Color(110f / 255f, 245f / 255f, 238f / 255f, 1f));
-                cyanHaloMat.SetFloat("_Intensity", 0.44f);
-                cyanHaloMat.SetFloat("_FlickerSpeed", 0.65f);
-                cyanHaloMat.SetFloat("_FlickerAmount", 0.04f);
-                cyanHaloMat.SetFloat("_FalloffPower", 2.3f);
-                EditorUtility.SetDirty(cyanHaloMat);
-
-                SpawnGlowHalo(halos, "Halo_Altar_Sword", whiteSp, cyanHaloMat, new Vector3(8.5f, 3.15f, 0f), new Vector2(3.1f, 3.1f), 6);
-                SpawnGlowHalo(halos, "Halo_Altar_DaisRing", whiteSp, cyanHaloMat, new Vector3(8.5f, 2.25f, 0f), new Vector2(2.4f, 1.85f), 4);
-            }
-
-            // 2. Subtle ambient sunlit dust motes from EnvironmentFX (read-only)
+            // 1. Legacy additive Altar_Cyan_Glow_Halos & DustMotes_Shrine intentionally omitted so the dormant
+            //    sword silhouette & daytime purified jade-gold stone runes never wash out white!
             Transform ambient = CreateGroup(parent, "Ambient_Sunlit_FX");
-            PlaceOverlay(ambient, "DustMotes_Shrine", "fx_dust_motes_sun_0",
-                new Vector3(8.5f, 3.3f, 0f), "AtmosphereFX", 5, new Color(0.85f, 1.0f, 0.96f, 0.24f), new Vector3(1.2f, 1.2f, 1f));
             PlaceOverlay(ambient, "DustMotes_Glade", "fx_dust_motes_sun_1",
-                new Vector3(-3.0f, -2.5f, 0f), "AtmosphereFX", 5, new Color(1f, 0.98f, 0.90f, 0.20f), Vector3.one);
+                new Vector3(-3.0f, -2.5f, 0f), "AtmosphereFX", 5, new Color(1f, 0.98f, 0.90f, 0.16f), Vector3.one);
 
             // 3. Falling pixel leaves from every real tree canopy (reuses TreeCanopyLeafDropper read-only!)
             Texture2D leafTex = AssetDatabase.LoadAssetAtPath<Texture2D>(FxLeavesPath);
@@ -1234,9 +1207,10 @@ namespace ThungLungVanMoc.EditorTools
                 wispPsr.sortingLayerName = "AtmosphereFX";
                 wispPsr.sortingOrder = 7;
                 wispPsr.renderMode = ParticleSystemRenderMode.Billboard;
+                wispGo.SetActive(false); // Disabled by default so zero cyan/yellow orbs obscure the dormant sword!
 
                 GladeAmbientParticlesFX gladeFx = fxRoot.AddComponent<GladeAmbientParticlesFX>();
-                gladeFx.ConfigureReferences(pollenPs, wispPs, _altarInteractableRef, new Vector3(8.5f, 2.55f, 0f));
+                gladeFx.ConfigureReferences(pollenPs, null, _altarInteractableRef, new Vector3(8.5f, 2.55f, 0f));
             }
         }
 
@@ -1286,12 +1260,160 @@ namespace ThungLungVanMoc.EditorTools
 
             Transform bounds = CreateGroup(parent, "WorldBounds_Colliders");
             CreateSolidBoundary(bounds, "Bound_North_Sealed", new Vector3(-0.5f, 12.8f, 0f), new Vector2(38.0f, 1.0f));
-            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3(17.8f, -0.5f, 0f), new Vector2(1.0f, 28.0f));
+            CreateSolidBoundary(bounds, "Bound_East_Sealed",  new Vector3(17.8f,  0.0f, 0f), new Vector2(1.0f, 27.0f));
             CreateSolidBoundary(bounds, "Bound_South_Sealed", new Vector3(-0.5f, -13.3f, 0f), new Vector2(38.0f, 1.0f));
 
             // West entrance gap Y = -3.0..0.0 stays open connecting back to Map 1A's east stone bridge
             CreateSolidBoundary(bounds, "Bound_West_Top",    new Vector3(-18.3f,  6.5f, 0f), new Vector2(1.0f, 13.0f));
             CreateSolidBoundary(bounds, "Bound_West_Bottom", new Vector3(-18.3f, -8.3f, 0f), new Vector2(1.0f, 10.6f));
+
+            // === Exploration Secrets: 2 Curated Hidden Chests, 10 Breakable Crates & Wide-Field Shadow Fang Mini-Boss ===
+            BuildMap1BExplorationSecretsAndMiniBoss(parent);
+        }
+
+        private static void BuildMap1BExplorationSecretsAndMiniBoss(Transform parent)
+        {
+            Sprite chestClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_closed.png");
+            Sprite chestOpen   = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_open.png");
+            Sprite crateSp     = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/prop_crate.png");
+
+            Transform secretsGrp = CreateGroup(parent, "Exploration_Secrets");
+
+            // 1. chest_1b_grove_west (NW clearing, well clear of Spawn_Checkpoint_Map1B (-10.8, -2.77) and trial arena)
+            GameObject cWest = new GameObject("TreasureChest_chest_1b_grove_west");
+            cWest.transform.SetParent(secretsGrp, false);
+            cWest.transform.position = new Vector3(-8.8f, 4.55f, 0f);
+            cWest.AddComponent<TreasureChestInteractable>().Configure(
+                "chest_1b_grove_west", "Rương Rừng Tây", 80,
+                new List<ChestItemReward>
+                {
+                    new ChestItemReward("mat_slime_gel", 2),
+                    new ChestItemReward("con_moc_khe_tea", 1)
+                },
+                chestClosed, chestOpen);
+
+            // 2. chest_1b_altar_back (behind Sword Altar, clear of obelisk & East alcove entrance)
+            GameObject cAltar = new GameObject("TreasureChest_chest_1b_altar_back");
+            cAltar.transform.SetParent(secretsGrp, false);
+            cAltar.transform.position = new Vector3(9.85f, 5.45f, 0f);
+            cAltar.AddComponent<TreasureChestInteractable>().Configure(
+                "chest_1b_altar_back", "Rương Cổ Bệ Kiếm", 110,
+                new List<ChestItemReward>
+                {
+                    new ChestItemReward("con_hp_potion_1", 1),
+                    new ChestItemReward("lore_sword_oath", 1)
+                },
+                chestClosed, chestOpen);
+
+            // 3. 10 Breakable Wooden Crates tucked along forest edges & clearings
+            Vector3[] crateSpots =
+            {
+                new Vector3(-13.4f,  2.9f, 0f),
+                new Vector3(-12.6f, -5.0f, 0f),
+                new Vector3( -7.8f, -8.4f, 0f),
+                new Vector3( -3.8f, -9.2f, 0f),
+                new Vector3(  1.8f, -8.8f, 0f),
+                new Vector3(  6.2f, -8.4f, 0f),
+                new Vector3( 11.4f, -5.6f, 0f),
+                new Vector3(  3.8f,  4.5f, 0f),
+                new Vector3( -6.2f,  4.9f, 0f),
+                new Vector3( 12.2f,  3.6f, 0f)
+            };
+            Transform cratesGrp = CreateGroup(secretsGrp, "Breakable_Crates");
+            for (int i = 0; i < crateSpots.Length; i++)
+            {
+                GameObject cr = new GameObject($"BreakableCrate_{i:00}");
+                cr.transform.SetParent(cratesGrp, false);
+                cr.transform.position = crateSpots[i];
+                cr.AddComponent<BreakableProp>().Configure(BreakablePropKind.WoodenCrate, crateSp, 1);
+            }
+
+            // 4. Seamless Wide-Field Shadow Fang Mini-Boss (triggered at Đài Kiếm by Trinh sát Sylvi's quest!)
+            ShadowFangAssetLibrary sfLib = AssetDatabase.LoadAssetAtPath<ShadowFangAssetLibrary>("Assets/Resources/ShadowFangAssetLibrary.asset");
+            Map1BSwordGladeAssetLibrary lib1B = AssetDatabase.LoadAssetAtPath<Map1BSwordGladeAssetLibrary>("Assets/Resources/Map1BSwordGladeAssetLibrary.asset");
+            Transform sfGroup = CreateGroup(secretsGrp, "ShadowFang_WideField_Encounter");
+
+            Vector2 landingPos = new Vector2(6.60f, -0.35f);
+
+            // Cursed floor rune decal (dormant/hidden until surprise cutscene ignites it!)
+            SpriteRenderer runeSr = null;
+            if (sfLib != null && sfLib.vfxCursedRuneAltar != null)
+            {
+                GameObject runeGo = new GameObject("ShadowFang_CursedRuneDecal");
+                runeGo.transform.SetParent(sfGroup, false);
+                runeGo.transform.position = new Vector3(landingPos.x, landingPos.y, 0f);
+                runeGo.transform.localScale = new Vector3(1.65f, 1.28f, 1f);
+                runeSr = runeGo.AddComponent<SpriteRenderer>();
+                runeSr.sprite = sfLib.vfxCursedRuneAltar;
+                runeSr.color = new Color(0.92f, 0.72f, 1.0f, 0.80f);
+                runeSr.sortingLayerName = "GroundDetail";
+                runeSr.sortingOrder = 5;
+                runeSr.enabled = false;
+            }
+
+            // Violet encounter PointLight2D (disabled until cutscene triggers!)
+            GameObject lightGo = new GameObject("ShadowFang_Encounter_PointLight2D");
+            lightGo.transform.SetParent(sfGroup, false);
+            lightGo.transform.position = new Vector3(landingPos.x, landingPos.y + 0.45f, 0f);
+            Light2D sanctumLight = lightGo.AddComponent<Light2D>();
+            sanctumLight.lightType = Light2D.LightType.Point;
+            sanctumLight.color = new Color(0.68f, 0.34f, 0.96f, 1f);
+            sanctumLight.intensity = 0f;
+            sanctumLight.pointLightInnerRadius = 0.8f;
+            sanctumLight.pointLightOuterRadius = 8.2f;
+            sanctumLight.falloffIntensity = 0.65f;
+            sanctumLight.enabled = false;
+
+            // Mini-Boss Chiến Lang Hắc Sương (dormant/hidden until surprise cutscene at Đài Kiếm!)
+            GameObject mbGo = new GameObject("MiniBoss_ShadowFang");
+            mbGo.transform.SetParent(sfGroup, false);
+            mbGo.transform.position = new Vector3(landingPos.x, landingPos.y, 0f);
+            SpriteRenderer bodySr = mbGo.AddComponent<SpriteRenderer>();
+            if (sfLib != null && sfLib.idleFront4 != null && sfLib.idleFront4.Length > 0)
+                bodySr.sprite = sfLib.idleFront4[0];
+            bodySr.sortingLayerName = "Y_Sorted";
+            bodySr.sortingOrder = 0;
+            bodySr.enabled = false;
+
+            GameObject shGo = new GameObject("Shadow");
+            shGo.transform.SetParent(mbGo.transform, false);
+            shGo.transform.localPosition = new Vector3(0f, 0.04f, 0f);
+            SpriteRenderer shSr = shGo.AddComponent<SpriteRenderer>();
+            _sprites.TryGetValue("shadow_prop_soft_32", out Sprite softSh);
+            shSr.sprite = softSh;
+            shSr.color = new Color(0.08f, 0.04f, 0.14f, 0.55f);
+            shSr.sortingLayerName = "GroundDetail";
+            shSr.sortingOrder = 4;
+            shSr.enabled = false;
+
+            GameObject auraGo = new GameObject("Phase2_Aura");
+            auraGo.transform.SetParent(mbGo.transform, false);
+            auraGo.transform.localPosition = new Vector3(0f, 0.65f, 0f);
+            auraGo.transform.localScale = new Vector3(2.4f, 2.0f, 1f);
+            SpriteRenderer auraSr = auraGo.AddComponent<SpriteRenderer>();
+            auraSr.sprite = softSh;
+            auraSr.color = new Color(0.68f, 0.30f, 0.98f, 0.32f);
+            auraSr.sortingLayerName = "Y_Sorted";
+            auraSr.sortingOrder = -1;
+            auraSr.enabled = false;
+
+            CapsuleCollider2D hb = mbGo.AddComponent<CapsuleCollider2D>();
+            hb.isTrigger = true;
+            hb.size = new Vector2(1.45f, 1.35f);
+            hb.offset = new Vector2(0f, 0.72f);
+            hb.enabled = false;
+
+            GameObject slimePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PixelArtSetupTool.SlimePrefabPath);
+            ShadowFangMiniBossController mbCtrl = mbGo.AddComponent<ShadowFangMiniBossController>();
+            mbCtrl.ConfigureWideFieldArena(
+                sfLib, lib1B, bodySr, shSr, auraSr, runeSr, sanctumLight, slimePrefab,
+                triggerPos: new Vector2(8.50f, 2.55f),
+                landingPos: landingPos,
+                center: new Vector2(2.60f, -0.85f),
+                size: new Vector2(21.20f, 10.60f),
+                chamfer: 2.20f,
+                westSealCenter: new Vector2(-16.55f, -1.50f),
+                westSealLen: 3.10f);
         }
 
         #endregion

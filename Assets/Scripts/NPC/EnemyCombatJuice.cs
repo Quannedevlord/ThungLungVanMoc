@@ -68,6 +68,7 @@ namespace ThungLungVanMoc.CombatFeel
                 ApplyFlashProperty(1f, Color.white);
                 _isFlashing = true;
             }
+            CombatFeelManager.Instance.TriggerHitstop(isHeavy: true, customDuration: 0.044f);
             CombatFeelManager.Instance.SpawnDustBurst(transform.position + new Vector3(0f, 0.22f, 0f), Vector2.up, count: isBoss ? 10 : 6, sizeMult: isBoss ? 1.15f : 0.85f);
             CombatFeelManager.Instance.SpawnHitSparks(transform.position + new Vector3(0f, isBoss ? 0.45f : 0.26f, 0f), Vector2.up, isCrit: true);
         }

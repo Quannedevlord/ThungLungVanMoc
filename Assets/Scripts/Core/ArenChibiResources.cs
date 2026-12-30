@@ -12,6 +12,10 @@ namespace ThungLungVanMoc.CombatFeel
         public Sprite slashSmearWideSprite;
         public Sprite slashSmearHeavySprite;
         public Sprite thrustStreakSprite;
+        [Header("Ancient Sword +2 Emerald Tier VFX")]
+        public Sprite slashSmearWideEmerald;
+        public Sprite slashSmearHeavyEmerald;
+        public Sprite thrustStreakEmerald;
         public Sprite swordSheathedSprite;
         public Sprite swordScabbardEmptySprite;
         public Sprite swordRestBackSprite;

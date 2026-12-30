@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: con_village_bread
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: con_village_bread
+  displayName: "B\xE1nh M\xEC N\xF3ng"
+  description: "\u1ED4 b\xE1nh m\xEC th\u01A1m l\u1EEBng v\u1EEBa ra l\xF2 \u1EDF
+    M\u1ED9c Kh\xEA. Ch\u1EC9 \u0103n \u0111\u01B0\u1EE3c khi ngo\xE0i giao tranh."
+  category: 1
+  equipSlot: 0
+  consumableGroup: 2
+  allowQuickSlot: 0
+  rarity: 0
+  icon: {fileID: 21300000, guid: b2dd744722629944995007e3a074eaac, type: 3}
+  stackable: 1
+  maxStack: 20
+  buyPrice: 18
+  sellPrice: 8
+  unsellable: 0
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: 
+  healHpPct: 25
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 3
+  outOfCombatOnly: 1

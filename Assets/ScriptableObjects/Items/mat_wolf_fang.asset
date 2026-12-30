@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c372b5fe5f9f9a847a4333c8f7108349, type: 3}
+  m_Name: mat_wolf_fang
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.ItemDefinitionSO
+  itemId: mat_wolf_fang
+  displayName: "Nanh S\xF3i"
+  description: "Chi\u1EBFc nanh s\u1EAFc c\u1EE9ng c\u1EE7a S\xF3i r\u1EEBng M\u1ED9c
+    Kh\xEA, nguy\xEAn li\u1EC7u r\xE8n Ki\u1EBFm C\u1ED5."
+  category: 2
+  equipSlot: 0
+  consumableGroup: 0
+  allowQuickSlot: 0
+  rarity: 0
+  icon: {fileID: 21300000, guid: 4b5cd3a8550c12143abe4f03efe6a4ba, type: 3}
+  stackable: 1
+  maxStack: 99
+  buyPrice: 0
+  sellPrice: 10
+  unsellable: 0
+  maxHp: 0
+  maxStamina: 0
+  staminaRegen: 0
+  damageReductionPct: 0
+  atk: 0
+  critRatePct: 0
+  critDmgPct: 0
+  attackSpeedBonus: 0
+  useCloakTint: 0
+  cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
+  overrideSprites: []
+  overrideSprintRollSprites: []
+  overrideAnimator: {fileID: 0}
+  loreBodyText: 
+  healHpPct: 0
+  restoreStaminaPct: 0
+  buffAtkPct: 0
+  buffCritRatePct: 0
+  buffDrPct: 0
+  buffStaminaRegenPct: 0
+  buffGoldGainPct: 0
+  buffDuration: 0
+  cooldownSeconds: 2
+  outOfCombatOnly: 0

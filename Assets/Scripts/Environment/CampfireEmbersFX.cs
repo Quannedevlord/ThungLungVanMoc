@@ -92,6 +92,8 @@ namespace ThungLungVanMoc.Systems
 
         private static void ConfigureSystem(ParticleSystem ps, int cap)
         {
+            if (ps == null) return;
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.loop = false;
             main.playOnAwake = false;
@@ -102,7 +104,6 @@ namespace ThungLungVanMoc.Systems
 
             var emission = ps.emission;
             emission.enabled = false;
-            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         private void Update()

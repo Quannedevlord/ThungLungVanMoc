@@ -24,6 +24,12 @@ namespace ThungLungVanMoc.Systems
         public int version = 3;
         public int slotIndex = 1;
         public bool hasSword;
+        public bool map1bCleared;
+        public bool map1cMiraDiaryFound;
+        public bool[] map1cSealsBroken = new bool[4];
+        public bool map1cAllSealsBroken;
+        public bool map1cNorthGateCutscenePlayed;
+        public bool chapter1Cleared;
         public int level = 1;
         public int currentExp;
         public int unspentSkillPoints;
@@ -49,10 +55,29 @@ namespace ThungLungVanMoc.Systems
 
         // QuestSystem state
         public List<QuestEntryData> acceptedQuests = new List<QuestEntryData>();
+        public string trackedQuestId = string.Empty;
+        public bool trackedQuestManuallyPinned;
 
-        // Inventory & gold
-        public List<string> inventoryItemIds = new List<string>();
+        // Inventory, Equipment, Quick-Slot & Gold (v4+)
+        public List<string> inventoryItemIds = new List<string>(); // Legacy ignored cleanly
+        public List<ItemStackSave> inventoryItems = new List<ItemStackSave>();
         public int gold;
+        public int ancientSwordLevel;
+        public string equippedArmorSetId = string.Empty;
+        public string equippedAccessory1Id = string.Empty;
+        public string equippedAccessory2Id = string.Empty;
+        public string quickSlotItemId = string.Empty;
+        public bool bossMap1DCoreGranted;
+        public bool bossMap1DShardGranted;
+        public bool starterItemsGranted;
+        public int potionPouchTier;
+        public float totalPlaySeconds;
+
+        // Chapter 1 Exploration & Secrets (v5+, backwards-compatible defaults)
+        public List<string> openedChestIds = new List<string>();
+        public List<string> defeatedMiniBossIds = new List<string>();
+        public List<string> discoveredLoreIds = new List<string>();
+        public bool villageWellSecretClaimed;
     }
 
     public sealed class SaveSlotSummary
@@ -302,12 +327,14 @@ namespace ThungLungVanMoc.Systems
             try
             {
                 GameSaveData data = state.ExportSaveData();
-                data.version = 3;
+                data.version = 4;
                 data.slotIndex = idx;
 
                 if (QuestSystem.HasInstance)
                 {
                     data.acceptedQuests = QuestSystem.Instance.ExportQuests();
+                    data.trackedQuestId = QuestSystem.Instance.TrackedQuestId ?? string.Empty;
+                    data.trackedQuestManuallyPinned = QuestSystem.Instance.IsTrackedManuallyPinned;
                     QuestEntryData primary = QuestSystem.Instance.GetPrimaryTrackedQuest();
                     data.activeQuestTitle = primary != null
                         ? primary.title
@@ -393,7 +420,30 @@ namespace ThungLungVanMoc.Systems
                 if (data.equippedPassiveTalentIds == null) data.equippedPassiveTalentIds = new List<string>();
                 if (data.equippedPassiveSkillIds == null) data.equippedPassiveSkillIds = new List<string>();
                 if (data.acceptedQuests == null) data.acceptedQuests = new List<QuestEntryData>();
+                if (data.trackedQuestId == null) data.trackedQuestId = string.Empty;
                 if (data.inventoryItemIds == null) data.inventoryItemIds = new List<string>();
+                if (data.inventoryItems == null) data.inventoryItems = new List<ItemStackSave>();
+                if (data.gold < 0) data.gold = 0;
+                data.ancientSwordLevel = Mathf.Clamp(data.ancientSwordLevel, 0, PlayerProgressState.MaxAncientSwordLevel);
+                data.potionPouchTier = Mathf.Clamp(data.potionPouchTier, 0, PlayerProgressState.MaxPotionPouchTier);
+                if (data.totalPlaySeconds < 0f || float.IsNaN(data.totalPlaySeconds)) data.totalPlaySeconds = 0f;
+                if (data.equippedArmorSetId == null) data.equippedArmorSetId = string.Empty;
+                if (data.equippedAccessory1Id == null) data.equippedAccessory1Id = string.Empty;
+                if (data.equippedAccessory2Id == null) data.equippedAccessory2Id = string.Empty;
+                if (data.quickSlotItemId == null) data.quickSlotItemId = string.Empty;
+                if (data.openedChestIds == null) data.openedChestIds = new List<string>();
+                if (data.defeatedMiniBossIds == null) data.defeatedMiniBossIds = new List<string>();
+                if (data.discoveredLoreIds == null) data.discoveredLoreIds = new List<string>();
+                if (data.map1cSealsBroken == null || data.map1cSealsBroken.Length != 4)
+                {
+                    bool[] fixedArr = new bool[4];
+                    if (data.map1cSealsBroken != null)
+                    {
+                        for (int k = 0; k < 4 && k < data.map1cSealsBroken.Length; k++)
+                            fixedArr[k] = data.map1cSealsBroken[k];
+                    }
+                    data.map1cSealsBroken = fixedArr;
+                }
 
                 if (string.IsNullOrWhiteSpace(data.sceneName))
                 {

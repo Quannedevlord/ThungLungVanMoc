@@ -15,3 +15,4 @@ MonoBehaviour:
   forestSlimePrefab: {fileID: 1166221138315183439, guid: 0dd6fc8d5dff74a449895a83f460a3da, type: 3}
   corruptedWolfPrefab: {fileID: 7907112970390732930, guid: d82335f73c34461458a8ee2fc662b750, type: 3}
   bossGuardianPrefab: {fileID: 6214743777527801978, guid: 48797defe43bba144a2f89f3186dd854, type: 3}
+  crystalEyePrefab: {fileID: 3898117899853532793, guid: b7d2a009514e07e4b9186814b6a18bc9, type: 3}

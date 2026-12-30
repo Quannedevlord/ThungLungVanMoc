@@ -24,6 +24,7 @@ namespace ThungLungVanMoc.EditorTools
     {
         private const string ScenePath = "Assets/Scenes/Map1A_MocKhe.unity";
         private const string TilesFolder64 = "Assets/Tilemaps/MocKheVillage64";
+        private const string BuildingsMocKheFolder = "Assets/Sprites/Environment/Buildings/MocKhe";
         private const string PineExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_pine_extras_64px.png";
         private const string HubExtrasPath = "Assets/Sprites/Environment/Chapter1/map1a_town_hub_extras_64px.png";
         private const string GrandFountainPath = "Assets/Sprites/Environment/Chapter1/map1a_grand_fountain_64px.png";
@@ -64,6 +65,7 @@ namespace ThungLungVanMoc.EditorTools
                 EnsureSpiritLakeSliced();
                 EnsureSePondSliced();
                 EnsureCrystalRiverSliced();
+                EnsureVillageBuildingsSliced();
                 _sprites = LoadAllSprites();
                 _tileCache = new Dictionary<string, Tile>(StringComparer.Ordinal);
                 _missingSprites = new HashSet<string>(StringComparer.Ordinal);
@@ -83,6 +85,7 @@ namespace ThungLungVanMoc.EditorTools
                 EnsureSpiritLakeSliced();
                 EnsureSePondSliced();
                 EnsureCrystalRiverSliced();
+                EnsureVillageBuildingsSliced();
                 _sprites = LoadAllSprites();
                 }
 
@@ -131,6 +134,10 @@ namespace ThungLungVanMoc.EditorTools
                 int castShadowCount = MapShadowBuilderHelper.AttachCastShadowsToSceneProps(shadowCtrl, MapShadowPreset.Map1A);
                 ApplyFireAndWindowGlows(grp02.transform, grp04.transform, grp06.transform);
                 ApplyWaterFlowMaterials(grp01.transform, grp02.transform);
+
+                // Cutaway Interior Chambers (off-map east X=110..215, built after outdoor shadows so sun cast shadows never bleed indoors)
+                GameObject grp08 = new GameObject("08_Interior_Chambers");
+                BuildInteriorChambersAndDoors(grp08.transform, grp02.transform, grp07.transform);
 
                 // Bake static shoreline water reflections & initialize ALL Crystal Spirit Lakes (West Lake + SE Pond!)
                 int lakeReflCount = 0;
@@ -272,16 +279,17 @@ namespace ThungLungVanMoc.EditorTools
             // Truc Tay (Y = -1..0, tu Quang truong sang khu Phap Su, Tiem Thuoc, Ho Linh Lon & qua cau sang Rung Tay!)
             FillDirtRect(-26, -1, -7, 0);
             FillDirtRect(-18, 0, -17, 4);
-            FillDirtRect(-14, 0, -13, 3);
+            FillDirtRect(-16, 0, -12, 3);
             FillDirtRect(-17, 4, -12, 5);
             FillDirtRect(-14, 6, -13, 8);
 
-            // Hanh lang Bac quanh Hoi Quan & Quan Tro (mo rong san ngoai troi Quan Tro om tron 2 ban go!)
-            FillDirtRect(-8, 4, -5, 5);
-            FillDirtRect(5, 3, 8, 5);
+            // Hanh lang Bac quanh Hoi Quan Elen & Quan Tro Oak & Hearth (mo rong san truoc cua!)
+            FillDirtRect(-10, 4, -5, 6);
+            FillDirtRect(5, 3, 10, 6);
 
-            // Nhanh noi Khu Cho & Lo Ren phia Dong (X = 12..16, Y = 0..7)
-            FillDirtRect(12, 0, 16, 7);
+            // Nhanh noi Khu Cho & San Lo Ren phia Dong (X = 11..19, Y = 0..8)
+            FillDirtRect(11, 0, 17, 7);
+            FillDirtRect(11, 5, 19, 8);
 
             // Nhanh dan cu Tay-Nam & Coi xay gio (Y = -7, khop thang cua Coi xay gio, Nha go & loi re vao Nha mai do!)
             FillDirtRect(-19, -7, -1, -7);
@@ -862,70 +870,89 @@ namespace ThungLungVanMoc.EditorTools
             PlaceSprite(plaza, "BannerFlag_Plaza_SE", "banner_flag_green",
                 new Vector3(2.15f, -5.0f, 0f), "Y_Sorted", 0, true, new Vector2(0.24f, 0.24f), new Vector2(0f, 0.24f));
 
-            // HOI QUAN MAO HIEM (Guild Hall 4x4) & QUAN TRO (Oak & Hearth Tavern 4x4) om 2 ben dai lo Bac!
-            PlaceSprite(plaza, "GuildHall_MocKhe_NW", "guild_hall_medieval_4x4",
-                new Vector3(-6.5f, 5.55f, 0f), "Y_Sorted", 0, true, new Vector2(3.25f, 1.45f), new Vector2(0f, 0.90f));
+            // HOI QUAN MAO HIEM (Sanh Truong Lang Elen) & QUAN TRO (Oak & Hearth Tavern) om 2 ben dai lo Bac!
+            PlaceSprite(plaza, "GuildHall_MocKhe_NW", "ext_elder_library",
+                new Vector3(-7.25f, 5.95f, 0f), "Y_Sorted", 0, true, new Vector2(4.70f, 1.55f), new Vector2(0f, 0.86f));
+            PlaceSprite(plaza, "Sign_GuildHall_Elder", "sign_elder",
+                new Vector3(-4.65f, 5.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.36f, 0.24f), new Vector2(0f, 0.16f));
             PlaceSprite(plaza, "Guild_Barrels_L", "barrels_twin_wood",
-                new Vector3(-8.85f, 5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(-10.55f, 6.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(plaza, "Guild_Crates_L", "crates_stacked_2",
-                new Vector3(-8.85f, 6.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
+                new Vector3(-10.55f, 7.10f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
 
-            PlaceSprite(plaza, "Tavern_OakAndHearth_NE", "tavern_inn_4x4",
-                new Vector3(6.5f, 5.55f, 0f), "Y_Sorted", 0, true, new Vector2(3.20f, 1.45f), new Vector2(0f, 0.92f));
+            PlaceSprite(plaza, "Tavern_OakAndHearth_NE", "ext_tavern_inn",
+                new Vector3(7.25f, 5.95f, 0f), "Y_Sorted", 0, true, new Vector2(4.70f, 1.55f), new Vector2(0f, 0.86f));
+            PlaceSprite(plaza, "Sign_Tavern_Inn", "sign_inn",
+                new Vector3(5.80f, 5.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.36f, 0.24f), new Vector2(0f, 0.16f));
             PlaceSprite(plaza, "Tavern_Table_1", "tavern_table_set_2x1",
-                new Vector3(7.65f, 4.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.36f, 0.50f), new Vector2(0f, 0.34f));
+                new Vector3(9.65f, 5.10f, 0f), "Y_Sorted", 0, true, new Vector2(1.36f, 0.50f), new Vector2(0f, 0.34f));
             PlaceSprite(plaza, "Tavern_Table_2", "tavern_table_set_2x1",
-                new Vector3(7.65f, 3.30f, 0f), "Y_Sorted", 0, true, new Vector2(1.36f, 0.50f), new Vector2(0f, 0.34f));
+                new Vector3(4.65f, 5.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.36f, 0.50f), new Vector2(0f, 0.34f));
             PlaceSprite(plaza, "Tavern_Barrels_R", "barrels_twin_wood",
-                new Vector3(8.85f, 5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(10.45f, 6.45f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
 
             // =========================================================================
             // 3. KHU PHAP SU, TIEM THUOC & HO LINH PHIA TAY (X = -22..-10, Y = 1..12)
             // =========================================================================
             Transform westQuarter = CreateGroup(parent, "District_West_ArcaneAndApothecary");
 
-            PlaceSprite(westQuarter, "Apothecary_Shop_W", "apothecary_shop_3x3",
-                new Vector3(-13.2f, 2.20f, 0f), "Y_Sorted", 0, true, new Vector2(2.22f, 1.20f), new Vector2(0f, 0.78f));
-            PlaceSprite(westQuarter, "WizardTower_West", "wizard_tower_3x4",
-                new Vector3(-17.2f, 6.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.80f, 1.22f), new Vector2(0f, 0.85f));
-            PlaceSprite(westQuarter, "House_Tudor_Red_NW", "house_tudor_red_nw",
-                new Vector3(-13.2f, 8.40f, 0f), "Y_Sorted", 0, true, new Vector2(2.10f, 1.25f), new Vector2(0f, 0.80f));
+            PlaceSprite(westQuarter, "Apothecary_Shop_W", "ext_apothecary_house",
+                new Vector3(-13.80f, 2.40f, 0f), "Y_Sorted", 0, true, new Vector2(4.20f, 1.45f), new Vector2(0f, 0.82f));
+            PlaceSprite(westQuarter, "Sign_Apothecary_Lyra", "sign_apothecary",
+                new Vector3(-11.45f, 2.10f, 0f), "Y_Sorted", 0, true, new Vector2(0.36f, 0.24f), new Vector2(0f, 0.16f));
+            PlaceSprite(westQuarter, "WizardTower_West", "ext_wizard_tower_w",
+                new Vector3(-17.45f, 6.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.10f, 1.35f), new Vector2(0f, 0.85f));
+            PlaceSprite(westQuarter, "House_Tudor_Red_NW", "ext_house_tudor_nw",
+                new Vector3(-13.00f, 8.40f, 0f), "Y_Sorted", 0, true, new Vector2(3.15f, 1.45f), new Vector2(0f, 0.82f));
+            PlaceSprite(westQuarter, "Sign_House_Tudor_NW", "sign_house_locked",
+                new Vector3(-11.40f, 8.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
 
-            // Vuon thao moc ben trai Tiem Thuoc
-            PlaceSprite(westQuarter, "HerbGarden_Crop_1", "crops_cabbage_row", new Vector3(-15.5f, 2.65f, 0f), "Props_Low", 3, false);
-            PlaceSprite(westQuarter, "HerbGarden_Crop_2", "crops_cabbage_row", new Vector3(-15.5f, 3.60f, 0f), "Props_Low", 3, false);
+            // Vuon thao moc & gian phoi ben trai Tiem Thuoc
+            PlaceSprite(westQuarter, "HerbGarden_Crop_1", "crops_cabbage_row", new Vector3(-17.65f, 2.35f, 0f), "Props_Low", 3, false);
+            PlaceSprite(westQuarter, "HerbGarden_Crop_2", "crops_cabbage_row", new Vector3(-17.65f, 3.30f, 0f), "Props_Low", 3, false);
+            PlaceSprite(westQuarter, "Herb_DryingRack", "prop_herb_drying_rack",
+                new Vector3(-17.25f, 1.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.18f, 0.36f), new Vector2(0f, 0.22f));
             PlaceSprite(westQuarter, "HerbGarden_Flowerbed", "flowerbed_stone_2x1",
-                new Vector3(-11.0f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.70f, 0.38f), new Vector2(0f, 0.26f));
+                new Vector3(-10.85f, 2.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.70f, 0.38f), new Vector2(0f, 0.26f));
             PlaceSprite(westQuarter, "West_Bench_Lake", "bench_wood_plaza",
                 new Vector3(-19.05f, 1.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.42f, 0.34f), new Vector2(0f, 0.22f));
             PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_1", new Vector3(-9.55f, 0.95f, 0f));
-            PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_2", new Vector3(-15.75f, 6.20f, 0f));
+            PlaceMedievalLantern(westQuarter, "West_Arcane_Lamp_2", new Vector3(-15.55f, 6.20f, 0f));
             PlaceSprite(westQuarter, "West_Barrels_Tudor", "barrels_twin_wood",
-                new Vector3(-11.4f, 8.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(-10.50f, 8.55f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
 
             // =========================================================================
             // 4. KHU CHO DONG, LO REN TRUNG CO & DUONG SANG MAP 1B (X = 10..27, Y = 1..12)
             // =========================================================================
             Transform eastMarket = CreateGroup(parent, "District_East_MarketAndForge");
 
-            // 4 sap cho da dang (Vu khi, Thuoc, Xanh, Do) tren san cho lat da X=10..18, Y=1..5
-            PlaceSprite(eastMarket, "Stall_Armory_E", "stall_armory_2x2",
+            // 4 sap cho da dang (Blue=Ẩm Thực, Purple=Cổ Vật, Green=Dược Phẩm, Red=Thu Mua) tren san cho lat da X=10..18, Y=1..5
+            GameObject stallBlue = PlaceSprite(eastMarket, "Stall_Armory_E", "stall_armory_2x2",
                 new Vector3(11.4f, 3.75f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
-            PlaceSprite(eastMarket, "Stall_Apothecary_E", "stall_apothecary_2x2",
-                new Vector3(16.6f, 3.75f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
-            PlaceSprite(eastMarket, "Stall_Market_Green_E", "stall_canopy_green",
-                new Vector3(11.4f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
-            PlaceSprite(eastMarket, "Stall_Market_Red_E", "stall_canopy_red",
-                new Vector3(16.6f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
+            if (stallBlue != null) stallBlue.AddComponent<ThungLungVanMoc.Systems.Map1AMarketStallInteractable>().Configure(ThungLungVanMoc.Systems.MarketStallType.Food);
 
-            // LO REN TRUNG CO (Blacksmith Forge 4x3 + lo than chay song + gia vu khi + cui + xe hang!)
-            GameObject forgeGo = PlaceSprite(eastMarket, "Blacksmith_Forge_E", "blacksmith_forge_4x3",
-                new Vector3(14.0f, 7.60f, 0f), "Y_Sorted", 0, true, new Vector2(3.32f, 1.35f), new Vector2(0f, 0.86f));
+            GameObject stallPurple = PlaceSprite(eastMarket, "Stall_Apothecary_E", "stall_apothecary_2x2",
+                new Vector3(16.6f, 3.75f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
+            if (stallPurple != null) stallPurple.AddComponent<ThungLungVanMoc.Systems.Map1AMarketStallInteractable>().Configure(ThungLungVanMoc.Systems.MarketStallType.Relics);
+
+            GameObject stallGreen = PlaceSprite(eastMarket, "Stall_Market_Green_E", "stall_canopy_green",
+                new Vector3(11.4f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
+            if (stallGreen != null) stallGreen.AddComponent<ThungLungVanMoc.Systems.Map1AMarketStallInteractable>().Configure(ThungLungVanMoc.Systems.MarketStallType.Potions);
+
+            GameObject stallRed = PlaceSprite(eastMarket, "Stall_Market_Red_E", "stall_canopy_red",
+                new Vector3(16.6f, 1.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.50f, 0.56f), new Vector2(0f, 0.40f));
+            if (stallRed != null) stallRed.AddComponent<ThungLungVanMoc.Systems.Map1AMarketStallInteractable>().Configure(ThungLungVanMoc.Systems.MarketStallType.Sell);
+
+            // LO REN TRUNG CO (Blacksmith Hall + san luyen kim ben Dong voi lo nau kim loai + thung toi thep!)
+            GameObject forgeGo = PlaceSprite(eastMarket, "Blacksmith_Forge_E", "ext_blacksmith_hall",
+                new Vector3(13.85f, 8.20f, 0f), "Y_Sorted", 0, true, new Vector2(5.10f, 1.48f), new Vector2(0f, 0.84f));
+            PlaceSprite(eastMarket, "Sign_Blacksmith_Forge", "sign_forge",
+                new Vector3(11.15f, 7.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.36f, 0.24f), new Vector2(0f, 0.16f));
             if (forgeGo != null)
             {
                 GameObject forgeLightGo = new GameObject("Forge_PointLight2D");
                 forgeLightGo.transform.SetParent(forgeGo.transform, false);
-                forgeLightGo.transform.localPosition = new Vector3(0.625f, 0.82f, 0f);
+                forgeLightGo.transform.localPosition = new Vector3(1.984f, 0.78f, 0f);
                 Light2D fl = forgeLightGo.AddComponent<Light2D>();
                 fl.lightType = Light2D.LightType.Point;
                 fl.color = new Color(1.0f, 0.56f, 0.18f, 1f);
@@ -934,12 +961,16 @@ namespace ThungLungVanMoc.EditorTools
                 fl.pointLightOuterRadius = 3.60f;
                 fl.falloffIntensity = 0.66f;
             }
+            PlaceSprite(eastMarket, "Forge_SmeltFurnace", "prop_smelt_furnace",
+                new Vector3(18.15f, 8.25f, 0f), "Y_Sorted", 0, true, new Vector2(1.08f, 0.48f), new Vector2(0f, 0.30f));
+            PlaceSprite(eastMarket, "Forge_QuenchBarrel", "prop_quench_barrel",
+                new Vector3(17.30f, 7.10f, 0f), "Y_Sorted", 0, true, new Vector2(0.58f, 0.32f), new Vector2(0f, 0.22f));
             PlaceSprite(eastMarket, "Forge_WeaponRack", "weapon_rack_wood",
-                new Vector3(17.1f, 7.60f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.28f), new Vector2(0f, 0.26f));
+                new Vector3(19.65f, 7.95f, 0f), "Y_Sorted", 0, true, new Vector2(0.72f, 0.28f), new Vector2(0f, 0.26f));
             PlaceSprite(eastMarket, "Forge_Firewood", "firewood_pile_chopped",
-                new Vector3(11.65f, 7.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
+                new Vector3(10.25f, 8.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
             PlaceSprite(eastMarket, "Forge_Cart", "cart_supply_empty",
-                new Vector3(19.0f, 5.90f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
+                new Vector3(19.85f, 5.95f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceSprite(eastMarket, "Market_Crates_1", "crates_stacked_2",
                 new Vector3(19.75f, 3.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(eastMarket, "Market_Barrels_1", "barrels_twin_wood",
@@ -959,22 +990,28 @@ namespace ThungLungVanMoc.EditorTools
             // =========================================================================
             Transform sw = CreateGroup(parent, "District_SW_ResidentialAndWindmill");
 
-            PlaceSprite(sw, "Windmill_SW", "windmill_tower_3x4",
-                new Vector3(-18.0f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.80f, 1.22f), new Vector2(0f, 0.85f));
-            PlaceSprite(sw, "House_Thatch_Woodshed_SW", "house_thatch_woodshed_sw",
-                new Vector3(-11.2f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.26f, 1.22f), new Vector2(-0.08f, 0.80f));
-            PlaceSprite(sw, "House_Dormer_Red_SW", "house_dormer_red_ne",
-                new Vector3(-13.4f, -10.35f, 0f), "Y_Sorted", 0, true, new Vector2(2.22f, 1.25f), new Vector2(0.03f, 0.80f));
+            PlaceSprite(sw, "Windmill_SW", "ext_windmill_sw",
+                new Vector3(-17.85f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.10f, 1.35f), new Vector2(0f, 0.85f));
+            PlaceSprite(sw, "Sign_Windmill_SW", "sign_barn_locked",
+                new Vector3(-16.55f, -6.10f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
+            PlaceSprite(sw, "House_Thatch_Woodshed_SW", "ext_house_thatch_sw",
+                new Vector3(-11.15f, -5.65f, 0f), "Y_Sorted", 0, true, new Vector2(3.65f, 1.38f), new Vector2(0.12f, 0.78f));
+            PlaceSprite(sw, "Sign_House_Thatch_SW", "sign_house_locked",
+                new Vector3(-9.40f, -5.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
+            PlaceSprite(sw, "House_Dormer_Red_SW", "ext_house_dormer_sw",
+                new Vector3(-13.55f, -10.55f, 0f), "Y_Sorted", 0, true, new Vector2(3.35f, 1.38f), new Vector2(0f, 0.80f));
+            PlaceSprite(sw, "Sign_House_Dormer_SW", "sign_house_locked",
+                new Vector3(-12.05f, -10.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
 
             // Gieng da nho khu dan cu SW + xe hang + dong cui sat choi go + den long doc le Bac duong
             PlaceSprite(sw, "Well_SW_Courtyard", "well_plaza_stone",
                 new Vector3(-8.4f, -5.20f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.48f), new Vector2(0f, 0.34f));
             PlaceSprite(sw, "SW_Cart_Supply", "cart_supply_empty",
-                new Vector3(-14.5f, -5.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
+                new Vector3(-14.85f, -4.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.28f, 0.50f), new Vector2(0.08f, 0.34f));
             PlaceSprite(sw, "SW_Firewood_1", "firewood_pile_chopped",
-                new Vector3(-12.75f, -5.80f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
+                new Vector3(-13.75f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.34f), new Vector2(0f, 0.24f));
             PlaceMedievalLantern(sw, "SW_LampPost", new Vector3(-7.4f, -6.10f, 0f));
-            PlaceMedievalLantern(sw, "SW_Windmill_Lamp", new Vector3(-16.2f, -6.10f, 0f));
+            PlaceMedievalLantern(sw, "SW_Windmill_Lamp", new Vector3(-15.75f, -6.10f, 0f));
 
             // Ruong rau khu SW (can deu thang hang va nam tron trong hang rao khong chong de!)
             for (int c = -20; c <= -17; c++)
@@ -998,10 +1035,14 @@ namespace ThungLungVanMoc.EditorTools
             // =========================================================================
             Transform se = CreateGroup(parent, "District_SE_TerracedFarmAndBarn");
 
-            PlaceSprite(se, "House_Cottage_Thatch_SE", "house_cottage_thatch_se",
-                new Vector3(10.65f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(1.76f, 1.18f), new Vector2(-0.02f, 0.78f));
-            PlaceSprite(se, "Barn_Gambrel_Red_SE", "barn_gambrel_red_se",
-                new Vector3(15.50f, -5.85f, 0f), "Y_Sorted", 0, true, new Vector2(2.04f, 1.28f), new Vector2(0f, 0.82f));
+            PlaceSprite(se, "House_Cottage_Thatch_SE", "ext_house_cottage_se",
+                new Vector3(10.20f, -5.65f, 0f), "Y_Sorted", 0, true, new Vector2(3.10f, 1.36f), new Vector2(0f, 0.78f));
+            PlaceSprite(se, "Sign_House_Cottage_SE", "sign_house_locked",
+                new Vector3(11.55f, -5.90f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
+            PlaceSprite(se, "Barn_Gambrel_Red_SE", "ext_barn_red_se",
+                new Vector3(16.25f, -5.65f, 0f), "Y_Sorted", 0, true, new Vector2(4.15f, 1.48f), new Vector2(0f, 0.84f));
+            PlaceSprite(se, "Sign_Barn_Red_SE", "sign_barn_locked",
+                new Vector3(13.95f, -6.00f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 0.22f), new Vector2(0f, 0.14f));
 
             // Ruong rau bac thang lon X = 9..18, Y = -9.95..-9.00 (om gon trong khung rao doi xung, khong cat luong rau!)
             for (int c = 9; c <= 13; c++)
@@ -1022,11 +1063,11 @@ namespace ThungLungVanMoc.EditorTools
             PlaceFenceVRun(se, "Fence_SE_Right", 19.45f, new float[] { -10.15f, -9.15f });
 
             PlaceSprite(se, "SE_Barrels_1", "barrels_twin_wood",
-                new Vector3(12.25f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(12.60f, -5.60f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Crates_1", "crates_stacked_2",
-                new Vector3(13.15f, -5.30f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
+                new Vector3(13.15f, -5.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.84f, 0.42f), new Vector2(0f, 0.28f));
             PlaceSprite(se, "SE_Barrels_2", "barrels_twin_wood",
-                new Vector3(13.95f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
+                new Vector3(13.45f, -5.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.78f, 0.38f), new Vector2(0f, 0.28f));
             PlaceMedievalLantern(se, "SE_LampPost", new Vector3(7.4f, -6.10f, 0f));
 
             // =========================================================================
@@ -1202,7 +1243,7 @@ namespace ThungLungVanMoc.EditorTools
                 (-16.2f,  11.0f, "tree_birch_slim_2x2"),
                 ( -9.8f,  11.2f, "tree_pine_narrow_2x3"),
                 ( -6.2f,  11.5f, "tree_oak_compact_2x2"),
-                (-10.2f,   5.2f, "tree_pine_sapling_1x2"),
+                (-10.95f,  8.65f, "tree_pine_sapling_1x2"),
                 (-16.5f,  -2.2f, "tree_sapling_small"),
                 ( -7.8f,  -2.4f, "tree_pine_sapling_1x2"),
             };
@@ -1656,25 +1697,40 @@ namespace ThungLungVanMoc.EditorTools
                 }
             }
 
-            // 10 NPC trung tam thi tran (co sprite, foot collider, Y-sort anchor, cast shadow & TalkTrigger)
+            // 6 NPC ngoai troi trung tam thi tran (4 NPC tho/chu quan/truong lang chuyen vao noi that nha!)
             Transform npcs = CreateGroup(parent, "NPCs_And_Interactables");
-            PlaceHubNpc(npcs, "NPC_ElderElen",     "npc_elder_elen",    new Vector3(-6.50f,   4.75f, 0f));
-            PlaceHubNpc(npcs, "NPC_Innkeeper",     "npc_innkeeper",     new Vector3( 6.35f,   4.75f, 0f));
-            PlaceHubNpc(npcs, "NPC_Blacksmith",    "npc_blacksmith",    new Vector3(14.20f,   6.70f, 0f));
             PlaceHubNpc(npcs, "NPC_Merchant",      "npc_merchant",      new Vector3(14.00f,   2.55f, 0f));
-            PlaceHubNpc(npcs, "NPC_Alchemist",     "npc_alchemist",     new Vector3(-13.55f,  1.35f, 0f));
             PlaceHubNpc(npcs, "NPC_GuardCaptain",  "npc_guard_captain", new Vector3(-1.65f, -20.20f, 0f));
             PlaceHubNpc(npcs, "NPC_GuardEast",     "npc_guard_east",    new Vector3(21.20f,  -1.35f, 0f));
             PlaceHubNpc(npcs, "NPC_RangerScout",   "npc_ranger_scout",  new Vector3(26.20f,   1.55f, 0f));
             PlaceHubNpc(npcs, "NPC_Farmer",        "npc_farmer",        new Vector3(13.00f,  -6.65f, 0f));
             PlaceHubNpc(npcs, "NPC_Villager",      "npc_villager",      new Vector3(-9.50f,  -6.55f, 0f));
 
-            // Cac diem tuong tac co san duoc giu nguyen hop dong
+            // Cac diem tuong tac co san duoc giu nguyen hop dong + Gieng Co cau nguyen
             GameObject noticeBoard = CreateTriggerZone(npcs, "Interact_NoticeBoard", new Vector3(-4.2f, 2.65f, 0f), new Vector2(1.8f, 1.5f));
             StoryClueInteractable noticeClue = noticeBoard.AddComponent<StoryClueInteractable>();
             noticeClue.Configure(StoryClueKind.VillageNoticeBoard, null);
-            CreateTriggerZone(npcs, "Interact_VillageWell", new Vector3(0.0f, -0.55f, 0f), new Vector2(4.1f, 2.5f));
+            GameObject wellZone = CreateTriggerZone(npcs, "Interact_VillageWell", new Vector3(0.0f, -0.55f, 0f), new Vector2(4.1f, 2.5f));
+            wellZone.AddComponent<VillageWellInteractable>();
             CreateTriggerZone(npcs, "Trigger_VoidFog_PreSword_Hint", new Vector3(0.0f, 18.45f, 0f), new Vector2(3.2f, 1.1f));
+
+            // Curated Hidden Chest: chest_1a_windmill (west side of Windmill_SW, clear of enlarged windmill, river & lamp)
+            Sprite chestClosed = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_closed.png");
+            Sprite chestOpen   = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Environment/Props/chest_open.png");
+            GameObject chest1A = new GameObject("TreasureChest_chest_1a_windmill");
+            chest1A.transform.SetParent(npcs, false);
+            chest1A.transform.position = new Vector3(-19.55f, -4.85f, 0f);
+            chest1A.AddComponent<TreasureChestInteractable>().Configure(
+                "chest_1a_windmill",
+                "Rương Cối Xay Gió",
+                65,
+                new System.Collections.Generic.List<ChestItemReward>
+                {
+                    new ChestItemReward("con_village_bread", 1),
+                    new ChestItemReward("lore_valley_chronicle", 1)
+                },
+                chestClosed,
+                chestOpen);
 
             Transform enemySpawns = CreateGroup(parent, "EnemySpawns_SouthYard");
             CreateMarker(enemySpawns, "EnemySpawn_01", new Vector3(-3.5f, -15.2f, 0f));
@@ -1976,12 +2032,13 @@ namespace ThungLungVanMoc.EditorTools
                     fireLight.color = new Color(1.0f, 0.62f, 0.22f, 1f);
                     fireLight.intensity = 0.82f;
                     fireLight.pointLightOuterRadius = 3.45f;
-                    Light2DFlicker fl = fireLight.GetComponent<Light2DFlicker>() ?? fireLight.gameObject.AddComponent<Light2DFlicker>();
+                    Light2DFlicker fl = fireLight.GetComponent<Light2DFlicker>();
+                    if (fl == null) fl = fireLight.gameObject.AddComponent<Light2DFlicker>();
                     fl.Configure(0.22f, 0.34f, 7.2f, alwaysLitFire: true);
                 }
             }
 
-            // 1b. Blacksmith_Forge_E: live animated hearth flame + rising embers & smoke + flickering forge light!
+            // 1b. Blacksmith_Forge_E: live animated hearth flame + rising embers & smoke + flickering forge light + outdoor smelter!
             Transform forge = FindDeep(buildingsGroup, "Blacksmith_Forge_E");
             if (forge != null)
             {
@@ -1992,7 +2049,7 @@ namespace ThungLungVanMoc.EditorTools
                     {
                         GameObject flameGo = new GameObject("Forge_LiveFlame");
                         flameGo.transform.SetParent(forge, false);
-                        flameGo.transform.localPosition = forgeSr.transform.localPosition + new Vector3(0.625f, 0.28f, 0f);
+                        flameGo.transform.localPosition = forgeSr.transform.localPosition + new Vector3(1.984f, 0.25f, 0f);
                         SpriteRenderer flSr = flameGo.AddComponent<SpriteRenderer>();
                         flSr.sprite = flameSp;
                         flSr.sortingLayerName = "Y_Sorted";
@@ -2001,7 +2058,7 @@ namespace ThungLungVanMoc.EditorTools
                         AssignEmissiveMaterial(flSr, fireMat);
                     }
 
-                    Vector3 forgeFlameWorld = forgeSr.transform.position + new Vector3(0.625f, 0.80f, 0f);
+                    Vector3 forgeFlameWorld = forgeSr.transform.position + new Vector3(1.984f, 0.75f, 0f);
                     SpawnGlowHalo(halosRoot, "Halo_Blacksmith_Forge", whiteSp, glowFireMat, forgeFlameWorld, new Vector2(2.65f, 2.35f));
 
                     GameObject forgeFxGo = new GameObject("Forge_EmbersAndSmoke");
@@ -2034,8 +2091,31 @@ namespace ThungLungVanMoc.EditorTools
                     forgeLight.color = new Color(1.0f, 0.56f, 0.18f, 1f);
                     forgeLight.intensity = 0.88f;
                     forgeLight.pointLightOuterRadius = 3.70f;
-                    Light2DFlicker fl = forgeLight.GetComponent<Light2DFlicker>() ?? forgeLight.gameObject.AddComponent<Light2DFlicker>();
+                    Light2DFlicker fl = forgeLight.GetComponent<Light2DFlicker>();
+                    if (fl == null) fl = forgeLight.gameObject.AddComponent<Light2DFlicker>();
                     fl.Configure(0.24f, 0.36f, 7.8f, alwaysLitFire: true);
+                }
+            }
+
+            Transform smelter = FindDeep(buildingsGroup, "Forge_SmeltFurnace");
+            if (smelter != null)
+            {
+                SpriteRenderer smSr = GetVisualSpriteRenderer(smelter);
+                if (smSr != null)
+                {
+                    Vector3 smWorld = smSr.transform.position + new Vector3(-0.06f, 0.55f, 0f);
+                    SpawnGlowHalo(halosRoot, "Halo_Smelt_Furnace", whiteSp, glowFireMat, smWorld, new Vector2(1.90f, 1.70f));
+                    GameObject smLightGo = new GameObject("Smelt_PointLight2D");
+                    smLightGo.transform.SetParent(halosRoot, false);
+                    smLightGo.transform.position = smWorld;
+                    Light2D sl = smLightGo.AddComponent<Light2D>();
+                    sl.lightType = Light2D.LightType.Point;
+                    sl.color = new Color(1.0f, 0.54f, 0.16f, 1f);
+                    sl.intensity = 0.65f;
+                    sl.pointLightInnerRadius = 0.16f;
+                    sl.pointLightOuterRadius = 2.65f;
+                    sl.falloffIntensity = 0.70f;
+                    sl.gameObject.AddComponent<Light2DFlicker>().Configure(0.22f, 0.32f, 7.5f, alwaysLitFire: true);
                 }
             }
 
@@ -2060,7 +2140,8 @@ namespace ThungLungVanMoc.EditorTools
                     {
                         ll.intensity = 0.46f;
                         ll.color = new Color(1.0f, 0.78f, 0.40f, 1f);
-                        Light2DFlicker fl = ll.GetComponent<Light2DFlicker>() ?? ll.gameObject.AddComponent<Light2DFlicker>();
+                        Light2DFlicker fl = ll.GetComponent<Light2DFlicker>();
+                        if (fl == null) fl = ll.gameObject.AddComponent<Light2DFlicker>();
                         fl.Configure(0.06f, 0.14f, 3.2f);
                     }
                 }
@@ -2069,21 +2150,23 @@ namespace ThungLungVanMoc.EditorTools
             // 3. All lit windows across all medieval landmarks & cottages (exact pixel coordinates from metrics JSON)
             var windows = new (string house, Vector2[] offsets, float[] scales, bool spawnLights)[]
             {
-                ("GuildHall_MocKhe_NW",      new[] { new Vector2(-0.002f, 2.656f), new Vector2(-1.203f, 2.002f), new Vector2(1.172f, 2.002f), new Vector2(-1.203f, 1.451f), new Vector2(1.172f, 1.451f) },
-                                                                                                         new[] { 1.45f, 1.15f, 1.15f, 1.25f, 1.25f }, true),
-                ("Tavern_OakAndHearth_NE",   new[] { new Vector2(-0.752f, 2.766f), new Vector2(0.622f, 2.766f), new Vector2(-0.158f, 1.502f), new Vector2(0.686f, 1.501f) },
-                                                                                                         new[] { 1.10f, 1.10f, 1.38f, 1.42f }, true),
-                ("WizardTower_West",         new[] { new Vector2(-0.002f, 1.999f), new Vector2(-0.472f, 1.436f) },
-                                                                                                         new[] { 1.35f, 1.05f }, true),
-                ("Windmill_SW",              new[] { new Vector2(-0.002f, 1.534f) },                     new[] { 1.25f }, true),
-                ("Blacksmith_Forge_E",       new[] { new Vector2(-0.578f, 0.909f) },                     new[] { 1.28f }, true),
-                ("Apothecary_Shop_W",        new[] { new Vector2( 0.341f, 1.155f) },                     new[] { 1.45f }, true),
-                ("House_Tudor_Red_NW",       new[] { new Vector2(-0.578f, 1.141f), new Vector2(0.578f, 1.141f), new Vector2(0.016f, 1.953f) },
-                                                                                                         new[] { 1.30f, 1.30f, 0.92f }, true),
-                ("House_Dormer_Red_SW",      new[] { new Vector2( 0.164f, 1.141f), new Vector2(-0.180f, 1.984f) },
-                                                                                                         new[] { 1.32f, 0.92f }, true),
-                ("House_Thatch_Woodshed_SW", new[] { new Vector2( 0.476f, 1.141f) },                     new[] { 1.32f }, true),
-                ("House_Cottage_Thatch_SE",  new[] { new Vector2( 0.258f, 1.141f) },                     new[] { 1.32f }, true),
+                ("GuildHall_MocKhe_NW",      new[] { new Vector2(0.0f, 3.72f), new Vector2(-1.56f, 2.50f), new Vector2(1.56f, 2.50f), new Vector2(-1.56f, 1.03f), new Vector2(1.56f, 1.03f) },
+                                                                                                         new[] { 1.40f, 1.25f, 1.25f, 1.30f, 1.30f }, true),
+                ("Tavern_OakAndHearth_NE",   new[] { new Vector2(-1.00f, 3.88f), new Vector2(1.00f, 3.88f), new Vector2(-1.31f, 2.63f), new Vector2(0.0f, 2.63f), new Vector2(1.31f, 2.63f), new Vector2(-1.47f, 1.03f), new Vector2(1.47f, 1.03f) },
+                                                                                                         new[] { 1.10f, 1.10f, 1.22f, 1.28f, 1.22f, 1.42f, 1.42f }, true),
+                ("WizardTower_West",         new[] { new Vector2(0.00f, 2.22f), new Vector2(-0.50f, 1.50f) },
+                                                                                                         new[] { 1.40f, 1.12f }, true),
+                ("Windmill_SW",              new[] { new Vector2(0.00f, 1.91f) },                        new[] { 1.32f }, true),
+                ("Blacksmith_Forge_E",       new[] { new Vector2(-0.69f, 3.41f), new Vector2(-1.94f, 2.16f), new Vector2(0.47f, 2.16f), new Vector2(0.47f, 1.00f) },
+                                                                                                         new[] { 1.12f, 1.25f, 1.25f, 1.35f }, true),
+                ("Apothecary_Shop_W",        new[] { new Vector2(0.0f, 3.41f), new Vector2(-1.22f, 2.13f), new Vector2(1.22f, 2.13f), new Vector2(-1.22f, 1.00f), new Vector2(1.22f, 1.00f) },
+                                                                                                         new[] { 1.25f, 1.15f, 1.15f, 1.40f, 1.40f }, true),
+                ("House_Tudor_Red_NW",       new[] { new Vector2(-0.94f, 1.19f), new Vector2(0.94f, 1.19f), new Vector2(0.00f, 2.47f) },
+                                                                                                         new[] { 1.36f, 1.36f, 1.05f }, true),
+                ("House_Dormer_Red_SW",      new[] { new Vector2( 0.72f, 1.09f), new Vector2(0.44f, 2.25f) },
+                                                                                                         new[] { 1.36f, 1.02f }, true),
+                ("House_Thatch_Woodshed_SW", new[] { new Vector2( 1.16f, 1.19f) },                       new[] { 1.38f }, true),
+                ("House_Cottage_Thatch_SE",  new[] { new Vector2( 0.69f, 1.13f) },                       new[] { 1.38f }, true),
                 ("Watchtower_South_L",       new[] { new Vector2( 0.016f, 2.078f) },                     new[] { 1.15f }, false),
                 ("Watchtower_South_R",       new[] { new Vector2( 0.016f, 2.078f) },                     new[] { 1.15f }, false),
                 ("VillageGate_South_Arch",   new[] { new Vector2(-0.359f, 1.828f), new Vector2(0.391f, 1.828f) },
@@ -2309,6 +2392,7 @@ namespace ThungLungVanMoc.EditorTools
             go.transform.position = Vector3.zero;
 
             ParticleSystem ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = ps.main;
             main.loop = false;
             main.playOnAwake = false;
@@ -2435,7 +2519,612 @@ namespace ThungLungVanMoc.EditorTools
                 LoadSpritesFromSheet(fxPath, map);
             }
 
+            // 4. Nap bo ngoai that & noi that cat canh Lang Moc Khe
+            LoadBuildingSprites(map);
+
             return map;
+        }
+
+        private static void EnsureVillageBuildingsSliced()
+        {
+            if (!AssetDatabase.IsValidFolder(BuildingsMocKheFolder)) return;
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { BuildingsMocKheFolder });
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+                if (string.IsNullOrEmpty(path) || !path.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) continue;
+                string fileName = System.IO.Path.GetFileNameWithoutExtension(path);
+
+                if (string.Equals(fileName, "int_hearth_fire_anim", StringComparison.Ordinal))
+                {
+                    EnsureMultiSheetSliced(path, new List<SpriteRect>
+                    {
+                        new SpriteRect { name = "int_hearth_fire_0", rect = new Rect( 0f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_hearth_fire_1", rect = new Rect(64f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                    });
+                    continue;
+                }
+                if (string.Equals(fileName, "int_v2_hearth_fire_anim", StringComparison.Ordinal))
+                {
+                    EnsureMultiSheetSliced(path, new List<SpriteRect>
+                    {
+                        new SpriteRect { name = "int_v2_hearth_fire_0", rect = new Rect(  0f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_hearth_fire_1", rect = new Rect( 64f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_hearth_fire_2", rect = new Rect(128f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_hearth_fire_3", rect = new Rect(192f, 0f, 64f, 64f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                    });
+                    continue;
+                }
+                if (string.Equals(fileName, "int_v2_cauldron_anim", StringComparison.Ordinal))
+                {
+                    EnsureMultiSheetSliced(path, new List<SpriteRect>
+                    {
+                        new SpriteRect { name = "int_v2_cauldron_0", rect = new Rect(  0f, 0f, 96f, 96f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_cauldron_1", rect = new Rect( 96f, 0f, 96f, 96f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_cauldron_2", rect = new Rect(192f, 0f, 96f, 96f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                        new SpriteRect { name = "int_v2_cauldron_3", rect = new Rect(288f, 0f, 96f, 96f), alignment = SpriteAlignment.BottomCenter, pivot = new Vector2(0.5f, 0f) },
+                    });
+                    continue;
+                }
+                if (string.Equals(fileName, "int_v2_sconce_flame", StringComparison.Ordinal))
+                {
+                    EnsureMultiSheetSliced(path, new List<SpriteRect>
+                    {
+                        new SpriteRect { name = "int_v2_sconce_0", rect = new Rect( 0f, 0f, 32f, 32f), alignment = SpriteAlignment.Center, pivot = new Vector2(0.5f, 0.5f) },
+                        new SpriteRect { name = "int_v2_sconce_1", rect = new Rect(32f, 0f, 32f, 32f), alignment = SpriteAlignment.Center, pivot = new Vector2(0.5f, 0.5f) },
+                    });
+                    continue;
+                }
+
+                bool isRoomShell = fileName.StartsWith("int_room_", StringComparison.Ordinal) ||
+                                   fileName.StartsWith("int_v2_room_", StringComparison.Ordinal);
+                bool isLightShaft = string.Equals(fileName, "int_v2_light_shaft", StringComparison.Ordinal);
+                bool isSoftShadow = string.Equals(fileName, "int_v2_soft_shadow", StringComparison.Ordinal);
+                TextureImporter imp = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (imp == null) continue;
+
+                TextureImporterSettings tis = new TextureImporterSettings();
+                imp.ReadTextureSettings(tis);
+                SpriteAlignment targetAlign = (isRoomShell || isSoftShadow)
+                    ? SpriteAlignment.Center
+                    : (isLightShaft ? SpriteAlignment.TopCenter : SpriteAlignment.BottomCenter);
+                Vector2 targetPivot = (isRoomShell || isSoftShadow)
+                    ? new Vector2(0.5f, 0.5f)
+                    : (isLightShaft ? new Vector2(0.5f, 1.0f) : new Vector2(0.5f, 0f));
+                FilterMode targetFilter = (isLightShaft || isSoftShadow) ? FilterMode.Bilinear : FilterMode.Point;
+
+                bool dirty = imp.textureType != TextureImporterType.Sprite ||
+                             imp.spriteImportMode != SpriteImportMode.Single ||
+                             !Mathf.Approximately(imp.spritePixelsPerUnit, 64f) ||
+                             imp.filterMode != targetFilter ||
+                             imp.textureCompression != TextureImporterCompression.Uncompressed ||
+                             imp.mipmapEnabled ||
+                             !imp.alphaIsTransparency ||
+                             imp.npotScale != TextureImporterNPOTScale.None ||
+                             tis.spriteMeshType != SpriteMeshType.FullRect ||
+                             tis.spriteAlignment != (int)targetAlign ||
+                             (tis.spritePivot - targetPivot).sqrMagnitude > 0.0001f;
+
+                if (!dirty) continue;
+
+                imp.textureType = TextureImporterType.Sprite;
+                imp.spriteImportMode = SpriteImportMode.Single;
+                imp.spritePixelsPerUnit = 64f;
+                imp.filterMode = targetFilter;
+                imp.textureCompression = TextureImporterCompression.Uncompressed;
+                imp.mipmapEnabled = false;
+                imp.alphaIsTransparency = true;
+                imp.wrapMode = TextureWrapMode.Clamp;
+                imp.npotScale = TextureImporterNPOTScale.None;
+                imp.maxTextureSize = 2048;
+
+                imp.ReadTextureSettings(tis);
+                tis.spriteMeshType = SpriteMeshType.FullRect;
+                tis.spriteAlignment = (int)targetAlign;
+                tis.spritePivot = targetPivot;
+                imp.SetTextureSettings(tis);
+                imp.SaveAndReimport();
+            }
+        }
+
+        private static void LoadBuildingSprites(Dictionary<string, Sprite> target)
+        {
+            if (!AssetDatabase.IsValidFolder(BuildingsMocKheFolder)) return;
+            string[] guids = AssetDatabase.FindAssets("t:Sprite", new[] { BuildingsMocKheFolder });
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+                if (string.IsNullOrEmpty(path)) continue;
+                LoadSpritesFromSheet(path, target);
+            }
+        }
+
+        private static void BuildInteriorChambersAndDoors(Transform parent, Transform buildingsGroup, Transform outdoorInteractGroup)
+        {
+            if (parent == null) return;
+
+            Sprite whiteSp = EnsureWhiteOverlaySprite();
+
+            // Helper lambda to create room shell + void backdrop + 4 perimeter solid colliders + doorway exit + outdoor door
+            InteriorRoomController BuildChamber(
+                string roomKey, string displayTitle, string roomSpriteName, Vector3 roomCenter,
+                float roomW, float roomH, float topWallCutoutUnits,
+                Vector2 spawnOffsetFromCenter, Vector2 outdoorDoorWorldPos, Vector2 outdoorReturnSpawnPos,
+                string enterPrompt, string exitPrompt, FootstepSurface floorSurface,
+                out Transform chamberRoot, out BuildingDoorPortal outdoorPortal)
+            {
+                chamberRoot = CreateGroup(parent, $"Chamber_{roomKey}");
+                chamberRoot.position = roomCenter;
+
+                // Dark #0B090D void surround so camera never shows green grass or void edges at any aspect
+                if (whiteSp != null)
+                {
+                    GameObject voidBg = new GameObject("VoidBackdrop");
+                    voidBg.transform.SetParent(chamberRoot, false);
+                    voidBg.transform.localPosition = Vector3.zero;
+                    voidBg.transform.localScale = new Vector3(roomW + 18f, roomH + 14f, 1f);
+                    SpriteRenderer vSr = voidBg.AddComponent<SpriteRenderer>();
+                    vSr.sprite = whiteSp;
+                    vSr.color = new Color(0.043f, 0.035f, 0.051f, 1f);
+                    vSr.sortingLayerName = "Ground";
+                    vSr.sortingOrder = -50;
+                }
+
+                // Cutaway floor + north wall shell
+                PlaceSprite(chamberRoot, "RoomShell", roomSpriteName, roomCenter, "Ground", -5, false);
+
+                // Solid interior wall boundaries keeping player inside room floor
+                float halfW = roomW * 0.5f - 0.30f;
+                float floorTop = roomH * 0.5f - topWallCutoutUnits;
+                float floorBot = -roomH * 0.5f + 0.28f;
+                CreateSolidBoundary(chamberRoot, "Wall_North", roomCenter + new Vector3(0f, floorTop + 0.55f, 0f), new Vector2(roomW, 1.10f));
+                CreateSolidBoundary(chamberRoot, "Wall_South_L", roomCenter + new Vector3(-halfW * 0.5f - 0.55f, floorBot - 0.50f, 0f), new Vector2(halfW - 0.8f, 1.0f));
+                CreateSolidBoundary(chamberRoot, "Wall_South_R", roomCenter + new Vector3(halfW * 0.5f + 0.55f, floorBot - 0.50f, 0f), new Vector2(halfW - 0.8f, 1.0f));
+                CreateSolidBoundary(chamberRoot, "Wall_South_Seal", roomCenter + new Vector3(0f, floorBot - 0.92f, 0f), new Vector2(2.6f, 0.7f));
+                CreateSolidBoundary(chamberRoot, "Wall_West", roomCenter + new Vector3(-halfW - 0.45f, 0f, 0f), new Vector2(0.9f, roomH));
+                CreateSolidBoundary(chamberRoot, "Wall_East", roomCenter + new Vector3(halfW + 0.45f, 0f, 0f), new Vector2(0.9f, roomH));
+
+                InteriorRoomController ctrl = chamberRoot.gameObject.AddComponent<InteriorRoomController>();
+                Vector2 camMin = new Vector2(roomCenter.x - (roomW * 0.5f + 1.0f), roomCenter.y - (roomH * 0.5f + 1.0f));
+                Vector2 camMax = new Vector2(roomCenter.x + (roomW * 0.5f + 1.0f), roomCenter.y + (roomH * 0.5f + 1.0f));
+                ctrl.Configure(roomKey, displayTitle, floorSurface, roomCenter + (Vector3)spawnOffsetFromCenter, camMin, camMax);
+                EditorUtility.SetDirty(ctrl);
+
+                // South exit rug portal inside room (autoTriggerOnStep + [E] fallback)
+                Vector3 exitRugPos = roomCenter + new Vector3(0f, floorBot + 0.25f, 0f);
+                GameObject exitGo = CreateTriggerZone(chamberRoot, $"Door_Exit_{roomKey}", exitRugPos, new Vector2(1.70f, 0.90f));
+                BuildingDoorPortal exitPortal = exitGo.AddComponent<BuildingDoorPortal>();
+                exitPortal.ConfigureExit(ctrl, new Vector3(outdoorReturnSpawnPos.x, outdoorReturnSpawnPos.y, 0f), $"[E] {exitPrompt}");
+                EditorUtility.SetDirty(exitPortal);
+
+                // Outdoor doorway portal placed inside 07_Interactables_And_Spawns
+                GameObject enterGo = CreateTriggerZone(outdoorInteractGroup != null ? outdoorInteractGroup : parent,
+                    $"Door_To_{roomKey}", new Vector3(outdoorDoorWorldPos.x, outdoorDoorWorldPos.y, 0f), new Vector2(1.45f, 0.95f));
+                outdoorPortal = enterGo.AddComponent<BuildingDoorPortal>();
+                outdoorPortal.ConfigureEntrance(ctrl, $"[E] {enterPrompt}", null);
+                EditorUtility.SetDirty(outdoorPortal);
+                return ctrl;
+            }
+
+            void AttachHearthAnimAndLight(
+                Transform chamberRoot, InteriorRoomController ctrl,
+                string roomKey, string displayTitle, FootstepSurface floorSurface, Vector3 spawnPos,
+                Vector2 camMin, Vector2 camMax, bool isGallery, Vector3[] gallerySlots,
+                Vector3 hearthWorldPos, Color glowCol, float intensity = 0.88f, bool spawnForgeSparks = false)
+            {
+                SpriteRenderer fSr = null;
+                _sprites.TryGetValue("int_v2_hearth_fire_0", out Sprite f0);
+                _sprites.TryGetValue("int_v2_hearth_fire_1", out Sprite f1);
+                _sprites.TryGetValue("int_v2_hearth_fire_2", out Sprite f2);
+                _sprites.TryGetValue("int_v2_hearth_fire_3", out Sprite f3);
+                if (f0 == null) _sprites.TryGetValue("int_hearth_fire_0", out f0);
+                if (f1 == null) _sprites.TryGetValue("int_hearth_fire_1", out f1);
+
+                if (f0 != null)
+                {
+                    GameObject fireGo = new GameObject("Hearth_FireAnim");
+                    fireGo.transform.SetParent(chamberRoot, false);
+                    fireGo.transform.position = hearthWorldPos;
+                    fSr = fireGo.AddComponent<SpriteRenderer>();
+                    fSr.sprite = f0;
+                    fSr.sortingLayerName = "Props_High";
+                    fSr.sortingOrder = 2;
+
+                    if (f2 != null && f3 != null)
+                    {
+                        fireGo.AddComponent<InteriorSpriteLoopAnimator>().Configure(fSr, new[] { f0, f1, f2, f3 }, 8.5f);
+                    }
+                }
+                ctrl.Configure(roomKey, displayTitle, floorSurface, spawnPos, camMin, camMax, isGallery, gallerySlots,
+                    (f2 != null && f3 != null) ? null : fSr, f0, f1);
+                EditorUtility.SetDirty(ctrl);
+
+                GameObject lgGo = new GameObject("Hearth_PointLight2D");
+                lgGo.transform.SetParent(chamberRoot, false);
+                lgGo.transform.position = hearthWorldPos + new Vector3(0f, 0.35f, 0f);
+                Light2D l2d = lgGo.AddComponent<Light2D>();
+                l2d.lightType = Light2D.LightType.Point;
+                l2d.color = glowCol;
+                l2d.intensity = intensity;
+                l2d.pointLightInnerRadius = 0.55f;
+                l2d.pointLightOuterRadius = 5.80f;
+                l2d.falloffIntensity = 0.60f;
+                l2d.gameObject.AddComponent<Light2DFlicker>().Configure(0.14f, 0.24f, 6.4f, alwaysLitFire: true);
+
+                // Cozy rising hearth embers / forge sparks (strictly StopEmittingAndClear + 9-axis TwoConstants!)
+                SpawnIndoorParticleEffect(
+                    chamberRoot,
+                    spawnForgeSparks ? "Forge_EmberSparks_PS" : "Hearth_Embers_PS",
+                    hearthWorldPos + new Vector3(0f, 0.26f, 0f),
+                    new Vector3(0.55f, 0.14f, 0f),
+                    spawnForgeSparks ? new Color(1.0f, 0.68f, 0.22f, 0.92f) : new Color(1.0f, 0.74f, 0.30f, 0.80f),
+                    spawnForgeSparks ? new Color(1.0f, 0.34f, 0.12f, 0.0f) : new Color(0.95f, 0.42f, 0.16f, 0.0f),
+                    rate: spawnForgeSparks ? 8f : 4.5f,
+                    minLife: 0.75f, maxLife: 1.55f,
+                    minSize: 0.05f, maxSize: 0.10f,
+                    velXMin: -0.18f, velXMax: 0.18f,
+                    velYMin: 0.32f, velYMax: 0.72f,
+                    sortingOrder: 6);
+            }
+
+            void PlaceWindowLightShaft(Transform chamberRoot, string objName, Vector3 windowTopWorldPos, float alpha = 0.54f, bool emeraldTint = false)
+            {
+                if (!_sprites.TryGetValue("int_v2_light_shaft", out Sprite shaftSp) || shaftSp == null) return;
+                GameObject go = new GameObject(objName);
+                go.transform.SetParent(chamberRoot, false);
+                go.transform.position = windowTopWorldPos;
+                SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = shaftSp;
+                sr.color = emeraldTint ? new Color(0.84f, 1.0f, 0.86f, alpha) : new Color(1.0f, 0.93f, 0.72f, alpha);
+                sr.sortingLayerName = "AtmosphereFX";
+                sr.sortingOrder = 2;
+                go.AddComponent<InteriorWindowLightBeam>().Configure(sr, alpha, emeraldTint);
+            }
+
+            void PlaceWallSconce(Transform chamberRoot, string objName, Vector3 worldPos, Color glowCol, float lightRadius = 3.1f)
+            {
+                _sprites.TryGetValue("int_v2_sconce_0", out Sprite s0);
+                _sprites.TryGetValue("int_v2_sconce_1", out Sprite s1);
+                GameObject go = new GameObject(objName);
+                go.transform.SetParent(chamberRoot, false);
+                go.transform.position = worldPos;
+                if (s0 != null)
+                {
+                    SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+                    sr.sprite = s0;
+                    sr.sortingLayerName = "Props_High";
+                    sr.sortingOrder = 4;
+                    if (s1 != null)
+                        go.AddComponent<InteriorSpriteLoopAnimator>().Configure(sr, new[] { s0, s1 }, 5.5f);
+                }
+                Light2D l2d = go.AddComponent<Light2D>();
+                l2d.lightType = Light2D.LightType.Point;
+                l2d.color = glowCol;
+                l2d.intensity = 0.42f;
+                l2d.pointLightInnerRadius = 0.18f;
+                l2d.pointLightOuterRadius = lightRadius;
+                l2d.falloffIntensity = 0.68f;
+                go.AddComponent<Light2DFlicker>().Configure(0.08f, 0.14f, 5.2f, alwaysLitFire: true);
+            }
+
+            void SpawnIndoorParticleEffect(
+                Transform chamberRoot, string objName, Vector3 worldPos, Vector3 boxScale,
+                Color colA, Color colB, float rate, float minLife, float maxLife,
+                float minSize, float maxSize, float velXMin, float velXMax, float velYMin, float velYMax,
+                int sortingOrder)
+            {
+                GameObject go = new GameObject(objName);
+                go.transform.SetParent(chamberRoot, false);
+                go.transform.position = worldPos;
+
+                ParticleSystem ps = go.AddComponent<ParticleSystem>();
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+                var main = ps.main;
+                main.playOnAwake = true;
+                main.loop = true;
+                main.duration = 4.0f;
+                main.startLifetime = new ParticleSystem.MinMaxCurve(minLife, maxLife);
+                main.startSpeed = new ParticleSystem.MinMaxCurve(0f, 0.04f);
+                main.startSize = new ParticleSystem.MinMaxCurve(minSize, maxSize);
+                main.startColor = new ParticleSystem.MinMaxGradient(colA);
+                main.simulationSpace = ParticleSystemSimulationSpace.World;
+                main.maxParticles = 40;
+
+                var em = ps.emission;
+                em.enabled = true;
+                em.rateOverTime = rate;
+
+                var sh = ps.shape;
+                sh.enabled = true;
+                sh.shapeType = ParticleSystemShapeType.Box;
+                sh.scale = boxScale;
+
+                // STRICT GUARDRAIL: ALL 9 VelocityOverLifetime axes on TwoConstants!
+                var vel = ps.velocityOverLifetime;
+                vel.enabled = true;
+                vel.space = ParticleSystemSimulationSpace.World;
+                vel.x = new ParticleSystem.MinMaxCurve(velXMin, velXMax);
+                vel.y = new ParticleSystem.MinMaxCurve(velYMin, velYMax);
+                vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalX = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalY = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetX = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetY = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+
+                var colLife = ps.colorOverLifetime;
+                colLife.enabled = true;
+                Gradient g = new Gradient();
+                g.SetKeys(
+                    new[] { new GradientColorKey(colA, 0f), new GradientColorKey(colB, 1f) },
+                    new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(colA.a, 0.25f), new GradientAlphaKey(0f, 1f) });
+                colLife.color = g;
+
+                ParticleSystemRenderer psr = go.GetComponent<ParticleSystemRenderer>();
+                if (psr != null)
+                {
+                    psr.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+                    psr.sortingLayerName = "AtmosphereFX";
+                    psr.sortingOrder = sortingOrder;
+                }
+            }
+
+            // -------------------------------------------------------------------------
+            // 1. BLACKSMITH INTERIOR — Lò Rèn Bram (Center X = 110, Y = 0 | 12x9u)
+            //    NO stray anvil in firebox! Rich forge clutter + unobstructed window shafts!
+            // -------------------------------------------------------------------------
+            InteriorRoomController smithRoom = BuildChamber(
+                "Blacksmith", "Lò Rèn Bram", "int_v2_room_blacksmith", new Vector3(110f, 0f, 0f),
+                12f, 9f, 2.00f, new Vector2(0f, -2.75f),
+                new Vector2(13.01f, 8.05f), new Vector2(13.01f, 7.10f),
+                "Vào Lò Rèn Bram", "Ra ngoài Làng Mộc Khê", FootstepSurface.Stone,
+                out Transform smithRoot, out BuildingDoorPortal smithOutdoorDoor);
+
+            AttachHearthAnimAndLight(
+                smithRoot, smithRoom, "Blacksmith", "Lò Rèn Bram", FootstepSurface.Stone,
+                new Vector3(110f, -2.75f, 0f), new Vector2(103.0f, -5.5f), new Vector2(117.0f, 5.5f), false, null,
+                new Vector3(110f, 2.48f, 0f), new Color(1.0f, 0.56f, 0.18f, 1f), 0.96f, spawnForgeSparks: true);
+
+            // Unobstructed window light shafts (windows at X=106.75 & X=113.25)
+            PlaceWindowLightShaft(smithRoot, "Forge_WinBeam_W", new Vector3(106.75f, 2.95f, 0f), 0.50f);
+            PlaceWindowLightShaft(smithRoot, "Forge_WinBeam_E", new Vector3(113.25f, 2.95f, 0f), 0.50f);
+            PlaceWallSconce(smithRoot, "Forge_Sconce_W", new Vector3(108.55f, 3.25f, 0f), new Color(1.0f, 0.68f, 0.28f, 1f));
+            PlaceWallSconce(smithRoot, "Forge_Sconce_E", new Vector3(111.45f, 3.25f, 0f), new Color(1.0f, 0.68f, 0.28f, 1f));
+
+            // Hero Anvil & Quench Trough Station cleanly front-right of hearth (NOT inside firepit!)
+            PlaceSprite(smithRoot, "Forge_Bellows",        "int_v2_bellows_rack",    new Vector3(108.10f,  2.10f, 0f), "Y_Sorted", 0, true, new Vector2(1.05f, 0.45f), new Vector2(0f, 0.28f));
+            PlaceSprite(smithRoot, "Forge_AnvilStation",   "int_v2_anvil_station",   new Vector3(112.95f,  1.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.25f, 0.55f), new Vector2(0f, 0.30f));
+            PlaceSprite(smithRoot, "Forge_QuenchTrough",   "int_v2_quench_trough",   new Vector3(114.65f,  1.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.95f, 0.50f), new Vector2(0f, 0.28f));
+            PlaceSprite(smithRoot, "Forge_WeaponRack_W",   "int_v2_weapon_rack",     new Vector3(105.25f,  2.20f, 0f), "Y_Sorted", 0, true, new Vector2(1.40f, 0.45f), new Vector2(0f, 0.26f));
+            PlaceSprite(smithRoot, "Forge_WeaponRack_E",   "int_v2_weapon_rack",     new Vector3(114.75f,  2.20f, 0f), "Y_Sorted", 0, true, new Vector2(1.40f, 0.45f), new Vector2(0f, 0.26f));
+            PlaceSprite(smithRoot, "Forge_Counter",        "int_v2_counter_forge",   new Vector3(110.00f,  0.22f, 0f), "Y_Sorted", 0, true, new Vector2(2.60f, 0.58f), new Vector2(0f, 0.30f));
+            PlaceSprite(smithRoot, "Forge_Workbench_W",    "int_v2_forge_workbench", new Vector3(105.80f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(1.90f, 0.62f), new Vector2(0f, 0.32f));
+            PlaceSprite(smithRoot, "Forge_OreBins_E",      "int_v2_ore_bins",        new Vector3(114.20f, -1.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.45f, 0.52f), new Vector2(0f, 0.28f));
+            PlaceSprite(smithRoot, "Forge_Crates_SW",      "int_v2_crates_barrels",  new Vector3(105.55f, -3.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.40f, 0.56f), new Vector2(0f, 0.28f));
+            PlaceSprite(smithRoot, "Forge_Crates_SE",      "int_v2_crates_barrels",  new Vector3(114.45f, -3.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.40f, 0.56f), new Vector2(0f, 0.28f));
+            SpawnIndoorParticleEffect(smithRoot, "Forge_DustMotes_PS", new Vector3(110f, -0.5f, 0f), new Vector3(9.5f, 5.5f, 0f),
+                new Color(1.0f, 0.88f, 0.62f, 0.42f), new Color(1.0f, 0.82f, 0.50f, 0f), 4f, 2.2f, 4.2f, 0.04f, 0.07f, -0.06f, 0.08f, 0.02f, 0.09f, 5);
+
+            GameObject bramObj = PlaceHubNpc(smithRoot, "NPC_Blacksmith", "npc_blacksmith", new Vector3(110.0f, 1.24f, 0f));
+            if (bramObj != null)
+            {
+                Transform talkTr = bramObj.transform.Find("TalkTrigger");
+                BoxCollider2D tCol = talkTr != null ? talkTr.GetComponent<BoxCollider2D>() : null;
+                if (tCol != null) { tCol.size = new Vector2(2.45f, 2.45f); tCol.offset = new Vector2(0f, 0.25f); }
+                smithOutdoorDoor.ConfigureEntrance(smithRoom, "[E] Vào Lò Rèn Bram", bramObj.GetComponent<VillageNpcInteractable>(), 2.15f);
+                EditorUtility.SetDirty(smithOutdoorDoor);
+            }
+
+            // -------------------------------------------------------------------------
+            // 2. APOTHECARY INTERIOR — Dược Phòng Lyra (Center X = 145, Y = 0 | 12x9u)
+            //    4-frame bubbling emerald cauldron + shelves away from sunlit windows!
+            // -------------------------------------------------------------------------
+            InteriorRoomController apothRoom = BuildChamber(
+                "Apothecary", "Dược Phòng Lyra", "int_v2_room_apothecary", new Vector3(145f, 0f, 0f),
+                12f, 9f, 2.00f, new Vector2(0f, -2.75f),
+                new Vector2(-13.80f, 2.25f), new Vector2(-13.80f, 1.35f),
+                "Vào Dược Phòng Lyra", "Ra ngoài Làng Mộc Khê", FootstepSurface.Wood,
+                out Transform apothRoot, out BuildingDoorPortal apothOutdoorDoor);
+
+            // Unobstructed emerald-warm window shafts (windows at X=142.06 & X=147.94)
+            PlaceWindowLightShaft(apothRoot, "Apoth_WinBeam_W", new Vector3(142.06f, 2.95f, 0f), 0.54f, emeraldTint: true);
+            PlaceWindowLightShaft(apothRoot, "Apoth_WinBeam_E", new Vector3(147.94f, 2.95f, 0f), 0.54f, emeraldTint: true);
+
+            // Shelves strictly positioned clear of both windows!
+            PlaceSprite(apothRoot, "Apoth_Shelf_W",        "int_v2_apoth_shelf",     new Vector3(140.25f,  2.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(apothRoot, "Apoth_Shelf_C",        "int_v2_apoth_shelf",     new Vector3(145.00f,  2.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(apothRoot, "Apoth_Shelf_E",        "int_v2_apoth_shelf",     new Vector3(149.75f,  2.35f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(apothRoot, "Apoth_HangingHerbs_L", "int_v2_hanging_herbs",   new Vector3(143.55f,  3.45f, 0f), "Props_High", 5, false);
+            PlaceSprite(apothRoot, "Apoth_HangingHerbs_R", "int_v2_hanging_herbs",   new Vector3(146.45f,  3.45f, 0f), "Props_High", 5, false);
+            PlaceSprite(apothRoot, "Apoth_Counter",        "int_v2_counter_apoth",   new Vector3(145.90f,  0.22f, 0f), "Y_Sorted", 0, true, new Vector2(2.60f, 0.58f), new Vector2(0f, 0.30f));
+
+            // 4-frame animated bubbling emerald cauldron + mint steam motes + soft emerald PointLight2D!
+            GameObject cauldronGo = PlaceSprite(apothRoot, "Apoth_Cauldron", "int_v2_cauldron_0",
+                new Vector3(141.45f, 0.20f, 0f), "Y_Sorted", 0, true, new Vector2(1.18f, 0.56f), new Vector2(0f, 0.30f));
+            if (cauldronGo != null)
+            {
+                SpriteRenderer cSr = cauldronGo.GetComponent<SpriteRenderer>();
+                _sprites.TryGetValue("int_v2_cauldron_0", out Sprite c0);
+                _sprites.TryGetValue("int_v2_cauldron_1", out Sprite c1);
+                _sprites.TryGetValue("int_v2_cauldron_2", out Sprite c2);
+                _sprites.TryGetValue("int_v2_cauldron_3", out Sprite c3);
+                if (cSr != null && c0 != null && c1 != null && c2 != null && c3 != null)
+                    cauldronGo.AddComponent<InteriorSpriteLoopAnimator>().Configure(cSr, new[] { c0, c1, c2, c3 }, 6.0f);
+
+                GameObject cLightGo = new GameObject("Cauldron_PointLight2D");
+                cLightGo.transform.SetParent(cauldronGo.transform, false);
+                cLightGo.transform.localPosition = new Vector3(0f, 0.65f, 0f);
+                Light2D cl = cLightGo.AddComponent<Light2D>();
+                cl.lightType = Light2D.LightType.Point;
+                cl.color = new Color(0.42f, 0.96f, 0.72f, 1f);
+                cl.intensity = 0.92f;
+                cl.pointLightInnerRadius = 0.38f;
+                cl.pointLightOuterRadius = 4.90f;
+                cl.gameObject.AddComponent<Light2DFlicker>().Configure(0.10f, 0.20f, 4.4f, alwaysLitFire: true);
+
+                SpawnIndoorParticleEffect(apothRoot, "Cauldron_Steam_PS", new Vector3(141.45f, 0.98f, 0f), new Vector3(0.46f, 0.12f, 0f),
+                    new Color(0.56f, 1.0f, 0.78f, 0.68f), new Color(0.84f, 1.0f, 0.92f, 0f), 6.5f, 0.9f, 1.8f, 0.08f, 0.15f, -0.10f, 0.10f, 0.25f, 0.52f, 6);
+            }
+
+            PlaceSprite(apothRoot, "Apoth_HerbTable_SW",   "int_v2_herb_table",      new Vector3(141.35f, -2.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.90f, 0.62f), new Vector2(0f, 0.32f));
+            PlaceSprite(apothRoot, "Apoth_Crates_SE",      "int_v2_crates_barrels",  new Vector3(149.45f, -3.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.40f, 0.54f), new Vector2(0f, 0.28f));
+            PlaceSprite(apothRoot, "Apoth_Fern_E",         "int_v2_potted_fern",     new Vector3(149.75f, -0.75f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceSprite(apothRoot, "Apoth_Fern_DoorW",     "int_v2_potted_fern",     new Vector3(143.35f, -3.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceSprite(apothRoot, "Apoth_Fern_DoorE",     "int_v2_potted_fern",     new Vector3(146.65f, -3.85f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            SpawnIndoorParticleEffect(apothRoot, "Apoth_PollenMotes_PS", new Vector3(145f, -0.5f, 0f), new Vector3(9.5f, 5.5f, 0f),
+                new Color(0.76f, 1.0f, 0.78f, 0.48f), new Color(1.0f, 0.94f, 0.68f, 0f), 4.5f, 2.5f, 4.5f, 0.04f, 0.07f, -0.07f, 0.07f, 0.02f, 0.09f, 5);
+
+            GameObject lyraObj = PlaceHubNpc(apothRoot, "NPC_Alchemist", "npc_alchemist", new Vector3(145.9f, 1.24f, 0f));
+            if (lyraObj != null)
+            {
+                Transform talkTr = lyraObj.transform.Find("TalkTrigger");
+                BoxCollider2D tCol = talkTr != null ? talkTr.GetComponent<BoxCollider2D>() : null;
+                if (tCol != null) { tCol.size = new Vector2(2.45f, 2.45f); tCol.offset = new Vector2(0f, 0.25f); }
+                apothOutdoorDoor.ConfigureEntrance(apothRoom, "[E] Vào Dược Phòng Lyra", lyraObj.GetComponent<VillageNpcInteractable>(), 2.15f);
+                EditorUtility.SetDirty(apothOutdoorDoor);
+            }
+
+            // -------------------------------------------------------------------------
+            // 3. TAVERN / INN INTERIOR — Quán Trọ Oak & Hearth (Center X = 180, Y = 0 | 15x10u)
+            //    FIXED: ZERO window light from bookshelf! Cozy SE partitioned Guest-Room Nook!
+            // -------------------------------------------------------------------------
+            InteriorRoomController innRoom = BuildChamber(
+                "Inn", "Quán Trọ Oak & Hearth", "int_v2_room_inn", new Vector3(180f, 0f, 0f),
+                15f, 10f, 2.00f, new Vector2(0f, -3.20f),
+                new Vector2(7.25f, 5.80f), new Vector2(7.25f, 4.88f),
+                "Vào Quán Trọ Oak & Hearth", "Ra ngoài Làng Mộc Khê", FootstepSurface.Wood,
+                out Transform innRoot, out BuildingDoorPortal innOutdoorDoor);
+
+            AttachHearthAnimAndLight(
+                innRoot, innRoom, "Inn", "Quán Trọ Oak & Hearth", FootstepSurface.Wood,
+                new Vector3(180f, -3.20f, 0f), new Vector2(171.5f, -6.0f), new Vector2(188.5f, 6.0f), false, null,
+                new Vector3(175.25f, 2.98f, 0f), new Color(1.0f, 0.66f, 0.26f, 1f), 0.94f);
+
+            // Strictly unobstructed windows at X=178.06 and X=184.94! (Drinks shelf sits cleanly between at X=181.65!)
+            PlaceWindowLightShaft(innRoot, "Inn_WinBeam_W", new Vector3(178.06f, 3.45f, 0f), 0.56f);
+            PlaceWindowLightShaft(innRoot, "Inn_WinBeam_E", new Vector3(184.94f, 3.45f, 0f), 0.56f);
+            PlaceWallSconce(innRoot, "Inn_Sconce_W", new Vector3(173.45f, 3.70f, 0f), new Color(1.0f, 0.72f, 0.32f, 1f));
+            PlaceWallSconce(innRoot, "Inn_Sconce_C", new Vector3(179.95f, 3.70f, 0f), new Color(1.0f, 0.72f, 0.32f, 1f));
+
+            // Bar Counter (Maren at 182.2, 1.70) + Back-Bar Drinks Shelf (strictly between windows!) + 2F Staircase
+            PlaceSprite(innRoot, "Inn_BarDrinksShelf",  "int_v2_bar_drinks_shelf", new Vector3(181.65f,  2.80f, 0f), "Y_Sorted", 0, true, new Vector2(1.90f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(innRoot, "Inn_BarCounter",      "int_v2_counter_bar",      new Vector3(182.20f,  0.65f, 0f), "Y_Sorted", 0, true, new Vector2(3.10f, 0.60f), new Vector2(0f, 0.30f));
+            PlaceSprite(innRoot, "Inn_Staircase_2F",    "int_v2_staircase_2f",     new Vector3(186.30f,  2.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.30f, 1.55f), new Vector2(0f, 0.85f));
+
+            // Lively Dining Hall: 3 rich tables w/ chairs, mugs, stew, candles + stacked ale kegs!
+            PlaceSprite(innRoot, "Inn_AleKegs_W",       "int_v2_tavern_kegs",      new Vector3(173.85f,  0.15f, 0f), "Y_Sorted", 0, true, new Vector2(1.65f, 0.56f), new Vector2(0f, 0.28f));
+            PlaceSprite(innRoot, "Inn_Dining_W",        "int_v2_tavern_table_full",new Vector3(175.35f, -1.95f, 0f), "Y_Sorted", 0, true, new Vector2(2.15f, 0.72f), new Vector2(0f, 0.38f));
+            PlaceSprite(innRoot, "Inn_Dining_C",        "int_v2_tavern_table_full",new Vector3(179.85f, -1.55f, 0f), "Y_Sorted", 0, true, new Vector2(2.15f, 0.72f), new Vector2(0f, 0.38f));
+            PlaceSprite(innRoot, "Inn_Dining_SW",       "int_v2_tavern_table_full",new Vector3(175.40f, -4.05f, 0f), "Y_Sorted", 0, true, new Vector2(2.15f, 0.72f), new Vector2(0f, 0.38f));
+            PlaceSprite(innRoot, "Inn_Fern_DoorW",      "int_v2_potted_fern",      new Vector3(178.15f, -4.35f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+
+            // Cozy SE Guest-Room Nook separated cleanly by timber privacy partition (bed NEVER wedged behind counter!)
+            PlaceSprite(innRoot, "Inn_Partition_N",     "int_v2_timber_partition", new Vector3(183.15f, -2.00f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 1.35f), new Vector2(0f, 0.65f));
+            PlaceSprite(innRoot, "Inn_Partition_S",     "int_v2_timber_partition", new Vector3(183.15f, -4.05f, 0f), "Y_Sorted", 0, true, new Vector2(0.32f, 1.35f), new Vector2(0f, 0.65f));
+            PlaceSprite(innRoot, "Inn_GuestBed_SE",     "int_v2_guest_bed",        new Vector3(185.75f, -3.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.55f, 1.35f), new Vector2(0f, 0.68f));
+            PlaceSprite(innRoot, "Inn_GuestFern_SE",    "int_v2_potted_fern",      new Vector3(186.35f, -1.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceWallSconce(innRoot, "Inn_GuestCandleGlow", new Vector3(186.35f, -2.65f, 0f), new Color(1.0f, 0.78f, 0.38f, 1f), lightRadius: 2.8f);
+            SpawnIndoorParticleEffect(innRoot, "Inn_DustMotes_PS", new Vector3(180f, -0.5f, 0f), new Vector3(12f, 6.5f, 0f),
+                new Color(1.0f, 0.92f, 0.68f, 0.44f), new Color(1.0f, 0.85f, 0.56f, 0f), 5f, 2.4f, 4.4f, 0.04f, 0.07f, -0.06f, 0.08f, 0.02f, 0.08f, 5);
+
+            GameObject marenObj = PlaceHubNpc(innRoot, "NPC_Innkeeper", "npc_innkeeper", new Vector3(182.2f, 1.70f, 0f));
+            if (marenObj != null)
+            {
+                Transform talkTr = marenObj.transform.Find("TalkTrigger");
+                BoxCollider2D tCol = talkTr != null ? talkTr.GetComponent<BoxCollider2D>() : null;
+                if (tCol != null) { tCol.size = new Vector2(2.45f, 2.45f); tCol.offset = new Vector2(0f, 0.25f); }
+                innOutdoorDoor.ConfigureEntrance(innRoom, "[E] Vào Quán Trọ Oak & Hearth", marenObj.GetComponent<VillageNpcInteractable>(), 2.40f);
+                EditorUtility.SetDirty(innOutdoorDoor);
+            }
+
+            // -------------------------------------------------------------------------
+            // 4. ELDER HALL & ANCIENT LIBRARY (Center X = 215, Y = 0 | 16x11u)
+            //    Grand 2-zone hall + velvet artifact exhibition tables + unobstructed windows!
+            // -------------------------------------------------------------------------
+            InteriorRoomController elderRoom = BuildChamber(
+                "ElderHall", "Sảnh Trưởng Làng Elen", "int_v2_room_elder_hall", new Vector3(215f, 0f, 0f),
+                16f, 11f, 2.00f, new Vector2(0f, -3.65f),
+                new Vector2(-7.25f, 5.80f), new Vector2(-7.25f, 4.88f),
+                "Vào Sảnh Trưởng Làng Elen", "Ra ngoài Làng Mộc Khê", FootstepSurface.Wood,
+                out Transform elderRoot, out BuildingDoorPortal elderOutdoorDoor);
+
+            // 6 artifact cushions centered directly on the 2 royal-velvet museum display tables!
+            Vector3[] elderGallerySlots =
+            {
+                new Vector3(209.60f,  1.60f, 0f),
+                new Vector3(210.20f,  1.60f, 0f),
+                new Vector3(210.80f,  1.60f, 0f),
+                new Vector3(209.60f, -0.95f, 0f),
+                new Vector3(210.20f, -0.95f, 0f),
+                new Vector3(210.80f, -0.95f, 0f),
+            };
+
+            AttachHearthAnimAndLight(
+                elderRoot, elderRoom, "ElderHall", "Sảnh Trưởng Làng Elen", FootstepSurface.Wood,
+                new Vector3(215f, -3.65f, 0f), new Vector2(206.0f, -6.5f), new Vector2(224.0f, 6.5f), true, elderGallerySlots,
+                new Vector3(220.50f, 3.48f, 0f), new Color(1.0f, 0.72f, 0.32f, 1f), 0.92f);
+
+            // Tall sunlit unobstructed windows at X=213.72 and X=217.50!
+            PlaceWindowLightShaft(elderRoot, "Elder_WinBeam_W", new Vector3(213.72f, 3.95f, 0f), 0.56f);
+            PlaceWindowLightShaft(elderRoot, "Elder_WinBeam_E", new Vector3(217.50f, 3.95f, 0f), 0.56f);
+            PlaceWallSconce(elderRoot, "Elder_Sconce_W", new Vector3(215.65f, 4.10f, 0f), new Color(1.0f, 0.78f, 0.38f, 1f));
+            PlaceWallSconce(elderRoot, "Elder_Sconce_E", new Vector3(219.05f, 4.10f, 0f), new Color(1.0f, 0.78f, 0.38f, 1f));
+
+            // Floor-to-ceiling Mahogany Library Shelves strictly west of left window (X=208.5..212.1)
+            PlaceSprite(elderRoot, "Elder_Bookshelf_1", "int_v2_library_shelf", new Vector3(208.55f, 3.30f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(elderRoot, "Elder_Bookshelf_2", "int_v2_library_shelf", new Vector3(210.35f, 3.30f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(elderRoot, "Elder_Bookshelf_3", "int_v2_library_shelf", new Vector3(212.15f, 3.30f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+
+            // Royal-velvet Museum Exhibition Tables showcasing discovered Lore Scrolls & Relics!
+            PlaceSprite(elderRoot, "Elder_DisplayTable_North", "int_v2_display_table_velvet", new Vector3(210.20f,  0.90f, 0f), "Y_Sorted", 0, true, new Vector2(2.15f, 0.68f), new Vector2(0f, 0.34f));
+            PlaceSprite(elderRoot, "Elder_DisplayTable_South", "int_v2_display_table_velvet", new Vector3(210.20f, -1.65f, 0f), "Y_Sorted", 0, true, new Vector2(2.15f, 0.68f), new Vector2(0f, 0.34f));
+            PlaceSprite(elderRoot, "Elder_StudyTable_SW",      "int_v2_herb_table",           new Vector3(209.15f, -4.05f, 0f), "Y_Sorted", 0, true, new Vector2(1.90f, 0.62f), new Vector2(0f, 0.32f));
+
+            // East Council Lectern & Desk (Elder Elen at 219.20, 1.68) + Side Library + Potted Palms/Ferns
+            PlaceSprite(elderRoot, "Elder_Counter",            "int_v2_counter_elder",        new Vector3(219.20f,  0.65f, 0f), "Y_Sorted", 0, true, new Vector2(2.60f, 0.58f), new Vector2(0f, 0.30f));
+            PlaceSprite(elderRoot, "Elder_Bookshelf_SE",       "int_v2_library_shelf",        new Vector3(221.35f, -2.55f, 0f), "Y_Sorted", 0, true, new Vector2(1.48f, 0.48f), new Vector2(0f, 0.26f));
+            PlaceSprite(elderRoot, "Elder_Fern_DoorW",         "int_v2_potted_fern",          new Vector3(212.85f, -4.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceSprite(elderRoot, "Elder_Fern_DoorE",         "int_v2_potted_fern",          new Vector3(217.15f, -4.65f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceSprite(elderRoot, "Elder_Fern_NW",            "int_v2_potted_fern",          new Vector3(208.05f,  1.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            PlaceSprite(elderRoot, "Elder_Fern_NE",            "int_v2_potted_fern",          new Vector3(221.85f,  1.25f, 0f), "Y_Sorted", 0, true, new Vector2(0.56f, 0.34f), new Vector2(0f, 0.20f));
+            SpawnIndoorParticleEffect(elderRoot, "Elder_DustMotes_PS", new Vector3(215f, -0.5f, 0f), new Vector3(13f, 7.2f, 0f),
+                new Color(1.0f, 0.94f, 0.72f, 0.46f), new Color(0.95f, 0.86f, 0.56f, 0f), 5.5f, 2.5f, 4.6f, 0.04f, 0.07f, -0.05f, 0.06f, 0.02f, 0.08f, 5);
+
+            GameObject elenObj = PlaceHubNpc(elderRoot, "NPC_ElderElen", "npc_elder_elen", new Vector3(219.2f, 1.68f, 0f));
+            if (elenObj != null)
+            {
+                Transform talkTr = elenObj.transform.Find("TalkTrigger");
+                BoxCollider2D tCol = talkTr != null ? talkTr.GetComponent<BoxCollider2D>() : null;
+                if (tCol != null) { tCol.size = new Vector2(2.45f, 2.45f); tCol.offset = new Vector2(0f, 0.25f); }
+                elderOutdoorDoor.ConfigureEntrance(elderRoom, "[E] Vào Sảnh Trưởng Làng Elen", elenObj.GetComponent<VillageNpcInteractable>(), 2.40f);
+                EditorUtility.SetDirty(elderOutdoorDoor);
+            }
+
+            // -------------------------------------------------------------------------
+            // 5. LOCKED-DOOR INTERACTABLES ON ALL 7 NON-ENTERABLE VILLAGE BUILDINGS
+            // -------------------------------------------------------------------------
+            Transform lockedDoorParent = outdoorInteractGroup != null ? outdoorInteractGroup : parent;
+            (string name, Vector2 pos, string msg)[] lockedDoors =
+            {
+                ("LockedDoor_House_Tudor_NW",  new Vector2(-13.00f,   8.20f), "Cửa đã khóa — chủ nhà đang đi vắng."),
+                ("LockedDoor_WizardTower_W",   new Vector2(-17.45f,   6.65f), "Tháp Pháp Sư đang đóng kín — không có tiếng hồi đáp."),
+                ("LockedDoor_Windmill_SW",     new Vector2(-17.85f,  -6.05f), "Cửa Cối Xay Gió đang khóa chốt bảo trì."),
+                ("LockedDoor_House_Thatch_SW", new Vector2(-11.10f,  -5.85f), "Cửa đã khóa — chủ nhà đang ra đồng làm việc."),
+                ("LockedDoor_House_Dormer_SW", new Vector2(-14.15f, -10.75f), "Cửa đã khóa — bên trong yên ắng không một tiếng động."),
+                ("LockedDoor_House_Cottage_SE",new Vector2(  9.65f,  -5.85f), "Cửa đã khóa — chủ nhà đang đi vắng."),
+                ("LockedDoor_Barn_Red_SE",     new Vector2( 16.25f,  -5.85f), "Kho nông cụ và thóc lúa đang khóa kín."),
+            };
+            for (int i = 0; i < lockedDoors.Length; i++)
+            {
+                GameObject ldGo = CreateTriggerZone(lockedDoorParent, lockedDoors[i].name,
+                    new Vector3(lockedDoors[i].pos.x, lockedDoors[i].pos.y, 0f), new Vector2(1.45f, 1.00f));
+                LockedDoorInteractable ld = ldGo.AddComponent<LockedDoorInteractable>();
+                ld.Configure(lockedDoors[i].msg, "[E] Cửa bị khóa", 1.55f, 0.95f);
+                EditorUtility.SetDirty(ld);
+            }
         }
 
         private static void EnsurePineExtrasSliced()
@@ -2710,7 +3399,7 @@ namespace ThungLungVanMoc.EditorTools
                     bodySR = fSr,
                     shadowSR = shSr,
                     frame0 = sp0,
-                    frame1 = sp1 ?? sp0,
+                    frame1 = sp1 != null ? sp1 : sp0,
                     localCenter = fs.center,
                     localRadii = fs.radii,
                     angularSpeed = fs.speed,
@@ -2964,7 +3653,7 @@ namespace ThungLungVanMoc.EditorTools
                     bodySR = fSr,
                     shadowSR = shSr,
                     frame0 = sp0,
-                    frame1 = sp1 ?? sp0,
+                    frame1 = sp1 != null ? sp1 : sp0,
                     localCenter = fs.center,
                     localRadii = fs.radii,
                     angularSpeed = fs.speed,

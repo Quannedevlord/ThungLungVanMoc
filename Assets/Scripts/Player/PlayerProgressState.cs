@@ -14,13 +14,31 @@ namespace ThungLungVanMoc.Player
 
     /// <summary>
     /// Luu trang thai tien trinh choi &amp; chi so sinh ton/chien dau xuyen suot cac Scene (Map 1A <-> 1B <-> 1C <-> 1D).
-    /// - Khong tu hoi HP thu dong (chi hoi qua HP Orb / RestoreFull / ResetAfterDeath).
-    /// - Hai ngan diem doc lap: unspentSkillPoints (+1/level) &amp; unspentTalentPoints (+1/level) -> Lv 30 = 29 + 29.
-    /// - 5 Active Skills &amp; 6 Passive Talents (maxRank = 5), Upgrade / Refund / Equip vao 3+3 o (san sang cho Phase 2).
+    /// - Khong tu hoi HP thu dong (chi hoi qua HP Orb / Binh Mau / RestoreFull / ResetAfterDeath).
+    /// - Hai ngan diem doc lap: unspentSkillPoints (+1/level) &amp; unspentTalentPoints (+1/level) -> Lv 50 cap (5 chuong).
+    /// - Quan ly Vang, Tui Do, Trang Bi (Bo Giap + PK1 + PK2), Kiem Co (+0..+10), Buff Thuoc/Thuc An, va Quick-Slot Thuoc.
     /// </summary>
     public sealed class PlayerProgressState : MonoBehaviour
     {
         public const int MaxSkillRank = 5;
+        public const int MaxAncientSwordLevel = 10;
+        public const int MaxPotionPouchTier = 5;
+        public const int MaxUnlockedPotionPouchTierCh1 = 2;
+        public const int FixedFoodCarryCap = 5;
+        public const int DefaultMaxLevel = 50;
+
+        private static readonly int[] AncientSwordAtkTable = { 0, 8, 18, 28, 39, 51, 64, 78, 93, 109, 126 };
+
+        // [tier] => { con_hp_potion_1, con_stamina_potion_1, con_atk_tonic, con_ward_tonic }
+        private static readonly int[,] PotionCapTable =
+        {
+            { 3, 3, 2, 2 }, // Tier 0 (Default)
+            { 4, 4, 3, 3 }, // Tier 1 (Ch.1 Early)
+            { 5, 5, 3, 3 }, // Tier 2 (Ch.1 Late)
+            { 6, 6, 4, 4 }, // Tier 3 (Ch.2)
+            { 7, 7, 5, 5 }, // Tier 4 (Ch.3-4)
+            { 8, 8, 6, 6 }  // Tier 5 (Ch.5)
+        };
 
         public static readonly string[] ActiveSkillIds =
         {
@@ -73,7 +91,7 @@ namespace ThungLungVanMoc.Player
         [SerializeField] private float exhaustRecoverThreshold = 20f;
 
         [Header("Hard Level Cap & Per-Level Scaling")]
-        [SerializeField] private int maxLevel = 30;
+        [SerializeField] private int maxLevel = DefaultMaxLevel;
         [SerializeField] private int baseAtkPerLevel = 1;
         [SerializeField] private int baseMaxHpPerLevel = 5;
         [SerializeField] private float expBaseRequired = 100f;
@@ -112,11 +130,61 @@ namespace ThungLungVanMoc.Player
         private string _lastCheckpointId = CheckpointManager.VillageCheckpointId;
         private readonly HashSet<string> _unlockedCheckpointIds = new HashSet<string>();
         private readonly HashSet<string> _defeatedBossIds = new HashSet<string>();
+        private readonly HashSet<string> _openedChestIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _defeatedMiniBossIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _discoveredLoreIds = new HashSet<string>(StringComparer.Ordinal);
+        private bool _villageWellSecretClaimed;
         private readonly Dictionary<string, int> _skillRanks = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly string[] _equippedActiveSkillIds = { "", "", "" };
         private readonly string[] _equippedPassiveTalentIds = { "", "", "" };
 
+        // Economy, Inventory, Equipment, Ancient Sword & Buffs (Phase 1)
+        private int _gold;
+        private int _ancientSwordLevel;
+        private int _potionPouchTier;
+        private float _totalPlaySeconds;
+        private bool _bossMap1DCoreGranted;
+        private bool _bossMap1DShardGranted;
+        private bool _starterItemsGranted;
+        private readonly List<ItemStackSave> _inventory = new List<ItemStackSave>();
+        private string _equippedArmorSetId = string.Empty;
+        private string _equippedAccessory1Id = string.Empty;
+        private string _equippedAccessory2Id = string.Empty;
+        private string _quickSlotItemId = string.Empty;
+        private ActiveBuffState _activePotionBuff;
+        private ActiveBuffState _activeFoodBuff;
+        private readonly Dictionary<string, float> _consumableCooldowns = new Dictionary<string, float>(StringComparer.Ordinal);
+        private readonly Dictionary<string, float> _consumableMaxCooldowns = new Dictionary<string, float>(StringComparer.Ordinal);
+
+        // Derived flat gear & buff contributions (reset every RecalculateTalentModifiers — zero drift!)
+        private int _gearMaxHp;
+        private float _gearMaxStamina;
+        private float _gearStaminaRegen;
+        private int _gearAtk;
+        private float _buffStaminaRegenPct;
+        private float _buffGoldGainPct;
+        private float _baseStaminaRegenRuntime;
+        private bool _initializedRuntime;
+
+        public string PendingCatchupLootToast { get; set; }
+
         public bool HasSword { get; private set; }
+        public bool Map1BCleared { get; private set; }
+        public bool Map1CMiraDiaryFound { get; private set; }
+        private readonly bool[] _map1cSealsBroken = new bool[4];
+        public bool Map1CAllSealsBroken { get; private set; }
+        public bool Map1CNorthGateCutscenePlayed { get; private set; }
+        public bool Chapter1Cleared { get; private set; }
+        public bool BossMap1DDefeated => IsBossDefeated("boss_guardian_map1d") || Chapter1Cleared;
+        public int Map1CBrokenSealCount
+        {
+            get
+            {
+                int c = 0;
+                for (int i = 0; i < 4; i++) if (_map1cSealsBroken[i]) c++;
+                return c;
+            }
+        }
         public Sprite UnlockedWeaponSprite { get; private set; }
         public Sprite UnlockedSlashFxSprite { get; private set; }
         public string PendingSpawnMarker { get; set; }
@@ -128,9 +196,33 @@ namespace ThungLungVanMoc.Player
         public string LastCheckpointId => _lastCheckpointId;
         public IReadOnlyCollection<string> UnlockedCheckpointIds => _unlockedCheckpointIds;
         public IReadOnlyCollection<string> DefeatedBossIds => _defeatedBossIds;
+        public IReadOnlyCollection<string> OpenedChestIds => _openedChestIds;
+        public IReadOnlyCollection<string> DefeatedMiniBossIds => _defeatedMiniBossIds;
+        public IReadOnlyCollection<string> DiscoveredLoreIds => _discoveredLoreIds;
+        public bool VillageWellSecretClaimed => _villageWellSecretClaimed;
+        public int OpenedChestCount => _openedChestIds.Count;
+        public int DefeatedMiniBossCount => _defeatedMiniBossIds.Count;
+        public int DiscoveredLoreCount => _discoveredLoreIds.Count;
         public string[] EquippedActiveSkillIds => _equippedActiveSkillIds;
         public string[] EquippedPassiveTalentIds => _equippedPassiveTalentIds;
         public int DefeatedMonsters { get; private set; }
+
+        // Economy & Gear Readouts
+        public int Gold => _gold;
+        public int AncientSwordLevel => Mathf.Clamp(_ancientSwordLevel, 0, MaxAncientSwordLevel);
+        public int AncientSwordBonusAtk => GetAncientSwordBonusAtk(_ancientSwordLevel);
+        public int PotionPouchTier => Mathf.Clamp(_potionPouchTier, 0, MaxPotionPouchTier);
+        public float TotalPlaySeconds => Mathf.Max(0f, _totalPlaySeconds);
+        public IReadOnlyList<ItemStackSave> InventoryItems => _inventory;
+        public string EquippedArmorSetId => _equippedArmorSetId;
+        public string EquippedAccessory1Id => _equippedAccessory1Id;
+        public string EquippedAccessory2Id => _equippedAccessory2Id;
+        public string QuickSlotItemId => _quickSlotItemId;
+        public ActiveBuffState ActivePotionBuff => _activePotionBuff;
+        public ActiveBuffState ActiveFoodBuff => _activeFoodBuff;
+        public float BonusGoldGainPercent => Mathf.Max(0f, _buffGoldGainPct);
+        public bool BossMap1DCoreGranted => _bossMap1DCoreGranted;
+        public bool BossMap1DShardGranted => _bossMap1DShardGranted;
 
         // Level & Dual Point Pools
         public int Level => _level;
@@ -147,12 +239,12 @@ namespace ThungLungVanMoc.Player
         public int CurrentHp => _currentHp;
         public bool IsDead => _currentHp <= 0;
 
-        // Stamina (includes equipped Bình Tâm bonuses)
-        public float MaxStamina => Mathf.Max(1f, maxStamina + Mathf.Max(0f, bonusMaxStamina));
+        // Stamina (includes equipped Bình Tâm bonuses + gear + Trà Mộc Khê regen multiplier)
+        public float MaxStamina => Mathf.Max(1f, maxStamina + Mathf.Max(0f, bonusMaxStamina) + Mathf.Max(0f, _gearMaxStamina));
         public float CurrentStamina => _currentStamina;
         public float RollStaminaCost => Mathf.Max(0f, rollStaminaCost);
         public float SprintStaminaPerSec => Mathf.Max(0f, sprintStaminaPerSec);
-        public float StaminaRegenPerSec => Mathf.Max(0f, staminaRegenPerSec + Mathf.Max(0f, bonusStaminaRegenPerSec));
+        public float StaminaRegenPerSec => Mathf.Max(0f, (staminaRegenPerSec + Mathf.Max(0f, bonusStaminaRegenPerSec) + Mathf.Max(0f, _gearStaminaRegen)) * (1f + Mathf.Max(0f, _buffStaminaRegenPct)));
         public float ExhaustRecoverThreshold => Mathf.Clamp(exhaustRecoverThreshold, 1f, MaxStamina);
         public bool IsExhausted => _isExhausted;
 
@@ -180,6 +272,7 @@ namespace ThungLungVanMoc.Player
 
         public event Action OnSwordAcquired;
         public event Action OnStatsChanged;
+        public event Action OnInventoryChanged;
         public event Action OnStaminaDenied;
         public event Action<int> OnLevelUp;
 
@@ -208,24 +301,89 @@ namespace ThungLungVanMoc.Player
             _unlockedCheckpointIds.Add(CheckpointManager.VillageCheckpointId);
             _lastCheckpointId = CheckpointManager.VillageCheckpointId;
 
-            if (!SaveSystem.SuppressAutoLoadOnAwake)
+            if (!SaveSystem.SuppressAutoLoadOnAwake && SaveSystem.HasAnySave())
             {
                 SaveSystem.TryLoadInto(this);
             }
+            else
+            {
+                GrantStarterPackIfNeeded();
+            }
             RecalculateTalentModifiers();
+            _currentHp = Mathf.Clamp(_currentHp > 0 ? _currentHp : MaxHP, 1, MaxHP);
+            _currentStamina = Mathf.Clamp(_currentStamina > 0f ? _currentStamina : MaxStamina, 0f, MaxStamina);
+            _initializedRuntime = true;
         }
 
         private void Update()
         {
+            float dt = Time.deltaTime;
+            if (dt > 0f && Time.timeScale > 0.001f && GameSaveSystem.IsGameplayScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name))
+            {
+                _totalPlaySeconds += dt;
+            }
+
+            // Tick consumable cooldowns (pauses cleanly when Time.timeScale == 0f)
+            if (_consumableCooldowns.Count > 0 && dt > 0f)
+            {
+                List<string> expired = null;
+                List<string> keys = new List<string>(_consumableCooldowns.Keys);
+                for (int i = 0; i < keys.Count; i++)
+                {
+                    string k = keys[i];
+                    float next = _consumableCooldowns[k] - dt;
+                    if (next <= 0f)
+                    {
+                        if (expired == null) expired = new List<string>();
+                        expired.Add(k);
+                    }
+                    else
+                    {
+                        _consumableCooldowns[k] = next;
+                    }
+                }
+                if (expired != null)
+                {
+                    for (int i = 0; i < expired.Count; i++)
+                        _consumableCooldowns.Remove(expired[i]);
+                }
+            }
+
+            // Tick independent Potion Buff & Food Buff slots
+            bool buffChanged = false;
+            if (_activePotionBuff.IsActive && dt > 0f)
+            {
+                _activePotionBuff.remaining -= dt;
+                if (_activePotionBuff.remaining <= 0f)
+                {
+                    _activePotionBuff.Clear();
+                    buffChanged = true;
+                }
+            }
+            if (_activeFoodBuff.IsActive && dt > 0f)
+            {
+                _activeFoodBuff.remaining -= dt;
+                if (_activeFoodBuff.remaining <= 0f)
+                {
+                    _activeFoodBuff.Clear();
+                    buffChanged = true;
+                }
+            }
+            if (buffChanged)
+            {
+                RecalculateTalentModifiers();
+                OnStatsChanged?.Invoke();
+            }
+
             if (_staminaRegenDelayTimer > 0f)
             {
-                _staminaRegenDelayTimer = Mathf.Max(0f, _staminaRegenDelayTimer - Time.deltaTime);
+                _staminaRegenDelayTimer = Mathf.Max(0f, _staminaRegenDelayTimer - dt);
                 return;
             }
 
             if (_currentStamina < MaxStamina)
             {
-                _currentStamina = Mathf.Min(MaxStamina, _currentStamina + StaminaRegenPerSec * Time.deltaTime);
+                _currentStamina = Mathf.Min(MaxStamina, _currentStamina + StaminaRegenPerSec * dt);
                 if (_isExhausted && _currentStamina >= ExhaustRecoverThreshold)
                 {
                     _isExhausted = false;
@@ -234,10 +392,18 @@ namespace ThungLungVanMoc.Player
             }
         }
 
+        public static int GetAncientSwordBonusAtk(int swordLevel)
+        {
+            int idx = Mathf.Clamp(swordLevel, 0, MaxAncientSwordLevel);
+            if (idx < AncientSwordAtkTable.Length) return AncientSwordAtkTable[idx];
+            return AncientSwordAtkTable[AncientSwordAtkTable.Length - 1];
+        }
+
         public float ComputeBaseAttack(int overrideBaseAtk)
         {
             int effectiveBase = overrideBaseAtk > 0 ? overrideBaseAtk : baseAtk;
-            float scaled = effectiveBase + (Mathf.Clamp(_level, 1, MaxLevel) - 1) * baseAtkPerLevel;
+            float scaled = effectiveBase + (Mathf.Clamp(_level, 1, MaxLevel) - 1) * baseAtkPerLevel
+                           + GetAncientSwordBonusAtk(_ancientSwordLevel) + _gearAtk;
             return Mathf.Max(1f, scaled * Mathf.Max(0.1f, 1f + bonusAtkPercent));
         }
 
@@ -303,25 +469,55 @@ namespace ThungLungVanMoc.Player
             return true;
         }
 
-        public bool RefundSkill(string id)
+        public int GetSingleRankRefundCost()
         {
-            if (!CanRefundSkill(id)) return false;
-            int nextRank = GetSkillRank(id) - 1;
-            _skillRanks[id] = nextRank;
-            if (IsActiveSkillId(id)) _unspentSkillPoints++;
+            if (_level <= 10) return 15;
+            if (_level <= 20) return 20;
+            if (_level <= 35) return 25;
+            return 30;
+        }
+
+        public bool TryRefundSingleSkillRank(string skillId, out string errorMsg)
+        {
+            errorMsg = string.Empty;
+            if (!CanRefundSkill(skillId))
+            {
+                errorMsg = "Kỹ năng đang ở cấp 0.";
+                return false;
+            }
+
+            int cost = GetSingleRankRefundCost();
+            if (_gold < cost)
+            {
+                errorMsg = $"Cần {cost} Vàng để hoàn tác 1 bậc";
+                return false;
+            }
+
+            _gold -= cost;
+            int nextRank = GetSkillRank(skillId) - 1;
+            _skillRanks[skillId] = nextRank;
+            if (IsActiveSkillId(skillId)) _unspentSkillPoints++;
             else _unspentTalentPoints++;
 
-            // Automatically unequip if rank drops to 0
+            // Auto-unequip ONLY when rank drops to 0
             if (nextRank <= 0)
             {
-                string[] arr = IsActiveSkillId(id) ? _equippedActiveSkillIds : _equippedPassiveTalentIds;
+                string[] arr = IsActiveSkillId(skillId) ? _equippedActiveSkillIds : _equippedPassiveTalentIds;
                 for (int i = 0; i < arr.Length; i++)
-                    if (arr[i] == id) arr[i] = string.Empty;
+                    if (arr[i] == skillId) arr[i] = string.Empty;
             }
 
             RecalculateTalentModifiers();
+            OnInventoryChanged?.Invoke();
             OnStatsChanged?.Invoke();
+            if (SaveSystem.HasSlot(SaveSystem.ActiveSlotIndex))
+                SaveSystem.Save(this);
             return true;
+        }
+
+        public bool RefundSkill(string id)
+        {
+            return TryRefundSingleSkillRank(id, out _);
         }
 
         public int GetEquippedSlotIndex(string id)
@@ -376,7 +572,8 @@ namespace ThungLungVanMoc.Player
 
         public void RecalculateTalentModifiers()
         {
-            // STRICT RULE: ONLY currently equipped passive talents (equippedPassiveTalentIds[0..2]) apply bonuses!
+            // Pure deterministic recomputation from scratch (zero compounding drift!):
+            // Final = Base(Level, Talents) + AncientSword(level) + ArmorSet + Acc1 + Acc2 + ActivePotionBuff + ActiveFoodBuff
             float atkPct = 0f;
             float critAdd = 0f;
             float critDmgAdd = 0f;
@@ -410,6 +607,33 @@ namespace ThungLungVanMoc.Player
                 dropAdd += spec.hpOrbDropAdd;
             }
 
+            // Reset & accumulate flat/pct Equipment bonuses cleanly
+            _gearMaxHp = 0;
+            _gearMaxStamina = 0f;
+            _gearStaminaRegen = 0f;
+            _gearAtk = 0;
+            _buffStaminaRegenPct = 0f;
+            _buffGoldGainPct = 0f;
+
+            ApplyEquippedItemModifiers(_equippedArmorSetId, ref atkPct, ref critAdd, ref critDmgAdd, ref aspdPct, ref dmgRed);
+            ApplyEquippedItemModifiers(_equippedAccessory1Id, ref atkPct, ref critAdd, ref critDmgAdd, ref aspdPct, ref dmgRed);
+            ApplyEquippedItemModifiers(_equippedAccessory2Id, ref atkPct, ref critAdd, ref critDmgAdd, ref aspdPct, ref dmgRed);
+
+            // Apply active independent Potion Buff
+            if (_activePotionBuff.IsActive)
+            {
+                atkPct += _activePotionBuff.atkPct;
+                critAdd += _activePotionBuff.critRatePct;
+                dmgRed += _activePotionBuff.drPct;
+            }
+
+            // Apply active independent Food Buff
+            if (_activeFoodBuff.IsActive)
+            {
+                _buffStaminaRegenPct += _activeFoodBuff.staminaRegenPct;
+                _buffGoldGainPct += _activeFoodBuff.goldGainPct;
+            }
+
             bonusAtkPercent = atkPct;
             bonusCritChance = critAdd;
             bonusCritDamage = critDmgAdd;
@@ -417,16 +641,725 @@ namespace ThungLungVanMoc.Player
             bonusMoveSpeedPercent = movePct;
             bonusMaxStamina = stamMaxAdd;
             bonusStaminaRegenPerSec = stamRegenAdd;
-            bonusMaxHp = hpMaxAdd;
+            bonusMaxHp = hpMaxAdd + _gearMaxHp;
             damageReductionPercent = Mathf.Clamp(dmgRed, 0f, MaxPassiveDamageReduction);
             bonusLifestealPercent = Mathf.Clamp01(lifesteal);
             bonusDropChance = Mathf.Max(0f, dropAdd);
             bonusHealMultiplier = 0f;
+            _baseStaminaRegenRuntime = staminaRegenPerSec;
+            _ = _baseStaminaRegenRuntime;
 
-            // Clamp current HP & Stamina safely when Max shrinks (NO free heal / stamina exploit on toggle!)
-            if (_currentHp > MaxHP) _currentHp = MaxHP;
-            if (_currentStamina > MaxStamina) _currentStamina = MaxStamina;
+            // Clamp current HP & Stamina safely ONLY if Max actually dropped below current (never alter HP on non-HP buffs!)
+            if (_currentHp > MaxHP)
+                _currentHp = _initializedRuntime && _currentHp > 0 ? Mathf.Max(1, MaxHP) : MaxHP;
+
+            if (_currentStamina > MaxStamina)
+                _currentStamina = MaxStamina;
         }
+
+        private void ApplyEquippedItemModifiers(
+            string itemId,
+            ref float atkPct, ref float critAdd, ref float critDmgAdd, ref float aspdPct, ref float dmgRed)
+        {
+            if (string.IsNullOrEmpty(itemId)) return;
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            if (def == null || def.category != ItemCategory.Equipment) return;
+
+            _gearMaxHp += Mathf.Max(0, def.maxHp);
+            _gearMaxStamina += Mathf.Max(0f, def.maxStamina);
+            _gearStaminaRegen += Mathf.Max(0f, def.staminaRegen);
+            _gearAtk += Mathf.Max(0, def.atk);
+            atkPct += Mathf.Max(0f, def.buffAtkPct * 0.01f);
+            critAdd += Mathf.Max(0f, def.critRatePct * 0.01f);
+            critDmgAdd += Mathf.Max(0f, def.critDmgPct * 0.01f);
+            aspdPct += Mathf.Max(0f, def.attackSpeedBonus);
+            dmgRed += Mathf.Max(0f, def.damageReductionPct * 0.01f);
+        }
+
+        #region Economy, Inventory, Equipment, Quick-Slot & Gold-Gated Reset (Phase 1)
+
+        public void AddGold(int amount)
+        {
+            if (amount <= 0) return;
+            _gold = Mathf.Max(0, _gold + amount);
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+        }
+
+        public bool TrySpendGold(int amount)
+        {
+            if (amount < 0) return false;
+            if (amount == 0) return true;
+            if (_gold < amount) return false;
+            _gold -= amount;
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public void SetAncientSwordLevel(int newLevel)
+        {
+            int clamped = Mathf.Clamp(newLevel, 0, MaxAncientSwordLevel);
+            if (_ancientSwordLevel == clamped) return;
+            _ancientSwordLevel = clamped;
+            RecalculateTalentModifiers();
+            OnStatsChanged?.Invoke();
+        }
+
+        public static int GetPotionPouchCap(int tier, string itemId)
+        {
+            int t = Mathf.Clamp(tier, 0, MaxPotionPouchTier);
+            switch (itemId)
+            {
+                case "con_hp_potion_1": return PotionCapTable[t, 0];
+                case "con_stamina_potion_1": return PotionCapTable[t, 1];
+                case "con_atk_tonic": return PotionCapTable[t, 2];
+                case "con_ward_tonic": return PotionCapTable[t, 3];
+                case "con_village_bread":
+                case "con_moc_khe_tea": return FixedFoodCarryCap;
+                default: return -1;
+            }
+        }
+
+        public int GetMaxCarryLimit(ItemDefinitionSO def)
+        {
+            if (def == null) return 99;
+            if (def.category != ItemCategory.Consumable) return Mathf.Max(1, def.maxStack);
+
+            int explicitCap = GetPotionPouchCap(PotionPouchTier, def.itemId);
+            if (explicitCap > 0) return explicitCap;
+
+            if (def.consumableGroup == ConsumableGroup.Food) return FixedFoodCarryCap;
+            if (def.consumableGroup == ConsumableGroup.Potion) return PotionCapTable[PotionPouchTier, 0];
+            return Mathf.Max(1, def.maxStack);
+        }
+
+        public static string FormatPotionPouchCapsSummary(int tier)
+        {
+            int t = Mathf.Clamp(tier, 0, MaxPotionPouchTier);
+            return $"Máu {PotionCapTable[t, 0]} · Thể lực {PotionCapTable[t, 1]} · Cường lực {PotionCapTable[t, 2]} · Hộ thể {PotionCapTable[t, 3]}";
+        }
+
+        public static string FormatPotionPouchUpgradeDiff(int fromTier, int toTier)
+        {
+            int a = Mathf.Clamp(fromTier, 0, MaxPotionPouchTier);
+            int b = Mathf.Clamp(toTier, 0, MaxPotionPouchTier);
+            return $"Máu {PotionCapTable[a, 0]}→{PotionCapTable[b, 0]} · Thể lực {PotionCapTable[a, 1]}→{PotionCapTable[b, 1]} · Cường lực {PotionCapTable[a, 2]}→{PotionCapTable[b, 2]} · Hộ thể {PotionCapTable[a, 3]}→{PotionCapTable[b, 3]}";
+        }
+
+        public bool GetNextPotionPouchCost(out int nextTier, out int goldCost, out List<RecipeIngredient> ingredients, out bool lockedFutureChapter)
+        {
+            int cur = PotionPouchTier;
+            nextTier = cur + 1;
+            goldCost = 0;
+            ingredients = new List<RecipeIngredient>();
+            lockedFutureChapter = false;
+
+            if (cur >= MaxPotionPouchTier) return false;
+            if (cur == 0)
+            {
+                goldCost = 80;
+                ingredients.Add(new RecipeIngredient("mat_slime_gel", 4));
+                ingredients.Add(new RecipeIngredient("mat_wolf_fang", 3));
+                return true;
+            }
+            if (cur == 1)
+            {
+                goldCost = 160;
+                ingredients.Add(new RecipeIngredient("mat_alpha_pelt", 1));
+                ingredients.Add(new RecipeIngredient("mat_mist_gel", 2));
+                ingredients.Add(new RecipeIngredient("mat_crystal_shard", 2));
+                return true;
+            }
+
+            // Tiers 3..5 unlock in Chapters 2..5
+            lockedFutureChapter = true;
+            return true;
+        }
+
+        public bool TryUpgradePotionPouch(out string failReason)
+        {
+            failReason = string.Empty;
+            if (!GetNextPotionPouchCost(out int nextTier, out int goldCost, out List<RecipeIngredient> ings, out bool locked))
+            {
+                failReason = "Túi Dược Phẩm đã đạt cấp tối đa.";
+                return false;
+            }
+            if (locked)
+            {
+                failReason = $"Cần nguyên liệu Chương 2 để nâng cấp lên Cấp {nextTier}.";
+                return false;
+            }
+            if (_gold < goldCost)
+            {
+                failReason = $"Không đủ Vàng (cần {goldCost} Vàng).";
+                return false;
+            }
+            for (int i = 0; i < ings.Count; i++)
+            {
+                RecipeIngredient ri = ings[i];
+                if (ri != null && GetItemCount(ri.itemId) < ri.quantity)
+                {
+                    ItemDefinitionSO d = ItemDatabaseSO.GetItemStatic(ri.itemId);
+                    string nm = d != null ? d.displayName : ri.itemId;
+                    failReason = $"Thiếu nguyên liệu: {nm}.";
+                    return false;
+                }
+            }
+
+            if (goldCost > 0) _gold -= goldCost;
+            for (int i = 0; i < ings.Count; i++)
+            {
+                RecipeIngredient ri = ings[i];
+                if (ri != null && ri.quantity > 0)
+                    RemoveItem(ri.itemId, ri.quantity);
+            }
+
+            _potionPouchTier = Mathf.Clamp(nextTier, 0, MaxUnlockedPotionPouchTierCh1);
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+            if (SaveSystem.HasSlot(SaveSystem.ActiveSlotIndex))
+                SaveSystem.Save(this);
+            return true;
+        }
+
+        public int GetItemCount(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return 0;
+            int total = 0;
+            for (int i = 0; i < _inventory.Count; i++)
+            {
+                if (_inventory[i] != null && _inventory[i].itemId == itemId)
+                    total += Mathf.Max(0, _inventory[i].quantity);
+            }
+            return total;
+        }
+
+        public int AddItem(string itemId, int quantity = 1)
+        {
+            if (string.IsNullOrEmpty(itemId) || quantity <= 0) return 0;
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            bool stackable = def == null || def.stackable;
+            int maxStack = def != null ? Mathf.Max(1, def.maxStack) : 99;
+            int added = 0;
+
+            if (stackable)
+            {
+                for (int i = 0; i < _inventory.Count; i++)
+                {
+                    ItemStackSave st = _inventory[i];
+                    if (st != null && st.itemId == itemId)
+                    {
+                        int room = Mathf.Max(0, maxStack - st.quantity);
+                        int take = Mathf.Min(room, quantity - added);
+                        if (take > 0)
+                        {
+                            st.quantity += take;
+                            added += take;
+                        }
+                        if (added >= quantity) break;
+                    }
+                }
+                while (added < quantity)
+                {
+                    int take = Mathf.Min(maxStack, quantity - added);
+                    _inventory.Add(new ItemStackSave(itemId, take));
+                    added += take;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < quantity; i++)
+                {
+                    _inventory.Add(new ItemStackSave(itemId, 1));
+                    added++;
+                }
+            }
+
+            if (added > 0)
+            {
+                if (def != null && def.IsQuickSlotEligible && string.IsNullOrEmpty(_quickSlotItemId))
+                    _quickSlotItemId = itemId;
+                OnInventoryChanged?.Invoke();
+            }
+            return added;
+        }
+
+        public bool RemoveItem(string itemId, int quantity = 1)
+        {
+            if (string.IsNullOrEmpty(itemId) || quantity <= 0) return false;
+            if (GetItemCount(itemId) < quantity) return false;
+
+            int remaining = quantity;
+            for (int i = _inventory.Count - 1; i >= 0 && remaining > 0; i--)
+            {
+                ItemStackSave st = _inventory[i];
+                if (st == null || st.itemId != itemId) continue;
+                int take = Mathf.Min(st.quantity, remaining);
+                st.quantity -= take;
+                remaining -= take;
+                if (st.quantity <= 0)
+                    _inventory.RemoveAt(i);
+            }
+
+            SanitizeEquippedItemsAndQuickSlot();
+            RecalculateTalentModifiers();
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool IsItemEquipped(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return false;
+            return _equippedArmorSetId == itemId || _equippedAccessory1Id == itemId || _equippedAccessory2Id == itemId;
+        }
+
+        public bool IsItemEquippedInSlot(string itemId, EquipSlot slot, int accSlotIdx = -1)
+        {
+            if (string.IsNullOrEmpty(itemId)) return false;
+            if (slot == EquipSlot.ArmorSet) return _equippedArmorSetId == itemId;
+            if (slot == EquipSlot.Accessory)
+            {
+                if (accSlotIdx == 0) return _equippedAccessory1Id == itemId;
+                if (accSlotIdx == 1) return _equippedAccessory2Id == itemId;
+                return _equippedAccessory1Id == itemId || _equippedAccessory2Id == itemId;
+            }
+            return false;
+        }
+
+        public bool EquipItem(string itemId, int preferredAccessorySlot = -1)
+        {
+            if (string.IsNullOrEmpty(itemId) || GetItemCount(itemId) <= 0) return false;
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            if (def == null || def.category != ItemCategory.Equipment) return false;
+
+            if (def.equipSlot == EquipSlot.ArmorSet)
+            {
+                _equippedArmorSetId = itemId;
+            }
+            else if (def.equipSlot == EquipSlot.Accessory)
+            {
+                int target = preferredAccessorySlot;
+                if (target != 0 && target != 1)
+                {
+                    if (_equippedAccessory1Id == itemId) target = 0;
+                    else if (_equippedAccessory2Id == itemId) target = 1;
+                    else if (string.IsNullOrEmpty(_equippedAccessory1Id)) target = 0;
+                    else if (string.IsNullOrEmpty(_equippedAccessory2Id)) target = 1;
+                    else target = 0;
+                }
+
+                int other = target == 0 ? 1 : 0;
+                string otherId = other == 0 ? _equippedAccessory1Id : _equippedAccessory2Id;
+                // Single-instance swap safety: never occupy both PK 1 & PK 2 with 1 owned copy!
+                if (otherId == itemId && GetItemCount(itemId) < 2)
+                {
+                    if (other == 0) _equippedAccessory1Id = string.Empty;
+                    else _equippedAccessory2Id = string.Empty;
+                }
+
+                if (target == 0) _equippedAccessory1Id = itemId;
+                else _equippedAccessory2Id = itemId;
+            }
+            else
+            {
+                return false;
+            }
+
+            RecalculateTalentModifiers();
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool UnequipItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return false;
+            bool changed = false;
+            if (_equippedArmorSetId == itemId) { _equippedArmorSetId = string.Empty; changed = true; }
+            if (_equippedAccessory1Id == itemId) { _equippedAccessory1Id = string.Empty; changed = true; }
+            if (_equippedAccessory2Id == itemId) { _equippedAccessory2Id = string.Empty; changed = true; }
+
+            if (changed)
+            {
+                RecalculateTalentModifiers();
+                OnInventoryChanged?.Invoke();
+                OnStatsChanged?.Invoke();
+            }
+            return changed;
+        }
+
+        public bool UnequipSlot(EquipSlot slot, int accSlotIdx = 0)
+        {
+            bool changed = false;
+            if (slot == EquipSlot.ArmorSet && !string.IsNullOrEmpty(_equippedArmorSetId))
+            {
+                _equippedArmorSetId = string.Empty;
+                changed = true;
+            }
+            else if (slot == EquipSlot.Accessory)
+            {
+                if (accSlotIdx == 0 && !string.IsNullOrEmpty(_equippedAccessory1Id))
+                {
+                    _equippedAccessory1Id = string.Empty;
+                    changed = true;
+                }
+                else if (accSlotIdx == 1 && !string.IsNullOrEmpty(_equippedAccessory2Id))
+                {
+                    _equippedAccessory2Id = string.Empty;
+                    changed = true;
+                }
+            }
+
+            if (changed)
+            {
+                RecalculateTalentModifiers();
+                OnInventoryChanged?.Invoke();
+                OnStatsChanged?.Invoke();
+            }
+            return changed;
+        }
+
+        private void SanitizeEquippedItemsAndQuickSlot()
+        {
+            if (!string.IsNullOrEmpty(_equippedArmorSetId) && GetItemCount(_equippedArmorSetId) <= 0)
+                _equippedArmorSetId = string.Empty;
+            if (!string.IsNullOrEmpty(_equippedAccessory1Id) && GetItemCount(_equippedAccessory1Id) <= 0)
+                _equippedAccessory1Id = string.Empty;
+            if (!string.IsNullOrEmpty(_equippedAccessory2Id) && GetItemCount(_equippedAccessory2Id) <= 0)
+                _equippedAccessory2Id = string.Empty;
+            if (!string.IsNullOrEmpty(_equippedAccessory1Id) && _equippedAccessory1Id == _equippedAccessory2Id && GetItemCount(_equippedAccessory1Id) < 2)
+                _equippedAccessory2Id = string.Empty;
+
+            EnsureValidQuickSlotSelection();
+        }
+
+        public List<ItemDefinitionSO> GetOwnedQuickSlotPotions()
+        {
+            List<ItemDefinitionSO> result = new List<ItemDefinitionSO>();
+            ItemDatabaseSO db = ItemDatabaseSO.Instance;
+            if (db == null || db.items == null) return result;
+            for (int i = 0; i < db.items.Count; i++)
+            {
+                ItemDefinitionSO def = db.items[i];
+                if (def != null && def.IsQuickSlotEligible && GetItemCount(def.itemId) > 0)
+                    result.Add(def);
+            }
+            return result;
+        }
+
+        public bool SetQuickSlotItem(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId))
+            {
+                _quickSlotItemId = string.Empty;
+                OnInventoryChanged?.Invoke();
+                return true;
+            }
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            // STRICT FILTER: Only ConsumableGroup.Potion with allowQuickSlot == true may ever occupy quick-slot!
+            if (def == null || !def.IsQuickSlotEligible || GetItemCount(itemId) <= 0)
+                return false;
+
+            _quickSlotItemId = itemId;
+            OnInventoryChanged?.Invoke();
+            return true;
+        }
+
+        public void EnsureValidQuickSlotSelection()
+        {
+            if (!string.IsNullOrEmpty(_quickSlotItemId))
+            {
+                ItemDefinitionSO cur = ItemDatabaseSO.GetItemStatic(_quickSlotItemId);
+                if (cur != null && cur.IsQuickSlotEligible && GetItemCount(_quickSlotItemId) > 0)
+                    return;
+            }
+
+            List<ItemDefinitionSO> owned = GetOwnedQuickSlotPotions();
+            _quickSlotItemId = owned.Count > 0 ? owned[0].itemId : string.Empty;
+        }
+
+        public string CycleNextQuickSlotPotion()
+        {
+            List<ItemDefinitionSO> owned = GetOwnedQuickSlotPotions();
+            if (owned.Count == 0)
+            {
+                _quickSlotItemId = string.Empty;
+                OnInventoryChanged?.Invoke();
+                return string.Empty;
+            }
+
+            int idx = -1;
+            for (int i = 0; i < owned.Count; i++)
+            {
+                if (owned[i].itemId == _quickSlotItemId) { idx = i; break; }
+            }
+            int nextIdx = (idx + 1) % owned.Count;
+            _quickSlotItemId = owned[nextIdx].itemId;
+            OnInventoryChanged?.Invoke();
+            return _quickSlotItemId;
+        }
+
+        public string GetNextQuickSlotPotionPreviewId()
+        {
+            List<ItemDefinitionSO> owned = GetOwnedQuickSlotPotions();
+            if (owned.Count < 2) return string.Empty;
+            int idx = -1;
+            for (int i = 0; i < owned.Count; i++)
+            {
+                if (owned[i].itemId == _quickSlotItemId) { idx = i; break; }
+            }
+            return owned[(idx + 1) % owned.Count].itemId;
+        }
+
+        public float GetConsumableCooldownRemaining(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return 0f;
+            return _consumableCooldowns.TryGetValue(itemId, out float rem) ? Mathf.Max(0f, rem) : 0f;
+        }
+
+        public float GetConsumableCooldownDuration(string itemId)
+        {
+            if (string.IsNullOrEmpty(itemId)) return 1f;
+            if (_consumableMaxCooldowns.TryGetValue(itemId, out float dur) && dur > 0.01f) return dur;
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            return def != null && def.cooldownSeconds > 0.01f ? def.cooldownSeconds : 1f;
+        }
+
+        public bool TryUseConsumable(string itemId, out string feedbackMessage, bool allowDuringPausedMenu = false)
+        {
+            feedbackMessage = string.Empty;
+            if (IsDead)
+            {
+                feedbackMessage = "Không thể dùng lúc này.";
+                return false;
+            }
+            if (!allowDuringPausedMenu && Time.timeScale <= 0.001f)
+            {
+                feedbackMessage = string.Empty;
+                return false;
+            }
+
+            ItemDefinitionSO def = ItemDatabaseSO.GetItemStatic(itemId);
+            if (def == null || def.category != ItemCategory.Consumable)
+            {
+                feedbackMessage = "Vật phẩm không thể sử dụng.";
+                return false;
+            }
+            if (GetItemCount(itemId) <= 0)
+            {
+                feedbackMessage = $"Đã hết {def.displayName}!";
+                EnsureValidQuickSlotSelection();
+                OnInventoryChanged?.Invoke();
+                return false;
+            }
+
+            float cdRem = GetConsumableCooldownRemaining(itemId);
+            if (cdRem > 0.01f)
+            {
+                feedbackMessage = $"{def.displayName} đang hồi ({cdRem:0.0}s)";
+                return false;
+            }
+
+            // Out-of-combat Food guard (Bánh Mì Nóng)
+            if (def.outOfCombatOnly && CheckpointManager.IsPlayerInCombat())
+            {
+                feedbackMessage = $"Chỉ có thể ăn {def.displayName} ngoài giao tranh!";
+                return false;
+            }
+
+            // Full-HP / Full-Stamina waste guards (0 consumed, 0s cooldown!)
+            bool healsOnly = def.healHpPct > 0.01f && def.restoreStaminaPct <= 0.01f && def.buffDuration <= 0.01f;
+            if (healsOnly && _currentHp >= MaxHP)
+            {
+                feedbackMessage = "Sinh lực đã đầy!";
+                return false;
+            }
+            bool stamOnly = def.restoreStaminaPct > 0.01f && def.healHpPct <= 0.01f && def.buffDuration <= 0.01f;
+            if (stamOnly && _currentStamina >= MaxStamina - 0.1f)
+            {
+                feedbackMessage = "Thể lực đã đầy!";
+                return false;
+            }
+
+            // Apply effects cleanly (use Heal() so HP clamping & UI events are guaranteed)
+            if (def.healHpPct > 0.01f)
+            {
+                int healAmt = Mathf.Max(1, Mathf.RoundToInt(MaxHP * (def.healHpPct * 0.01f)));
+                Heal(healAmt);
+            }
+            if (def.restoreStaminaPct > 0.01f)
+            {
+                float stamAmt = MaxStamina * (def.restoreStaminaPct * 0.01f);
+                _currentStamina = Mathf.Min(MaxStamina, _currentStamina + stamAmt);
+                if (_isExhausted && _currentStamina >= ExhaustRecoverThreshold) _isExhausted = false;
+            }
+            if (def.buffDuration > 0.01f)
+            {
+                ActiveBuffState b = new ActiveBuffState
+                {
+                    itemId = def.itemId,
+                    duration = def.buffDuration,
+                    remaining = def.buffDuration,
+                    atkPct = def.buffAtkPct * 0.01f,
+                    critRatePct = def.buffCritRatePct * 0.01f,
+                    drPct = def.buffDrPct * 0.01f,
+                    staminaRegenPct = def.buffStaminaRegenPct * 0.01f,
+                    goldGainPct = def.buffGoldGainPct * 0.01f
+                };
+
+                // 1 independent Potion buff slot & 1 independent Food buff slot (refreshes duration, never doubles %!)
+                if (def.consumableGroup == ConsumableGroup.Food)
+                    _activeFoodBuff = b;
+                else
+                    _activePotionBuff = b;
+            }
+
+            if (def.cooldownSeconds > 0.01f)
+            {
+                _consumableCooldowns[itemId] = def.cooldownSeconds;
+                _consumableMaxCooldowns[itemId] = def.cooldownSeconds;
+            }
+
+            RemoveItem(itemId, 1);
+            feedbackMessage = $"Đã dùng {def.displayName}";
+            return true;
+        }
+
+        public int GetTotalSpentSkillAndTalentPoints()
+        {
+            int total = 0;
+            foreach (var kv in _skillRanks)
+                if (kv.Value > 0) total += kv.Value;
+            return total;
+        }
+
+        public int GetSkillResetGoldCost()
+        {
+            int single = GetSingleRankRefundCost();
+            int spent = GetTotalSpentSkillAndTalentPoints();
+            if (spent <= 0) return single;
+            return Mathf.Max(single, Mathf.RoundToInt(spent * single * 0.70f));
+        }
+
+        public bool TryResetAllSkillsAndTalents(out string failReason)
+        {
+            failReason = string.Empty;
+            int spent = GetTotalSpentSkillAndTalentPoints();
+            if (spent <= 0)
+            {
+                failReason = "Chưa có điểm nào để đặt lại.";
+                return false;
+            }
+
+            int cost = GetSkillResetGoldCost();
+            if (_gold < cost)
+            {
+                failReason = $"Không đủ Vàng (cần {cost} Vàng).";
+                return false;
+            }
+
+            _gold -= cost;
+            int refundActive = 0;
+            int refundPassive = 0;
+            foreach (var kv in _skillRanks)
+            {
+                if (kv.Value <= 0) continue;
+                if (IsActiveSkillId(kv.Key)) refundActive += kv.Value;
+                else if (IsPassiveTalentId(kv.Key)) refundPassive += kv.Value;
+            }
+
+            _unspentSkillPoints += refundActive;
+            _unspentTalentPoints += refundPassive;
+            _skillRanks.Clear();
+            for (int i = 0; i < 3; i++)
+            {
+                _equippedActiveSkillIds[i] = string.Empty;
+                _equippedPassiveTalentIds[i] = string.Empty;
+            }
+
+            RecalculateTalentModifiers();
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+            if (SaveSystem.HasSlot(SaveSystem.ActiveSlotIndex))
+                SaveSystem.Save(this);
+            return true;
+        }
+
+        public void GrantStarterPackIfNeeded()
+        {
+            if (_starterItemsGranted) return;
+            _starterItemsGranted = true;
+            AddItem("con_hp_potion_1", 2);
+            AddItem("con_stamina_potion_1", 1);
+            AddItem("con_village_bread", 1);
+            _gold = Mathf.Max(0, _gold + 30);
+            _quickSlotItemId = "con_hp_potion_1";
+            EnsureValidQuickSlotSelection();
+        }
+
+        public bool TryClaimBossMap1DWorldLoot()
+        {
+            if (_bossMap1DCoreGranted && _bossMap1DShardGranted) return false;
+            _bossMap1DCoreGranted = true;
+            _bossMap1DShardGranted = true;
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public void EnsureBossMap1DCoreCatchupIfMissing()
+        {
+            if (BossMap1DDefeated && (!_bossMap1DCoreGranted || !_bossMap1DShardGranted))
+                GrantBossMap1DRewardsCatchupIfNeeded(isOldSaveCatchup: true);
+        }
+
+        private void GrantBossMap1DCoreIfNeeded(bool isOldSaveCatchup)
+        {
+            GrantBossMap1DRewardsCatchupIfNeeded(isOldSaveCatchup);
+        }
+
+        private void GrantBossMap1DRewardsCatchupIfNeeded(bool isOldSaveCatchup)
+        {
+            if (!BossMap1DDefeated) return;
+            bool needCore = !_bossMap1DCoreGranted;
+            bool needShard = !_bossMap1DShardGranted;
+            if (!needCore && !needShard) return;
+
+            if (needCore)
+            {
+                _bossMap1DCoreGranted = true;
+                AddItem("mat_guardian_core", 1);
+                _gold = Mathf.Max(0, _gold + 300);
+            }
+            if (needShard)
+            {
+                _bossMap1DShardGranted = true;
+                AddItem("mat_guardian_shard", 1);
+            }
+
+            if (needCore && needShard)
+            {
+                PendingCatchupLootToast = isOldSaveCatchup
+                    ? "Bổ sung thưởng Boss: +1 Lõi Cổ Điện · +1 Mảnh Lõi Cổ Điện · +300 Vàng"
+                    : "+1 Lõi Cổ Điện · +1 Mảnh Lõi Cổ Điện · +300 Vàng";
+            }
+            else if (needShard)
+            {
+                PendingCatchupLootToast = "Bổ sung thưởng Boss: +1 Mảnh Lõi Cổ Điện (dùng rèn Kiếm Cổ +2)";
+            }
+            else
+            {
+                PendingCatchupLootToast = isOldSaveCatchup
+                    ? "Bổ sung thưởng Boss: +1 Lõi Cổ Điện · +300 Vàng"
+                    : "+1 Lõi Cổ Điện · +300 Vàng";
+            }
+
+            OnInventoryChanged?.Invoke();
+            OnStatsChanged?.Invoke();
+        }
+
+        #endregion
 
         /// <summary>
         /// Applies Huyết Kiếm lifesteal ONLY on real enemy damage (never training dummies, dead player, or full HP).
@@ -446,6 +1379,57 @@ namespace ThungLungVanMoc.Player
         }
 
         #endregion
+
+        public void MarkMap1BCleared()
+        {
+            if (Map1BCleared) return;
+            Map1BCleared = true;
+            OnStatsChanged?.Invoke();
+        }
+
+        public void MarkMap1CMiraDiaryFound()
+        {
+            if (Map1CMiraDiaryFound) return;
+            Map1CMiraDiaryFound = true;
+            OnStatsChanged?.Invoke();
+        }
+
+        public bool IsMap1CSealBroken(int index)
+        {
+            if (index < 0 || index >= 4) return false;
+            return _map1cSealsBroken[index];
+        }
+
+        public bool MarkMap1CSealBroken(int index)
+        {
+            if (index < 0 || index >= 4) return false;
+            if (_map1cSealsBroken[index]) return false;
+            _map1cSealsBroken[index] = true;
+            if (Map1CBrokenSealCount >= 4) Map1CAllSealsBroken = true;
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public void MarkMap1CAllSealsBroken()
+        {
+            for (int i = 0; i < 4; i++) _map1cSealsBroken[i] = true;
+            Map1CAllSealsBroken = true;
+            OnStatsChanged?.Invoke();
+        }
+
+        public void MarkMap1CNorthGateCutscenePlayed()
+        {
+            if (Map1CNorthGateCutscenePlayed) return;
+            Map1CNorthGateCutscenePlayed = true;
+            OnStatsChanged?.Invoke();
+        }
+
+        public void MarkChapter1Cleared()
+        {
+            if (Chapter1Cleared) return;
+            Chapter1Cleared = true;
+            OnStatsChanged?.Invoke();
+        }
 
         public void AcquireAncientSword(Sprite weaponSprite, Sprite slashFxSprite = null)
         {
@@ -522,9 +1506,55 @@ namespace ThungLungVanMoc.Player
             if (string.IsNullOrEmpty(bossId)) return;
             if (_defeatedBossIds.Add(bossId))
             {
+                if (bossId == "boss_guardian_map1d")
+                {
+                    Chapter1Cleared = true;
+                    // Physical Boss drop shower runs in EnemyLootSystem.GrantLootForEnemyDefeat when killed in arena;
+                    // safety catch-up covers any direct MarkBossDefeated call or scene exit without killing via RpgEnemyController.
+                    if (!Application.isPlaying)
+                        GrantBossMap1DCoreIfNeeded(isOldSaveCatchup: false);
+                }
                 if (enableDebugLogs) Debug.Log($"[PlayerProgressState] Da ha guc Boss: {bossId}");
                 OnStatsChanged?.Invoke();
             }
+        }
+
+        public bool IsChestOpened(string chestId) =>
+            !string.IsNullOrEmpty(chestId) && _openedChestIds.Contains(chestId);
+
+        public bool MarkChestOpened(string chestId)
+        {
+            if (string.IsNullOrEmpty(chestId) || !_openedChestIds.Add(chestId)) return false;
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool IsMiniBossDefeated(string miniBossId) =>
+            !string.IsNullOrEmpty(miniBossId) && _defeatedMiniBossIds.Contains(miniBossId);
+
+        public bool MarkMiniBossDefeated(string miniBossId)
+        {
+            if (string.IsNullOrEmpty(miniBossId) || !_defeatedMiniBossIds.Add(miniBossId)) return false;
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool IsLoreDiscovered(string loreItemId) =>
+            !string.IsNullOrEmpty(loreItemId) && _discoveredLoreIds.Contains(loreItemId);
+
+        public bool MarkLoreDiscovered(string loreItemId)
+        {
+            if (string.IsNullOrEmpty(loreItemId) || !_discoveredLoreIds.Add(loreItemId)) return false;
+            OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool MarkVillageWellSecretClaimed()
+        {
+            if (_villageWellSecretClaimed) return false;
+            _villageWellSecretClaimed = true;
+            OnStatsChanged?.Invoke();
+            return true;
         }
 
         public GameSaveData ExportSaveData()
@@ -535,11 +1565,24 @@ namespace ThungLungVanMoc.Player
                 if (kv.Value > 0) ranks.Add(new SkillRankSaveEntry(kv.Key, kv.Value));
             }
 
+            List<ItemStackSave> invCopy = new List<ItemStackSave>(_inventory.Count);
+            for (int i = 0; i < _inventory.Count; i++)
+            {
+                if (_inventory[i] != null && !string.IsNullOrEmpty(_inventory[i].itemId) && _inventory[i].quantity > 0)
+                    invCopy.Add(new ItemStackSave(_inventory[i].itemId, _inventory[i].quantity));
+            }
+
             return new GameSaveData
             {
-                version = 3,
+                version = 4,
                 slotIndex = SaveSystem.ActiveSlotIndex,
                 hasSword = HasSword,
+                map1bCleared = Map1BCleared,
+                map1cMiraDiaryFound = Map1CMiraDiaryFound,
+                map1cSealsBroken = new[] { _map1cSealsBroken[0], _map1cSealsBroken[1], _map1cSealsBroken[2], _map1cSealsBroken[3] },
+                map1cAllSealsBroken = Map1CAllSealsBroken,
+                map1cNorthGateCutscenePlayed = Map1CNorthGateCutscenePlayed,
+                chapter1Cleared = Chapter1Cleared,
                 level = _level,
                 currentExp = IsMaxLevel ? 0 : _currentExp,
                 unspentSkillPoints = _unspentSkillPoints,
@@ -552,7 +1595,23 @@ namespace ThungLungVanMoc.Player
                 skillRanks = ranks,
                 equippedActiveSkillIds = new List<string>(_equippedActiveSkillIds),
                 equippedPassiveTalentIds = new List<string>(_equippedPassiveTalentIds),
-                equippedPassiveSkillIds = new List<string>(_equippedPassiveTalentIds)
+                equippedPassiveSkillIds = new List<string>(_equippedPassiveTalentIds),
+                gold = Mathf.Max(0, _gold),
+                ancientSwordLevel = Mathf.Clamp(_ancientSwordLevel, 0, MaxAncientSwordLevel),
+                potionPouchTier = Mathf.Clamp(_potionPouchTier, 0, MaxPotionPouchTier),
+                totalPlaySeconds = Mathf.Max(0f, _totalPlaySeconds),
+                inventoryItems = invCopy,
+                equippedArmorSetId = _equippedArmorSetId ?? string.Empty,
+                equippedAccessory1Id = _equippedAccessory1Id ?? string.Empty,
+                equippedAccessory2Id = _equippedAccessory2Id ?? string.Empty,
+                quickSlotItemId = _quickSlotItemId ?? string.Empty,
+                bossMap1DCoreGranted = _bossMap1DCoreGranted,
+                bossMap1DShardGranted = _bossMap1DShardGranted,
+                starterItemsGranted = _starterItemsGranted,
+                openedChestIds = new List<string>(_openedChestIds),
+                defeatedMiniBossIds = new List<string>(_defeatedMiniBossIds),
+                discoveredLoreIds = new List<string>(_discoveredLoreIds),
+                villageWellSecretClaimed = _villageWellSecretClaimed
             };
         }
 
@@ -561,6 +1620,18 @@ namespace ThungLungVanMoc.Player
             if (data == null) return;
 
             HasSword = data.hasSword;
+            Map1BCleared = data.map1bCleared || data.hasSword;
+            Map1CMiraDiaryFound = data.map1cMiraDiaryFound;
+            int brokenCount = 0;
+            for (int i = 0; i < 4; i++)
+            {
+                bool b = data.map1cSealsBroken != null && i < data.map1cSealsBroken.Length && data.map1cSealsBroken[i];
+                _map1cSealsBroken[i] = b;
+                if (b) brokenCount++;
+            }
+            Map1CAllSealsBroken = data.map1cAllSealsBroken || brokenCount >= 4;
+            Map1CNorthGateCutscenePlayed = data.map1cNorthGateCutscenePlayed;
+            Chapter1Cleared = data.chapter1Cleared || (data.defeatedBossIds != null && data.defeatedBossIds.Contains("boss_guardian_map1d"));
             _level = Mathf.Clamp(data.level, 1, MaxLevel);
             _currentExp = IsMaxLevel ? 0 : Mathf.Max(0, data.currentExp);
             _unspentSkillPoints = Mathf.Max(0, data.unspentSkillPoints);
@@ -598,15 +1669,73 @@ namespace ThungLungVanMoc.Player
                 _equippedPassiveTalentIds[i] = (!string.IsNullOrEmpty(pasId) && GetSkillRank(pasId) >= 1) ? pasId : string.Empty;
             }
 
+            // Load Economy, Inventory, Equipment, Quick-Slot & Ancient Sword
+            _gold = Mathf.Max(0, data.gold);
+            _ancientSwordLevel = Mathf.Clamp(data.ancientSwordLevel, 0, MaxAncientSwordLevel);
+            _potionPouchTier = Mathf.Clamp(data.potionPouchTier, 0, MaxPotionPouchTier);
+            _totalPlaySeconds = (data.totalPlaySeconds >= 0f && !float.IsNaN(data.totalPlaySeconds)) ? data.totalPlaySeconds : 0f;
+            _inventory.Clear();
+            if (data.inventoryItems != null)
+            {
+                for (int i = 0; i < data.inventoryItems.Count; i++)
+                {
+                    ItemStackSave st = data.inventoryItems[i];
+                    if (st != null && !string.IsNullOrEmpty(st.itemId) && st.quantity > 0)
+                        _inventory.Add(new ItemStackSave(st.itemId, st.quantity));
+                }
+            }
+            _equippedArmorSetId = data.equippedArmorSetId ?? string.Empty;
+            _equippedAccessory1Id = data.equippedAccessory1Id ?? string.Empty;
+            _equippedAccessory2Id = data.equippedAccessory2Id ?? string.Empty;
+            _quickSlotItemId = data.quickSlotItemId ?? string.Empty;
+            _bossMap1DCoreGranted = data.bossMap1DCoreGranted;
+            _bossMap1DShardGranted = data.bossMap1DShardGranted;
+            // Only treat starter pack as granted if explicitly saved as true in the file
+            _starterItemsGranted = data.starterItemsGranted;
+            _activePotionBuff.Clear();
+            _activeFoodBuff.Clear();
+            _consumableCooldowns.Clear();
+            _consumableMaxCooldowns.Clear();
+
+            SanitizeEquippedItemsAndQuickSlot();
             RecalculateTalentModifiers();
+
+            // Old-save catch-up #1: if Boss Map 1D was already defeated before Phase 1 / Shard update, grant missing relics ONCE!
+            if (BossMap1DDefeated && (!_bossMap1DCoreGranted || !_bossMap1DShardGranted))
+            {
+                GrantBossMap1DRewardsCatchupIfNeeded(isOldSaveCatchup: true);
+            }
+
+            // Old-save catch-up #2: grant starter potions ONCE on old saves ONLY if !starterItemsGranted AND player owns 0 potions!
+            if (!_starterItemsGranted && GetOwnedQuickSlotPotions().Count == 0)
+            {
+                _starterItemsGranted = true;
+                AddItem("con_hp_potion_1", 2);
+                AddItem("con_stamina_potion_1", 1);
+                AddItem("con_village_bread", 1);
+                if (data.version < 4 && _gold <= 0) _gold = 30;
+                EnsureValidQuickSlotSelection();
+                if (string.IsNullOrEmpty(PendingCatchupLootToast))
+                    PendingCatchupLootToast = "Nhận gói khởi đầu: 2 Bình Máu I · 1 Bình Stamina · 1 Bánh Mì Nóng";
+            }
+            else if (!_starterItemsGranted)
+            {
+                _starterItemsGranted = true;
+                EnsureValidQuickSlotSelection();
+            }
 
             _currentHp = data.currentHP > 0 ? Mathf.Clamp(data.currentHP, 1, MaxHP) : MaxHP;
             _currentStamina = MaxStamina;
             _isExhausted = false;
             _staminaRegenDelayTimer = 0f;
+            _initializedRuntime = true;
 
             _unlockedCheckpointIds.Clear();
             _unlockedCheckpointIds.Add(CheckpointManager.VillageCheckpointId);
+            _openedChestIds.Clear();
+            _defeatedMiniBossIds.Clear();
+            _discoveredLoreIds.Clear();
+            _villageWellSecretClaimed = false;
             if (data.unlockedCheckpointIds != null)
             {
                 for (int i = 0; i < data.unlockedCheckpointIds.Count; i++)
@@ -622,6 +1751,31 @@ namespace ThungLungVanMoc.Player
                         _defeatedBossIds.Add(data.defeatedBossIds[i]);
             }
 
+            _openedChestIds.Clear();
+            if (data.openedChestIds != null)
+            {
+                for (int i = 0; i < data.openedChestIds.Count; i++)
+                    if (!string.IsNullOrEmpty(data.openedChestIds[i]))
+                        _openedChestIds.Add(data.openedChestIds[i]);
+            }
+
+            _defeatedMiniBossIds.Clear();
+            if (data.defeatedMiniBossIds != null)
+            {
+                for (int i = 0; i < data.defeatedMiniBossIds.Count; i++)
+                    if (!string.IsNullOrEmpty(data.defeatedMiniBossIds[i]))
+                        _defeatedMiniBossIds.Add(data.defeatedMiniBossIds[i]);
+            }
+
+            _discoveredLoreIds.Clear();
+            if (data.discoveredLoreIds != null)
+            {
+                for (int i = 0; i < data.discoveredLoreIds.Count; i++)
+                    if (!string.IsNullOrEmpty(data.discoveredLoreIds[i]))
+                        _discoveredLoreIds.Add(data.discoveredLoreIds[i]);
+            }
+            _villageWellSecretClaimed = data.villageWellSecretClaimed;
+
             _lastCheckpointId = !string.IsNullOrEmpty(data.lastCheckpointId) && _unlockedCheckpointIds.Contains(data.lastCheckpointId)
                 ? data.lastCheckpointId
                 : CheckpointManager.VillageCheckpointId;
@@ -635,7 +1789,7 @@ namespace ThungLungVanMoc.Player
 
             if (data.acceptedQuests != null && data.acceptedQuests.Count > 0)
             {
-                QuestSystem.Instance.LoadQuests(data.acceptedQuests);
+                QuestSystem.Instance.LoadQuests(data.acceptedQuests, data.trackedQuestId, data.trackedQuestManuallyPinned);
             }
             else if (QuestSystem.HasInstance)
             {
@@ -649,6 +1803,12 @@ namespace ThungLungVanMoc.Player
         public void ResetForFreshSave()
         {
             HasSword = false;
+            Map1BCleared = false;
+            Map1CMiraDiaryFound = false;
+            for (int i = 0; i < 4; i++) _map1cSealsBroken[i] = false;
+            Map1CAllSealsBroken = false;
+            Map1CNorthGateCutscenePlayed = false;
+            Chapter1Cleared = false;
             UnlockedWeaponSprite = null;
             UnlockedSlashFxSprite = null;
             _level = 1;
@@ -661,14 +1821,38 @@ namespace ThungLungVanMoc.Player
                 _equippedActiveSkillIds[i] = string.Empty;
                 _equippedPassiveTalentIds[i] = string.Empty;
             }
+            _inventory.Clear();
+            _gold = 0;
+            _ancientSwordLevel = 0;
+            _potionPouchTier = 0;
+            _totalPlaySeconds = 0f;
+            _bossMap1DCoreGranted = false;
+            _bossMap1DShardGranted = false;
+            _starterItemsGranted = false;
+            _equippedArmorSetId = string.Empty;
+            _equippedAccessory1Id = string.Empty;
+            _equippedAccessory2Id = string.Empty;
+            _quickSlotItemId = string.Empty;
+            _activePotionBuff.Clear();
+            _activeFoodBuff.Clear();
+            _consumableCooldowns.Clear();
+            _consumableMaxCooldowns.Clear();
+            PendingCatchupLootToast = null;
+
+            GrantStarterPackIfNeeded();
             RecalculateTalentModifiers();
             _currentHp = MaxHP;
             _currentStamina = MaxStamina;
             _isExhausted = false;
             _staminaRegenDelayTimer = 0f;
+            _initializedRuntime = true;
             DefeatedMonsters = 0;
             _unlockedCheckpointIds.Clear();
             _unlockedCheckpointIds.Add(CheckpointManager.VillageCheckpointId);
+            _openedChestIds.Clear();
+            _defeatedMiniBossIds.Clear();
+            _discoveredLoreIds.Clear();
+            _villageWellSecretClaimed = false;
             _defeatedBossIds.Clear();
             _lastCheckpointId = CheckpointManager.VillageCheckpointId;
             CheckpointSceneName = "Map1A_MocKhe";

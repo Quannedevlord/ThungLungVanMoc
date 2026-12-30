@@ -51,6 +51,9 @@ namespace ThungLungVanMoc.Systems.Boss
 
         private void Start()
         {
+            // Non-destructive Chapter 2 exit-gate hook attached dynamically on Map 1D's North Shrine
+            Chapter2PortalGate.EnsureInMap1D();
+
             BossGuardianConfig cfg = BossGuardianConfig.LoadOrDefault();
             bool alreadyDefeated = PlayerProgressState.HasInstance && PlayerProgressState.Instance.IsBossDefeated(cfg.bossId);
             if (alreadyDefeated)
@@ -112,6 +115,7 @@ namespace ThungLungVanMoc.Systems.Boss
             else
             {
                 if (purifiedDaisOverlay != null) purifiedDaisOverlay.SetActive(true);
+                Chapter2PortalGate.EnsureInMap1D();
                 if (immediate)
                 {
                     _dissolving = false;
@@ -182,19 +186,19 @@ namespace ThungLungVanMoc.Systems.Boss
                 _outerSealSr.transform.Rotate(0f, 0f, 22f * dt);
                 float os = 2.25f * (0.97f + 0.03f * pulse);
                 _outerSealSr.transform.localScale = new Vector3(os, os, 1f);
-                _outerSealSr.color = new Color(0.92f, 0.24f, 0.48f, 0.72f * pulse);
+                _outerSealSr.color = new Color(0.56f, 0.11f, 0.23f, 0.72f * pulse); // #8F1D3A wine-crimson
             }
             if (_innerSealSr != null)
             {
                 _innerSealSr.transform.Rotate(0f, 0f, -34f * dt);
-                _innerSealSr.color = new Color(0.76f, 0.28f, 0.96f, 0.58f * pulse);
+                _innerSealSr.color = new Color(0.42f, 0.25f, 0.63f, 0.60f * pulse); // #6B3FA0 deep royal plum
             }
             if (_pillarRingSr != null)
             {
                 _pillarRingSr.transform.Rotate(0f, 0f, 48f * dt);
                 float cs = 0.96f * (0.95f + 0.05f * pulse);
                 _pillarRingSr.transform.localScale = new Vector3(cs, cs, 1f);
-                _pillarRingSr.color = new Color(0.95f, 0.22f, 0.48f, 0.34f * pulse);
+                _pillarRingSr.color = new Color(0.66f, 0.20f, 0.36f, 0.36f * pulse); // #A8325C
             }
             if (_sealLight != null)
             {
@@ -219,7 +223,7 @@ namespace ThungLungVanMoc.Systems.Boss
             lightGo.transform.localPosition = new Vector3(0f, 0.15f, 0f);
             _sealLight = lightGo.AddComponent<Light2D>();
             _sealLight.lightType = Light2D.LightType.Point;
-            _sealLight.color = new Color(0.95f, 0.25f, 0.52f, 1f);
+            _sealLight.color = new Color(0.66f, 0.20f, 0.36f, 1f); // #A8325C wine-crimson
             _sealLight.intensity = 0.55f;
             _sealLight.pointLightInnerRadius = 0.35f;
             _sealLight.pointLightOuterRadius = 2.45f;

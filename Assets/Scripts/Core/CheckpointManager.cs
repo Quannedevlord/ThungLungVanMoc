@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using ThungLungVanMoc.Player;
+using ThungLungVanMoc.Systems.MiniBoss;
 using ThungLungVanMoc.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -66,8 +67,8 @@ namespace ThungLungVanMoc.Systems
                 displayName = "Cổng Đền",
                 sceneName = "Map1C_TempleGate",
                 spawnMarkerName = "Spawn_Checkpoint_Map1C",
-                worldPosition = new Vector3(2.15f, -3.65f, 0f),
-                spawnWorldPosition = new Vector3(2.15f, -4.47f, 0f),
+                worldPosition = new Vector3(3.35f, -10.85f, 0f),
+                spawnWorldPosition = new Vector3(3.35f, -11.67f, 0f),
                 unlockedByDefault = false,
                 isPreBossCheckpoint = true
             }
@@ -95,6 +96,21 @@ namespace ThungLungVanMoc.Systems
 
         public static bool HasInstance => _instance != null;
         public static IReadOnlyList<CheckpointInteractable> SceneCheckpoints => _sceneCheckpoints;
+
+        /// <summary>
+        /// True whenever any live, active enemy in the current scene is currently in combat/aggro/windup/strike.
+        /// Used by out-of-combat Food items such as Bánh Mì Nóng.
+        /// </summary>
+        public static bool IsPlayerInCombat()
+        {
+            for (int i = 0; i < _sceneEnemies.Count; i++)
+            {
+                RpgEnemyController e = _sceneEnemies[i];
+                if (e != null && !e.IsDead && e.gameObject.activeInHierarchy && e.IsInCombat)
+                    return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Non-null only when Aren is LIVE inside the radius of an unlocked checkpoint.
@@ -380,6 +396,7 @@ namespace ThungLungVanMoc.Systems
 
         public static bool IsSafeToManualSave()
         {
+            if (Map1BSwordGladeController.IsActiveTrialLockingCampfire || Map1CTempleGateController.IsCampfireLockedInMap1C || ShadowFangMiniBossController.IsEngagedInCombat) return false;
             if (Instance.ActiveStandingCheckpoint != null) return true;
             string scene = SceneManager.GetActiveScene().name;
             if (string.Equals(scene, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
@@ -476,6 +493,16 @@ namespace ThungLungVanMoc.Systems
         public void RestAtCheckpoint(CheckpointInteractable cp)
         {
             if (cp == null) return;
+            if (Map1BSwordGladeController.IsActiveTrialLockingCampfire || Map1CTempleGateController.IsCampfireLockedInMap1C || ShadowFangMiniBossController.IsEngagedInCombat)
+            {
+                if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayUiSfx(UiSfxId.Error);
+                EscMenuHud.ShowToast(
+                    Map1CTempleGateController.IsCampfireLockedInMap1C
+                        ? "Không thể nghỉ hoặc lưu khi đang chiến đấu!"
+                        : "Không thể nghỉ hoặc lưu khi đang thử thách / chiến đấu!",
+                    2.4f);
+                return;
+            }
 
             PlayerProgressState stats = PlayerProgressState.Instance;
             stats.UnlockCheckpoint(cp.CheckpointId, setAsLast: true);
@@ -511,10 +538,22 @@ namespace ThungLungVanMoc.Systems
                     spawners[i].RefreshSpawnsAfterCheckpointRest();
                 }
             }
+
+            BreakableProp.ResetAllInActiveScene();
         }
 
         public bool TryTeleportToCheckpoint(string checkpointId)
         {
+            if (Map1BSwordGladeController.IsActiveTrialLockingCampfire || Map1CTempleGateController.IsCampfireLockedInMap1C || ShadowFangMiniBossController.IsEngagedInCombat)
+            {
+                if (GameAudioManager.Instance != null) GameAudioManager.Instance.PlayUiSfx(UiSfxId.Error);
+                EscMenuHud.ShowToast(
+                    Map1CTempleGateController.IsCampfireLockedInMap1C
+                        ? "Không thể nghỉ hoặc lưu khi đang chiến đấu!"
+                        : "Không thể nghỉ hoặc lưu khi đang thử thách / chiến đấu!",
+                    2.4f);
+                return false;
+            }
             RefreshStandingCheckpoint();
             if (!IsPlayerNearActiveCheckpoint)
             {

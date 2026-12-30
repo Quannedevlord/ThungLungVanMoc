@@ -52,9 +52,12 @@ namespace ThungLungVanMoc.Systems
     public sealed class QuestSystem : MonoBehaviour
     {
         public const string QuestCh1Awakening = "q_ch1_awakening";
+        public const string QuestCh1TempleSeals = "q_ch1_temple_seals";
         public const string QuestCh1TempleBoss = "q_ch1_temple_boss";
         public const string QuestSideWolfHunt = "q_side_wolf_hunt";
         public const string QuestSideBlightSamples = "q_side_blight_samples";
+        public const string QuestSideAncientEchoes = "q_side_ancient_echoes";
+        public const string QuestSideAltarAnomaly = "q_side_altar_anomaly";
 
         private static QuestSystem _instance;
 
@@ -76,8 +79,19 @@ namespace ThungLungVanMoc.Systems
 
         private readonly List<QuestEntryData> _acceptedQuests = new List<QuestEntryData>();
         private static readonly Dictionary<string, Func<QuestEntryData>> _catalog = new Dictionary<string, Func<QuestEntryData>>(StringComparer.Ordinal);
+        private string _trackedQuestId = string.Empty;
+        private bool _trackedQuestManuallyPinned;
 
         public IReadOnlyList<QuestEntryData> AcceptedQuests => _acceptedQuests;
+        public bool IsTrackedManuallyPinned => _trackedQuestManuallyPinned;
+        public string TrackedQuestId
+        {
+            get
+            {
+                NormalizeTrackedQuest();
+                return _trackedQuestId;
+            }
+        }
         public event Action OnQuestsChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -115,10 +129,26 @@ namespace ThungLungVanMoc.Systems
                 summary = "Trưởng làng Elen lo lắng vì chị gái Mira đã mất tích từ khi đi điều tra Sương Rỗng. Hãy sang Kiếm Tràng phía Đông thử rút Thanh Kiếm Cổ gia truyền và tiêu diệt quái tha hóa quanh đó, rồi về gặp Elen.",
                 objectives = new List<QuestObjectiveData>
                 {
-                    new QuestObjectiveData("Đi sang Kiếm Tràng ở phía Đông làng (Map 1B)", 1),
+                    new QuestObjectiveData("Đi sang Kiếm Tràng ở phía Đông làng", 1),
                     new QuestObjectiveData("Rút Thanh Kiếm Cổ khỏi bệ đá bằng [E]", 1),
                     new QuestObjectiveData("Tiêu diệt sinh vật tha hóa quanh Kiếm Tràng", 3),
                     new QuestObjectiveData("Quay về báo tin cho Trưởng làng Elen", 1)
+                }
+            };
+
+            _catalog[QuestCh1TempleSeals] = () => new QuestEntryData
+            {
+                questId = QuestCh1TempleSeals,
+                title = "Phá Vỡ 4 Ấn Tinh Thể",
+                category = QuestCategory.MainCombat,
+                difficultyStars = 4,
+                rewardText = "Mở Trận Đồ Hộ Vệ · +420 EXP",
+                summary = "Nhật ký của Mira tiết lộ nguồn sống của thung lũng đang cạn kiệt sâu trong Rừng Thì Thầm. Hãy phá vỡ 4 Ấn Tinh Thể quanh hai hồ xanh và rừng phía Bắc để đánh thức Trận Đồ trung tâm và khiêu chiến Hộ Vệ Cổ Điện.",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Tìm dấu vết của Mira tại Cổng Đền Cổ", 1),
+                    new QuestObjectiveData("Phá vỡ 4 Ấn Tinh Thể quanh Cổng Đền", 4),
+                    new QuestObjectiveData("Bước vào Trận Đồ & hạ Hộ Vệ Cổ Điện", 1)
                 }
             };
 
@@ -128,15 +158,15 @@ namespace ThungLungVanMoc.Systems
                 title = "Dấu Vết Mira & Đài Thờ Cổ",
                 category = QuestCategory.MainCombat,
                 difficultyStars = 4,
-                rewardText = "Thanh tẩy Đài Thờ Cổ · +220 EXP",
-                summary = "Thanh Kiếm Cổ đã cộng hưởng trong tay kẻ vô ma lực. Elen giao phó sứ mệnh lên Cổng Đền phía Bắc tìm dấu vết của Mira, kích hoạt Trận Đồ và đánh bại Thủ Vệ Tha Hóa để thanh tẩy Đài Thờ Cổ.",
+                rewardText = "Mở Cổng Rừng Thì Thầm · +220 EXP",
+                summary = "Thanh Kiếm Cổ đã cộng hưởng trong tay kẻ vô ma lực. Elen giao phó sứ mệnh lên Cổng Đền phía Bắc tìm dấu vết của Mira, phá vỡ phong ấn, đánh bại Hộ Vệ Cổ Điện và mở lối sang Rừng Thì Thầm.",
                 objectives = new List<QuestObjectiveData>
                 {
-                    new QuestObjectiveData("Tiến lên Cổng Đền Tha Hóa ở phía Bắc (Map 1C)", 1),
+                    new QuestObjectiveData("Tiến vào Cổng Đền Thờ phía Bắc", 1),
                     new QuestObjectiveData("Kiểm tra Túi hành trang rách của Mira", 1),
                     new QuestObjectiveData("Đọc Trang nhật ký đầu tiên của Mira", 1),
-                    new QuestObjectiveData("Vào Đấu Trường & đánh bại Boss Thủ Vệ Tha Hóa", 1),
-                    new QuestObjectiveData("Quay về báo tin cho Trưởng làng Elen", 1)
+                    new QuestObjectiveData("Vào Trận Đồ & đánh bại Hộ Vệ Cổ Điện", 1),
+                    new QuestObjectiveData("Bước qua Cổng Rừng Thì Thầm (Chương 2)", 1)
                 }
             };
 
@@ -168,6 +198,37 @@ namespace ThungLungVanMoc.Systems
                 {
                     new QuestObjectiveData("Thu thập Mẫu Bụi Tha Hóa từ Slime Rừng & quái vật", 3),
                     new QuestObjectiveData("Mang mẫu vật về cho Dược sư Lyra", 1)
+                }
+            };
+
+            _catalog[QuestSideAncientEchoes] = () => new QuestEntryData
+            {
+                questId = QuestSideAncientEchoes,
+                title = "Dư Âm Cổ Văn",
+                category = QuestCategory.SideGathering,
+                difficultyStars = 2,
+                rewardText = "+120 Vàng · +120 EXP · 1 Thuốc Hộ Thể",
+                summary = "Trinh sát Sylvi muốn thu thập ít nhất 2 trong 4 Cổ Văn ghi chép lịch sử thung lũng nằm trong các rương ẩn quanh Mộc Khê, Kiếm Tràng và Cổng Đền.",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Tìm 2 Cổ Văn ẩn rải khắp Chương 1 (Túi Đồ → [Đọc])", 2),
+                    new QuestObjectiveData("Quay lại báo cho Trinh sát Sylvi", 1)
+                }
+            };
+
+            _catalog[QuestSideAltarAnomaly] = () => new QuestEntryData
+            {
+                questId = QuestSideAltarAnomaly,
+                title = "Dấu Hiệu Lạ Ở Đài Kiếm",
+                category = QuestCategory.SideGathering,
+                difficultyStars = 3,
+                rewardText = "+150 Vàng · +180 EXP · 1 Thuốc Hộ Thể",
+                summary = "Trinh sát Sylvi phát hiện màn sương tím dị thường và dấu móng vuốt sắc lạnh bò trở lại quanh Đài Kiếm (Rừng Kiếm) sau khi Aren rút Kiếm Cổ. Hãy tới Đài Kiếm điều tra ngay!",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Kiểm tra dấu hiệu lạ quanh Đài Kiếm (Rừng Kiếm)", 1),
+                    new QuestObjectiveData("Hạ gục Chiến Lang Hắc Sương", 1),
+                    new QuestObjectiveData("Quay lại báo cho Trinh sát Sylvi", 1)
                 }
             };
 
@@ -222,21 +283,100 @@ namespace ThungLungVanMoc.Systems
             return true;
         }
 
+        public void NormalizeTrackedQuest()
+        {
+            // Honor explicit player manual pin as long as the pinned quest is still active
+            if (_trackedQuestManuallyPinned && !string.IsNullOrEmpty(_trackedQuestId))
+            {
+                QuestEntryData pinned = GetQuest(_trackedQuestId);
+                if (pinned != null && !pinned.isCompleted) return;
+                _trackedQuestManuallyPinned = false;
+            }
+
+            // Auto-tracking (not manually pinned): ALWAYS prefer active Main Quest over Side Quest
+            string fallback = string.Empty;
+            for (int i = 0; i < _acceptedQuests.Count; i++)
+            {
+                QuestEntryData q = _acceptedQuests[i];
+                if (q != null && !q.isCompleted && q.category == QuestCategory.MainCombat)
+                {
+                    fallback = q.questId;
+                    break;
+                }
+            }
+            if (string.IsNullOrEmpty(fallback))
+            {
+                for (int i = 0; i < _acceptedQuests.Count; i++)
+                {
+                    QuestEntryData q = _acceptedQuests[i];
+                    if (q != null && !q.isCompleted)
+                    {
+                        fallback = q.questId;
+                        break;
+                    }
+                }
+            }
+            _trackedQuestId = fallback;
+        }
+
+        public bool SetTrackedQuest(string questId, bool playSfx = true)
+        {
+            if (string.IsNullOrEmpty(questId)) return false;
+            QuestEntryData q = GetQuest(questId);
+            if (q == null || q.isCompleted) return false;
+            bool changed = _trackedQuestId != questId || !_trackedQuestManuallyPinned;
+
+            _trackedQuestId = questId;
+            _trackedQuestManuallyPinned = true;
+            if (changed && playSfx) GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Click);
+            OnQuestsChanged?.Invoke();
+            return true;
+        }
+
         public QuestEntryData GetPrimaryTrackedQuest()
         {
-            // Priority 1: Active Main quest
+            NormalizeTrackedQuest();
+            return string.IsNullOrEmpty(_trackedQuestId) ? null : GetQuest(_trackedQuestId);
+        }
+
+        public List<QuestEntryData> GetSortedQuests(out int completedDividerIndex)
+        {
+            NormalizeTrackedQuest();
+            List<QuestEntryData> result = new List<QuestEntryData>(_acceptedQuests.Count);
+            List<QuestEntryData> activeMain = new List<QuestEntryData>();
+            List<QuestEntryData> activeSide = new List<QuestEntryData>();
+            List<QuestEntryData> completed = new List<QuestEntryData>();
+
+            QuestEntryData pinned = null;
             for (int i = 0; i < _acceptedQuests.Count; i++)
             {
                 QuestEntryData q = _acceptedQuests[i];
-                if (q != null && !q.isCompleted && q.category == QuestCategory.MainCombat) return q;
+                if (q == null) continue;
+                if (q.isCompleted)
+                {
+                    completed.Add(q);
+                }
+                else if (q.questId == _trackedQuestId)
+                {
+                    pinned = q;
+                }
+                else if (q.category == QuestCategory.MainCombat)
+                {
+                    activeMain.Add(q);
+                }
+                else
+                {
+                    activeSide.Add(q);
+                }
             }
-            // Priority 2: Any active Side quest
-            for (int i = 0; i < _acceptedQuests.Count; i++)
-            {
-                QuestEntryData q = _acceptedQuests[i];
-                if (q != null && !q.isCompleted) return q;
-            }
-            return null;
+
+            if (pinned != null) result.Add(pinned);
+            result.AddRange(activeMain);
+            result.AddRange(activeSide);
+
+            completedDividerIndex = (result.Count > 0 && completed.Count > 0) ? result.Count : -1;
+            result.AddRange(completed);
+            return result;
         }
 
         public bool AcceptQuest(string questId)
@@ -248,6 +388,7 @@ namespace ThungLungVanMoc.Systems
             QuestEntryData entry = factory();
             if (entry == null) return false;
             _acceptedQuests.Add(entry);
+            NormalizeTrackedQuest();
             OnQuestsChanged?.Invoke();
             GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Skill_Equip);
             EscMenuHud.ShowToast($"Đã nhận nhiệm vụ: {entry.title}", 2.4f);
@@ -258,6 +399,7 @@ namespace ThungLungVanMoc.Systems
         {
             if (quest == null || string.IsNullOrEmpty(quest.questId) || GetQuest(quest.questId) != null) return false;
             _acceptedQuests.Add(quest);
+            NormalizeTrackedQuest();
             OnQuestsChanged?.Invoke();
             GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Skill_Equip);
             EscMenuHud.ShowToast($"Đã nhận nhiệm vụ: {quest.title}", 2.4f);
@@ -312,6 +454,7 @@ namespace ThungLungVanMoc.Systems
             {
                 PlayerProgressState.Instance.AddExp(expReward);
             }
+            NormalizeTrackedQuest();
             OnQuestsChanged?.Invoke();
             GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Skill_Upgrade);
             string bonus = expReward > 0 ? $" (+{expReward} EXP)" : string.Empty;
@@ -324,26 +467,52 @@ namespace ThungLungVanMoc.Systems
             return new List<QuestEntryData>(_acceptedQuests);
         }
 
-        public void LoadQuests(List<QuestEntryData> loaded)
+        public void LoadQuests(List<QuestEntryData> loaded, string savedTrackedId = "", bool savedManuallyPinned = false)
         {
+            EnsureCatalogRegistered();
             _acceptedQuests.Clear();
+            bool hasAltarAnomaly = false;
             if (loaded != null)
             {
                 for (int i = 0; i < loaded.Count; i++)
                 {
-                    if (loaded[i] != null && !string.IsNullOrEmpty(loaded[i].questId))
+                    if (loaded[i] != null && loaded[i].questId == QuestSideAltarAnomaly)
                     {
-                        if (loaded[i].objectives == null) loaded[i].objectives = new List<QuestObjectiveData>();
-                        _acceptedQuests.Add(loaded[i]);
+                        hasAltarAnomaly = true;
+                        break;
                     }
                 }
+                for (int i = 0; i < loaded.Count; i++)
+                {
+                    QuestEntryData entry = loaded[i];
+                    if (entry == null || string.IsNullOrEmpty(entry.questId)) continue;
+                    if (entry.objectives == null) entry.objectives = new List<QuestObjectiveData>();
+
+                    // Backwards-compatible migration:
+                    // - Completed legacy q_side_ancient_echoes stays archived cleanly (Sylvi still offers q_side_altar_anomaly).
+                    // - Active incomplete q_side_ancient_echoes migrates smoothly into q_side_altar_anomaly!
+                    if (entry.questId == QuestSideAncientEchoes && !entry.isCompleted && !hasAltarAnomaly &&
+                        _catalog.TryGetValue(QuestSideAltarAnomaly, out Func<QuestEntryData> altarFactory))
+                    {
+                        _acceptedQuests.Add(altarFactory());
+                        hasAltarAnomaly = true;
+                        if (savedTrackedId == QuestSideAncientEchoes) savedTrackedId = QuestSideAltarAnomaly;
+                        continue;
+                    }
+                    _acceptedQuests.Add(entry);
+                }
             }
+            _trackedQuestId = savedTrackedId ?? string.Empty;
+            _trackedQuestManuallyPinned = savedManuallyPinned;
+            NormalizeTrackedQuest();
             OnQuestsChanged?.Invoke();
         }
 
         public void ClearAllQuests()
         {
             _acceptedQuests.Clear();
+            _trackedQuestId = string.Empty;
+            _trackedQuestManuallyPinned = false;
             OnQuestsChanged?.Invoke();
         }
 

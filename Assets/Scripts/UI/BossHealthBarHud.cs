@@ -33,6 +33,7 @@ namespace ThungLungVanMoc.UI
         private Text _phaseTagText;
 
         private BossGuardianController _trackedGuardian;
+        private ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss _trackedTreeBoss;
         private RpgEnemyController _trackedLegacyBoss;
         private float _rescanTimer;
         private float _currentAlpha;
@@ -95,6 +96,7 @@ namespace ThungLungVanMoc.UI
         {
             UnsubscribeGuardian();
             _trackedGuardian = null;
+            _trackedTreeBoss = null;
             _trackedLegacyBoss = null;
             _rescanTimer = 0f;
             ForceHideImmediate();
@@ -135,6 +137,15 @@ namespace ThungLungVanMoc.UI
                 _trackedGuardian.OnPhaseTransitionStarted -= HandlePhaseTransitionFlash;
                 _trackedGuardian.OnPhase2Entered -= HandlePhaseTransitionFlash;
             }
+            if (_trackedTreeBoss != null)
+            {
+                _trackedTreeBoss.OnPhaseChanged -= HandleTreeBossPhaseChanged;
+            }
+        }
+
+        private void HandleTreeBossPhaseChanged(int phase)
+        {
+            if (phase >= 2) _transitionFlashTimer = 1.15f;
         }
 
         private void HandlePhaseTransitionFlash()
@@ -160,6 +171,8 @@ namespace ThungLungVanMoc.UI
                 SaveSlotMenuHud.IsMenuOpen ||
                 DialogueBoxHud.IsDialogueOpen ||
                 SwordPullCutsceneController.IsPlaying ||
+                ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.HideBossHealthBar ||
+                ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying ||
                 BossCutsceneHud.HideBossHealthBar;
 
             _rescanTimer -= udt;
@@ -179,6 +192,7 @@ namespace ThungLungVanMoc.UI
             string title = "Hộ Vệ Cổ Điện";
 
             bool isDying = false;
+            int treeBossPhase = 0;
             if (_trackedGuardian != null && _trackedGuardian.isActiveAndEnabled && _trackedGuardian.IsEngaged &&
                 _trackedGuardian.CurrentState != BossGuardianController.BossState.Dormant &&
                 _trackedGuardian.CurrentState != BossGuardianController.BossState.Intro &&
@@ -193,6 +207,18 @@ namespace ThungLungVanMoc.UI
                 isTransitioning = _trackedGuardian.CurrentState == BossGuardianController.BossState.PhaseTransition;
                 isDying = _trackedGuardian.CurrentState == BossGuardianController.BossState.DeathSequence;
                 title = _trackedGuardian.DisplayTitle;
+            }
+            else if (_trackedTreeBoss != null && _trackedTreeBoss.isActiveAndEnabled && _trackedTreeBoss.IsEngaged && !_trackedTreeBoss.IsDead)
+            {
+                hasActiveBoss = true;
+                currentHp = _trackedTreeBoss.CurrentHp;
+                maxHp = Mathf.Max(1, _trackedTreeBoss.MaxHp);
+                hpRatio = _trackedTreeBoss.HpRatio;
+                treeBossPhase = _trackedTreeBoss.CurrentPhase;
+                phaseThreshold = treeBossPhase == 1 ? _trackedTreeBoss.Phase2Threshold : _trackedTreeBoss.Phase3Threshold;
+                isPhase2 = treeBossPhase >= 2;
+                isTransitioning = _trackedTreeBoss.IsTransitioning;
+                title = _trackedTreeBoss.DisplayTitle;
             }
             else if (_trackedLegacyBoss != null && _trackedLegacyBoss.isActiveAndEnabled && !_trackedLegacyBoss.IsDead)
             {
@@ -265,14 +291,14 @@ namespace ThungLungVanMoc.UI
             }
             if (_phaseMarkerLineImg != null && _phaseMarkerDiamondImg != null)
             {
-                bool showMarker = _trackedGuardian != null;
+                bool showMarker = _trackedGuardian != null || (_trackedTreeBoss != null && treeBossPhase < 3);
                 _phaseMarkerLineImg.enabled = showMarker;
                 _phaseMarkerDiamondImg.enabled = showMarker;
                 if (showMarker)
                 {
-                    float markerAlpha = isPhase2 ? 0.32f : 0.96f;
+                    float markerAlpha = (isPhase2 && _trackedGuardian != null) ? 0.32f : 0.96f;
                     _phaseMarkerLineImg.color = new Color(1f, 0.88f, 0.56f, markerAlpha);
-                    _phaseMarkerDiamondImg.color = isPhase2
+                    _phaseMarkerDiamondImg.color = (isPhase2 && _trackedGuardian != null)
                         ? new Color(1f, 0.36f, 0.68f, 0.45f)
                         : new Color(1f, 0.84f, 0.42f, 0.98f);
                 }
@@ -298,6 +324,15 @@ namespace ThungLungVanMoc.UI
                     _phaseTagText.color = isPhase2 || isTransitioning
                         ? new Color(1f, 0.46f, 0.78f, 0.96f)
                         : new Color(0.84f, 0.76f, 0.60f, 0.90f);
+                }
+                else if (_trackedTreeBoss != null)
+                {
+                    _phaseTagText.text = isTransitioning
+                        ? (treeBossPhase == 3 ? "GIAI ĐOẠN III — ĐIÊN LOẠN" : "GIAI ĐOẠN II — MƯA BÀO TỬ")
+                        : (treeBossPhase == 3 ? "GIAI ĐOẠN III" : (treeBossPhase == 2 ? "GIAI ĐOẠN II" : "GIAI ĐOẠN I"));
+                    _phaseTagText.color = treeBossPhase == 3
+                        ? new Color(1.0f, 0.42f, 0.68f, 0.98f)
+                        : (treeBossPhase == 2 ? new Color(0.84f, 0.56f, 1.0f, 0.96f) : new Color(0.54f, 0.98f, 0.80f, 0.94f));
                 }
                 else
                 {
@@ -338,12 +373,32 @@ namespace ThungLungVanMoc.UI
             if (guardian != null)
             {
                 SubscribeGuardian(guardian);
+                _trackedTreeBoss = null;
+                _trackedLegacyBoss = null;
+                return;
+            }
+
+            ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss treeBoss = ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss.ActiveInstance;
+            if (treeBoss == null) treeBoss = FindFirstObjectByType<ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss>();
+            if (treeBoss != null)
+            {
+                if (_trackedTreeBoss != treeBoss)
+                {
+                    UnsubscribeGuardian();
+                    _trackedGuardian = null;
+                    _trackedTreeBoss = treeBoss;
+                    _trackedTreeBoss.OnPhaseChanged += HandleTreeBossPhaseChanged;
+                    _lastHpRatio = _trackedTreeBoss.HpRatio;
+                    _ghostRatio = _lastHpRatio;
+                    _wasPhase2 = _trackedTreeBoss.CurrentPhase >= 2;
+                }
                 _trackedLegacyBoss = null;
                 return;
             }
 
             UnsubscribeGuardian();
             _trackedGuardian = null;
+            _trackedTreeBoss = null;
 
             RpgEnemyController[] enemies = FindObjectsByType<RpgEnemyController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             _trackedLegacyBoss = null;

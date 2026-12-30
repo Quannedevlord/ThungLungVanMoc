@@ -64,7 +64,7 @@ namespace ThungLungVanMoc.UI
         private void RefreshDisplay(bool force)
         {
             GameTimeOfDayManager mgr = GameTimeOfDayManager.Instance;
-            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying && !IntroCutsceneController.IsPlaying && !Map1BSwordGladeController.IsPlayingEruptionCutscene && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying && !ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsPlayingCutscene && GameSettingsManager.ShowClockHud;
+            bool visible = mgr != null && mgr.IsActiveOnCurrentScene && !EscMenuHud.IsMenuOpen && !SaveSlotMenuHud.IsMenuOpen && !SwordPullCutsceneController.IsPlaying && !IntroCutsceneController.IsPlaying && !Map1BSwordGladeController.IsPlayingEruptionCutscene && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying && !ThungLungVanMoc.Systems.MiniBoss.ShadowFangMiniBossController.IsPlayingCutscene && !ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying && !ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying && GameSettingsManager.ShowClockHud;
             if (_panelRoot.activeSelf != visible)
                 _panelRoot.SetActive(visible);
             if (!visible) return;

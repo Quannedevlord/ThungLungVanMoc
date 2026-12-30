@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 7d613e256493d4948b19384b58b8299a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4432756663266476976
+    second: boss_ancient_tree_guardian_64px_0
+  - first:
+      213: 4859454126783154077
+    second: boss_ancient_tree_guardian_64px_1
+  - first:
+      213: -2102252849116741583
+    second: boss_ancient_tree_guardian_64px_2
+  - first:
+      213: 6987180891969969751
+    second: boss_ancient_tree_guardian_64px_3
+  - first:
+      213: 8875565104878215751
+    second: boss_ancient_tree_guardian_64px_4
+  - first:
+      213: 5996020161769638001
+    second: boss_ancient_tree_guardian_64px_5
+  - first:
+      213: 2472467533459477973
+    second: boss_ancient_tree_guardian_64px_6
+  - first:
+      213: 6604507526578566029
+    second: boss_ancient_tree_guardian_64px_7
+  - first:
+      213: -7903012641846087314
+    second: boss_ancient_tree_guardian_64px_8
+  - first:
+      213: 7401317084942063635
+    second: boss_ancient_tree_guardian_64px_9
+  - first:
+      213: 4245799510595075645
+    second: boss_ancient_tree_guardian_64px_10
+  - first:
+      213: 6345120535717775416
+    second: boss_ancient_tree_guardian_64px_11
+  - first:
+      213: 6353942568912826433
+    second: boss_ancient_tree_guardian_64px_12
+  - first:
+      213: -5029130308712084984
+    second: boss_ancient_tree_guardian_64px_13
+  - first:
+      213: -8055571099998860355
+    second: boss_ancient_tree_guardian_64px_14
+  - first:
+      213: -8921478556207405494
+    second: boss_ancient_tree_guardian_64px_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: treeguardian_p1_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7114668c26ac347b7aaa3a86d4f30c
+      internalID: -1564954693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p1_idle_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 624
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb2dbf1b1e8bb7d4cb1955a1557dd1a5
+      internalID: 1887713099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p1_walk_0
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 624
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57a1e944bee5d224c98755e31fbd2fed
+      internalID: 1281874951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p1_walk_1
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 624
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78fc2db2f571b8b449c847e85a998695
+      internalID: -1847100283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_sweep_windup
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f1236c39975a044e93a341a7bf9e3b2
+      internalID: -445342091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_sweep_cleave
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 416
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e8e8c8e94cf6b34d8a9a517216828a2
+      internalID: 1686809261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_root_slam
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 416
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1079b969c5a743a48b170e2626d19c15
+      internalID: 129117059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_spore_raise
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 416
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4e86dccb701dd47afbc67a48f9e268
+      internalID: 7672303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p2_idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c739cc8fb4c5c45a1c0bd89b69bb1e
+      internalID: -723863800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p2_walk_0
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 208
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ed91627bb07218468be92965844c81c
+      internalID: -1652761192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p2_walk_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 208
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 978316e40dca9304cb42e727e71cd1ce
+      internalID: 602265751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_p2_sweep_cleave
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 208
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f82d8c568fa92a4aae0b202c12eb3ed
+      internalID: -17299113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_dormant
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78930ed5398223a49a6464ceb6670725
+      internalID: 1835797606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_stagger
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d188c45c067a0aa4696740ee52964176
+      internalID: 61208594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_purified
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dab69171c8776e34f93f1ef20f77b532
+      internalID: -411327626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: treeguardian_portrait
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0.086538464}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff29bd1d47af81748a6564884f549f53
+      internalID: -696986461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 218cc7da0bec9ca42bcf6aa9de2c4db9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      treeguardian_dormant: 1835797606
+      treeguardian_p1_idle_0: -1564954693
+      treeguardian_p1_idle_1: 1887713099
+      treeguardian_p1_walk_0: 1281874951
+      treeguardian_p1_walk_1: -1847100283
+      treeguardian_p2_idle_0: -723863800
+      treeguardian_p2_sweep_cleave: -17299113
+      treeguardian_p2_walk_0: -1652761192
+      treeguardian_p2_walk_1: 602265751
+      treeguardian_portrait: -696986461
+      treeguardian_purified: -411327626
+      treeguardian_root_slam: 129117059
+      treeguardian_spore_raise: 7672303
+      treeguardian_stagger: 61208594
+      treeguardian_sweep_cleave: 1686809261
+      treeguardian_sweep_windup: -445342091
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

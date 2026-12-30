@@ -95,6 +95,7 @@ namespace ThungLungVanMoc.Player
         public bool IsBlockingMovement => _castType == ActiveCastType.PiercingDash || _castType == ActiveCastType.LeapSlash;
         public bool IsBlockingBasicAttackOrRoll => _castType != ActiveCastType.None;
         public bool HasSkillIFrames => _castType == ActiveCastType.PiercingDash;
+        public bool IsLeaping => _castType == ActiveCastType.LeapSlash;
         public float MoveSpeedMultiplierDuringSkill => _castType == ActiveCastType.Whirlwind ? 0.55f : 1f;
         public bool IsGuardActive => _guardRemaining > 0.001f;
         public float ActiveGuardDamageReduction => IsGuardActive ? _guardDamageReduction : 0f;
@@ -850,6 +851,34 @@ namespace ThungLungVanMoc.Player
                 return true;
             }
 
+            ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss treeBoss = col.GetComponentInParent<ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss>();
+            if (treeBoss != null)
+            {
+                if (treeBoss.IsDead || treeBoss.IsInvulnerable) return false;
+                Vector2 kbDir = ((Vector2)treeBoss.transform.position - (Vector2)attackerPos);
+                kbDir = kbDir.sqrMagnitude > 0.001f ? kbDir.normalized : (hitDir.sqrMagnitude > 0.001f ? hitDir.normalized : Vector2.down);
+
+                int dmg = SkillCatalog.RollDamage(stats, baseAtk, damageMultiplier, out bool isCrit);
+                bool heavyOrCrit = forceHeavyFeedback || isCrit;
+                treeBoss.TakeBossDamage(dmg, attackerPos, kbDir * knockback, heavyOrCrit);
+                GameAudioManager.Instance?.PlayCombatHit(heavyOrCrit);
+
+                if (isCrit)
+                {
+                    SpawnCritSparkVfx(treeBoss.transform.position + new Vector3(0f, 1.25f, 0f));
+                }
+
+                if (stats != null)
+                {
+                    int healed = stats.ApplyBloodbladeLifesteal(dmg);
+                    if (healed > 0)
+                    {
+                        SpawnLifestealSparkVfx(transform.position + new Vector3(Random.Range(-0.18f, 0.18f), 0.56f, 0f));
+                    }
+                }
+                return true;
+            }
+
             RpgEnemyController enemy = col.GetComponentInParent<RpgEnemyController>();
             if (enemy != null)
             {
@@ -937,6 +966,14 @@ namespace ThungLungVanMoc.Player
             if (boss != null)
             {
                 int id = boss.GetInstanceID();
+                if (!hitIds.Add(id)) return false;
+                return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
+            }
+
+            ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss treeBoss = col.GetComponentInParent<ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss>();
+            if (treeBoss != null)
+            {
+                int id = treeBoss.GetInstanceID();
                 if (!hitIds.Add(id)) return false;
                 return ApplyCombatHit(col, damageMult, hitDir, knockback, forceHeavyFeedback, attackerPosOverride);
             }

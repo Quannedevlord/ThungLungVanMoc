@@ -58,6 +58,7 @@ namespace ThungLungVanMoc.Systems
         public const string QuestSideBlightSamples = "q_side_blight_samples";
         public const string QuestSideAncientEchoes = "q_side_ancient_echoes";
         public const string QuestSideAltarAnomaly = "q_side_altar_anomaly";
+        public const string QuestCh2HeartOfForest = "q_ch2_heart_of_forest";
 
         private static QuestSystem _instance;
 
@@ -229,6 +230,25 @@ namespace ThungLungVanMoc.Systems
                     new QuestObjectiveData("Kiểm tra dấu hiệu lạ quanh Đài Kiếm (Rừng Kiếm)", 1),
                     new QuestObjectiveData("Hạ gục Chiến Lang Hắc Sương", 1),
                     new QuestObjectiveData("Quay lại báo cho Trinh sát Sylvi", 1)
+                }
+            };
+
+            // === CHƯƠNG 2: RỪNG THÌ THẦM (TUYẾN CHÍNH) ===
+            _catalog[QuestCh2HeartOfForest] = () => new QuestEntryData
+            {
+                questId = QuestCh2HeartOfForest,
+                title = "Trái Tim Khu Rừng (Heart of the Forest)",
+                category = QuestCategory.MainCombat,
+                difficultyStars = 4,
+                rewardText = "Khôi phục Ấn Rễ · +400 EXP",
+                summary = "Thanh Kiếm Cổ rung lên cộng hưởng hướng về sâu trong Rừng Thì Thầm. Hãy thu thập Tinh Thể Nhựa Sống để phá phong ấn rễ cổ, tiến sâu giải cứu Người Gác Rừng, đột phá lõi Cổ Thụ và đánh bại Boss Hộ Vệ Cổ Thụ để khôi phục Ấn Rễ.",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Vào Rừng Thì Thầm & thu thập Tinh Thể Nhựa Sống", 2),
+                    new QuestObjectiveData("Phá phong ấn rễ cổ mở lối sang Rừng Sâu (Map 2B)", 1),
+                    new QuestObjectiveData("Tìm và giải cứu Người Gác Rừng trong Rừng Sâu (Map 2B)", 1),
+                    new QuestObjectiveData("Tiến vào Lõi Cổ Thụ Thánh Địa (Map 2C)", 1),
+                    new QuestObjectiveData("Hạ Boss Hộ Vệ Cổ Thụ & khôi phục Ấn Rễ (Map 2D)", 1)
                 }
             };
 
@@ -417,6 +437,23 @@ namespace ThungLungVanMoc.Systems
             obj.completed = obj.current >= obj.required;
 
             if (obj.current == prev) return false;
+            OnQuestsChanged?.Invoke();
+            return true;
+        }
+
+        public bool SetObjectiveProgress(string questId, int objectiveIndex, int value)
+        {
+            QuestEntryData q = GetQuest(questId);
+            if (q == null || q.isCompleted || objectiveIndex < 0 || objectiveIndex >= q.objectives.Count) return false;
+
+            QuestObjectiveData obj = q.objectives[objectiveIndex];
+            int req = Mathf.Max(1, obj.required);
+            int clamped = Mathf.Clamp(value, 0, req);
+            bool done = clamped >= req;
+            if (obj.current == clamped && obj.completed == done) return false;
+
+            obj.current = clamped;
+            obj.completed = done;
             OnQuestsChanged?.Invoke();
             return true;
         }

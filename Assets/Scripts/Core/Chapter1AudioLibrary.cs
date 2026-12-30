@@ -65,6 +65,12 @@ namespace ThungLungVanMoc.Systems
         public AudioClip bgmMap1CTempleGate;
         public AudioClip bgmMap1DBossArena;
 
+        [Header("Chapter 2 BGM (Optional — falls back to Chapter 1 if unassigned)")]
+        public AudioClip bgmMap2AWhisperingOutskirts;
+        public AudioClip bgmMap2BDeepWoods;
+        public AudioClip bgmMap2CRootSanctuary;
+        public AudioClip bgmMap2DAncientTreeBoss;
+
         [Header("Combat SFX")]
         public AudioClip sfxSlash1;
         public AudioClip sfxSlash2;

@@ -585,6 +585,14 @@ namespace ThungLungVanMoc.Systems
                 return audioLibrary.bgmMap1CTempleGate;
             if (string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase))
                 return audioLibrary.bgmMap1DBossArena;
+            if (string.Equals(sceneName, "Map2A_WhisperingOutskirts", StringComparison.OrdinalIgnoreCase))
+                return audioLibrary.bgmMap2AWhisperingOutskirts != null ? audioLibrary.bgmMap2AWhisperingOutskirts : audioLibrary.bgmMap1CTempleGate;
+            if (string.Equals(sceneName, "Map2B_DeepWhisperingWoods", StringComparison.OrdinalIgnoreCase))
+                return audioLibrary.bgmMap2BDeepWoods != null ? audioLibrary.bgmMap2BDeepWoods : audioLibrary.bgmMap1CTempleGate;
+            if (string.Equals(sceneName, "Map2C_RootSanctuaryApproach", StringComparison.OrdinalIgnoreCase))
+                return audioLibrary.bgmMap2CRootSanctuary != null ? audioLibrary.bgmMap2CRootSanctuary : audioLibrary.bgmMap1CTempleGate;
+            if (string.Equals(sceneName, "Map2D_AncientTreeArena", StringComparison.OrdinalIgnoreCase))
+                return audioLibrary.bgmMap2DAncientTreeBoss != null ? audioLibrary.bgmMap2DAncientTreeBoss : audioLibrary.bgmMap1DBossArena;
 
             return null;
         }

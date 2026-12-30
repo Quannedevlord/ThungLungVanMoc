@@ -23,6 +23,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Map2A_WhisperingOutskirts.unity
+    guid: c619b5f167a25b949a3e098730d00242
+  - enabled: 1
+    path: Assets/Scenes/Map2B_DeepWhisperingWoods.unity
+    guid: 4d30c1f2710d55a419223187c2eaf2f9
+  - enabled: 1
+    path: Assets/Scenes/Map2C_RootSanctuaryApproach.unity
+    guid: 75cf1707b67297449882e8557d0fbd5f
+  - enabled: 1
+    path: Assets/Scenes/Map2D_AncientTreeArena.unity
+    guid: 635d5af745a3fb246b16b4df433bae32
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

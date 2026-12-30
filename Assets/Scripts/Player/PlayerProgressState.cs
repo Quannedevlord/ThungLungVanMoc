@@ -134,6 +134,9 @@ namespace ThungLungVanMoc.Player
         private readonly HashSet<string> _defeatedMiniBossIds = new HashSet<string>(StringComparer.Ordinal);
         private readonly HashSet<string> _discoveredLoreIds = new HashSet<string>(StringComparer.Ordinal);
         private bool _villageWellSecretClaimed;
+        private readonly HashSet<string> _collectedCrystalIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _openedSealGateIds = new HashSet<string>(StringComparer.Ordinal);
+        private readonly HashSet<string> _triggeredStoryFlags = new HashSet<string>(StringComparer.Ordinal);
         private readonly Dictionary<string, int> _skillRanks = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly string[] _equippedActiveSkillIds = { "", "", "" };
         private readonly string[] _equippedPassiveTalentIds = { "", "", "" };
@@ -203,6 +206,9 @@ namespace ThungLungVanMoc.Player
         public int OpenedChestCount => _openedChestIds.Count;
         public int DefeatedMiniBossCount => _defeatedMiniBossIds.Count;
         public int DiscoveredLoreCount => _discoveredLoreIds.Count;
+        public IReadOnlyCollection<string> CollectedCrystalIds => _collectedCrystalIds;
+        public IReadOnlyCollection<string> OpenedSealGateIds => _openedSealGateIds;
+        public IReadOnlyCollection<string> TriggeredStoryFlags => _triggeredStoryFlags;
         public string[] EquippedActiveSkillIds => _equippedActiveSkillIds;
         public string[] EquippedPassiveTalentIds => _equippedPassiveTalentIds;
         public int DefeatedMonsters { get; private set; }
@@ -402,7 +408,8 @@ namespace ThungLungVanMoc.Player
         public float ComputeBaseAttack(int overrideBaseAtk)
         {
             int effectiveBase = overrideBaseAtk > 0 ? overrideBaseAtk : baseAtk;
-            float scaled = effectiveBase + (Mathf.Clamp(_level, 1, MaxLevel) - 1) * baseAtkPerLevel
+            int resonanceBonus = _triggeredStoryFlags.Contains("ch2_2d_wood_resonance") ? 8 : 0;
+            float scaled = effectiveBase + resonanceBonus + (Mathf.Clamp(_level, 1, MaxLevel) - 1) * baseAtkPerLevel
                            + GetAncientSwordBonusAtk(_ancientSwordLevel) + _gearAtk;
             return Mathf.Max(1f, scaled * Mathf.Max(0.1f, 1f + bonusAtkPercent));
         }
@@ -1501,6 +1508,57 @@ namespace ThungLungVanMoc.Player
 
         public bool IsBossDefeated(string bossId) => !string.IsNullOrEmpty(bossId) && _defeatedBossIds.Contains(bossId);
 
+        public bool HasCollectedCrystal(string crystalId) => !string.IsNullOrEmpty(crystalId) && _collectedCrystalIds.Contains(crystalId);
+
+        public bool MarkCrystalCollected(string crystalId)
+        {
+            if (string.IsNullOrEmpty(crystalId)) return false;
+            if (_collectedCrystalIds.Add(crystalId))
+            {
+                OnStatsChanged?.Invoke();
+                return true;
+            }
+            return false;
+        }
+
+        public int CountCollectedCrystals(string idPrefix = null)
+        {
+            if (string.IsNullOrEmpty(idPrefix)) return _collectedCrystalIds.Count;
+            int count = 0;
+            foreach (string id in _collectedCrystalIds)
+            {
+                if (!string.IsNullOrEmpty(id) && id.StartsWith(idPrefix, StringComparison.OrdinalIgnoreCase))
+                    count++;
+            }
+            return count;
+        }
+
+        public bool IsSealGateOpened(string gateId) => !string.IsNullOrEmpty(gateId) && _openedSealGateIds.Contains(gateId);
+
+        public bool MarkSealGateOpened(string gateId)
+        {
+            if (string.IsNullOrEmpty(gateId)) return false;
+            if (_openedSealGateIds.Add(gateId))
+            {
+                OnStatsChanged?.Invoke();
+                return true;
+            }
+            return false;
+        }
+
+        public bool HasStoryFlag(string flagId) => !string.IsNullOrEmpty(flagId) && _triggeredStoryFlags.Contains(flagId);
+
+        public bool MarkStoryFlag(string flagId)
+        {
+            if (string.IsNullOrEmpty(flagId)) return false;
+            if (_triggeredStoryFlags.Add(flagId))
+            {
+                OnStatsChanged?.Invoke();
+                return true;
+            }
+            return false;
+        }
+
         public void MarkBossDefeated(string bossId)
         {
             if (string.IsNullOrEmpty(bossId)) return;
@@ -1592,6 +1650,9 @@ namespace ThungLungVanMoc.Player
                 lastCheckpointId = string.IsNullOrEmpty(_lastCheckpointId) ? CheckpointManager.VillageCheckpointId : _lastCheckpointId,
                 unlockedCheckpointIds = new List<string>(_unlockedCheckpointIds),
                 defeatedBossIds = new List<string>(_defeatedBossIds),
+                collectedCrystalIds = new List<string>(_collectedCrystalIds),
+                openedSealGateIds = new List<string>(_openedSealGateIds),
+                triggeredStoryFlags = new List<string>(_triggeredStoryFlags),
                 skillRanks = ranks,
                 equippedActiveSkillIds = new List<string>(_equippedActiveSkillIds),
                 equippedPassiveTalentIds = new List<string>(_equippedPassiveTalentIds),
@@ -1776,6 +1837,30 @@ namespace ThungLungVanMoc.Player
             }
             _villageWellSecretClaimed = data.villageWellSecretClaimed;
 
+            _collectedCrystalIds.Clear();
+            if (data.collectedCrystalIds != null)
+            {
+                for (int i = 0; i < data.collectedCrystalIds.Count; i++)
+                    if (!string.IsNullOrEmpty(data.collectedCrystalIds[i]))
+                        _collectedCrystalIds.Add(data.collectedCrystalIds[i]);
+            }
+
+            _openedSealGateIds.Clear();
+            if (data.openedSealGateIds != null)
+            {
+                for (int i = 0; i < data.openedSealGateIds.Count; i++)
+                    if (!string.IsNullOrEmpty(data.openedSealGateIds[i]))
+                        _openedSealGateIds.Add(data.openedSealGateIds[i]);
+            }
+
+            _triggeredStoryFlags.Clear();
+            if (data.triggeredStoryFlags != null)
+            {
+                for (int i = 0; i < data.triggeredStoryFlags.Count; i++)
+                    if (!string.IsNullOrEmpty(data.triggeredStoryFlags[i]))
+                        _triggeredStoryFlags.Add(data.triggeredStoryFlags[i]);
+            }
+
             _lastCheckpointId = !string.IsNullOrEmpty(data.lastCheckpointId) && _unlockedCheckpointIds.Contains(data.lastCheckpointId)
                 ? data.lastCheckpointId
                 : CheckpointManager.VillageCheckpointId;
@@ -1854,6 +1939,9 @@ namespace ThungLungVanMoc.Player
             _discoveredLoreIds.Clear();
             _villageWellSecretClaimed = false;
             _defeatedBossIds.Clear();
+            _collectedCrystalIds.Clear();
+            _openedSealGateIds.Clear();
+            _triggeredStoryFlags.Clear();
             _lastCheckpointId = CheckpointManager.VillageCheckpointId;
             CheckpointSceneName = "Map1A_MocKhe";
             CheckpointSpawnMarker = "Spawn_Checkpoint_Map1A";

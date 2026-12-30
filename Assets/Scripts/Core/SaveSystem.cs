@@ -58,6 +58,11 @@ namespace ThungLungVanMoc.Systems
         public string trackedQuestId = string.Empty;
         public bool trackedQuestManuallyPinned;
 
+        // Chapter 2 persistent progression (optional additive fields — 100% backward compatible with Chapter 1 saves)
+        public List<string> collectedCrystalIds = new List<string>();
+        public List<string> openedSealGateIds = new List<string>();
+        public List<string> triggeredStoryFlags = new List<string>();
+
         // Inventory, Equipment, Quick-Slot & Gold (v4+)
         public List<string> inventoryItemIds = new List<string>(); // Legacy ignored cleanly
         public List<ItemStackSave> inventoryItems = new List<ItemStackSave>();

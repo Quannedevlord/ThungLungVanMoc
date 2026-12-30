@@ -137,6 +137,9 @@ namespace ThungLungVanMoc.Player
         public bool IsDead => _isDead;
         public bool IsRolling => _isRolling;
         public bool IsHurtStunned => _hitFlashTimer > 0.01f && _knockbackVelocity.sqrMagnitude > 2.0f;
+        public bool IsHazardTraversing => _isRolling || (_skills != null && (_skills.HasSkillIFrames || _skills.IsLeaping));
+        public bool IsExternallySlowed => _externalSlowTimer > 0f && _externalSlowMult < 0.99f;
+        public float ExternalSlowMultiplier => _externalSlowTimer > 0f ? _externalSlowMult : 1.0f;
         public int BaseAttackDamage => attackDamage;
         public float BaseCritChance => baseCritChance;
         public ArenSkillController Skills => _skills;
@@ -262,6 +265,8 @@ namespace ThungLungVanMoc.Player
             _lungeRemainingDist = 0f;
             _lungeTimer = 0f;
             _queuedNextAttack = false;
+            _externalSlowMult = 1.0f;
+            _externalSlowTimer = 0f;
             SetBodyTint(Color.white);
             _visuals?.SetVisualAlpha(1f);
         }
@@ -292,7 +297,7 @@ namespace ThungLungVanMoc.Player
             }
 
             // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -327,22 +332,33 @@ namespace ThungLungVanMoc.Player
                 _invulnTimer -= Time.deltaTime;
                 if (_invulnTimer <= 0f && !_isRolling) _isInvulnerable = false;
             }
-            if (_externalSlowTimer > 0f)
-            {
-                _externalSlowTimer -= Time.deltaTime;
-                if (_externalSlowTimer <= 0f) _externalSlowMult = 1.0f;
-            }
             if (_comboResetTimer > 0f)
             {
                 _comboResetTimer -= Time.deltaTime;
                 if (_comboResetTimer <= 0f) _comboSwingIndex = 0;
+            }
+            if (_externalSlowTimer > 0f)
+            {
+                _externalSlowTimer -= Time.deltaTime;
+                if (_externalSlowTimer <= 0f)
+                {
+                    _externalSlowTimer = 0f;
+                    _externalSlowMult = 1.0f;
+                    if (_hitFlashTimer <= 0f) SetBodyTint(Color.white);
+                }
             }
 
             // Distinct player hurt feedback: brief white-warm pop (0.06s) + crisp i-frame blink (separate from enemy solid red!)
             if (_hitFlashTimer > 0f)
             {
                 _hitFlashTimer -= Time.deltaTime;
-                SetBodyTint(_hitFlashTimer > 0f ? new Color(1f, 0.72f, 0.72f, 1f) : Color.white);
+                SetBodyTint(_hitFlashTimer > 0f
+                    ? new Color(1f, 0.72f, 0.72f, 1f)
+                    : (_externalSlowTimer > 0f ? new Color(0.74f, 0.96f, 0.78f, 1f) : Color.white));
+            }
+            else if (_externalSlowTimer > 0f)
+            {
+                SetBodyTint(new Color(0.74f, 0.96f, 0.78f, 1f));
             }
             if (_isRolling)
             {
@@ -398,7 +414,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished && !ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.RecentlyFinished)
             {
                 TryInteractNearest();
             }
@@ -451,7 +467,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying)
+            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -593,7 +609,7 @@ namespace ThungLungVanMoc.Player
 
         public void TakeDamageWithIFrames(int damage, Vector2 knockbackImpulse, float customIFrames)
         {
-            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying) return;
+            if (_isDead || _isInvulnerable || _isRolling || _invulnTimer > 0f || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying) return;
             if (_skills != null && _skills.HasSkillIFrames) return;
 
             PlayerProgressState stats = PlayerProgressState.Instance;
@@ -634,9 +650,29 @@ namespace ThungLungVanMoc.Player
         /// </summary>
         public void ApplyExternalPushback(Vector2 impulse)
         {
-            if (_isDead || SwordPullCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying) return;
+            if (_isDead || SwordPullCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying) return;
             if (_skills != null && _skills.HasKnockbackImmunity) return;
             _knockbackVelocity = impulse;
+        }
+
+        /// <summary>
+        /// Applies a temporary movement slow from environmental hazards (e.g., Chapter 2 poison thorns).
+        /// Ignored while dodging/leaping through hazards with traversal i-frames.
+        /// </summary>
+        public void ApplyExternalSlow(float multiplier, float durationSeconds)
+        {
+            if (_isDead || IsHazardTraversing) return;
+            float clampedMult = Mathf.Clamp(multiplier, 0.25f, 1.0f);
+            float clampedDur = Mathf.Max(0.05f, durationSeconds);
+            if (_externalSlowTimer <= 0f || clampedMult < _externalSlowMult)
+            {
+                _externalSlowMult = clampedMult;
+            }
+            _externalSlowTimer = Mathf.Max(_externalSlowTimer, clampedDur);
+            if (_hitFlashTimer <= 0f)
+            {
+                SetBodyTint(new Color(0.74f, 0.96f, 0.78f, 1f));
+            }
         }
 
         private void TriggerDeath()
@@ -955,7 +991,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || ExternalAttackLocked || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || ExternalAttackLocked || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))
@@ -1391,6 +1427,17 @@ namespace ThungLungVanMoc.Player
                         if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
                         int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
                         boss.TakeBossDamage(dmg, transform.position, kbDir * kb, isThrustFinisher || isCrit);
+                        GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
+                        continue;
+                    }
+
+                    ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss treeBoss = col.GetComponentInParent<ThungLungVanMoc.Chapter2.AncientTreeGuardianBoss>();
+                    if (treeBoss != null && !treeBoss.IsDead && !treeBoss.IsInvulnerable)
+                    {
+                        Vector2 kbDir = ((Vector2)treeBoss.transform.position - (Vector2)transform.position).normalized;
+                        if (kbDir.sqrMagnitude < 0.01f) kbDir = dir;
+                        int dmg = SkillCatalog.RollDamage(PlayerProgressState.Instance, attackDamage, mult, out bool isCrit);
+                        treeBoss.TakeBossDamage(dmg, transform.position, kbDir * kb, isThrustFinisher || isCrit);
                         GameAudioManager.Instance?.PlayCombatHit(isThrustFinisher || isCrit);
                         continue;
                     }

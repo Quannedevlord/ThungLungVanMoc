@@ -89,8 +89,9 @@ namespace ThungLungVanMoc.UI
         public Sprite ui_sys_slider_track;
         public Sprite ui_sys_slider_fill;
 
-        [Header("World Map (5)")]
+        [Header("World Map (6)")]
         public Sprite world_map_ch1;
+        public Sprite world_map_ch2;
         public Sprite ui_minimap_pin_player;
         public Sprite ui_minimap_pin_checkpoint;
         public Sprite ui_minimap_pin_boss;

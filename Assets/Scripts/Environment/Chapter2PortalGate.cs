@@ -22,8 +22,8 @@ namespace ThungLungVanMoc.Systems
     public sealed class Chapter2PortalGate : MonoBehaviour, IPlayerInteractable
     {
         [Header("Chapter 2 Destination (Fill Exact Scene Name When Map 2 Is Ready)")]
-        [SerializeField] private string targetSceneName = "Map2A_WhisperingForest";
-        [SerializeField] private string targetSpawnMarker = "Spawn_FromChapter1";
+        [SerializeField] private string targetSceneName = "Map2A_WhisperingOutskirts";
+        [SerializeField] private string targetSpawnMarker = "Spawn_FromMap1D";
         [SerializeField] private string requiredBossFlag = "boss_guardian_map1d";
         [SerializeField] private string mainMenuSceneName = "MainMenu";
         [SerializeField] private float interactRadius = 2.05f;
@@ -60,6 +60,14 @@ namespace ThungLungVanMoc.Systems
             string active = SceneManager.GetActiveScene().name;
             if (!string.Equals(active, "Map1D_BossArena", System.StringComparison.OrdinalIgnoreCase))
                 return null;
+
+            // Avoid spawning a duplicate overlapping prompt when Map1DChapter2ExitBridge already owns the Chapter 2 exit!
+            ThungLungVanMoc.Chapter2.Map1DChapter2ExitBridge existingBridge =
+                FindFirstObjectByType<ThungLungVanMoc.Chapter2.Map1DChapter2ExitBridge>(FindObjectsInactive.Include);
+            if (existingBridge != null)
+            {
+                return null;
+            }
 
             Chapter2PortalGate existing = FindFirstObjectByType<Chapter2PortalGate>(FindObjectsInactive.Include);
             if (existing != null)

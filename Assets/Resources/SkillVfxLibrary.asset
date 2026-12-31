@@ -27,6 +27,10 @@ MonoBehaviour:
   guardAuraFrames:
   - {fileID: 21300000, guid: 8dd8112e3ac9cd5498e38cb625c633ef, type: 3}
   - {fileID: 21300000, guid: 5086dbf2f223ef849a58d1265c6213cc, type: 3}
+  guardDomeFrames:
+  - {fileID: 21300000, guid: 598eb5981a3ad9a489d86e4c8fbbebf7, type: 3}
+  - {fileID: 21300000, guid: 69ecaf1057b8ee9429ebfab0d8f1a83e, type: 3}
+  guardCrestOrb: {fileID: 21300000, guid: 97057e5dff1190649958f35fa5dfcc72, type: 3}
   guardAbsorb: {fileID: 21300000, guid: e921711757967db4385253c29c26716e, type: 3}
   swordWaveFrames:
   - {fileID: 21300000, guid: 704485307f003c54ea17a8b61b750495, type: 3}

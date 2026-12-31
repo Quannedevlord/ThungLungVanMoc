@@ -43,6 +43,7 @@ namespace ThungLungVanMoc.Chapter2
         private float[] _shaftPhase;
         private Texture2D _smoothShaftTex;
         private Sprite _smoothShaftSprite;
+        private bool _isPurified;
 
         public void Configure(Sprite leftBough, Sprite rightBough, Sprite shaft, Vector3[] shaftPositions)
         {
@@ -52,12 +53,69 @@ namespace ThungLungVanMoc.Chapter2
             lightShaftWorldPositions = shaftPositions;
         }
 
+        public void SetPurifiedSunlight(bool purified)
+        {
+            _isPurified = purified;
+            ApplyCornerBoughTint();
+            if (_shaftTransforms != null)
+            {
+                for (int i = 0; i < _shaftTransforms.Length; i++)
+                {
+                    if (_shaftTransforms[i] == null) continue;
+                    float sx = (1.85f + (i % 3) * 0.32f) * (_isPurified ? 1.38f : 1.0f);
+                    float sy = (2.35f + (i % 2) * 0.35f) * (_isPurified ? 1.35f : 1.0f);
+                    _shaftTransforms[i].localScale = new Vector3(sx, sy, 1f);
+                }
+            }
+        }
+
+        public void SetCornerBoughsAlphaMultiplier(float alphaMult)
+        {
+            float clamped = Mathf.Clamp01(alphaMult);
+            for (int i = 0; i < _cornerBoughs.Length; i++)
+            {
+                if (_cornerBoughs[i] == null) continue;
+                bool show = clamped > 0.005f;
+                if (_cornerBoughs[i].gameObject.activeSelf != show)
+                    _cornerBoughs[i].gameObject.SetActive(show);
+                if (show && _cornerRenderers[i] != null)
+                {
+                    Color c = _cornerRenderers[i].color;
+                    c.a = (i < 2 ? boughBaseAlpha : boughBaseAlpha * 0.62f) * clamped;
+                    _cornerRenderers[i].color = c;
+                }
+            }
+        }
+
+        private void ApplyCornerBoughTint()
+        {
+            // When Chapter 2 is purified & sunlit, remove all 4 dark corner foliage silhouettes
+            // so the bright forest screen stays crystal clear with zero dark edge blotches!
+            if (_isPurified)
+            {
+                SetCornerBoughsAlphaMultiplier(0f);
+                return;
+            }
+
+            Color target = new Color(0.32f, 0.54f, 0.52f, boughBaseAlpha);
+            for (int i = 0; i < _cornerBoughs.Length; i++)
+            {
+                if (_cornerBoughs[i] != null && !_cornerBoughs[i].gameObject.activeSelf)
+                    _cornerBoughs[i].gameObject.SetActive(true);
+                if (_cornerRenderers[i] != null)
+                    _cornerRenderers[i].color = target;
+            }
+        }
+
         private void Start()
         {
             if (!Application.isPlaying) return;
             _cam = Camera.main;
+            _isPurified |= ThungLungVanMoc.Player.PlayerProgressState.HasInstance
+                && ThungLungVanMoc.Player.PlayerProgressState.Instance.IsBossDefeated(Chapter2Constants.Map2DBossId);
             BuildForegroundCornerBoughs();
             BuildVolumetricLightShafts();
+            if (_isPurified) SetPurifiedSunlight(true);
         }
 
         private void OnDestroy()
@@ -84,30 +142,33 @@ namespace ThungLungVanMoc.Chapter2
             Vector2 camDelta = (Vector2)(camPos - _originCamPos);
             float t = Time.time;
 
-            // 1. Update foreground overhanging parallax canopy boughs framing outer viewport corners
-            for (int i = 0; i < 4; i++)
+            // 1. Update foreground overhanging parallax canopy boughs framing outer viewport corners (corrupted twilight only)
+            if (!_isPurified)
             {
-                Transform bough = _cornerBoughs[i];
-                if (bough == null) continue;
-
-                // Subtle smooth parallax wave so near-plane boughs shift faster than ground without drifting off-screen
-                float px = -Mathf.Sin(camDelta.x * foregroundParallaxStrength + i * 1.15f) * 0.42f;
-                float py = -Mathf.Sin(camDelta.y * foregroundParallaxStrength + i * 0.90f) * 0.24f;
-                float breezeX = Mathf.Sin(t * 1.05f + i * 1.7f) * 0.08f;
-                float breezeRot = Mathf.Sin(t * 0.88f + i * 2.1f) * 1.9f;
-
-                Vector3 worldPos = new Vector3(
-                    camPos.x + _cornerOffsets[i].x * orthoW + px + breezeX,
-                    camPos.y + _cornerOffsets[i].y * orthoH + py,
-                    0f);
-                bough.position = worldPos;
-                bough.localRotation = Quaternion.Euler(0f, 0f, (i >= 2 ? (i == 2 ? 16f : -16f) : 0f) + breezeRot);
-
-                if (_cornerRenderers[i] != null)
+                for (int i = 0; i < 4; i++)
                 {
-                    Color c = _cornerRenderers[i].color;
-                    c.a = (i < 2 ? boughBaseAlpha : boughBaseAlpha * 0.62f);
-                    _cornerRenderers[i].color = c;
+                    Transform bough = _cornerBoughs[i];
+                    if (bough == null || !bough.gameObject.activeSelf) continue;
+
+                    // Subtle smooth parallax wave so near-plane boughs shift faster than ground without drifting off-screen
+                    float px = -Mathf.Sin(camDelta.x * foregroundParallaxStrength + i * 1.15f) * 0.42f;
+                    float py = -Mathf.Sin(camDelta.y * foregroundParallaxStrength + i * 0.90f) * 0.24f;
+                    float breezeX = Mathf.Sin(t * 1.05f + i * 1.7f) * 0.08f;
+                    float breezeRot = Mathf.Sin(t * 0.88f + i * 2.1f) * 1.9f;
+
+                    Vector3 worldPos = new Vector3(
+                        camPos.x + _cornerOffsets[i].x * orthoW + px + breezeX,
+                        camPos.y + _cornerOffsets[i].y * orthoH + py,
+                        0f);
+                    bough.position = worldPos;
+                    bough.localRotation = Quaternion.Euler(0f, 0f, (i >= 2 ? (i == 2 ? 16f : -16f) : 0f) + breezeRot);
+
+                    if (_cornerRenderers[i] != null)
+                    {
+                        Color c = _cornerRenderers[i].color;
+                        c.a = (i < 2 ? boughBaseAlpha : boughBaseAlpha * 0.62f);
+                        _cornerRenderers[i].color = c;
+                    }
                 }
             }
 
@@ -121,7 +182,9 @@ namespace ThungLungVanMoc.Chapter2
                     float drift = Mathf.Sin(t * 0.36f + p) * 0.38f;
                     _shaftTransforms[i].position = _shaftBasePos[i] + new Vector3(drift, 0f, 0f);
                     float pulse = 0.5f + 0.5f * Mathf.Sin(t * 0.68f + p * 1.4f);
-                    _shaftRenderers[i].color = new Color(0.68f, 0.98f, 0.86f, 0.055f + 0.055f * pulse);
+                    _shaftRenderers[i].color = _isPurified
+                        ? new Color(1.00f, 0.96f, 0.74f, 0.24f + 0.14f * pulse)
+                        : new Color(0.68f, 0.98f, 0.86f, 0.055f + 0.055f * pulse);
                 }
             }
         }

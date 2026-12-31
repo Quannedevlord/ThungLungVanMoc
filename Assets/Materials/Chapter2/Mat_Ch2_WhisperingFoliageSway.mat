@@ -45,7 +45,7 @@ Material:
     - _BakedShadowMaxV: 0.36
     - _BakedShadowMinAlpha: 0.36
     - _EnableExternalAlpha: 0
-    - _GustAmount: 0.024
+    - _GustAmount: 0.32
     - _StripBakedShadow: 0
     - _SwayEndV: 0.96
     - _SwayStartV: 0.24

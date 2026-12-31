@@ -20,7 +20,10 @@ namespace ThungLungVanMoc.Systems
         BuyFood = 4,
         BuyPotions = 5,
         BuyRelics = 6,
-        SellMarket = 7
+        SellMarket = 7,
+        Ch2Forge = 8,
+        Ch2Alchemy = 9,
+        Ch2Shop = 10
     }
 
     public sealed class ShopOfferDef
@@ -204,6 +207,41 @@ namespace ThungLungVanMoc.Systems
             }
         };
 
+        // Chapter 2 Wandering Merchant ("Lão Du Thương Mộc Hiên") Field Alchemy & Caravan Supply Offers
+        private static readonly ShopOfferDef[] Ch2AlchemyRecipes =
+        {
+            new ShopOfferDef
+            {
+                itemId = "con_antidote_sap", goldCost = 25,
+                ingredients = new List<RecipeIngredient> { new RecipeIngredient("mat_bramble_thorn", 2) }
+            },
+            new ShopOfferDef
+            {
+                itemId = "con_elemental_ward_elixir", goldCost = 50,
+                ingredients = new List<RecipeIngredient> { new RecipeIngredient("mat_bramble_thorn", 2), new RecipeIngredient("mat_void_spore", 2), new RecipeIngredient("mat_living_amber", 1) }
+            },
+            new ShopOfferDef
+            {
+                itemId = "con_hp_potion_1", goldCost = 18,
+                ingredients = new List<RecipeIngredient> { new RecipeIngredient("mat_bramble_thorn", 1) }
+            },
+            new ShopOfferDef
+            {
+                itemId = "con_stamina_potion_1", goldCost = 15,
+                ingredients = new List<RecipeIngredient> { new RecipeIngredient("mat_void_spore", 1) }
+            }
+        };
+
+        private static readonly ShopOfferDef[] Ch2ShopOffers =
+        {
+            new ShopOfferDef { itemId = "con_antidote_sap", goldCost = 55, tagNote = "Giải Độc + Miễn Nhiễm 25s" },
+            new ShopOfferDef { itemId = "con_elemental_ward_elixir", goldCost = 95, tagNote = "Kháng Độc & Lửa 35s" },
+            new ShopOfferDef { itemId = "con_hp_potion_1", goldCost = 35 },
+            new ShopOfferDef { itemId = "con_stamina_potion_1", goldCost = 25 },
+            new ShopOfferDef { itemId = "acc_antidote_talisman", goldCost = 210, maxOwned = 1, tagNote = "Tối đa 1 · Miễn Nhiễm Độc" },
+            new ShopOfferDef { itemId = "acc_ember_ward_ring", goldCost = 260, maxOwned = 1, tagNote = "Tối đa 1 · Miễn Nhiễm Lửa" }
+        };
+
         // Zero duplicate duration/CD text — stats come strictly once from ItemDefinitionSO.BuildCompactEffectText()!
         private static readonly ShopOfferDef[] FoodOffers =
         {
@@ -226,8 +264,8 @@ namespace ThungLungVanMoc.Systems
             new ShopOfferDef
             {
                 isLockedTeaser = true,
-                teaserTitle = "Cổ Vật Chương 2",
-                teaserNote = "Sẽ mở khi tiến vào Rừng Thì Thầm"
+                teaserTitle = "Trang Bị & Dược Phẩm Chương 2",
+                teaserNote = "Tìm Lão Du Thương Mộc Hiên trong Rừng Thì Thầm (Map 2A & 2C)"
             }
         };
 
@@ -465,6 +503,7 @@ namespace ThungLungVanMoc.Systems
         {
             if (string.IsNullOrEmpty(npcTitle)) return "Chào lữ khách.";
             string upper = npcTitle.ToUpperInvariant();
+            if (upper.Contains("DU THƯƠNG") || upper.Contains("MỘC HIÊN")) return "Gió Rừng Thì Thầm lạnh lắm, Aren — cần rèn Kiếm Cổ, nấu thuốc giải độc hay nhận ủy thác nào?";
             if (upper.Contains("BRAM") || upper.Contains("RÈN")) return "Lò than còn đỏ — cần tôi rèn gì hôm nay, Aren?";
             if (upper.Contains("LYRA") || upper.Contains("DƯỢC")) return "Thảo mộc và sương rừng — đều được bào chế cẩn thận tại đây.";
             if (upper.Contains("MAREN") || upper.Contains("QUÁN TRỌ")) return "Lò sưởi đang ấm — nghỉ một giấc để hồi trọn sinh lực nhé!";
@@ -536,7 +575,7 @@ namespace ThungLungVanMoc.Systems
             _currentPanel = kind;
             _returnPanelOnEsc = returnOnEsc;
             _openedAtUnscaled = Time.unscaledTime;
-            if (kind == MarketPanelKind.Forge)
+            if (kind == MarketPanelKind.Forge || kind == MarketPanelKind.Ch2Forge)
                 _selectedForgeKey = string.Empty;
 
             Time.timeScale = 0f;
@@ -586,7 +625,7 @@ namespace ThungLungVanMoc.Systems
             for (int i = _shopScrollContent.childCount - 1; i >= 0; i--)
                 Destroy(_shopScrollContent.GetChild(i).gameObject);
 
-            bool isForge = _currentPanel == MarketPanelKind.Forge;
+            bool isForge = _currentPanel == MarketPanelKind.Forge || _currentPanel == MarketPanelKind.Ch2Forge;
             if (_shopScrollRt != null)
                 _shopScrollRt.sizeDelta = new Vector2(1040f, isForge ? 404f : 580f);
             if (_forgeTooltipRoot != null)
@@ -607,13 +646,29 @@ namespace ThungLungVanMoc.Systems
                 case MarketPanelKind.Forge:
                     _shopTitleTxt.text = "LÒ RÈN MỘC KHÊ";
                     _shopSubtitleTxt.text = $"Lò Rèn Bram · Kiếm Cổ +{s.AncientSwordLevel} / +{PlayerProgressState.MaxAncientSwordLevel} (+{s.AncientSwordBonusAtk} ATK)";
-                    PopulateForgeRows(s, db);
+                    PopulateForgeRows(s, db, isCh2MerchantForge: false);
+                    break;
+                case MarketPanelKind.Ch2Forge:
+                    _shopTitleTxt.text = "LÒ RÈN LƯU ĐỘNG — MỘC HIÊN";
+                    _shopSubtitleTxt.text = $"Lão Du Thương Mộc Hiên · Kiếm Cổ +{s.AncientSwordLevel} / +{PlayerProgressState.MaxAncientSwordLevel} (+{s.AncientSwordBonusAtk} ATK) & Phụ Kiện Kháng";
+                    PopulateForgeRows(s, db, isCh2MerchantForge: true);
                     break;
                 case MarketPanelKind.Alchemy:
                     _shopTitleTxt.text = "DƯỢC PHÒNG MỘC KHÊ";
                     _shopSubtitleTxt.text = $"Tiệm Thuốc của Lyra · Túi Dược Phẩm Cấp {s.PotionPouchTier} ({PlayerProgressState.FormatPotionPouchCapsSummary(s.PotionPouchTier)})";
                     PopulateOfferRows(AlchemyRecipes, s, db, isAlchemy: true);
                     AddPotionPouchUpgradeRow(s, db);
+                    break;
+                case MarketPanelKind.Ch2Alchemy:
+                    _shopTitleTxt.text = "BÀN ĐIỀU CHẾ DƯỢC RỪNG SÂU";
+                    _shopSubtitleTxt.text = $"Lão Du Thương Mộc Hiên · Giải Độc, Kháng Lửa & Túi Dược Cấp {s.PotionPouchTier}";
+                    PopulateOfferRows(Ch2AlchemyRecipes, s, db, isAlchemy: true);
+                    AddPotionPouchUpgradeRow(s, db);
+                    break;
+                case MarketPanelKind.Ch2Shop:
+                    _shopTitleTxt.text = "XE HÀNG DU THƯƠNG MỘC HIÊN";
+                    _shopSubtitleTxt.text = "Tiếp tế Rừng Thì Thầm · Thuốc Giải Độc, Linh Dược Kháng & Bùa Hộ Thân";
+                    PopulateOfferRows(Ch2ShopOffers, s, db, isAlchemy: false);
                     break;
                 case MarketPanelKind.BuyFood:
                     _shopTitleTxt.text = "SẠP ẨM THỰC";
@@ -658,17 +713,19 @@ namespace ThungLungVanMoc.Systems
                 _shopScrollFadeBottom.SetActive(showFade);
         }
 
-        private void PopulateForgeRows(PlayerProgressState s, ItemDatabaseSO db)
+        private void PopulateForgeRows(PlayerProgressState s, ItemDatabaseSO db, bool isCh2MerchantForge = false)
         {
             if (db == null || db.recipes == null) return;
             int rowIdx = 0;
+            string crafterName = isCh2MerchantForge ? "Mộc Hiên" : "Bram";
 
             // Collect live forge items:
-            // - Slot 0: SINGLE progressive Sword Upgrade row (+0->+1, replaced in-place by +1->+2, then Ch.2 locked teaser)
-            // - Slot 1+: Non-sword Forge relics (Dây Chuyền Cổ Điện; Bộ Hộ Vệ Mộc Khê removed — exclusive Mini-Boss drop!)
+            // - Slot 0: SINGLE progressive Sword Upgrade row (Ch1 Bram up to +2; Ch2 Wandering Merchant up to +4!)
+            // - Slot 1+: Chapter-appropriate Accessory/Relic Forge recipes
             CraftingRecipeSO activeSwordRecipe = null;
             List<CraftingRecipeSO> nonSwordRecipes = new List<CraftingRecipeSO>();
             int nextSwordLevel = s.AncientSwordLevel + 1;
+            int maxSwordTierHere = isCh2MerchantForge ? 4 : 2;
 
             for (int i = 0; i < db.recipes.Count; i++)
             {
@@ -676,7 +733,7 @@ namespace ThungLungVanMoc.Systems
                 if (rec == null) continue;
                 if (rec.isSwordUpgrade)
                 {
-                    if (rec.targetSwordLevel == nextSwordLevel && activeSwordRecipe == null)
+                    if (rec.targetSwordLevel == nextSwordLevel && rec.targetSwordLevel <= maxSwordTierHere && activeSwordRecipe == null)
                         activeSwordRecipe = rec;
                 }
                 else
@@ -684,7 +741,20 @@ namespace ThungLungVanMoc.Systems
                     if (string.Equals(rec.recipeId, "recipe_set_guardian", StringComparison.Ordinal) ||
                         string.Equals(rec.resultItemId, "set_moc_khe_guardian", StringComparison.Ordinal))
                         continue;
-                    nonSwordRecipes.Add(rec);
+
+                    bool isCh2Recipe = !string.IsNullOrEmpty(rec.recipeId) && (
+                        rec.recipeId == "recipe_acc_antidote_talisman" ||
+                        rec.recipeId == "recipe_acc_ember_ward_ring" ||
+                        rec.recipeId == "recipe_acc_ancient_tree_amulet");
+
+                    if (isCh2MerchantForge)
+                    {
+                        if (isCh2Recipe) nonSwordRecipes.Add(rec);
+                    }
+                    else
+                    {
+                        if (!isCh2Recipe) nonSwordRecipes.Add(rec);
+                    }
                 }
             }
 
@@ -724,7 +794,7 @@ namespace ThungLungVanMoc.Systems
                         if (!ConsumeIngredientsAndGold(s, rec.goldCost, rec.ingredients))
                         {
                             PlayUi(UiSfxId.Click);
-                            _lastBramReply = "Bram: \"Còn thiếu Vàng hoặc nguyên liệu — rà lại công thức bên dưới nhé.\"";
+                            _lastBramReply = $"{crafterName}: \"Còn thiếu Vàng hoặc nguyên liệu — rà lại công thức bên dưới nhé.\"";
                             UpdateForgeTooltip(rec.displayName, note, s, db, rec.ingredients, _lastBramReply);
                             EscMenuHud.ShowToast("Chưa đủ Vàng hoặc nguyên liệu rèn.", 2.0f);
                             return;
@@ -751,27 +821,30 @@ namespace ThungLungVanMoc.Systems
                         if (cfm != null) cfm.TriggerCameraShake(Vector2.down, rec.targetSwordLevel >= 2 ? 0.11f : 0.068f, rec.targetSwordLevel >= 2 ? 0.22f : 0.12f);
                         SaveIfSlotExists(s);
 
-                        if (rec.targetSwordLevel >= 2)
+                        if (rec.targetSwordLevel == 2)
                         {
-                            _lastBramReply = "Bram: \"Lưỡi kiếm này... đã thấm nhuần linh khí Mộc Khê rồi!\"";
+                            _lastBramReply = $"{crafterName}: \"Lưỡi kiếm này... đã thấm nhuần linh khí Mộc Khê rồi!\"";
                             EscMenuHud.ShowLootToast("Đã rèn Kiếm Cổ +2 · Mở khóa Kiếm Khí Xanh Lục!", 3.4f);
                             if (_masterworkRoutine != null) StopCoroutine(_masterworkRoutine);
                             _masterworkRoutine = StartCoroutine(ForgeMasterworkRevealRoutine());
                         }
                         else
                         {
-                            _lastBramReply = $"Bram: \"Keng! Kiếm Cổ +{rec.targetSwordLevel} ngân vang tuyệt hảo!\"";
+                            _lastBramReply = $"{crafterName}: \"Keng! Kiếm Cổ +{rec.targetSwordLevel} ngân vang tuyệt hảo (+{PlayerProgressState.GetAncientSwordBonusAtk(rec.targetSwordLevel)} ATK)!\"";
                             EscMenuHud.ShowLootToast($"Đã rèn Kiếm Cổ +{rec.targetSwordLevel}!", 2.8f);
                         }
 
-                        // Clear stale key so RefreshShopPanel auto-selects the new next tier (+1->+2) immediately!
+                        // Clear stale key so RefreshShopPanel auto-selects the new next tier immediately!
                         _selectedForgeKey = string.Empty;
                         RefreshShopPanel();
                     });
             }
             else
             {
-                AddLockedTeaserRow("Kiếm Cổ +2 → +3", "Cần nguyên liệu Chương 2 — Rừng Thì Thầm");
+                if (isCh2MerchantForge)
+                    AddLockedTeaserRow("Kiếm Cổ +4 → +5", "Cần nguyên liệu Chương 3 — Hồ Gương");
+                else
+                    AddLockedTeaserRow("Kiếm Cổ +2 → +3", "Gặp Lão Du Thương Mộc Hiên trong Rừng Thì Thầm (Chương 2)");
             }
 
             for (int i = 0; i < nonSwordRecipes.Count; i++)
@@ -803,14 +876,14 @@ namespace ThungLungVanMoc.Systems
                         if (owned)
                         {
                             PlayUi(UiSfxId.Click);
-                            _lastBramReply = $"Bram: \"Cậu đã sở hữu {rec.displayName} rồi đấy.\"";
+                            _lastBramReply = $"{crafterName}: \"Cậu đã sở hữu {rec.displayName} rồi đấy.\"";
                             UpdateForgeTooltip(rec.displayName, note, s, db, rec.ingredients, _lastBramReply);
                             return;
                         }
                         if (resDef == null || !ConsumeIngredientsAndGold(s, rec.goldCost, rec.ingredients))
                         {
                             PlayUi(UiSfxId.Click);
-                            _lastBramReply = "Bram: \"Còn thiếu Vàng hoặc nguyên liệu — rà lại công thức bên dưới nhé.\"";
+                            _lastBramReply = $"{crafterName}: \"Còn thiếu Vàng hoặc nguyên liệu — rà lại công thức bên dưới nhé.\"";
                             UpdateForgeTooltip(rec.displayName, note, s, db, rec.ingredients, _lastBramReply);
                             EscMenuHud.ShowToast("Chưa đủ Vàng hoặc nguyên liệu rèn.", 2.0f);
                             return;
@@ -821,11 +894,11 @@ namespace ThungLungVanMoc.Systems
                             GameAudioManager.Instance.PlayWorldSfx(WorldSfxId.AnvilForge, 0.86f, 0.96f, 1.04f);
                         else
                             PlayCustomSound(_anvilClip, 0.56f);
-                        SpawnForgeSparkBurst(emeraldBoost: false);
+                        SpawnForgeSparkBurst(emeraldBoost: isCh2MerchantForge);
                         var cfm = ThungLungVanMoc.CombatFeel.CombatFeelManager.Instance;
                         if (cfm != null) cfm.TriggerCameraShake(Vector2.down, 0.065f, 0.11f);
                         SaveIfSlotExists(s);
-                        _lastBramReply = $"Bram: \"Xong ngay! {rec.displayName} vừa ra lò còn ấm nóng!\"";
+                        _lastBramReply = $"{crafterName}: \"Xong ngay! {rec.displayName} vừa ra lò còn ấm nóng!\"";
                         EscMenuHud.ShowLootToast($"Đã rèn {rec.displayName}!", 3.0f);
                         RefreshShopPanel();
                     });
@@ -1289,7 +1362,7 @@ namespace ThungLungVanMoc.Systems
             {
                 AddLockedTeaserRow(
                     $"Túi Dược Phẩm Cấp {nextTier}",
-                    $"Cần nguyên liệu Chương 2 (Rừng Thì Thầm) · Hiện tại: {PlayerProgressState.FormatPotionPouchCapsSummary(s.PotionPouchTier)}");
+                    $"Cần nguyên liệu Chương 3+ (Hồ Gương) · Hiện tại: {PlayerProgressState.FormatPotionPouchCapsSummary(s.PotionPouchTier)}");
                 return;
             }
 

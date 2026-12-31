@@ -7,20 +7,22 @@ namespace ThungLungVanMoc.Systems
 {
     /// <summary>
     /// Northern Temple Gate trigger inside Map 1C (Temple Gate).
-    /// Clean 3-stage state machine (Chapter 2 exit &amp; Clear Card live EXCLUSIVELY in Map1D_BossArena):
+    /// Clean 3-stage state machine:
     /// - Stage A (&lt; 4/4 Seals): Locked by 4 Void Seal Crystals.
     /// - Stage B (4/4 Seals, !BossMap1DDefeated): Sealed by Guardian Crest; directs Aren to Central Altar.
-    /// - Stage C (BossMap1DDefeated == true): Prompt "[E] Vào Điện Cổ (Đã thanh tẩy)" transitions Aren cleanly
-    ///   into the purified Map1D_BossArena where the SOLE Chapter2PortalGate resides at Shrine_North_Boss.
+    /// - Stage C (BossMap1DDefeated == true): Prompt "[E] Bước vào Rừng Thì Thầm (Chương 2)" transitions Aren
+    ///   DIRECTLY into Map2A_WhisperingOutskirts without forcing a tedious detour through empty Map1D_BossArena!
     /// ZERO ??/??= on UnityEngine.Object.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Collider2D))]
     public sealed class Map1CNorthBossGateInteractable : MonoBehaviour, IPlayerInteractable
     {
-        [Header("Purified Boss Sanctum Entry (Map1D_BossArena)")]
-        [SerializeField] private string purifiedArenaSceneName = "Map1D_BossArena";
-        [SerializeField] private string purifiedArenaSpawnMarker = "Spawn_FromMap1C";
+        [Header("Direct Chapter 2 Gateway (Unlocked After Defeating Boss Map 1D)")]
+        [SerializeField] private string chapter2SceneName = "Map2A_WhisperingOutskirts";
+        [SerializeField] private string chapter2SpawnMarker = "Spawn_FromMap1D";
+        [SerializeField] private string fallbackArenaSceneName = "Map1D_BossArena";
+        [SerializeField] private string fallbackArenaSpawnMarker = "Spawn_FromMap1C";
         [SerializeField] private float globalReadyDelay = 0.85f;
 
         private bool _playerInRange;
@@ -61,7 +63,7 @@ namespace ThungLungVanMoc.Systems
 
         public string GetInteractPrompt()
         {
-            if (IsBossDefeated()) return "[E] Vào Điện Cổ (Đã thanh tẩy)";
+            if (IsBossDefeated()) return "[E] Bước vào Rừng Thì Thầm (Chương 2)";
             if (AreAllSealsBroken()) return "[Ấn Hộ Vệ] Khiêu chiến Hộ Vệ tại Trận Đồ trung tâm";
             return $"[Phong Ấn] Còn {RemainingCount()}/4 Ấn Tinh Thể";
         }
@@ -71,7 +73,7 @@ namespace ThungLungVanMoc.Systems
             if (!CanInteract(player)) return;
             if (IsBossDefeated())
             {
-                EnterPurifiedBossArena();
+                EnterChapter2Directly();
                 return;
             }
             ShowLockedMessage();
@@ -113,14 +115,37 @@ namespace ThungLungVanMoc.Systems
             }
         }
 
-        private void EnterPurifiedBossArena()
+        private void EnterChapter2Directly()
         {
-            string sceneName = string.IsNullOrEmpty(purifiedArenaSceneName) ? "Map1D_BossArena" : purifiedArenaSceneName;
-            string spawnMarker = string.IsNullOrEmpty(purifiedArenaSpawnMarker) ? "Spawn_FromMap1C" : purifiedArenaSpawnMarker;
+            string sceneName = string.IsNullOrEmpty(chapter2SceneName) ? "Map2A_WhisperingOutskirts" : chapter2SceneName;
+            string spawnMarker = string.IsNullOrEmpty(chapter2SpawnMarker) ? "Spawn_FromMap1D" : chapter2SpawnMarker;
+
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                sceneName = string.IsNullOrEmpty(fallbackArenaSceneName) ? "Map1D_BossArena" : fallbackArenaSceneName;
+                spawnMarker = string.IsNullOrEmpty(fallbackArenaSpawnMarker) ? "Spawn_FromMap1C" : fallbackArenaSpawnMarker;
+            }
 
             _transitioning = true;
             if (PlayerProgressState.HasInstance)
+            {
+                PlayerProgressState.Instance.MarkChapter1Cleared();
+                PlayerProgressState.Instance.PendingCheckpointId = null;
+                PlayerProgressState.Instance.HasPendingSpawnPosition = false;
                 PlayerProgressState.Instance.PendingSpawnMarker = spawnMarker;
+            }
+
+            if (QuestSystem.HasInstance)
+            {
+                if (QuestSystem.Instance.IsQuestActive(QuestSystem.QuestCh1TempleSeals))
+                    QuestSystem.Instance.CompleteQuest(QuestSystem.QuestCh1TempleSeals);
+                if (QuestSystem.Instance.IsQuestActive(QuestSystem.QuestCh1TempleBoss))
+                {
+                    QuestSystem.Instance.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 3);
+                    QuestSystem.Instance.SetObjectiveCompleted(QuestSystem.QuestCh1TempleBoss, 4);
+                    QuestSystem.Instance.CompleteQuest(QuestSystem.QuestCh1TempleBoss);
+                }
+            }
 
             GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Teleport);
             EscMenuHud.TriggerTransitionFade(0.45f);

@@ -775,6 +775,7 @@ namespace ThungLungVanMoc.Chapter2
         {
             _state = BossState.Defeated;
             _engaged = false;
+            EnemyLootSystem.GrantLootForChapter2Boss(transform.position);
             ForceFinishPurified();
             OnBossDefeated?.Invoke();
             gameObject.SetActive(false);

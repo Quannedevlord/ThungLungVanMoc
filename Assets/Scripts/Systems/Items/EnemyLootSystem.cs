@@ -1,4 +1,5 @@
 using System;
+using ThungLungVanMoc.Chapter2;
 using ThungLungVanMoc.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,12 +7,24 @@ using UnityEngine.SceneManagement;
 namespace ThungLungVanMoc.Systems
 {
     /// <summary>
-    /// Modular Chapter 1 physical loot &amp; Gold drop spawner invoked on enemy defeat.
+    /// Modular Chapter 1 &amp; Chapter 2 physical loot &amp; Gold drop spawner invoked on enemy defeat.
     /// Converts drops to bouncing, magnetized WorldLootPickup coins &amp; item icons.
-    /// Boss Hộ Vệ Cổ Điện spawns 1x Lõi Cổ Điện (Relic halo, auto-collect on exit) + 6-coin Gold shower (300g).
+    /// - Boss Hộ Vệ Cổ Điện (Map 1D): 1x Lõi Cổ Điện + 1x Mảnh Lõi Cổ Điện + 300g coin shower.
+    /// - Boss Hộ Vệ Cổ Thụ (Map 2D): 2x Mảnh Vỏ Cổ Thụ + 1x Trái Tim Cổ Thụ + 450g coin shower.
     /// </summary>
     public static class EnemyLootSystem
     {
+        public static void GrantLootForChapter2Boss(Vector3 origin)
+        {
+            if (!Application.isPlaying) return;
+            PlayerProgressState stats = PlayerProgressState.Instance;
+            if (!stats.TryClaimBossMap2DWorldLoot()) return;
+
+            WorldLootPickup.SpawnItem(origin + new Vector3(-0.65f, 0.25f, 0f), "mat_ancient_tree_heart", 1, autoCollectOnExit: true);
+            WorldLootPickup.SpawnItem(origin + new Vector3(0.65f, 0.25f, 0f), "mat_ancient_bark_shard", 2, autoCollectOnExit: true);
+            WorldLootPickup.SpawnGoldShower(origin, 450, 8, applyGoldBonus: false, autoCollectOnExit: true);
+        }
+
         public static void GrantLootForEnemyDefeat(RpgEnemyController enemy)
         {
             if (enemy == null || !Application.isPlaying) return;
@@ -34,6 +47,45 @@ namespace ThungLungVanMoc.Systems
             string objName = enemy.gameObject.name;
             string sceneName = SceneManager.GetActiveScene().name;
             EnemyArchetype arch = enemy.ResolvedArchetype;
+
+            // Chapter 2 ("Rừng Thì Thầm") monster drops: BrambleStalker & SporeWraith
+            bool isChapter2Scene = !string.IsNullOrEmpty(sceneName) && sceneName.StartsWith("Map2", StringComparison.OrdinalIgnoreCase);
+            bool isBrambleStalker = objName.IndexOf("Bramble", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool isSporeWraith = objName.IndexOf("Spore", StringComparison.OrdinalIgnoreCase) >= 0
+                                 || objName.IndexOf("Wraith", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            if (isChapter2Scene || isBrambleStalker || isSporeWraith)
+            {
+                Chapter2QuestDriver.NotifyChapter2EnemyDefeated(objName);
+
+                if (isSporeWraith)
+                {
+                    int gold = UnityEngine.Random.Range(18, 29); // 18-28g
+                    WorldLootPickup.SpawnGoldShower(origin, gold, 3);
+                    if (UnityEngine.Random.value < 0.78f)
+                        WorldLootPickup.SpawnItem(origin, "mat_void_spore", UnityEngine.Random.value < 0.35f ? 2 : 1);
+                    if (UnityEngine.Random.value < 0.26f)
+                        WorldLootPickup.SpawnItem(origin + new Vector3(0.25f, 0.1f, 0f), "mat_living_amber", 1);
+                }
+                else if (isBrambleStalker)
+                {
+                    int gold = UnityEngine.Random.Range(16, 25); // 16-24g
+                    WorldLootPickup.SpawnGoldShower(origin, gold, 3);
+                    if (UnityEngine.Random.value < 0.78f)
+                        WorldLootPickup.SpawnItem(origin, "mat_bramble_thorn", UnityEngine.Random.value < 0.35f ? 2 : 1);
+                    if (UnityEngine.Random.value < 0.22f)
+                        WorldLootPickup.SpawnItem(origin + new Vector3(-0.25f, 0.1f, 0f), "mat_living_amber", 1);
+                }
+                else
+                {
+                    int gold = UnityEngine.Random.Range(15, 23);
+                    WorldLootPickup.SpawnGoldShower(origin, gold, 2);
+                    WorldLootPickup.SpawnItem(origin, UnityEngine.Random.value < 0.5f ? "mat_bramble_thorn" : "mat_void_spore", 1);
+                    if (UnityEngine.Random.value < 0.18f)
+                        WorldLootPickup.SpawnItem(origin + new Vector3(0.22f, 0.1f, 0f), "mat_living_amber", 1);
+                }
+                return;
+            }
 
             if (arch == EnemyArchetype.CrystalEye)
             {

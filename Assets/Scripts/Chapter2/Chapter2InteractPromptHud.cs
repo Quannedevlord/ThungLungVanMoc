@@ -134,6 +134,8 @@ namespace ThungLungVanMoc.Chapter2
             bool blocked = EscMenuHud.IsMenuOpen
                 || DialogueBoxHud.IsDialogueOpen
                 || SaveSlotMenuHud.IsMenuOpen
+                || Map1AEconomyHud.IsOpen
+                || ParchmentDiaryModalHud.IsOpen
                 || SwordPullCutsceneController.IsPlaying
                 || IntroCutsceneController.IsPlaying
                 || BossCutsceneHud.IsPlaying;
@@ -157,6 +159,8 @@ namespace ThungLungVanMoc.Chapter2
             bool blocked = EscMenuHud.IsMenuOpen
                 || DialogueBoxHud.IsDialogueOpen
                 || SaveSlotMenuHud.IsMenuOpen
+                || Map1AEconomyHud.IsOpen
+                || ParchmentDiaryModalHud.IsOpen
                 || SwordPullCutsceneController.IsPlaying
                 || IntroCutsceneController.IsPlaying
                 || BossCutsceneHud.IsPlaying;

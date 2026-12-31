@@ -297,7 +297,7 @@ namespace ThungLungVanMoc.Player
             }
 
             // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -414,7 +414,7 @@ namespace ThungLungVanMoc.Player
                 UpdateFacingFromVector(_moveInput, forceSnap: false);
             }
 
-            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished && !ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.RecentlyFinished)
+            if (_interactAction.WasPressedThisFrame() && !_isRolling && !DialogueBoxHud.RecentlyClosed && !ParchmentDiaryModalHud.RecentlyClosed && !SaveSlotMenuHud.RecentlyClosed && !SwordPullCutsceneController.RecentlyFinished && !IntroCutsceneController.RecentlyFinished && !ThungLungVanMoc.Systems.Boss.BossCutsceneHud.RecentlyFinished && !ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.RecentlyFinished)
             {
                 TryInteractNearest();
             }
@@ -467,7 +467,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
+            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -572,10 +572,21 @@ namespace ThungLungVanMoc.Player
         public void ApplyMovementSlow(float speedMultiplier, float duration)
         {
             if (_isDead || _isRolling) return;
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasPoisonImmunity) return;
             float clamped = Mathf.Clamp(speedMultiplier, 0.45f, 1f);
             if (_externalSlowTimer <= 0f || clamped <= _externalSlowMult)
                 _externalSlowMult = clamped;
             _externalSlowTimer = Mathf.Max(_externalSlowTimer, Mathf.Max(0.05f, duration));
+        }
+
+        /// <summary>
+        /// Immediately cleanses active poison/slow debuffs (called by Thuốc Giải Độc / Linh Dược Kháng).
+        /// </summary>
+        public void ClearStatusEffects()
+        {
+            _externalSlowTimer = 0f;
+            _externalSlowMult = 1.0f;
+            if (_hitFlashTimer <= 0f) SetBodyTint(Color.white);
         }
 
         public void GrantInvulnerability(float seconds)
@@ -662,6 +673,7 @@ namespace ThungLungVanMoc.Player
         public void ApplyExternalSlow(float multiplier, float durationSeconds)
         {
             if (_isDead || IsHazardTraversing) return;
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasPoisonImmunity) return;
             float clampedMult = Mathf.Clamp(multiplier, 0.25f, 1.0f);
             float clampedDur = Mathf.Max(0.05f, durationSeconds);
             if (_externalSlowTimer <= 0f || clampedMult < _externalSlowMult)

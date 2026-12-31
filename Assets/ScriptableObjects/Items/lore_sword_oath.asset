@@ -35,6 +35,8 @@ MonoBehaviour:
   critRatePct: 0
   critDmgPct: 0
   attackSpeedBonus: 0
+  grantsPoisonImmunity: 0
+  grantsFireImmunity: 0
   useCloakTint: 0
   cloakTintColor: {r: 1, g: 1, b: 1, a: 1}
   overrideSprites: []
@@ -58,6 +60,9 @@ MonoBehaviour:
   buffDrPct: 0
   buffStaminaRegenPct: 0
   buffGoldGainPct: 0
+  curesStatusEffects: 0
+  buffPoisonImmunity: 0
+  buffFireImmunity: 0
   buffDuration: 0
   cooldownSeconds: 2
   outOfCombatOnly: 0

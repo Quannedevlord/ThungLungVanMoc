@@ -74,6 +74,8 @@ namespace ThungLungVanMoc.Systems
         public float drPct;
         public float staminaRegenPct;
         public float goldGainPct;
+        public bool immunePoison;
+        public bool immuneFire;
 
         public bool IsActive => !string.IsNullOrEmpty(itemId) && remaining > 0.001f;
 
@@ -87,6 +89,8 @@ namespace ThungLungVanMoc.Systems
             drPct = 0f;
             staminaRegenPct = 0f;
             goldGainPct = 0f;
+            immunePoison = false;
+            immuneFire = false;
         }
     }
 

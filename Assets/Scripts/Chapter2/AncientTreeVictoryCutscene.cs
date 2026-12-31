@@ -158,7 +158,7 @@ namespace ThungLungVanMoc.Chapter2
             yield return WaitUnscaled(0.55f);
 
             if (_boss != null) _boss.SwitchToPurifiedVisual();
-            AncientTreeBossVfx.SpawnShockwaveBurst(bossPos, 2.3f, 0.85f, new Color(0.45f, 1.0f, 0.78f, 0.92f), burstSprite);
+            AncientTreeBossVfx.SpawnPurifyBloom(bossPos, new Color(0.44f, 1.0f, 0.78f, 1f), new Color(1.0f, 0.96f, 0.74f, 1f), 1.30f);
             GameAudioManager.Instance?.PlayEnemyDeath("Boss_AncientTreeGuardian", isBoss: true);
             yield return WaitUnscaled(0.65f);
 
@@ -172,18 +172,18 @@ namespace ThungLungVanMoc.Chapter2
 
             // Boss peacefully dissolves into living light back into the World Tree
             if (_boss != null) _boss.BeginPeacefulDissolve();
-            AncientTreeBossVfx.SpawnShockwaveBurst(bossPos, 2.1f, 0.80f, new Color(0.86f, 1.0f, 0.72f, 0.88f), burstSprite);
+            AncientTreeBossVfx.SpawnPurifyBloom(bossPos, new Color(0.72f, 1.0f, 0.68f, 1f), new Color(1.0f, 0.94f, 0.62f, 1f), 1.25f);
             yield return WaitUnscaled(0.55f);
 
-            // BEAT 2 & 3: Root Seal (Ấn Rễ) revives & golden sunlight breaks through the restored green canopy!
+            // BEAT 2 & 3: Root Seal (Ấn Rễ) revives in a sky-piercing Emerald-Gold Cathedral Beam + Botanical Mandala + Spirit Leaves!
             HideDialogueBox();
             if (_camFollow != null) _camFollow.UpdateCinematicOverride(altarPos, 0.82f, 2.8f);
             yield return WaitUnscaled(0.70f);
 
-            AncientTreeBossVfx.SpawnShockwaveBurst(altarPos, 2.8f, 1.10f, new Color(0.44f, 1.0f, 0.78f, 0.92f), burstSprite);
-            AncientTreeBossVfx.SpawnShockwaveBurst(altarPos, 2.1f, 0.95f, new Color(1.0f, 0.92f, 0.56f, 0.90f), burstSprite);
+            Vector3 altarBase = _atmosphere != null ? _atmosphere.HeartAltarPosition : (altarPos - new Vector3(0f, 0.9f, 0f));
+            AncientTreeBossVfx.SpawnRootSealAwakeningSpectacle(altarBase, 3.4f);
             if (_atmosphere != null) _atmosphere.TransitionToRestoredSunlight(2.5f);
-            yield return WaitUnscaled(1.55f);
+            yield return WaitUnscaled(1.75f);
 
             yield return ShowDialogueLine(
                 "Aren",
@@ -206,7 +206,7 @@ namespace ThungLungVanMoc.Chapter2
             // BEAT 5: Open Silver-Aqua Chapter 3 Portal (Hồ Gương) & Post-Boss Campfire
             if (_atmosphere != null) _atmosphere.RevealChapter3PortalAndCampfire();
             if (_camFollow != null) _camFollow.UpdateCinematicOverride(portalPos, 0.88f, 3.0f);
-            AncientTreeBossVfx.SpawnShockwaveBurst(portalPos, 3.2f, 0.95f, new Color(0.58f, 0.90f, 1.0f, 0.95f), burstSprite);
+            AncientTreeBossVfx.SpawnPurifyBloom(portalPos, new Color(0.48f, 0.92f, 1.0f, 1f), new Color(0.92f, 0.98f, 1.0f, 1f), 1.40f);
             yield return WaitUnscaled(0.95f);
 
             yield return ShowDialogueLine(
@@ -225,7 +225,8 @@ namespace ThungLungVanMoc.Chapter2
             if (_rewardsCommitted) return;
             _rewardsCommitted = true;
             Chapter2QuestDriver.NotifyAncientTreeRestored();
-            EscMenuHud.ShowToast("Ấn Rễ đã hồi sinh! +400 EXP · Cộng Hưởng Mộc Linh (+8 Công) · Mở lối sang Chương 3 — Hồ Gương!", 4.5f);
+            Chapter2WorldPurificationController.RefreshActiveScene();
+            EscMenuHud.ShowToast("Ấn Rễ đã hồi sinh! Toàn bộ Rừng Thì Thầm (Chương 2) đã được thanh tẩy!", 4.5f);
         }
 
         private void SkipAndCompleteImmediately()

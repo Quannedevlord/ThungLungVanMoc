@@ -72,6 +72,7 @@ MonoBehaviour:
   ui_sys_slider_track: {fileID: 21300000, guid: 4e210dc1aab530747bc55807b93d0ff1, type: 3}
   ui_sys_slider_fill: {fileID: 21300000, guid: dd74cf65e10c16746b88129a4b13cf36, type: 3}
   world_map_ch1: {fileID: 21300000, guid: b032e8c9eddb06f4da6b65f46c5afe1d, type: 3}
+  world_map_ch2: {fileID: 21300000, guid: 58c577de1c4bbf3409d26636349c8e4f, type: 3}
   ui_minimap_pin_player: {fileID: 21300000, guid: 00908d6b7b14ed94588ee5ab193aef20, type: 3}
   ui_minimap_pin_checkpoint: {fileID: 21300000, guid: 0db7294bf7a9a5c4e9592767f9498250, type: 3}
   ui_minimap_pin_boss: {fileID: 21300000, guid: 3a5c5c23711273543bcbd422c8134732, type: 3}

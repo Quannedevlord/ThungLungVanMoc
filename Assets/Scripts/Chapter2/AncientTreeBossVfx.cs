@@ -115,6 +115,32 @@ namespace ThungLungVanMoc.Chapter2
             runner.Launch(fromPos, targetTransform, duration, orbSprite, burstSprite);
         }
 
+        /// <summary>
+        /// Centerpiece Root Seal ("Ấn Rễ") Awakening Spectacle — ZERO plain circles!
+        /// Unleashes a sky-piercing emerald-gold cathedral light pillar, lotus light crown,
+        /// twin counter-rotating sacred botanical leaf-rune mandalas, 8-pointed crystalline starlight flare,
+        /// and 24 spiraling double-helix glowing spirit leaves.
+        /// </summary>
+        public static void SpawnRootSealAwakeningSpectacle(Vector3 altarBasePos, float duration = 3.4f)
+        {
+            GameObject host = new GameObject("VFX_RootSealAwakeningSpectacle");
+            host.transform.position = altarBasePos;
+            RootSealAwakeningRunner runner = host.AddComponent<RootSealAwakeningRunner>();
+            runner.Launch(duration);
+        }
+
+        /// <summary>
+        /// Ornate purification bloom (Botanical Mandala + 8-Pointed Starlight Flare + 10 rising glowing Spirit Leaves)
+        /// replacing flat expanding circles for Boss purify, dissolve, and Chapter 3 Portal awakening.
+        /// </summary>
+        public static void SpawnPurifyBloom(Vector3 center, Color primaryCol, Color secondaryCol, float duration = 1.25f)
+        {
+            GameObject host = new GameObject("VFX_PurifyBloom");
+            host.transform.position = center;
+            PurifyBloomRunner runner = host.AddComponent<PurifyBloomRunner>();
+            runner.Launch(primaryCol, secondaryCol, duration);
+        }
+
         // =====================================================================
         // 1. Erupting Root Spike (Telegraph Warning Ring -> Violent Root Eruption!)
         // =====================================================================
@@ -273,13 +299,19 @@ namespace ThungLungVanMoc.Chapter2
                 Destroy(ringGo);
                 Destroy(metGo);
 
-                // Impact damage check
+                // Impact damage check (reduced by Poison / Elemental Ward Immunity!)
                 ArenPlayerController player = ArenPlayerController.Instance;
                 if (player != null && !player.IsDead && Vector2.Distance(player.transform.position, transform.position) <= radius * 0.92f)
                 {
-                    Vector2 kb = ((Vector2)player.transform.position - (Vector2)transform.position);
-                    kb = kb.sqrMagnitude > 0.01f ? kb.normalized : Vector2.down;
-                    player.TakeDamage(impactDmg, kb * 5.2f);
+                    bool pImmune = PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasPoisonImmunity;
+                    bool fImmune = PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasFireImmunity;
+                    if (!(pImmune && fImmune))
+                    {
+                        int finalImpact = (pImmune || fImmune) ? Mathf.Max(1, Mathf.RoundToInt(impactDmg * 0.5f)) : impactDmg;
+                        Vector2 kb = ((Vector2)player.transform.position - (Vector2)transform.position);
+                        kb = kb.sqrMagnitude > 0.01f ? kb.normalized : Vector2.down;
+                        player.TakeDamage(finalImpact, kb * (pImmune ? 2.6f : 5.2f));
+                    }
                 }
 
                 // Leave brief bubbling toxic spore puddle (2.6s)
@@ -311,7 +343,10 @@ namespace ThungLungVanMoc.Chapter2
                         ArenPlayerController p = ArenPlayerController.Instance;
                         if (p != null && !p.IsDead && Vector2.Distance(p.transform.position, transform.position) <= radius * 0.78f)
                         {
-                            p.TakeDamage(puddleDmg, Vector2.zero);
+                            if (!(PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasPoisonImmunity))
+                            {
+                                p.TakeDamage(puddleDmg, Vector2.zero);
+                            }
                         }
                     }
                     yield return null;
@@ -437,25 +472,35 @@ namespace ThungLungVanMoc.Chapter2
 
             private IEnumerator RunRoutine(Vector3 fromPos, Transform target, float duration, Sprite orbSp, Sprite burstSp)
             {
-                const int orbCount = 9;
-                Transform[] orbs = new Transform[orbCount];
-                SpriteRenderer[] srs = new SpriteRenderer[orbCount];
-                float[] phases = new float[orbCount];
+                Chapter2AwakeningVfxLibrary lib = Chapter2AwakeningVfxLibrary.LoadOptional();
+                Sprite wispSp = lib != null && lib.energyWisp != null ? lib.energyWisp : (orbSp != null ? orbSp : burstSp);
+                Sprite leafEm = lib != null ? lib.spiritLeafEmerald : null;
+                Sprite leafAu = lib != null ? lib.spiritLeafGold : null;
 
-                for (int i = 0; i < orbCount; i++)
+                const int wispCount = 12;
+                Transform[] wisps = new Transform[wispCount];
+                SpriteRenderer[] srs = new SpriteRenderer[wispCount];
+                Vector3[] prevPos = new Vector3[wispCount];
+                float[] phases = new float[wispCount];
+                bool[] isLeaf = new bool[wispCount];
+
+                for (int i = 0; i < wispCount; i++)
                 {
-                    GameObject o = new GameObject($"ResonanceOrb_{i}");
+                    bool leaf = (i % 3 == 2) && leafEm != null;
+                    isLeaf[i] = leaf;
+                    GameObject o = new GameObject($"ResonanceWisp_{i}");
                     o.transform.SetParent(transform, false);
                     SpriteRenderer sr = o.AddComponent<SpriteRenderer>();
-                    sr.sprite = orbSp != null ? orbSp : burstSp;
+                    sr.sprite = leaf ? ((i % 2 == 0) ? leafEm : (leafAu ?? leafEm)) : wispSp;
                     sr.sharedMaterial = GetAdditiveMat();
                     sr.sortingLayerName = "Props_High";
-                    sr.sortingOrder = 9;
-                    sr.color = (i % 2 == 0) ? new Color(0.36f, 1.0f, 0.78f, 0.95f) : new Color(1.0f, 0.92f, 0.56f, 0.92f);
-                    o.transform.localScale = Vector3.one * (0.28f + (i % 3) * 0.08f);
-                    orbs[i] = o.transform;
+                    sr.sortingOrder = 10;
+                    sr.color = (i % 2 == 0) ? new Color(0.42f, 1.0f, 0.78f, 0.96f) : new Color(1.0f, 0.92f, 0.56f, 0.94f);
+                    o.transform.localScale = leaf ? Vector3.one * 0.30f : new Vector3(0.48f, 0.34f, 1f);
+                    wisps[i] = o.transform;
                     srs[i] = sr;
-                    phases[i] = i / (float)orbCount;
+                    prevPos[i] = fromPos;
+                    phases[i] = i / (float)wispCount;
                 }
 
                 float t = 0f;
@@ -466,25 +511,44 @@ namespace ThungLungVanMoc.Chapter2
                     float globalF = Mathf.Clamp01(t / Mathf.Max(0.1f, duration));
                     Vector3 dst = target != null ? target.position + new Vector3(0f, 0.55f, 0f) : fromPos + Vector3.down * 6f;
 
-                    for (int i = 0; i < orbCount; i++)
+                    for (int i = 0; i < wispCount; i++)
                     {
-                        float f = Mathf.Clamp01((globalF * 1.35f) - phases[i] * 0.35f);
-                        Vector3 baseP = Vector3.Lerp(fromPos, dst, f * f * (3f - 2f * f));
-                        float arc = Mathf.Sin(f * Mathf.PI) * 1.85f * ((i % 2 == 0) ? 1f : -1f);
+                        float f = Mathf.Clamp01((globalF * 1.40f) - phases[i] * 0.40f);
+                        float ease = f * f * (3f - 2f * f);
+                        Vector3 baseP = Vector3.Lerp(fromPos, dst, ease);
+                        float sideSign = (i % 2 == 0) ? 1f : -1f;
+                        float arc = Mathf.Sin(f * Mathf.PI) * (1.55f + (i % 3) * 0.38f) * sideSign;
                         Vector3 perp = new Vector3(-(dst - fromPos).y, (dst - fromPos).x, 0f).normalized;
-                        orbs[i].position = baseP + perp * arc + new Vector3(0f, Mathf.Sin(f * Mathf.PI) * 1.1f, 0f);
+                        Vector3 curP = baseP + perp * arc + new Vector3(0f, Mathf.Sin(f * Mathf.PI) * 1.25f, 0f);
+
+                        if (isLeaf[i])
+                        {
+                            wisps[i].Rotate(0f, 0f, sideSign * 220f * Time.unscaledDeltaTime);
+                        }
+                        else
+                        {
+                            Vector3 delta = curP - prevPos[i];
+                            if (delta.sqrMagnitude > 0.0001f)
+                            {
+                                float ang = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg;
+                                wisps[i].rotation = Quaternion.Euler(0f, 0f, ang);
+                            }
+                        }
+
+                        wisps[i].position = curP;
+                        prevPos[i] = curP;
                         if (srs[i] != null)
                         {
                             Color c = srs[i].color;
-                            c.a = Mathf.Sin(f * Mathf.PI) * 0.95f;
+                            c.a = Mathf.Sin(f * Mathf.PI) * 0.96f;
                             srs[i].color = c;
                         }
                     }
 
-                    if (!finalBurstFired && globalF >= 0.80f && burstSp != null)
+                    if (!finalBurstFired && globalF >= 0.80f)
                     {
                         finalBurstFired = true;
-                        SpawnShockwaveBurst(dst, 2.4f, 0.85f, new Color(0.42f, 1.0f, 0.80f, 0.95f), burstSp);
+                        SpawnPurifyBloom(dst, new Color(0.42f, 1.0f, 0.80f, 1f), new Color(1.0f, 0.92f, 0.54f, 1f), 1.35f);
                         GameAudioManager.Instance?.PlayAltarSwordPull();
                     }
                     yield return null;
@@ -492,6 +556,224 @@ namespace ThungLungVanMoc.Chapter2
 
                 Destroy(gameObject);
             }
+        }
+
+        // =====================================================================
+        // 5. Centerpiece Root Seal Awakening Spectacle (Cathedral Beam + Botanical Mandala + Spirit Leaves)
+        // =====================================================================
+        private sealed class RootSealAwakeningRunner : MonoBehaviour
+        {
+            public void Launch(float duration)
+            {
+                StartCoroutine(RunRoutine(duration));
+            }
+
+            private IEnumerator RunRoutine(float duration)
+            {
+                Chapter2AwakeningVfxLibrary lib = Chapter2AwakeningVfxLibrary.LoadOptional();
+                if (lib == null)
+                {
+                    Destroy(gameObject);
+                    yield break;
+                }
+
+                Material addMat = GetAdditiveMat();
+
+                // 1. Sky-Piercing Emerald-Gold Cathedral Light Pillar erupting into the Ancient Tree canopy!
+                SpriteRenderer pillarSr = CreateAddChild(transform, "SacredSkyPillar", lib.sacredPillar, addMat, "Props_High", 8, new Vector3(0f, -0.35f, 0f));
+
+                // 2. Blooming 7-Petal Lotus Light Crown cradling the pillar base!
+                SpriteRenderer crownSr = CreateAddChild(transform, "LotusPetalCrown", lib.petalCrown, addMat, "Props_High", 9, new Vector3(0f, -0.25f, 0f));
+
+                // 3. Twin Counter-Rotating Sacred Botanical Leaf-Rune Mandalas in 3/4 perspective on the sanctuary floor!
+                GameObject mandalaWrapA = new GameObject("BotanicalMandalaWrap_A");
+                mandalaWrapA.transform.SetParent(transform, false);
+                mandalaWrapA.transform.localPosition = new Vector3(0f, -0.30f, 0f);
+                mandalaWrapA.transform.localScale = new Vector3(1.0f, 0.62f, 1f);
+                SpriteRenderer mandalaSrA = CreateAddChild(mandalaWrapA.transform, "MandalaA", lib.botanicalMandala, addMat, "GroundDetail", 11, Vector3.zero);
+
+                GameObject mandalaWrapB = new GameObject("BotanicalMandalaWrap_B");
+                mandalaWrapB.transform.SetParent(transform, false);
+                mandalaWrapB.transform.localPosition = new Vector3(0f, -0.30f, 0f);
+                mandalaWrapB.transform.localScale = new Vector3(1.0f, 0.62f, 1f);
+                SpriteRenderer mandalaSrB = CreateAddChild(mandalaWrapB.transform, "MandalaB", lib.botanicalMandala, addMat, "GroundDetail", 12, Vector3.zero);
+
+                // 4. Razor-Sharp 8-Pointed Crystalline Starlight Flare gleaming over the revived Heart Crystal!
+                SpriteRenderer flareSr = CreateAddChild(transform, "StarlightFlare", lib.starlightFlare, addMat, "Props_High", 11, new Vector3(0f, 0.55f, 0f));
+
+                // 5. 24 Swirling Double-Helix Spirit Leaves ascending & fanning across the sanctuary!
+                const int leafCount = 24;
+                Transform[] leaves = new Transform[leafCount];
+                SpriteRenderer[] leafSrs = new SpriteRenderer[leafCount];
+                float[] lPhase = new float[leafCount];
+                float[] lRadius = new float[leafCount];
+                float[] lSpeed = new float[leafCount];
+                float[] lHeight = new float[leafCount];
+
+                for (int i = 0; i < leafCount; i++)
+                {
+                    Sprite lsp = (i % 2 == 0) ? lib.spiritLeafEmerald : (lib.spiritLeafGold ?? lib.spiritLeafEmerald);
+                    SpriteRenderer lsr = CreateAddChild(transform, $"SpiritLeaf_{i:00}", lsp, addMat, "Props_High", 10, Vector3.zero);
+                    leaves[i] = lsr.transform;
+                    leafSrs[i] = lsr;
+                    lPhase[i] = (i / (float)leafCount) * Mathf.PI * 2f;
+                    lRadius[i] = 0.75f + (i % 4) * 0.65f;
+                    lSpeed[i] = (i % 2 == 0 ? 1f : -1f) * (2.4f + (i % 3) * 0.55f);
+                    lHeight[i] = 3.8f + (i % 5) * 1.15f;
+                    leaves[i].localScale = Vector3.one * (0.24f + (i % 3) * 0.08f);
+                }
+
+                float t = 0f;
+                while (t < duration)
+                {
+                    t += Time.unscaledDeltaTime;
+                    float f = Mathf.Clamp01(t / Mathf.Max(0.2f, duration));
+                    float openEase = 1f - Mathf.Pow(1f - Mathf.Clamp01(f / 0.22f), 2.6f);
+                    float tailFade = f > 0.68f ? 1f - Mathf.Clamp01((f - 0.68f) / 0.32f) : 1f;
+                    float shimmer = 0.88f + 0.12f * Mathf.Sin(t * 11f);
+
+                    if (pillarSr != null)
+                    {
+                        float pW = Mathf.Lerp(0.18f, 1.18f, openEase) * (0.94f + 0.06f * Mathf.Sin(t * 9f));
+                        float pH = Mathf.Lerp(0.25f, 1.66f, openEase);
+                        pillarSr.transform.localScale = new Vector3(pW, pH, 1f);
+                        pillarSr.color = new Color(0.56f, 0.98f, 0.78f, openEase * tailFade * shimmer * 0.74f);
+                    }
+
+                    if (crownSr != null)
+                    {
+                        float cW = Mathf.Lerp(0.35f, 1.48f, openEase);
+                        float cH = Mathf.Lerp(0.20f, 1.28f, openEase) * (0.92f + 0.08f * Mathf.Sin(t * 6.5f));
+                        crownSr.transform.localScale = new Vector3(cW, cH, 1f);
+                        crownSr.color = new Color(1.0f, 0.90f, 0.56f, openEase * tailFade * 0.74f);
+                    }
+
+                    if (mandalaSrA != null)
+                    {
+                        float mScA = Mathf.Lerp(0.30f, 1.92f, 1f - Mathf.Pow(1f - f, 2.0f));
+                        mandalaSrA.transform.localScale = Vector3.one * mScA;
+                        mandalaSrA.transform.Rotate(0f, 0f, 28f * Time.unscaledDeltaTime);
+                        mandalaSrA.color = new Color(0.36f, 0.96f, 0.72f, openEase * tailFade * 0.76f);
+                    }
+
+                    if (mandalaSrB != null)
+                    {
+                        float mScB = Mathf.Lerp(0.22f, 1.42f, openEase) * (0.96f + 0.04f * Mathf.Sin(t * 7f));
+                        mandalaSrB.transform.localScale = Vector3.one * mScB;
+                        mandalaSrB.transform.Rotate(0f, 0f, -42f * Time.unscaledDeltaTime);
+                        mandalaSrB.color = new Color(1.0f, 0.88f, 0.44f, openEase * tailFade * 0.70f);
+                    }
+
+                    if (flareSr != null)
+                    {
+                        float flSc = Mathf.Lerp(0.20f, 1.56f, openEase) * (0.86f + 0.20f * Mathf.Sin(t * 10f));
+                        flareSr.transform.localScale = Vector3.one * flSc;
+                        flareSr.transform.Rotate(0f, 0f, 18f * Time.unscaledDeltaTime);
+                        flareSr.color = new Color(1.0f, 0.94f, 0.68f, openEase * tailFade * 0.78f);
+                    }
+
+                    for (int i = 0; i < leafCount; i++)
+                    {
+                        if (leaves[i] == null || leafSrs[i] == null) continue;
+                        float lf = Mathf.Clamp01((f * 1.25f) - (i % 6) * 0.04f);
+                        float ang = lPhase[i] + t * lSpeed[i];
+                        float rad = Mathf.Lerp(0.35f, lRadius[i] * 2.15f, lf);
+                        float lx = Mathf.Cos(ang) * rad;
+                        float ly = Mathf.Sin(ang) * rad * 0.42f + lf * lHeight[i];
+                        leaves[i].localPosition = new Vector3(lx, ly, 0f);
+                        leaves[i].Rotate(0f, 0f, lSpeed[i] * 75f * Time.unscaledDeltaTime);
+                        float la = Mathf.Sin(lf * Mathf.PI) * tailFade;
+                        leafSrs[i].color = new Color(1f, 1f, 1f, la * 0.95f);
+                    }
+
+                    yield return null;
+                }
+
+                Destroy(gameObject);
+            }
+        }
+
+        private sealed class PurifyBloomRunner : MonoBehaviour
+        {
+            public void Launch(Color primaryCol, Color secondaryCol, float duration)
+            {
+                StartCoroutine(RunRoutine(primaryCol, secondaryCol, duration));
+            }
+
+            private IEnumerator RunRoutine(Color primaryCol, Color secondaryCol, float duration)
+            {
+                Chapter2AwakeningVfxLibrary lib = Chapter2AwakeningVfxLibrary.LoadOptional();
+                if (lib == null)
+                {
+                    Destroy(gameObject);
+                    yield break;
+                }
+
+                Material addMat = GetAdditiveMat();
+                SpriteRenderer mandalaSr = CreateAddChild(transform, "BloomMandala", lib.botanicalMandala, addMat, "Props_High", 8, Vector3.zero);
+                SpriteRenderer flareSr = CreateAddChild(transform, "BloomStarlight", lib.starlightFlare, addMat, "Props_High", 9, Vector3.zero);
+
+                const int leafCount = 10;
+                Transform[] leaves = new Transform[leafCount];
+                SpriteRenderer[] leafSrs = new SpriteRenderer[leafCount];
+                Vector2[] dirs = new Vector2[leafCount];
+                for (int i = 0; i < leafCount; i++)
+                {
+                    Sprite lsp = (i % 2 == 0) ? lib.spiritLeafEmerald : (lib.spiritLeafGold ?? lib.spiritLeafEmerald);
+                    SpriteRenderer lsr = CreateAddChild(transform, $"BloomLeaf_{i}", lsp, addMat, "Props_High", 10, Vector3.zero);
+                    leaves[i] = lsr.transform;
+                    leafSrs[i] = lsr;
+                    float a = (i / (float)leafCount) * Mathf.PI * 2f + Random.Range(-0.2f, 0.2f);
+                    dirs[i] = new Vector2(Mathf.Cos(a) * Random.Range(1.6f, 2.8f), Mathf.Sin(a) * Random.Range(0.9f, 1.8f) + 1.4f);
+                    leaves[i].localScale = Vector3.one * Random.Range(0.22f, 0.34f);
+                }
+
+                float t = 0f;
+                while (t < duration)
+                {
+                    t += Time.unscaledDeltaTime;
+                    float f = Mathf.Clamp01(t / Mathf.Max(0.1f, duration));
+                    float ease = 1f - Mathf.Pow(1f - f, 2.4f);
+                    float alpha = (1f - f) * Mathf.Clamp01(f / 0.14f);
+
+                    if (mandalaSr != null)
+                    {
+                        float ms = Mathf.Lerp(0.24f, 1.28f, ease);
+                        mandalaSr.transform.localScale = new Vector3(ms, ms * 0.72f, 1f);
+                        mandalaSr.transform.Rotate(0f, 0f, 42f * Time.unscaledDeltaTime);
+                        mandalaSr.color = new Color(primaryCol.r, primaryCol.g, primaryCol.b, alpha * 0.90f);
+                    }
+                    if (flareSr != null)
+                    {
+                        float fs = Mathf.Lerp(0.32f, 1.55f, ease);
+                        flareSr.transform.localScale = Vector3.one * fs;
+                        flareSr.transform.Rotate(0f, 0f, -26f * Time.unscaledDeltaTime);
+                        flareSr.color = new Color(secondaryCol.r, secondaryCol.g, secondaryCol.b, (1f - f) * 0.98f);
+                    }
+                    for (int i = 0; i < leafCount; i++)
+                    {
+                        if (leaves[i] == null || leafSrs[i] == null) continue;
+                        leaves[i].localPosition = (Vector3)(dirs[i] * ease);
+                        leaves[i].Rotate(0f, 0f, (i % 2 == 0 ? 180f : -180f) * Time.unscaledDeltaTime);
+                        leafSrs[i].color = new Color(secondaryCol.r, secondaryCol.g, secondaryCol.b, (1f - f) * 0.95f);
+                    }
+                    yield return null;
+                }
+                Destroy(gameObject);
+            }
+        }
+
+        private static SpriteRenderer CreateAddChild(Transform parent, string name, Sprite sp, Material mat, string layer, int order, Vector3 localPos)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = localPos;
+            SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = sp;
+            sr.sharedMaterial = mat;
+            sr.sortingLayerName = layer;
+            sr.sortingOrder = order;
+            return sr;
         }
     }
 }

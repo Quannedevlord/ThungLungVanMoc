@@ -169,6 +169,50 @@ namespace ThungLungVanMoc.UI
             }
         };
 
+        private static readonly ChapterMapData Chapter2Map = new ChapterMapData
+        {
+            chapterTitle = "Rừng Thì Thầm",
+            pins = new[]
+            {
+                new MapPinData
+                {
+                    sceneName = "Map2A_WhisperingOutskirts",
+                    checkpointId = CheckpointManager.OutskirtsCh2CheckpointId,
+                    title = "Rìa Rừng Thì Thầm (Map 2A)",
+                    description = "Cửa rừng u ám nơi Lão Du Thương Mộc Hiên dựng xe hàng cạnh Lửa Trại. Thu thập 2 Tinh Thể Nhựa Sống để mở phong ấn.",
+                    normPos = new Vector2(0.165f, 0.245f),
+                    isBossNode = false
+                },
+                new MapPinData
+                {
+                    sceneName = "Map2B_DeepWhisperingWoods",
+                    checkpointId = CheckpointManager.DeepWoodsCh2CheckpointId,
+                    title = "Rừng Sâu Thì Thầm (Map 2B)",
+                    description = "Khu rừng phát quang sâu thẳm. Chặt đứt 3 Rễ Neo Sương Rỗng quanh thánh đàn để giải cứu Người Gác Rừng.",
+                    normPos = new Vector2(0.375f, 0.515f),
+                    isBossNode = false
+                },
+                new MapPinData
+                {
+                    sceneName = "Map2C_RootSanctuaryApproach",
+                    checkpointId = CheckpointManager.PreBossCh2CheckpointId,
+                    title = "Đường Vào Lõi Cổ Thụ (Map 2C)",
+                    description = "Hẻm vực cầu rễ và Mạch Sương Phun Trào. Lửa Trại trước Boss cùng trạm tiếp tế của Lão Du Thương Mộc Hiên.",
+                    normPos = new Vector2(0.652f, 0.575f),
+                    isBossNode = false
+                },
+                new MapPinData
+                {
+                    sceneName = "Map2D_AncientTreeArena",
+                    checkpointId = null,
+                    title = "Thánh Địa Cổ Thụ — Boss (Map 2D)",
+                    description = "Đấu trường dưới tán Đại Cổ Thụ — nơi Hộ Vệ Cổ Thụ canh giữ Ấn Rễ bị tha hóa.",
+                    normPos = new Vector2(0.822f, 0.640f),
+                    isBossNode = true
+                }
+            }
+        };
+
         private static readonly Color ColWoodDark = new Color(0.22f, 0.14f, 0.09f, 0.98f);
         private static readonly Color ColCocoa = new Color(0.17f, 0.11f, 0.07f, 0.95f);
         private static readonly Color ColInk = new Color(0.23f, 0.15f, 0.09f, 1.00f);       // #3B2618
@@ -312,8 +356,15 @@ namespace ThungLungVanMoc.UI
         private string _lastQuestClickId;
         private float _lastQuestClickTime = -10f;
 
-        // Tab 4 — BẢN ĐỒ
+        // Tab 4 — BẢN ĐỒ (Chia riêng Chương 1 & Chương 2)
+        private int _selectedMapChapterIdx;
         private int _selectedPinIdx;
+        private Text _mapChapterSubTxt;
+        private Text _mapChapterTitleTxt;
+        private Image _mapBtnCh1Bg;
+        private Text _mapBtnCh1Txt;
+        private Image _mapBtnCh2Bg;
+        private Text _mapBtnCh2Txt;
         private Text _mapValCampfires;
         private Text _mapValBosses;
         private Text _mapValLocation;
@@ -329,6 +380,7 @@ namespace ThungLungVanMoc.UI
         private RectTransform _mapImageRt;
         private Image _mapArtImg;
         private GameObject _map1ALandmarkStrip;
+        private GameObject _mapCh2LandmarkStrip;
         private readonly List<GameObject> _mapSecretDots = new List<GameObject>();
 
         // Lore Reading Scroll Modal (opened from [Đọc] inside TÚI ĐỒ)
@@ -1744,6 +1796,8 @@ namespace ThungLungVanMoc.UI
             }
         }
 
+        private ChapterMapData GetActiveChapterMap() => _selectedMapChapterIdx == 1 ? Chapter2Map : Chapter1Map;
+
         private void SyncSelectedPinToCurrentScene()
         {
             string cur = SceneManager.GetActiveScene().name;
@@ -1751,6 +1805,16 @@ namespace ThungLungVanMoc.UI
             {
                 if (string.Equals(Chapter1Map.pins[i].sceneName, cur, StringComparison.OrdinalIgnoreCase))
                 {
+                    _selectedMapChapterIdx = 0;
+                    _selectedPinIdx = i;
+                    return;
+                }
+            }
+            for (int i = 0; i < Chapter2Map.pins.Length; i++)
+            {
+                if (string.Equals(Chapter2Map.pins[i].sceneName, cur, StringComparison.OrdinalIgnoreCase))
+                {
+                    _selectedMapChapterIdx = 1;
                     _selectedPinIdx = i;
                     return;
                 }
@@ -1780,21 +1844,58 @@ namespace ThungLungVanMoc.UI
             string curScene = SceneManager.GetActiveScene().name;
             bool nearActiveCp = CheckpointManager.Instance.IsPlayerNearActiveCheckpoint;
 
-            int unlockedCps = 0;
-            for (int i = 0; i < CheckpointManager.Definitions.Length; i++)
-                if (s.IsCheckpointUnlocked(CheckpointManager.Definitions[i].checkpointId)) unlockedCps++;
+            ChapterMapData activeMap = GetActiveChapterMap();
+            bool isCh2 = _selectedMapChapterIdx == 1;
 
-            int bossesDead = s.IsBossDefeated("boss_guardian_map1d") ? 1 : 0;
-            if (_mapValCampfires != null) _mapValCampfires.text = $"{unlockedCps} / {CheckpointManager.Definitions.Length}";
+            // Update Chapter 1 / Chapter 2 toggle buttons & header text
+            if (_mapBtnCh1Bg != null) _mapBtnCh1Bg.color = !isCh2 ? new Color(0.32f, 0.21f, 0.12f, 1f) : new Color(0.24f, 0.17f, 0.11f, 0.45f);
+            if (_mapBtnCh1Txt != null) _mapBtnCh1Txt.color = !isCh2 ? ColGold : ColInkMuted;
+            if (_mapBtnCh2Bg != null) _mapBtnCh2Bg.color = isCh2 ? new Color(0.16f, 0.34f, 0.26f, 1f) : new Color(0.24f, 0.17f, 0.11f, 0.45f);
+            if (_mapBtnCh2Txt != null) _mapBtnCh2Txt.color = isCh2 ? new Color(0.62f, 0.98f, 0.80f, 1f) : ColInkMuted;
+
+            if (_mapChapterSubTxt != null) _mapChapterSubTxt.text = isCh2 ? "CHƯƠNG 2" : "CHƯƠNG 1";
+            if (_mapChapterTitleTxt != null) _mapChapterTitleTxt.text = isCh2 ? "Rừng Thì Thầm" : "Thung Lũng Mộc Khê";
+
+            if (_mapArtImg != null)
+            {
+                Sprite targetArt = isCh2
+                    ? (SpriteOrNull(_theme?.world_map_ch2) ?? _theme?.world_map_ch1)
+                    : _theme?.world_map_ch1;
+                if (_mapArtImg.sprite != targetArt) _mapArtImg.sprite = targetArt;
+            }
+
+            // Per-chapter Campfire & Boss counters
+            int totalChCps = 0;
+            int unlockedChCps = 0;
+            for (int i = 0; i < activeMap.pins.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(activeMap.pins[i].checkpointId))
+                {
+                    totalChCps++;
+                    if (s.IsCheckpointUnlocked(activeMap.pins[i].checkpointId)) unlockedChCps++;
+                }
+            }
+
+            string chapterBossId = isCh2 ? "boss_ancient_tree_map2d" : "boss_guardian_map1d";
+            int bossesDead = s.IsBossDefeated(chapterBossId) ? 1 : 0;
+            if (_mapValCampfires != null) _mapValCampfires.text = $"{unlockedChCps} / {totalChCps}";
             if (_mapValBosses != null) _mapValBosses.text = $"{bossesDead} / 1";
             if (_mapValLocation != null) _mapValLocation.text = CheckpointManager.GetMapDisplayName(curScene);
 
             Vector2 drawnSz = GetFittedMapDrawnSize();
             float arrowBob = Mathf.Sin(Time.unscaledTime * 3.8f) * 4.5f;
+            bool playerOnThisChapter = false;
 
-            for (int i = 0; i < Chapter1Map.pins.Length && i < _mapPinImgs.Count; i++)
+            for (int i = 0; i < _mapPinImgs.Count; i++)
             {
-                MapPinData pin = Chapter1Map.pins[i];
+                if (i >= activeMap.pins.Length)
+                {
+                    _mapPinImgs[i].gameObject.SetActive(false);
+                    continue;
+                }
+
+                _mapPinImgs[i].gameObject.SetActive(true);
+                MapPinData pin = activeMap.pins[i];
                 bool hasCp = !string.IsNullOrEmpty(pin.checkpointId);
                 bool unlocked = hasCp && s.IsCheckpointUnlocked(pin.checkpointId);
                 bool sel = i == _selectedPinIdx;
@@ -1817,10 +1918,16 @@ namespace ThungLungVanMoc.UI
                 {
                     _mapPlayerPin.rectTransform.anchoredPosition = pinPos + new Vector2(-28f, 22f + arrowBob);
                     _mapPlayerPin.gameObject.SetActive(true);
+                    playerOnThisChapter = true;
                 }
             }
 
-            MapPinData selPin = Chapter1Map.pins[Mathf.Clamp(_selectedPinIdx, 0, Chapter1Map.pins.Length - 1)];
+            if (_mapPlayerPin != null && !playerOnThisChapter)
+            {
+                _mapPlayerPin.gameObject.SetActive(false);
+            }
+
+            MapPinData selPin = activeMap.pins[Mathf.Clamp(_selectedPinIdx, 0, activeMap.pins.Length - 1)];
             bool targetIsCp = !string.IsNullOrEmpty(selPin.checkpointId);
             bool targetUnlocked = targetIsCp && s.IsCheckpointUnlocked(selPin.checkpointId);
 
@@ -1837,9 +1944,16 @@ namespace ThungLungVanMoc.UI
             if (_mapDetailBody != null) _mapDetailBody.text = selPin.description;
             if (_map1ALandmarkStrip != null)
             {
-                bool showVillagePins = string.Equals(selPin.sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase);
+                bool showVillagePins = !isCh2 && string.Equals(selPin.sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase);
                 if (_map1ALandmarkStrip.activeSelf != showVillagePins)
                     _map1ALandmarkStrip.SetActive(showVillagePins);
+            }
+            if (_mapCh2LandmarkStrip != null)
+            {
+                bool showCh2Pins = isCh2 && (string.Equals(selPin.sceneName, "Map2A_WhisperingOutskirts", StringComparison.OrdinalIgnoreCase)
+                                             || string.Equals(selPin.sceneName, "Map2C_RootSanctuaryApproach", StringComparison.OrdinalIgnoreCase));
+                if (_mapCh2LandmarkStrip.activeSelf != showCh2Pins)
+                    _mapCh2LandmarkStrip.SetActive(showCh2Pins);
             }
 
             RefreshMapSecretMarkers(s, drawnSz);
@@ -3055,34 +3169,55 @@ namespace ThungLungVanMoc.UI
             PlaceTopLeft((RectTransform)tracker.transform, 10f, -10f, 266f, 442f);
             ApplySliced(tracker.AddComponent<Image>(), _sprCreamParchment, Color.white);
 
-            Text chapSub = CreateText(tracker.transform, "ChapterSub", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkMuted, "CHƯƠNG 1", useOutline: false);
-            PlaceTopLeft(chapSub.rectTransform, 20f, -18f, 226f, 18f);
+            // Chapter 1 / Chapter 2 Switcher Pill Bar at top of Map_Tracker
+            GameObject ch1BtnGo = new GameObject("Btn_MapChapter1", typeof(RectTransform));
+            ch1BtnGo.transform.SetParent(tracker.transform, false);
+            PlaceTopLeft((RectTransform)ch1BtnGo.transform, 16f, -12f, 113f, 30f);
+            _mapBtnCh1Bg = ch1BtnGo.AddComponent<Image>();
+            ApplySliced(_mapBtnCh1Bg, _sprButtonBase, new Color(0.32f, 0.21f, 0.12f, 1f));
+            Button ch1Btn = ch1BtnGo.AddComponent<Button>();
+            ch1Btn.onClick.AddListener(() => { PlayUi(UiSfxId.Tab_Switch); _selectedMapChapterIdx = 0; _selectedPinIdx = 0; RefreshWorldMapTab(); });
+            _mapBtnCh1Txt = CreateText(ch1BtnGo.transform, "Txt", 13, FontStyle.Bold, TextAnchor.MiddleCenter, ColGold, "CHƯƠNG 1");
+            Stretch(_mapBtnCh1Txt.rectTransform, 4f, 2f, -4f, -2f);
 
-            Text chapMain = CreateText(tracker.transform, "ChapterTitle", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Thung Lũng Mộc Khê", useOutline: false);
-            chapMain.horizontalOverflow = HorizontalWrapMode.Overflow;
-            PlaceTopLeft(chapMain.rectTransform, 20f, -38f, 226f, 26f);
+            GameObject ch2BtnGo = new GameObject("Btn_MapChapter2", typeof(RectTransform));
+            ch2BtnGo.transform.SetParent(tracker.transform, false);
+            PlaceTopLeft((RectTransform)ch2BtnGo.transform, 137f, -12f, 113f, 30f);
+            _mapBtnCh2Bg = ch2BtnGo.AddComponent<Image>();
+            ApplySliced(_mapBtnCh2Bg, _sprButtonBase, new Color(0.24f, 0.17f, 0.11f, 0.45f));
+            Button ch2Btn = ch2BtnGo.AddComponent<Button>();
+            ch2Btn.onClick.AddListener(() => { PlayUi(UiSfxId.Tab_Switch); _selectedMapChapterIdx = 1; _selectedPinIdx = 0; RefreshWorldMapTab(); });
+            _mapBtnCh2Txt = CreateText(ch2BtnGo.transform, "Txt", 13, FontStyle.Bold, TextAnchor.MiddleCenter, ColInkMuted, "CHƯƠNG 2");
+            Stretch(_mapBtnCh2Txt.rectTransform, 4f, 2f, -4f, -2f);
+
+            _mapChapterSubTxt = CreateText(tracker.transform, "ChapterSub", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkMuted, "CHƯƠNG 1", useOutline: false);
+            PlaceTopLeft(_mapChapterSubTxt.rectTransform, 20f, -48f, 226f, 16f);
+
+            _mapChapterTitleTxt = CreateText(tracker.transform, "ChapterTitle", 18, FontStyle.Bold, TextAnchor.MiddleLeft, ColInk, "Thung Lũng Mộc Khê", useOutline: false);
+            _mapChapterTitleTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
+            PlaceTopLeft(_mapChapterTitleTxt.rectTransform, 20f, -66f, 226f, 26f);
 
             GameObject div1 = new GameObject("Divider_Top", typeof(RectTransform));
             div1.transform.SetParent(tracker.transform, false);
-            PlaceTopLeft((RectTransform)div1.transform, 20f, -74f, 226f, 2f);
+            PlaceTopLeft((RectTransform)div1.transform, 20f, -96f, 226f, 2f);
             div1.AddComponent<Image>().color = new Color(0.45f, 0.32f, 0.20f, 0.45f);
 
             // Crisp single-line label/value rows matching NHÂN VẬT stat rhythm
-            BuildStatGridCell(tracker.transform, 18f, -88f, 230f, 38f, "Lửa Trại", true, out _mapValCampfires);
-            BuildStatGridCell(tracker.transform, 18f, -132f, 230f, 38f, "Boss Đã Hạ", false, out _mapValBosses);
+            BuildStatGridCell(tracker.transform, 18f, -106f, 230f, 36f, "Lửa Trại", true, out _mapValCampfires);
+            BuildStatGridCell(tracker.transform, 18f, -148f, 230f, 36f, "Boss Đã Hạ", false, out _mapValBosses);
 
             GameObject locBox = new GameObject("CurrentLoc_Row", typeof(RectTransform));
             locBox.transform.SetParent(tracker.transform, false);
-            PlaceTopLeft((RectTransform)locBox.transform, 18f, -178f, 230f, 54f);
+            PlaceTopLeft((RectTransform)locBox.transform, 18f, -192f, 230f, 52f);
             locBox.AddComponent<Image>().color = new Color(0.22f, 0.14f, 0.08f, 0.06f);
-            PlaceTopLeft(CreateText(locBox.transform, "Lbl", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkMuted, "VỊ TRÍ HIỆN TẠI", useOutline: false).rectTransform, 10f, -5f, 210f, 18f);
+            PlaceTopLeft(CreateText(locBox.transform, "Lbl", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkMuted, "VỊ TRÍ HIỆN TẠI", useOutline: false).rectTransform, 10f, -4f, 210f, 18f);
             _mapValLocation = CreateText(locBox.transform, "Val", 15, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkValue, "Làng Mộc Khê", useOutline: false);
             _mapValLocation.horizontalOverflow = HorizontalWrapMode.Overflow;
-            PlaceTopLeft(_mapValLocation.rectTransform, 10f, -24f, 210f, 24f);
+            PlaceTopLeft(_mapValLocation.rectTransform, 10f, -23f, 210f, 24f);
 
             GameObject div2 = new GameObject("Divider_Legend", typeof(RectTransform));
             div2.transform.SetParent(tracker.transform, false);
-            PlaceTopLeft((RectTransform)div2.transform, 20f, -252f, 226f, 2f);
+            PlaceTopLeft((RectTransform)div2.transform, 20f, -254f, 226f, 2f);
             div2.AddComponent<Image>().color = new Color(0.45f, 0.32f, 0.20f, 0.45f);
 
             PlaceTopLeft(CreateText(tracker.transform, "LegendHdr", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColInkMuted, "CHÚ THÍCH BẢN ĐỒ", useOutline: false).rectTransform, 20f, -264f, 226f, 20f);
@@ -3185,6 +3320,58 @@ namespace ThungLungVanMoc.UI
             }
             _map1ALandmarkStrip.SetActive(false);
 
+            // Compact Chapter 2 Landmarks Strip (highlights Wandering Merchant & Chapter 2 key zones cleanly!)
+            _mapCh2LandmarkStrip = new GameObject("MapCh2_LandmarkStrip", typeof(RectTransform));
+            _mapCh2LandmarkStrip.transform.SetParent(mapFrame.transform, false);
+            RectTransform l2rt = (RectTransform)_mapCh2LandmarkStrip.transform;
+            l2rt.anchorMin = new Vector2(0f, 0f);
+            l2rt.anchorMax = new Vector2(1f, 0f);
+            l2rt.pivot = new Vector2(0.5f, 0f);
+            l2rt.offsetMin = new Vector2(14f, 10f);
+            l2rt.offsetMax = new Vector2(-14f, 72f);
+            Image l2Bg = _mapCh2LandmarkStrip.AddComponent<Image>();
+            l2Bg.color = new Color(0.08f, 0.14f, 0.12f, 0.90f);
+            l2Bg.raycastTarget = false;
+            Outline l2Ol = _mapCh2LandmarkStrip.AddComponent<Outline>();
+            l2Ol.effectColor = new Color(0.36f, 0.86f, 0.66f, 0.78f);
+            l2Ol.effectDistance = new Vector2(1.2f, -1.2f);
+
+            Text l2Hdr = CreateText(_mapCh2LandmarkStrip.transform, "Hdr", 11, FontStyle.Bold, TextAnchor.MiddleLeft, new Color(0.62f, 0.98f, 0.80f, 1f), "ĐỊA ĐIỂM RỪNG THÌ THẦM (CHƯƠNG 2)");
+            PlaceTopLeft(l2Hdr.rectTransform, 14f, -4f, 400f, 16f);
+
+            (string label, Color col)[] ch2Marks =
+            {
+                ("Du Thương Mộc Hiên (Cạnh Lửa 2A & 2C)", new Color(0.98f, 0.82f, 0.36f, 1f)),
+                ("2 Tinh Thể Nhựa Sống (Nhánh 2A)",       new Color(0.42f, 0.98f, 0.72f, 1f)),
+                ("Người Gác Rừng & 3 Rễ Neo (2B)",       new Color(0.76f, 0.56f, 0.98f, 1f)),
+                ("Cầu Rễ & Mạch Sương Phun (2C)",        new Color(0.46f, 0.90f, 0.96f, 1f)),
+                ("Lò Rèn +3/+4 & Thuốc Giải Độc",        new Color(0.96f, 0.62f, 0.28f, 1f)),
+                ("Boss Hộ Vệ Cổ Thụ (Map 2D)",           new Color(0.98f, 0.44f, 0.52f, 1f))
+            };
+            for (int m = 0; m < ch2Marks.Length; m++)
+            {
+                int colIdx = m % 3;
+                int rowIdx = m / 3;
+                float mx = 14f + colIdx * 268f;
+                float my = -22f - rowIdx * 19f;
+
+                GameObject dot = new GameObject($"Dot2_{m}", typeof(RectTransform));
+                dot.transform.SetParent(_mapCh2LandmarkStrip.transform, false);
+                RectTransform drt = (RectTransform)dot.transform;
+                PlaceTopLeft(drt, mx, my + 5f, 8f, 8f);
+                drt.pivot = new Vector2(0.5f, 0.5f);
+                drt.anchoredPosition = new Vector2(mx + 4f, my - 9f);
+                drt.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                Image dImg = dot.AddComponent<Image>();
+                dImg.color = ch2Marks[m].col;
+                dImg.raycastTarget = false;
+
+                Text mt = CreateText(_mapCh2LandmarkStrip.transform, $"Mark2_{m}", 12, FontStyle.Bold, TextAnchor.MiddleLeft, ColCream, ch2Marks[m].label);
+                mt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                PlaceTopLeft(mt.rectTransform, mx + 15f, my, 250f, 18f);
+            }
+            _mapCh2LandmarkStrip.SetActive(false);
+
             GameObject desc = new GameObject("Map_DescBar", typeof(RectTransform));
             desc.transform.SetParent(parent, false);
             PlaceTopLeft((RectTransform)desc.transform, 10f, -468f, 1136f, 112f);
@@ -3211,7 +3398,8 @@ namespace ThungLungVanMoc.UI
             _mapTeleportBtn = tpGo.AddComponent<Button>();
             _mapTeleportBtn.onClick.AddListener(() =>
             {
-                MapPinData pin = Chapter1Map.pins[Mathf.Clamp(_selectedPinIdx, 0, Chapter1Map.pins.Length - 1)];
+                ChapterMapData activeMap = GetActiveChapterMap();
+                MapPinData pin = activeMap.pins[Mathf.Clamp(_selectedPinIdx, 0, activeMap.pins.Length - 1)];
                 if (string.IsNullOrEmpty(pin.checkpointId) || !CheckpointManager.Instance.TryTeleportToCheckpoint(pin.checkpointId))
                 {
                     PlayUi(UiSfxId.Error);
@@ -4312,6 +4500,15 @@ namespace ThungLungVanMoc.UI
                 if (_mapSecretDots[i] != null) Destroy(_mapSecretDots[i]);
             }
             _mapSecretDots.Clear();
+
+            if (_selectedMapChapterIdx == 1)
+            {
+                // Chapter 2 Wandering Merchant ("Lão Du Thương Mộc Hiên") gold-emerald caravan beacons in 2A & 2C!
+                Color merchantGold = new Color(0.98f, 0.84f, 0.34f, 0.96f);
+                SpawnMapSecretDot("Ch2_Merchant_2A", new Vector2(0.112f, 0.215f), drawnSz, 11f, merchantGold, rotDeg: 45f);
+                SpawnMapSecretDot("Ch2_Merchant_2C", new Vector2(0.618f, 0.592f), drawnSz, 11f, merchantGold, rotDeg: 45f);
+                return;
+            }
 
             // Subtle antique-gold dots ONLY for ALREADY OPENED chests (never spoil unopened!)
             (string id, Vector2 norm)[] chestPins =

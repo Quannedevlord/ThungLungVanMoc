@@ -40,6 +40,8 @@ namespace ThungLungVanMoc.EditorTools
         private static readonly Vector3 PortalToMap1DPos  = new Vector3(-1.5f, -22.8f, 0f);
         private static readonly Vector3 SpawnFromMap1DPos = new Vector3(-1.0f, -19.6f, 0f);
         private static readonly Vector3 CampfirePos       = new Vector3(-6.8f, -18.2f, 0f);
+        private static readonly Vector3 Merchant2APos     = new Vector3(-4.5f, -16.8f, 0f);
+        private static readonly Vector3 Merchant2AWagonPos= new Vector3(-4.5f, -15.3f, 0f);
         private static readonly Vector3 IntroTriggerPos   = new Vector3( 0.4f, -13.2f, 0f);
         private static readonly Vector3 SealGatePos       = new Vector3( 0.95f, 14.85f, 0f);
         private static readonly Vector3 PortalToMap2BPos  = new Vector3( 0.5f,  22.2f, 0f);
@@ -393,7 +395,8 @@ namespace ThungLungVanMoc.EditorTools
             (Vector2 center, float radius)[] openClearings =
             {
                 (new Vector2(-1.5f, -22.6f), 3.4f), // Dedicated Waystone Dais clearing for Portal_To_Map1D!
-                (new Vector2(-6.8f, -18.2f), 3.0f), // Cozy Campfire glade
+                (new Vector2(-6.8f, -18.2f), 3.2f), // Cozy Campfire glade
+                (new Vector2(-4.5f, -16.0f), 3.2f), // Lão Du Thương Mộc Hiên supply camp glade!
                 (new Vector2( 0.6f,  -2.2f), 5.2f), // Wide Central Crossroads clearing
                 (new Vector2(-17.0f, -0.4f), 3.2f), // Mid-West ambush pocket between Briar 1 & 2
                 (new Vector2(-25.8f,  8.6f), 4.2f), // Deep West Crystal Shrine Hollow
@@ -760,7 +763,7 @@ namespace ThungLungVanMoc.EditorTools
             Transform lanterns = Chapter2SceneBuilderHelper.CreateGroup(parent, "Whispering_Lantern_Posts");
             Vector3[] lanternSpots =
             {
-                new Vector3(-4.6f, -16.8f, 0f), // Campfire glade guide
+                new Vector3(-8.6f, -17.2f, 0f), // Campfire glade West guide (clear of Wandering Merchant!)
                 new Vector3( 3.4f, -10.8f, 0f), // Intro throat
                 new Vector3(-3.8f,  -1.4f, 0f), // Crossroads West turn hint
                 new Vector3( 4.6f,   1.8f, 0f), // Crossroads East turn hint
@@ -835,6 +838,8 @@ namespace ThungLungVanMoc.EditorTools
                 (Vector2)PortalToMap1DPos,
                 (Vector2)SpawnFromMap1DPos,
                 (Vector2)CampfirePos,
+                (Vector2)Merchant2APos,
+                (Vector2)Merchant2AWagonPos,
                 (Vector2)SealGatePos,
                 (Vector2)PortalToMap2BPos,
                 (Vector2)CrystalWestPos,
@@ -1291,6 +1296,15 @@ namespace ThungLungVanMoc.EditorTools
                 CampfirePos,
                 isPreBoss: false);
 
+            // 1b. Chapter 2 Wandering Merchant ("Lão Du Thương Mộc Hiên") camp beside the entry Campfire!
+            Chapter2SceneBuilderHelper.PlaceWanderingMerchantOutpost(
+                parent,
+                Merchant2APos,
+                Merchant2AWagonPos,
+                _sprites,
+                _cleanPropLitMat,
+                isMap2CForwardOutpost: false);
+
             // 2. Opening Ancient Sword Resonance Trigger
             Transform triggers = Chapter2SceneBuilderHelper.CreateGroup(parent, "Story_Triggers");
             GameObject introObj = new GameObject("Trigger_SwordResonance_Intro");
@@ -1309,11 +1323,11 @@ namespace ThungLungVanMoc.EditorTools
                 "Portal_To_Map1D",
                 PortalToMap1DPos,
                 new Vector2(2.6f, 1.8f),
-                targetScene: Chapter2Constants.SceneMap1D,
-                targetSpawnMarker: Chapter2Constants.SpawnMap1DFromMap2A,
+                targetScene: "Map1C_TempleGate",
+                targetSpawnMarker: "Spawn_FromMap1D",
                 requireInteract: true,
-                promptLabel: "[E] Quay lại Đấu Trường Cổ Điện (Map 1D)",
-                placeholderMessage: "Không tìm thấy scene Map1D_BossArena!",
+                promptLabel: "[E] Quay lại Cổng Đền (Chương 1)",
+                placeholderMessage: "Không tìm thấy scene Map1C_TempleGate!",
                 sprites: _sprites,
                 addWaystoneDais: true,
                 glowColor: new Color(0.72f, 0.56f, 0.98f, 0.85f));

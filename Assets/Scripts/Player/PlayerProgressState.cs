@@ -24,6 +24,7 @@ namespace ThungLungVanMoc.Player
         public const int MaxAncientSwordLevel = 10;
         public const int MaxPotionPouchTier = 5;
         public const int MaxUnlockedPotionPouchTierCh1 = 2;
+        public const int MaxUnlockedPotionPouchTierCh2 = 3;
         public const int FixedFoodCarryCap = 5;
         public const int DefaultMaxLevel = 50;
 
@@ -164,6 +165,8 @@ namespace ThungLungVanMoc.Player
         private float _gearMaxStamina;
         private float _gearStaminaRegen;
         private int _gearAtk;
+        private bool _gearPoisonImmune;
+        private bool _gearFireImmune;
         private float _buffStaminaRegenPct;
         private float _buffGoldGainPct;
         private float _baseStaminaRegenRuntime;
@@ -227,6 +230,8 @@ namespace ThungLungVanMoc.Player
         public ActiveBuffState ActivePotionBuff => _activePotionBuff;
         public ActiveBuffState ActiveFoodBuff => _activeFoodBuff;
         public float BonusGoldGainPercent => Mathf.Max(0f, _buffGoldGainPct);
+        public bool HasPoisonImmunity => _gearPoisonImmune || (_activePotionBuff.IsActive && _activePotionBuff.immunePoison);
+        public bool HasFireImmunity => _gearFireImmune || (_activePotionBuff.IsActive && _activePotionBuff.immuneFire);
         public bool BossMap1DCoreGranted => _bossMap1DCoreGranted;
         public bool BossMap1DShardGranted => _bossMap1DShardGranted;
 
@@ -619,6 +624,8 @@ namespace ThungLungVanMoc.Player
             _gearMaxStamina = 0f;
             _gearStaminaRegen = 0f;
             _gearAtk = 0;
+            _gearPoisonImmune = false;
+            _gearFireImmune = false;
             _buffStaminaRegenPct = 0f;
             _buffGoldGainPct = 0f;
 
@@ -681,6 +688,8 @@ namespace ThungLungVanMoc.Player
             critDmgAdd += Mathf.Max(0f, def.critDmgPct * 0.01f);
             aspdPct += Mathf.Max(0f, def.attackSpeedBonus);
             dmgRed += Mathf.Max(0f, def.damageReductionPct * 0.01f);
+            if (def.grantsPoisonImmunity) _gearPoisonImmune = true;
+            if (def.grantsFireImmunity) _gearFireImmune = true;
         }
 
         #region Economy, Inventory, Equipment, Quick-Slot & Gold-Gated Reset (Phase 1)
@@ -722,6 +731,8 @@ namespace ThungLungVanMoc.Player
                 case "con_stamina_potion_1": return PotionCapTable[t, 1];
                 case "con_atk_tonic": return PotionCapTable[t, 2];
                 case "con_ward_tonic": return PotionCapTable[t, 3];
+                case "con_antidote_sap": return PotionCapTable[t, 1];
+                case "con_elemental_ward_elixir": return PotionCapTable[t, 2];
                 case "con_village_bread":
                 case "con_moc_khe_tea": return FixedFoodCarryCap;
                 default: return -1;
@@ -778,8 +789,16 @@ namespace ThungLungVanMoc.Player
                 ingredients.Add(new RecipeIngredient("mat_crystal_shard", 2));
                 return true;
             }
+            if (cur == 2)
+            {
+                goldCost = 240;
+                ingredients.Add(new RecipeIngredient("mat_bramble_thorn", 4));
+                ingredients.Add(new RecipeIngredient("mat_void_spore", 3));
+                ingredients.Add(new RecipeIngredient("mat_living_amber", 1));
+                return true;
+            }
 
-            // Tiers 3..5 unlock in Chapters 2..5
+            // Tiers 4..5 unlock in Chapters 3..5
             lockedFutureChapter = true;
             return true;
         }
@@ -794,7 +813,7 @@ namespace ThungLungVanMoc.Player
             }
             if (locked)
             {
-                failReason = $"Cần nguyên liệu Chương 2 để nâng cấp lên Cấp {nextTier}.";
+                failReason = $"Cần nguyên liệu Chương 3+ để nâng cấp lên Cấp {nextTier}.";
                 return false;
             }
             if (_gold < goldCost)
@@ -822,7 +841,7 @@ namespace ThungLungVanMoc.Player
                     RemoveItem(ri.itemId, ri.quantity);
             }
 
-            _potionPouchTier = Mathf.Clamp(nextTier, 0, MaxUnlockedPotionPouchTierCh1);
+            _potionPouchTier = Mathf.Clamp(nextTier, 0, MaxUnlockedPotionPouchTierCh2);
             OnInventoryChanged?.Invoke();
             OnStatsChanged?.Invoke();
             if (SaveSystem.HasSlot(SaveSystem.ActiveSlotIndex))
@@ -1177,13 +1196,14 @@ namespace ThungLungVanMoc.Player
             }
 
             // Full-HP / Full-Stamina waste guards (0 consumed, 0s cooldown!)
-            bool healsOnly = def.healHpPct > 0.01f && def.restoreStaminaPct <= 0.01f && def.buffDuration <= 0.01f;
+            bool hasUtilityEffect = def.curesStatusEffects || def.buffPoisonImmunity || def.buffFireImmunity;
+            bool healsOnly = !hasUtilityEffect && def.healHpPct > 0.01f && def.restoreStaminaPct <= 0.01f && def.buffDuration <= 0.01f;
             if (healsOnly && _currentHp >= MaxHP)
             {
                 feedbackMessage = "Sinh lực đã đầy!";
                 return false;
             }
-            bool stamOnly = def.restoreStaminaPct > 0.01f && def.healHpPct <= 0.01f && def.buffDuration <= 0.01f;
+            bool stamOnly = !hasUtilityEffect && def.restoreStaminaPct > 0.01f && def.healHpPct <= 0.01f && def.buffDuration <= 0.01f;
             if (stamOnly && _currentStamina >= MaxStamina - 0.1f)
             {
                 feedbackMessage = "Thể lực đã đầy!";
@@ -1191,6 +1211,10 @@ namespace ThungLungVanMoc.Player
             }
 
             // Apply effects cleanly (use Heal() so HP clamping & UI events are guaranteed)
+            if (def.curesStatusEffects)
+            {
+                ArenPlayerController.Instance?.ClearStatusEffects();
+            }
             if (def.healHpPct > 0.01f)
             {
                 int healAmt = Mathf.Max(1, Mathf.RoundToInt(MaxHP * (def.healHpPct * 0.01f)));
@@ -1213,7 +1237,9 @@ namespace ThungLungVanMoc.Player
                     critRatePct = def.buffCritRatePct * 0.01f,
                     drPct = def.buffDrPct * 0.01f,
                     staminaRegenPct = def.buffStaminaRegenPct * 0.01f,
-                    goldGainPct = def.buffGoldGainPct * 0.01f
+                    goldGainPct = def.buffGoldGainPct * 0.01f,
+                    immunePoison = def.buffPoisonImmunity,
+                    immuneFire = def.buffFireImmunity
                 };
 
                 // 1 independent Potion buff slot & 1 independent Food buff slot (refreshes duration, never doubles %!)
@@ -1312,6 +1338,14 @@ namespace ThungLungVanMoc.Player
             _bossMap1DCoreGranted = true;
             _bossMap1DShardGranted = true;
             OnStatsChanged?.Invoke();
+            return true;
+        }
+
+        public bool TryClaimBossMap2DWorldLoot()
+        {
+            const string flag = "ch2_boss_2d_loot_claimed";
+            if (HasStoryFlag(flag)) return false;
+            MarkStoryFlag(flag);
             return true;
         }
 

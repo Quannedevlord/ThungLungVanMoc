@@ -59,6 +59,8 @@ namespace ThungLungVanMoc.Chapter2
         {
             SceneManager.sceneLoaded += HandleSceneLoaded;
             QuestSystem.Instance.OnQuestsChanged += HandleQuestsChanged;
+            PlayerProgressState.Instance.OnInventoryChanged += HandleStatsOrInventoryChanged;
+            PlayerProgressState.Instance.OnStatsChanged += HandleStatsOrInventoryChanged;
             SyncRetroactiveProgress();
         }
 
@@ -67,6 +69,26 @@ namespace ThungLungVanMoc.Chapter2
             SceneManager.sceneLoaded -= HandleSceneLoaded;
             if (QuestSystem.HasInstance)
                 QuestSystem.Instance.OnQuestsChanged -= HandleQuestsChanged;
+            if (PlayerProgressState.HasInstance)
+            {
+                PlayerProgressState.Instance.OnInventoryChanged -= HandleStatsOrInventoryChanged;
+                PlayerProgressState.Instance.OnStatsChanged -= HandleStatsOrInventoryChanged;
+            }
+        }
+
+        private void HandleStatsOrInventoryChanged()
+        {
+            SyncRetroactiveProgress();
+        }
+
+        public static void NotifyChapter2EnemyDefeated(string enemyName)
+        {
+            if (!Application.isPlaying || !QuestSystem.HasInstance) return;
+            QuestSystem qs = QuestSystem.Instance;
+            if (qs.IsQuestActive(QuestSystem.QuestCh2SidePurgeWoods))
+            {
+                qs.AdvanceObjective(QuestSystem.QuestCh2SidePurgeWoods, 0, 1);
+            }
         }
 
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -245,39 +267,65 @@ namespace ThungLungVanMoc.Chapter2
             try
             {
                 QuestSystem qs = QuestSystem.Instance;
-                if (!qs.IsQuestActive(QuestSystem.QuestCh2HeartOfForest)) return;
-
                 PlayerProgressState stats = PlayerProgressState.HasInstance ? PlayerProgressState.Instance : null;
                 if (stats == null) return;
 
-                int crystals2A = stats.CountCollectedCrystals(Chapter2Constants.CrystalPrefix2A);
-                if (crystals2A > 0)
+                if (qs.IsQuestActive(QuestSystem.QuestCh2HeartOfForest))
                 {
-                    qs.SetObjectiveProgress(QuestSystem.QuestCh2HeartOfForest, 0, crystals2A);
+                    int crystals2A = stats.CountCollectedCrystals(Chapter2Constants.CrystalPrefix2A);
+                    if (crystals2A > 0)
+                    {
+                        qs.SetObjectiveProgress(QuestSystem.QuestCh2HeartOfForest, 0, crystals2A);
+                    }
+
+                    if (stats.IsSealGateOpened(Chapter2Constants.SealGate2ATo2B))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 0);
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 1);
+                    }
+
+                    if (stats.HasStoryFlag(Chapter2Constants.StoryFlagRangerRescued2B))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 2);
+                    }
+
+                    string activeScene = SceneManager.GetActiveScene().name;
+                    if (stats.HasStoryFlag(Chapter2Constants.StoryFlagEnteredSanctuary2C) ||
+                        string.Equals(activeScene, Chapter2Constants.SceneMap2C, System.StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(activeScene, Chapter2Constants.SceneMap2D, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 3);
+                    }
+
+                    if (stats.IsBossDefeated(Chapter2Constants.Map2DBossId))
+                    {
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 4);
+                    }
                 }
 
-                if (stats.IsSealGateOpened(Chapter2Constants.SealGate2ATo2B))
+                // Chapter 2 Side Quest #1: Dược Liệu Của Lão Du Thương (3x mat_bramble_thorn + 3x mat_void_spore)
+                if (qs.IsQuestActive(QuestSystem.QuestCh2SideMerchantHerbs))
                 {
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 0);
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 1);
+                    qs.SetObjectiveProgress(QuestSystem.QuestCh2SideMerchantHerbs, 0, stats.GetItemCount("mat_bramble_thorn"));
+                    qs.SetObjectiveProgress(QuestSystem.QuestCh2SideMerchantHerbs, 1, stats.GetItemCount("mat_void_spore"));
                 }
 
-                if (stats.HasStoryFlag(Chapter2Constants.StoryFlagRangerRescued2B))
+                // Chapter 2 Side Quest #2: Thanh Trừng Sương Rỗng Rừng Sâu (6 Ch2 monsters + 3 Void Anchor Roots in 2B)
+                if (qs.IsQuestActive(QuestSystem.QuestCh2SidePurgeWoods))
                 {
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 2);
+                    int anchors = CountSeveredAnchors2B();
+                    if (anchors > 0) qs.SetObjectiveProgress(QuestSystem.QuestCh2SidePurgeWoods, 1, anchors);
                 }
 
-                string activeScene = SceneManager.GetActiveScene().name;
-                if (stats.HasStoryFlag(Chapter2Constants.StoryFlagEnteredSanctuary2C) ||
-                    string.Equals(activeScene, Chapter2Constants.SceneMap2C, System.StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(activeScene, Chapter2Constants.SceneMap2D, System.StringComparison.OrdinalIgnoreCase))
+                // Chapter 2 Side Quest #3: Lưỡi Kiếm Mộc Linh (Sword >= +3 OR crafted/owned any Ch2 Immunity Accessory)
+                if (qs.IsQuestActive(QuestSystem.QuestCh2SideForgeLegacy))
                 {
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 3);
-                }
-
-                if (stats.IsBossDefeated(Chapter2Constants.Map2DBossId))
-                {
-                    qs.SetObjectiveCompleted(QuestSystem.QuestCh2HeartOfForest, 4);
+                    bool hasCh2Upgrade = stats.AncientSwordLevel >= 3
+                        || stats.GetItemCount("acc_antidote_talisman") > 0
+                        || stats.GetItemCount("acc_ember_ward_ring") > 0
+                        || stats.GetItemCount("acc_ancient_tree_amulet") > 0;
+                    if (hasCh2Upgrade)
+                        qs.SetObjectiveCompleted(QuestSystem.QuestCh2SideForgeLegacy, 0);
                 }
             }
             finally

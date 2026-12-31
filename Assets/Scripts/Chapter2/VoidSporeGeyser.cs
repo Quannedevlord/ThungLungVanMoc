@@ -238,6 +238,18 @@ namespace ThungLungVanMoc.Chapter2
             }
 
             _hitPlayerThisEruption = true;
+
+            // Fire / Hazard Ward Immunity (Nhẫn Kháng Hỏa & Sương / Linh Dược Kháng / Hộ Phù Cổ Thụ) blocks eruption damage!
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasFireImmunity)
+            {
+                Chapter2EnemySkillVfx.SpawnBurstParticles(
+                    player.transform.position + new Vector3(0f, 0.30f, 0f),
+                    new Color(1.0f, 0.84f, 0.36f, 0.96f),
+                    new Color(0.54f, 1.0f, 0.80f, 0.90f), 12, 2.0f);
+                GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Slider_Tick);
+                return;
+            }
+
             Vector2 push = ((Vector2)(player.transform.position - transform.position)).normalized;
             if (push.sqrMagnitude < 0.01f) push = Vector2.left;
             player.TakeDamage(damage, push * 5.0f);

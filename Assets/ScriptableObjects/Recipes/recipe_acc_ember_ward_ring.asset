@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba1ed2577d31ec94fafdc952416825b9, type: 3}
+  m_Name: recipe_acc_ember_ward_ring
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.CraftingRecipeSO
+  recipeId: recipe_acc_ember_ward_ring
+  displayName: "Nh\u1EABn Kh\xE1ng H\u1ECFa & S\u01B0\u01A1ng"
+  isSwordUpgrade: 0
+  targetSwordLevel: 0
+  resultItemId: acc_ember_ward_ring
+  goldCost: 160
+  bonusAtkGrant: 0
+  ingredients:
+  - itemId: mat_void_spore
+    quantity: 4
+  - itemId: mat_living_amber
+    quantity: 2
+  notes: "Ch\u1EBF t\xE1c nh\u1EABn +6 ATK, +6% Gi\u1EA3m ST v\xE0 Mi\u1EC5n Nhi\u1EC5m
+    L\u1EEDa / M\u1EA1ch S\u01B0\u01A1ng Phun Tr\xE0o."

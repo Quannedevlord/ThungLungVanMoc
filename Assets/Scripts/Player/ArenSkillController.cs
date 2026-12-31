@@ -80,13 +80,20 @@ namespace ThungLungVanMoc.Player
         private readonly HashSet<int> _castHitTargetIds = new HashSet<int>();
         private readonly RaycastHit2D[] _wallCastHits = new RaycastHit2D[8];
 
-        // Hộ Thể (Guard) persistent buff state
+        // Hộ Thể / Khiên Hộ Thuẫn (Guard) multi-layered Aegis barrier state
         private float _guardRemaining;
         private float _guardDuration;
         private float _guardDamageReduction;
         private GameObject _guardAuraGo;
         private SpriteRenderer _guardAuraSr;
+        private GameObject _guardDomeGo;
+        private SpriteRenderer _guardDomeSr;
+        private readonly GameObject[] _guardShieldOrbs = new GameObject[3];
+        private readonly SpriteRenderer[] _guardShieldOrbSrs = new SpriteRenderer[3];
+        private ParticleSystem _guardEmbersPs;
+        private Material _guardAdditiveMat;
         private float _guardAnimTimer;
+        private float _guardImpactFlashTimer;
 
         // Live VFX & Projectiles (cleaned automatically on scene reload / death / reset)
         private readonly List<AnimatedVfxInstance> _activeVfx = new List<AnimatedVfxInstance>();
@@ -547,7 +554,7 @@ namespace ThungLungVanMoc.Player
 
         #endregion
 
-        #region Skill 4: Hộ Thể (Guard Aura)
+        #region Skill 4: Hộ Thể / Khiên Hộ Thuẫn (Multi-Layered Golden Aegis Barrier)
 
         private void ActivateGuard(SkillCatalog.ActiveSkillSpec spec)
         {
@@ -555,15 +562,34 @@ namespace ThungLungVanMoc.Player
             _guardRemaining = _guardDuration;
             _guardDamageReduction = Mathf.Clamp(spec.damageReduction, 0f, 0.70f);
             _guardAnimTimer = 0f;
+            _guardImpactFlashTimer = 0.20f;
 
             GameAudioManager.Instance?.PlaySkillSfx(spec.id, isSecondaryImpact: false);
             EnsureGuardAuraVisual();
+
+            // Crisp golden sun-cross cast burst when raising the Aegis shield!
+            if (_vfx != null && _vfx.guardAbsorb != null)
+            {
+                SpawnAnimatedVfx(
+                    "VFX_GuardCastBurst",
+                    new[] { _vfx.guardAbsorb },
+                    transform.position + new Vector3(0f, 0.44f, 0f),
+                    angleDeg: 0f,
+                    sortingLayer: "Props_High",
+                    sortingOrder: 5,
+                    duration: 0.26f,
+                    startScale: new Vector3(0.42f, 0.42f, 1f),
+                    endScale: new Vector3(1.18f, 1.18f, 1f),
+                    follow: transform,
+                    followOffset: new Vector3(0f, 0.44f, 0f));
+            }
         }
 
         public void OnGuardAbsorbedHit()
         {
             if (!IsGuardActive) return;
             EnsureVfxLoaded();
+            _guardImpactFlashTimer = 0.24f;
             GameAudioManager.Instance?.PlaySkillSfx("skill_guard", isSecondaryImpact: true);
 
             if (_vfx != null && _vfx.guardAbsorb != null)
@@ -571,49 +597,153 @@ namespace ThungLungVanMoc.Player
                 SpawnAnimatedVfx(
                     "VFX_GuardAbsorb",
                     new[] { _vfx.guardAbsorb },
-                    transform.position + new Vector3(0f, 0.42f, 0f),
-                    angleDeg: Random.Range(-15f, 15f),
+                    transform.position + new Vector3(0f, 0.44f, 0f),
+                    angleDeg: Random.Range(-18f, 18f),
                     sortingLayer: "Props_High",
-                    sortingOrder: 3,
-                    duration: 0.22f,
-                    startScale: new Vector3(0.95f, 0.95f, 1f),
-                    endScale: new Vector3(1.38f, 1.38f, 1f),
+                    sortingOrder: 6,
+                    duration: 0.28f,
+                    startScale: new Vector3(0.75f, 0.75f, 1f),
+                    endScale: new Vector3(1.48f, 1.48f, 1f),
                     follow: transform,
-                    followOffset: new Vector3(0f, 0.42f, 0f));
+                    followOffset: new Vector3(0f, 0.44f, 0f));
             }
+
+            if (_guardEmbersPs != null)
+            {
+                _guardEmbersPs.Emit(14);
+            }
+        }
+
+        private Material GetGuardAdditiveMaterial()
+        {
+            if (_guardAdditiveMat == null)
+            {
+                Shader sh = Shader.Find("ThungLungVanMoc/2D/Map1C_AdditiveParticle") ?? Shader.Find("Sprites/Default");
+                if (sh != null)
+                {
+                    _guardAdditiveMat = new Material(sh);
+                    if (_guardAdditiveMat.HasProperty("_HdrGain")) _guardAdditiveMat.SetFloat("_HdrGain", 1.25f);
+                }
+            }
+            return _guardAdditiveMat;
         }
 
         private void EnsureGuardAuraVisual()
         {
             EnsureVfxLoaded();
+            Material addMat = GetGuardAdditiveMaterial();
+
+            // Layer 1: Ornate Golden Runic Floor Seal (3/4 perspective beneath Aren's boots)
             if (_guardAuraGo == null)
             {
                 _guardAuraGo = new GameObject("VFX_GuardAuraRing");
                 _guardAuraGo.transform.SetParent(transform, false);
-                _guardAuraGo.transform.localPosition = new Vector3(0f, 0.14f, 0f);
+                _guardAuraGo.transform.localPosition = new Vector3(0f, 0.08f, 0f);
                 _guardAuraSr = _guardAuraGo.AddComponent<SpriteRenderer>();
-                // Grounded rune ring cleanly below Aren's feet so silhouette stays 100% readable
                 _guardAuraSr.sortingLayerName = "GroundDetail";
                 _guardAuraSr.sortingOrder = 5;
+                if (addMat != null) _guardAuraSr.sharedMaterial = addMat;
+            }
+            if (_vfx != null && _vfx.guardAuraFrames != null && _vfx.guardAuraFrames.Length > 0)
+                _guardAuraSr.sprite = _vfx.guardAuraFrames[0];
+            _guardAuraGo.transform.localScale = new Vector3(0.86f, 0.56f, 1f);
+            _guardAuraSr.color = new Color(1f, 0.94f, 0.72f, 0.90f);
+            _guardAuraGo.SetActive(true);
+
+            // Layer 2: Translucent Crystalline Hex-Faceted Golden Aegis Barrier Dome wrapping Aren
+            if (_guardDomeGo == null)
+            {
+                _guardDomeGo = new GameObject("VFX_GuardHexDome");
+                _guardDomeGo.transform.SetParent(transform, false);
+                _guardDomeGo.transform.localPosition = new Vector3(0f, 0.44f, 0f);
+                _guardDomeSr = _guardDomeGo.AddComponent<SpriteRenderer>();
+                _guardDomeSr.sortingLayerName = "Props_High";
+                _guardDomeSr.sortingOrder = 3;
+                if (addMat != null) _guardDomeSr.sharedMaterial = addMat;
+            }
+            if (_vfx != null && _vfx.guardDomeFrames != null && _vfx.guardDomeFrames.Length > 0)
+                _guardDomeSr.sprite = _vfx.guardDomeFrames[0];
+            _guardDomeGo.transform.localScale = new Vector3(0.55f, 0.55f, 1f);
+            _guardDomeSr.color = new Color(1f, 0.92f, 0.68f, 0.78f);
+            _guardDomeGo.SetActive(_guardDomeSr.sprite != null);
+
+            // Layer 3: 3 Floating Mini Golden Heater-Shield Crests orbiting Aren in 3/4 elliptical parallax!
+            Sprite orbSp = _vfx != null ? _vfx.guardCrestOrb : null;
+            for (int i = 0; i < 3; i++)
+            {
+                if (_guardShieldOrbs[i] == null)
+                {
+                    GameObject orbGo = new GameObject($"VFX_GuardShieldCrest_{i}");
+                    orbGo.transform.SetParent(transform, false);
+                    SpriteRenderer osr = orbGo.AddComponent<SpriteRenderer>();
+                    osr.sortingLayerName = "Props_High";
+                    osr.sortingOrder = 4;
+                    _guardShieldOrbs[i] = orbGo;
+                    _guardShieldOrbSrs[i] = osr;
+                }
+                _guardShieldOrbSrs[i].sprite = orbSp;
+                _guardShieldOrbs[i].SetActive(orbSp != null);
             }
 
-            if (_vfx != null && _vfx.guardAuraFrames != null && _vfx.guardAuraFrames.Length > 0)
+            // Layer 4: Rising Golden Aegis Embers ParticleSystem (strictly TwoConstants on all 9 Unity-6 axes!)
+            if (_guardEmbersPs == null)
             {
-                _guardAuraSr.sprite = _vfx.guardAuraFrames[0];
+                GameObject psGo = new GameObject("PS_GuardAegisEmbers");
+                psGo.transform.SetParent(transform, false);
+                psGo.transform.localPosition = new Vector3(0f, 0.25f, 0f);
+                _guardEmbersPs = psGo.AddComponent<ParticleSystem>();
+                ParticleSystemRenderer psr = psGo.GetComponent<ParticleSystemRenderer>();
+                if (psr != null)
+                {
+                    if (addMat != null) psr.sharedMaterial = addMat;
+                    psr.sortingLayerName = "Props_High";
+                    psr.sortingOrder = 5;
+                }
+                _guardEmbersPs.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                var main = _guardEmbersPs.main;
+                main.loop = true;
+                main.simulationSpace = ParticleSystemSimulationSpace.World;
+                main.maxParticles = 40;
+                main.startLifetime = new ParticleSystem.MinMaxCurve(0.45f, 0.85f);
+                main.startSpeed = new ParticleSystem.MinMaxCurve(0.15f, 0.45f);
+                main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
+                main.startColor = new ParticleSystem.MinMaxGradient(
+                    new Color(1.00f, 0.90f, 0.46f, 0.92f),
+                    new Color(1.00f, 0.99f, 0.86f, 0.96f));
+                var em = _guardEmbersPs.emission;
+                em.enabled = true;
+                em.rateOverTime = 16f;
+                var sh = _guardEmbersPs.shape;
+                sh.enabled = true;
+                sh.shapeType = ParticleSystemShapeType.Circle;
+                sh.radius = 0.56f;
+                var vel = _guardEmbersPs.velocityOverLifetime;
+                vel.enabled = true;
+                vel.space = ParticleSystemSimulationSpace.World;
+                vel.x = new ParticleSystem.MinMaxCurve(-0.18f, 0.18f);
+                vel.y = new ParticleSystem.MinMaxCurve(0.55f, 1.15f);
+                vel.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalX = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalY = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetX = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetY = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.orbitalOffsetZ = new ParticleSystem.MinMaxCurve(0f, 0f);
+                vel.radial = new ParticleSystem.MinMaxCurve(0f, 0f);
             }
-            _guardAuraGo.transform.localScale = new Vector3(1.18f, 0.86f, 1f);
-            _guardAuraSr.color = new Color(1f, 0.96f, 0.84f, 0.86f);
-            _guardAuraGo.SetActive(true);
+            if (!_guardEmbersPs.isPlaying) _guardEmbersPs.Play();
+            _guardEmbersPs.Emit(10);
         }
 
         private void DestroyGuardAura()
         {
-            if (_guardAuraGo != null)
+            if (_guardAuraGo != null) { Destroy(_guardAuraGo); _guardAuraGo = null; _guardAuraSr = null; }
+            if (_guardDomeGo != null) { Destroy(_guardDomeGo); _guardDomeGo = null; _guardDomeSr = null; }
+            for (int i = 0; i < 3; i++)
             {
-                Destroy(_guardAuraGo);
-                _guardAuraGo = null;
-                _guardAuraSr = null;
+                if (_guardShieldOrbs[i] != null) { Destroy(_guardShieldOrbs[i]); _guardShieldOrbs[i] = null; _guardShieldOrbSrs[i] = null; }
             }
+            if (_guardEmbersPs != null) { Destroy(_guardEmbersPs.gameObject); _guardEmbersPs = null; }
         }
 
         private void TickGuardAura(float dt)
@@ -621,6 +751,7 @@ namespace ThungLungVanMoc.Player
             if (_guardRemaining <= 0f) return;
             _guardRemaining = Mathf.Max(0f, _guardRemaining - dt);
             _guardAnimTimer += dt;
+            if (_guardImpactFlashTimer > 0f) _guardImpactFlashTimer = Mathf.Max(0f, _guardImpactFlashTimer - dt);
 
             if (_guardRemaining <= 0f)
             {
@@ -629,17 +760,70 @@ namespace ThungLungVanMoc.Player
                 return;
             }
 
+            float fadeOut = _guardRemaining < 0.38f ? Mathf.Clamp01(_guardRemaining / 0.38f) : 1f;
+            float castIn = Mathf.Clamp01(_guardAnimTimer / 0.18f);
+            float castEase = 1f - (1f - castIn) * (1f - castIn);
+            float flashBoost = Mathf.Clamp01(_guardImpactFlashTimer / 0.24f);
+
+            // 1. Rotate & pulse ornate Golden Floor Seal
             if (_guardAuraGo != null && _guardAuraSr != null)
             {
                 if (_vfx != null && _vfx.guardAuraFrames != null && _vfx.guardAuraFrames.Length > 0)
                 {
-                    int idx = Mathf.FloorToInt(_guardAnimTimer * 5.5f) % _vfx.guardAuraFrames.Length;
+                    int idx = Mathf.FloorToInt(_guardAnimTimer * 5.0f) % _vfx.guardAuraFrames.Length;
                     _guardAuraSr.sprite = _vfx.guardAuraFrames[idx];
                 }
-                _guardAuraGo.transform.Rotate(0f, 0f, -48f * dt);
-                float pulse = 0.80f + 0.10f * Mathf.Sin(_guardAnimTimer * 6.5f);
-                float fadeOut = _guardRemaining < 0.35f ? Mathf.Clamp01(_guardRemaining / 0.35f) : 1f;
-                _guardAuraSr.color = new Color(1f, 0.96f, 0.84f, pulse * fadeOut);
+                _guardAuraGo.transform.Rotate(0f, 0f, -44f * dt);
+                float fSc = Mathf.Lerp(0.45f, 0.88f, castEase) * (1f + 0.04f * Mathf.Sin(_guardAnimTimer * 5.2f) + 0.10f * flashBoost);
+                _guardAuraGo.transform.localScale = new Vector3(fSc, fSc * 0.64f, 1f);
+                float pulse = 0.82f + 0.12f * Mathf.Sin(_guardAnimTimer * 6.0f);
+                _guardAuraSr.color = Color.Lerp(new Color(1f, 0.94f, 0.70f, pulse * fadeOut), new Color(1f, 1f, 0.92f, fadeOut), flashBoost);
+            }
+
+            // 2. Breathe translucent Crystalline Hex-Faceted Golden Aegis Barrier Dome
+            if (_guardDomeGo != null && _guardDomeSr != null && _guardDomeGo.activeSelf)
+            {
+                if (_vfx != null && _vfx.guardDomeFrames != null && _vfx.guardDomeFrames.Length > 0)
+                {
+                    int dIdx = Mathf.FloorToInt(_guardAnimTimer * 3.8f) % _vfx.guardDomeFrames.Length;
+                    _guardDomeSr.sprite = _vfx.guardDomeFrames[dIdx];
+                }
+                float breath = 1f + 0.032f * Mathf.Sin(_guardAnimTimer * 4.6f);
+                float domeScale = Mathf.Lerp(0.32f, 0.68f, castEase) * breath * (1f + 0.12f * flashBoost);
+                _guardDomeGo.transform.localScale = new Vector3(domeScale, domeScale * 1.04f, 1f);
+                float baseA = Mathf.Lerp(0.66f, 0.96f, flashBoost) * (0.90f + 0.10f * Mathf.Sin(_guardAnimTimer * 7.2f));
+                _guardDomeSr.color = Color.Lerp(
+                    new Color(1.00f, 0.92f, 0.68f, baseA * fadeOut),
+                    new Color(1.00f, 1.00f, 0.94f, Mathf.Min(1f, baseA + 0.25f) * fadeOut),
+                    flashBoost);
+            }
+
+            // 3. Orbit 3 Floating Miniature Golden Knightly Heater-Shield Crests in 3/4 elliptical parallax!
+            const float orbitSpeed = 2.45f;
+            float rx = Mathf.Lerp(0.35f, 0.74f, castEase) * (1f + 0.12f * flashBoost);
+            float ry = Mathf.Lerp(0.14f, 0.26f, castEase);
+            for (int i = 0; i < 3; i++)
+            {
+                GameObject orb = _guardShieldOrbs[i];
+                SpriteRenderer osr = _guardShieldOrbSrs[i];
+                if (orb == null || osr == null || !orb.activeSelf) continue;
+
+                float ang = _guardAnimTimer * orbitSpeed + i * (Mathf.PI * 2f / 3f);
+                float ox = Mathf.Cos(ang) * rx;
+                float oy = Mathf.Sin(ang) * ry;
+                float hover = Mathf.Sin(_guardAnimTimer * 5.2f + i * 2.1f) * 0.045f;
+                orb.transform.localPosition = new Vector3(ox, 0.48f + oy + hover, 0f);
+
+                // Depth perspective: in front when oy <= 0 (bottom arc), behind Aren when oy > 0 (top arc)!
+                bool inFront = oy <= 0.02f;
+                osr.sortingLayerName = inFront ? "Props_High" : "GroundDetail";
+                osr.sortingOrder = inFront ? 4 : 9;
+
+                float depth01 = Mathf.InverseLerp(ry, -ry, oy); // 0 = far back, 1 = close front
+                float oSc = Mathf.Lerp(0.34f, 0.46f, depth01) * (1f + 0.14f * flashBoost);
+                orb.transform.localScale = new Vector3(oSc, oSc, 1f);
+                float alpha = Mathf.Lerp(0.76f, 1.0f, depth01) * fadeOut;
+                osr.color = Color.Lerp(new Color(1f, 0.96f, 0.84f, alpha), Color.white, flashBoost);
             }
         }
 

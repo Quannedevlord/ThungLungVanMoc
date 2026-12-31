@@ -22,8 +22,10 @@ namespace ThungLungVanMoc.CombatFeel
         public Sprite leapSlashArc;
         public Sprite[] leapImpactFrames;
 
-        [Header("Hộ Thể (Guard Aura)")]
+        [Header("Hộ Thể (Guard Aura — Multi-Layer Aegis)")]
         public Sprite[] guardAuraFrames;
+        public Sprite[] guardDomeFrames;
+        public Sprite guardCrestOrb;
         public Sprite guardAbsorb;
 
         [Header("Sóng Kiếm (Sword Wave)")]

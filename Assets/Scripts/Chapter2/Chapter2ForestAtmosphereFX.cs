@@ -15,6 +15,8 @@ namespace ThungLungVanMoc.Chapter2
         [SerializeField] private ParticleSystem fallingWitheredLeaves;
         [SerializeField] private Vector2 areaSize = new Vector2(44f, 36f);
 
+        private bool _isPurified;
+
         public void Configure(ParticleSystem mist, ParticleSystem spores, ParticleSystem leaves, Vector2 worldAreaSize)
         {
             voidMistDrifts = mist;
@@ -26,8 +28,49 @@ namespace ThungLungVanMoc.Chapter2
 
         private void Start()
         {
-            ApplyAll();
+            bool boss2Dead = ThungLungVanMoc.Player.PlayerProgressState.HasInstance
+                && ThungLungVanMoc.Player.PlayerProgressState.Instance.IsBossDefeated(Chapter2Constants.Map2DBossId);
+            if (boss2Dead)
+                ApplyPurifiedForestMode();
+            else
+                ApplyAll();
         }
+
+        /// <summary>
+        /// Transforms dark Void Mist &amp; purple corrupted spores into sunlit golden pollen &amp; lush emerald-gold petals
+        /// across all Chapter 2 maps once Boss 2 (Hộ Vệ Cổ Thụ) has been purified!
+        /// </summary>
+        public void ApplyPurifiedForestMode()
+        {
+            _isPurified = true;
+            if (voidMistDrifts != null)
+            {
+                voidMistDrifts.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                voidMistDrifts.gameObject.SetActive(false);
+            }
+
+            ConfigureSystem(
+                corruptedSpores,
+                rate: 22f,
+                lifeMin: 3.0f, lifeMax: 5.5f,
+                sizeMin: 0.07f, sizeMax: 0.16f,
+                colA: new Color(1.00f, 0.94f, 0.56f, 0.88f),
+                colB: new Color(0.48f, 1.00f, 0.72f, 0.82f),
+                vx: new Vector2(-0.16f, 0.24f),
+                vy: new Vector2(0.14f, 0.42f));
+
+            ConfigureSystem(
+                fallingWitheredLeaves,
+                rate: 12f,
+                lifeMin: 3.6f, lifeMax: 6.2f,
+                sizeMin: 0.10f, sizeMax: 0.18f,
+                colA: new Color(0.46f, 0.94f, 0.48f, 0.84f),
+                colB: new Color(1.00f, 0.90f, 0.46f, 0.80f),
+                vx: new Vector2(0.24f, 0.62f),
+                vy: new Vector2(-0.52f, -0.22f));
+        }
+
+        public bool IsPurified => _isPurified;
 
         private void ApplyAll()
         {

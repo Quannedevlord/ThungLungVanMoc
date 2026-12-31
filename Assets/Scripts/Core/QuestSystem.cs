@@ -59,6 +59,9 @@ namespace ThungLungVanMoc.Systems
         public const string QuestSideAncientEchoes = "q_side_ancient_echoes";
         public const string QuestSideAltarAnomaly = "q_side_altar_anomaly";
         public const string QuestCh2HeartOfForest = "q_ch2_heart_of_forest";
+        public const string QuestCh2SideMerchantHerbs = "q_ch2_side_merchant_herbs";
+        public const string QuestCh2SidePurgeWoods = "q_ch2_side_purge_woods";
+        public const string QuestCh2SideForgeLegacy = "q_ch2_side_forge_legacy";
 
         private static QuestSystem _instance;
 
@@ -240,7 +243,7 @@ namespace ThungLungVanMoc.Systems
                 title = "Trái Tim Khu Rừng (Heart of the Forest)",
                 category = QuestCategory.MainCombat,
                 difficultyStars = 4,
-                rewardText = "Khôi phục Ấn Rễ · +400 EXP",
+                rewardText = "Khôi phục Ấn Rễ · Trái Tim Cổ Thụ · +400 EXP",
                 summary = "Thanh Kiếm Cổ rung lên cộng hưởng hướng về sâu trong Rừng Thì Thầm. Hãy thu thập Tinh Thể Nhựa Sống để phá phong ấn rễ cổ, tiến sâu giải cứu Người Gác Rừng, đột phá lõi Cổ Thụ và đánh bại Boss Hộ Vệ Cổ Thụ để khôi phục Ấn Rễ.",
                 objectives = new List<QuestObjectiveData>
                 {
@@ -249,6 +252,54 @@ namespace ThungLungVanMoc.Systems
                     new QuestObjectiveData("Tìm và giải cứu Người Gác Rừng trong Rừng Sâu (Map 2B)", 1),
                     new QuestObjectiveData("Tiến vào Lõi Cổ Thụ Thánh Địa (Map 2C)", 1),
                     new QuestObjectiveData("Hạ Boss Hộ Vệ Cổ Thụ & khôi phục Ấn Rễ (Map 2D)", 1)
+                }
+            };
+
+            // === NHIỆM VỤ PHỤ CHƯƠNG 2 (LÃO DU THƯƠNG MỘC HIÊN) ===
+            _catalog[QuestCh2SideMerchantHerbs] = () => new QuestEntryData
+            {
+                questId = QuestCh2SideMerchantHerbs,
+                title = "Dược Liệu Của Lão Du Thương",
+                category = QuestCategory.SideGathering,
+                difficultyStars = 2,
+                rewardText = "+200 Vàng · +180 EXP · 2 Thuốc Giải Độc · 1 Hổ Phách",
+                summary = "Lão Du Thương Mộc Hiên dựng trại cạnh cửa Rừng Thì Thầm cần Gai Độc Rừng Sâu và Bào Tử Sương Rỗng từ quái vật Chương 2 để nấu mẻ Thuốc Giải Độc Nhựa Sống mới.",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Thu thập Gai Độc Rừng Sâu từ Kẻ Rình Rập Bụi Gai", 3),
+                    new QuestObjectiveData("Thu thập Bào Tử Sương Rỗng từ U Linh Bào Tử", 3),
+                    new QuestObjectiveData("Quay lại gặp Lão Du Thương Mộc Hiên (Map 2A / 2C)", 1)
+                }
+            };
+
+            _catalog[QuestCh2SidePurgeWoods] = () => new QuestEntryData
+            {
+                questId = QuestCh2SidePurgeWoods,
+                title = "Thanh Trừng Sương Rỗng Rừng Sâu",
+                category = QuestCategory.SideGathering,
+                difficultyStars = 3,
+                rewardText = "+260 Vàng · +240 EXP · 1 Linh Dược Kháng Độc & Lửa",
+                summary = "Đám sinh vật nhiễm Sương Rỗng và 3 Rễ Neo ở Rừng Sâu đang chặn đường vận chuyển dược phẩm của Lão Du Thương. Hãy quét sạch quái vật Rừng Thì Thầm và chặt đứt 3 Rễ Neo ở Map 2B!",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Tiêu diệt sinh vật tha hóa trong Rừng Thì Thầm", 6),
+                    new QuestObjectiveData("Chặt đứt 3 Rễ Neo Sương Rỗng tại Rừng Sâu (Map 2B)", 3),
+                    new QuestObjectiveData("Báo tin cho Lão Du Thương Mộc Hiên", 1)
+                }
+            };
+
+            _catalog[QuestCh2SideForgeLegacy] = () => new QuestEntryData
+            {
+                questId = QuestCh2SideForgeLegacy,
+                title = "Lưỡi Kiếm Mộc Linh",
+                category = QuestCategory.SideGathering,
+                difficultyStars = 3,
+                rewardText = "+220 Vàng · +200 EXP · 1 Hổ Phách Nhựa Sống",
+                summary = "Lão Du Thương Mộc Hiên mang theo chiếc đe lưu động có thể tôi luyện Kiếm Cổ lên bậc +3/+4 và chế tác Phụ Kiện Kháng Độc/Lửa từ nguyên liệu Chương 2. Hãy rèn 1 trang bị hoặc nâng kiếm thử sức mạnh mới!",
+                objectives = new List<QuestObjectiveData>
+                {
+                    new QuestObjectiveData("Nâng Kiếm Cổ lên +3 trở lên hoặc chế tạo 1 Phụ Kiện Kháng Chương 2", 1),
+                    new QuestObjectiveData("Trò chuyện với Lão Du Thương Mộc Hiên nhận thưởng", 1)
                 }
             };
 

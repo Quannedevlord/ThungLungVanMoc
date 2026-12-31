@@ -96,6 +96,7 @@ namespace ThungLungVanMoc.EditorTools
             "Assets/Sprites/UI/System/ui_sys_slider_track.png",
             "Assets/Sprites/UI/System/ui_sys_slider_fill.png",
             "Assets/Sprites/UI/Map/world_map_ch1.png",
+            "Assets/Sprites/UI/Map/world_map_ch2.png",
             "Assets/Sprites/UI/Map/ui_minimap_pin_player.png",
             "Assets/Sprites/UI/Map/ui_minimap_pin_checkpoint.png",
             "Assets/Sprites/UI/Map/ui_minimap_pin_boss.png",
@@ -130,7 +131,7 @@ namespace ThungLungVanMoc.EditorTools
                     if (imp == null) continue;
 
                     string name = Path.GetFileNameWithoutExtension(path);
-                    bool isWorldMap = name == "world_map_ch1";
+                    bool isWorldMap = name == "world_map_ch1" || name == "world_map_ch2";
                     bool isCheckpoint = name == "checkpoint_inactive" || name == "checkpoint_active";
 
                     imp.textureType = TextureImporterType.Sprite;

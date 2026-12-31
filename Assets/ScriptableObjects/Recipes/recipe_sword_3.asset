@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba1ed2577d31ec94fafdc952416825b9, type: 3}
+  m_Name: recipe_sword_3
+  m_EditorClassIdentifier: Assembly-CSharp::ThungLungVanMoc.Systems.CraftingRecipeSO
+  recipeId: recipe_sword_3
+  displayName: "Ki\u1EBFm C\u1ED5 +2 \u2192 +3"
+  isSwordUpgrade: 1
+  targetSwordLevel: 3
+  resultItemId: 
+  goldCost: 260
+  bonusAtkGrant: 10
+  ingredients:
+  - itemId: mat_bramble_thorn
+    quantity: 4
+  - itemId: mat_void_spore
+    quantity: 4
+  - itemId: mat_living_amber
+    quantity: 2
+  notes: "N\xE2ng c\u1EA5p Ki\u1EBFm C\u1ED5 b\u1EADc 3 (+10 ATK, t\u1ED5ng +28 ATK)
+    b\u1EB1ng nguy\xEAn li\u1EC7u R\u1EEBng Th\xEC Th\u1EA7m."

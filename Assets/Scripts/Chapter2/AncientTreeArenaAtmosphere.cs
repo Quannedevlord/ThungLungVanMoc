@@ -224,6 +224,8 @@ namespace ThungLungVanMoc.Chapter2
             Color targetLightCol = new Color(1.0f, 0.97f, 0.86f, 1f);
             float targetIntensity = 1.12f;
 
+            Chapter2Pseudo25DDepth[] depthCtrls = FindObjectsByType<Chapter2Pseudo25DDepth>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
             float t = 0f;
             while (t < duration)
             {
@@ -240,6 +242,10 @@ namespace ThungLungVanMoc.Chapter2
                 {
                     voidMistOverlay.color = new Color(1f, 1f, 1f, 1f - ease);
                 }
+                for (int d = 0; d < depthCtrls.Length; d++)
+                {
+                    if (depthCtrls[d] != null) depthCtrls[d].SetCornerBoughsAlphaMultiplier(1f - ease);
+                }
                 if (sunbeamRenderers != null)
                 {
                     for (int i = 0; i < sunbeamRenderers.Length; i++)
@@ -251,6 +257,7 @@ namespace ThungLungVanMoc.Chapter2
 
             if (voidMistOverlay != null) voidMistOverlay.gameObject.SetActive(false);
             if (voidSporesFxRoot != null) voidSporesFxRoot.SetActive(false);
+            Chapter2WorldPurificationController.ApplyCleanSunlitScreenState();
             _transitionRoutine = null;
         }
 
@@ -275,6 +282,7 @@ namespace ThungLungVanMoc.Chapter2
                         sunbeamRenderers[i].color = new Color(1f, 0.96f, 0.78f, 0.42f);
             }
             if (restoredPetalsParticles != null) restoredPetalsParticles.Play();
+            Chapter2WorldPurificationController.ApplyCleanSunlitScreenState();
 
             if (Application.isPlaying && GameAudioManager.Instance != null && GameAudioManager.Instance.Library != null && GameAudioManager.Instance.Library.bgmMap1ADay != null)
             {

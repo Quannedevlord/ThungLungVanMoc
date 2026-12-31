@@ -201,6 +201,19 @@ namespace ThungLungVanMoc.Chapter2
             _nextHitTime = Time.time + Mathf.Max(0.35f, hitCooldown);
             _insideGraceTimer = 0f;
 
+            // Active Poison Immunity (Thuốc Giải Độc Nhựa Sống / Bùa Giải Độc / Hộ Phù Cổ Thụ) negates thorn damage & slow!
+            if (PlayerProgressState.HasInstance && PlayerProgressState.Instance.HasPoisonImmunity)
+            {
+                SpawnSporeBurst(player.transform.position + new Vector3(0f, 0.28f, 0f), new Color(0.45f, 1.0f, 0.78f, 0.96f), 10);
+                GameAudioManager.Instance?.PlayUiSfx(UiSfxId.Slider_Tick);
+                if (Time.unscaledTime - _lastTipToastTime >= 8.0f)
+                {
+                    _lastTipToastTime = Time.unscaledTime;
+                    EscMenuHud.ShowToast("Miễn nhiễm Độc! Vượt qua Bụi Gai Độc không chịu sát thương.", 2.2f);
+                }
+                return;
+            }
+
             Vector2 away = (Vector2)player.transform.position - (Vector2)transform.position;
             if (away.sqrMagnitude < 0.001f) away = Vector2.down;
             away.Normalize();

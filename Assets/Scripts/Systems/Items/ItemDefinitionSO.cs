@@ -36,6 +36,8 @@ namespace ThungLungVanMoc.Systems
         [Range(0f, 100f)] public float critRatePct;
         [Range(0f, 200f)] public float critDmgPct;
         [Range(0f, 1f)] public float attackSpeedBonus;
+        public bool grantsPoisonImmunity;
+        public bool grantsFireImmunity;
 
         [Header("ArmorSet Visual Hook (Non-Destructive)")]
         public bool useCloakTint;
@@ -55,6 +57,9 @@ namespace ThungLungVanMoc.Systems
         [Range(0f, 50f)] public float buffDrPct;
         [Range(0f, 200f)] public float buffStaminaRegenPct;
         [Range(0f, 200f)] public float buffGoldGainPct;
+        public bool curesStatusEffects;
+        public bool buffPoisonImmunity;
+        public bool buffFireImmunity;
         [Min(0f)] public float buffDuration;
         [Min(0f)] public float cooldownSeconds = 2.0f;
         public bool outOfCombatOnly;
@@ -88,14 +93,21 @@ namespace ThungLungVanMoc.Systems
                 if (critRatePct > 0.01f) AddPart($"+{Mathf.RoundToInt(critRatePct)}% Chí Mạng");
                 if (critDmgPct > 0.01f) AddPart($"+{Mathf.RoundToInt(critDmgPct)}% ST Chí Mạng");
                 if (attackSpeedBonus > 0.001f) AddPart($"+{attackSpeedBonus:0.00}x Tốc Đánh");
+                if (grantsPoisonImmunity && grantsFireImmunity) AddPart("Miễn nhiễm Độc & Lửa");
+                else if (grantsPoisonImmunity) AddPart("Miễn nhiễm Độc & Làm Chậm");
+                else if (grantsFireImmunity) AddPart("Miễn nhiễm Lửa & Mạch Sương");
             }
             else if (category == ItemCategory.Consumable)
             {
+                if (curesStatusEffects) AddPart("Giải Độc & Làm Chậm");
                 if (healHpPct > 0.01f) AddPart($"Hồi {Mathf.RoundToInt(healHpPct)}% HP");
                 if (restoreStaminaPct > 0.01f) AddPart($"Hồi {Mathf.RoundToInt(restoreStaminaPct)}% Stamina");
                 if (buffAtkPct > 0.01f) AddPart($"+{Mathf.RoundToInt(buffAtkPct)}% ATK");
                 if (buffCritRatePct > 0.01f) AddPart($"+{Mathf.RoundToInt(buffCritRatePct)}% Chí Mạng");
                 if (buffDrPct > 0.01f) AddPart($"+{Mathf.RoundToInt(buffDrPct)}% Giảm ST");
+                if (buffPoisonImmunity && buffFireImmunity) AddPart("Miễn nhiễm Độc & Lửa");
+                else if (buffPoisonImmunity) AddPart("Miễn nhiễm Độc");
+                else if (buffFireImmunity) AddPart("Miễn nhiễm Lửa");
                 if (buffStaminaRegenPct > 0.01f) AddPart($"+{Mathf.RoundToInt(buffStaminaRegenPct)}% Hồi ST");
                 if (buffGoldGainPct > 0.01f) AddPart($"+{Mathf.RoundToInt(buffGoldGainPct)}% Vàng rơi");
                 if (buffDuration > 0.01f) AddPart($"trong {Mathf.RoundToInt(buffDuration)}s");

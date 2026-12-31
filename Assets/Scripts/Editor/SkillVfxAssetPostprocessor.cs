@@ -194,6 +194,12 @@ namespace ThungLungVanMoc.EditorTools
                 LoadSprite("vfx_guard_aura_0.png"),
                 LoadSprite("vfx_guard_aura_1.png")
             };
+            vfxLib.guardDomeFrames = new[]
+            {
+                LoadSprite("vfx_guard_dome_0.png"),
+                LoadSprite("vfx_guard_dome_1.png")
+            };
+            vfxLib.guardCrestOrb = LoadSprite("vfx_guard_crest_orb.png");
             vfxLib.guardAbsorb = LoadSprite("vfx_guard_absorb.png");
             vfxLib.swordWaveFrames = new[]
             {

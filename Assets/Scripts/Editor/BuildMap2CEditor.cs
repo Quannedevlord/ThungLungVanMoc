@@ -45,6 +45,8 @@ namespace ThungLungVanMoc.EditorTools
 
         private static readonly Vector3 RootMonolithPos    = new Vector3( -1.0f, -14.0f, 0f); // Lower Gorge Lore & Blessing Shrine!
         private static readonly Vector3 PreBossCampfirePos = new Vector3( 31.2f,   5.8f, 0f); // Pre-Boss Checkpoint cp_map2c_preboss!
+        private static readonly Vector3 Merchant2CPos      = new Vector3( 38.2f,   5.3f, 0f); // Lão Du Thương Mộc Hiên forward supply outpost!
+        private static readonly Vector3 Merchant2CWagonPos = new Vector3( 40.0f,   6.0f, 0f);
         private static readonly Vector3 AncientTreeGatePos = new Vector3( 36.5f,  11.6f, 0f); // Colossal Multi-Layer Ancient World Tree Monument!
         private static readonly Vector3 SpawnFromMap2DPos  = new Vector3( 36.5f,   9.2f, 0f);
         private static readonly Vector3 PortalToMap2DPos   = new Vector3( 36.5f,  12.45f, 0f);
@@ -960,6 +962,8 @@ namespace ThungLungVanMoc.EditorTools
                 (Vector2)SpawnFromMap2BPos,
                 (Vector2)RootMonolithPos,
                 (Vector2)PreBossCampfirePos,
+                (Vector2)Merchant2CPos,
+                (Vector2)Merchant2CWagonPos,
                 (Vector2)AncientTreeGatePos,
                 (Vector2)PortalToMap2DPos,
                 new Vector2(-38.2f, -3.5f),
@@ -1351,6 +1355,15 @@ namespace ThungLungVanMoc.EditorTools
                 Chapter2Constants.SpawnCheckpointMap2C,
                 PreBossCampfirePos,
                 isPreBoss: true);
+
+            // 1b. Chapter 2 Wandering Merchant ("Lão Du Thương Mộc Hiên") pre-boss supply outpost!
+            Chapter2SceneBuilderHelper.PlaceWanderingMerchantOutpost(
+                parent,
+                Merchant2CPos,
+                Merchant2CWagonPos,
+                _sprites,
+                _cleanPropLitMat,
+                isMap2CForwardOutpost: true);
 
             // 2. Western Threshold Intro Trigger (completes Quest Objective 4/5!)
             Transform triggers = Chapter2SceneBuilderHelper.CreateGroup(parent, "Story_Triggers");

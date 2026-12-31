@@ -93,6 +93,32 @@ namespace ThungLungVanMoc.EditorTools
                 ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Relic,
                 true, 99, 0, 0, true, iconName: "mat_guardian_shard"));
 
+            // === CHAPTER 2 MATERIALS (5 — Rừng Thì Thầm & Boss Hộ Vệ Cổ Thụ) ===
+            db.items.Add(UpsertItem("mat_bramble_thorn", "Gai Độc Rừng Sâu",
+                "Gai sắc rỉ nhựa độc thu từ Kẻ Rình Rập Bụi Gai trong Rừng Thì Thầm. Dùng rèn Kiếm Cổ +3 và Bùa Giải Độc.",
+                ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Uncommon,
+                true, 99, 0, 18, false, iconName: "mat_bramble_thorn"));
+
+            db.items.Add(UpsertItem("mat_void_spore", "Bào Tử Sương Rỗng",
+                "Túi bào tử phát sáng tím rơi từ U Linh Bào Tử. Nguyên liệu điều chế Linh Dược Kháng và rèn phụ kiện Chương 2.",
+                ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Uncommon,
+                true, 99, 0, 22, false, iconName: "mat_void_spore"));
+
+            db.items.Add(UpsertItem("mat_living_amber", "Hổ Phách Nhựa Sống",
+                "Khối nhựa sống kết tinh hiếm gặp từ quái rừng sâu, lưu giữ sinh lực thanh tẩy của đại cổ thụ.",
+                ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Rare,
+                true, 99, 0, 48, false, iconName: "mat_living_amber"));
+
+            db.items.Add(UpsertItem("mat_ancient_bark_shard", "Mảnh Vỏ Cổ Thụ",
+                "Phiến vỏ thiết mộc khắc cổ văn tách ra từ Hộ Vệ Cổ Thụ (Map 2D). Dùng rèn Kiếm Cổ +4 và Hộ Phù Cổ Thụ.",
+                ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Rare,
+                true, 99, 0, 65, false, iconName: "mat_ancient_bark_shard"));
+
+            db.items.Add(UpsertItem("mat_ancient_tree_heart", "Trái Tim Cổ Thụ",
+                "Di vật duy nhất kết tinh sau khi giải thoát Hộ Vệ Cổ Thụ. Dùng rèn Hộ Phù Cổ Thụ miễn nhiễm toàn diện Độc & Lửa.",
+                ItemCategory.Material, EquipSlot.None, ConsumableGroup.None, false, ItemRarity.Relic,
+                false, 1, 0, 0, true, iconName: "mat_ancient_tree_heart"));
+
             // === CONSUMABLES — POTIONS (4, allowQuickSlot = true) ===
             db.items.Add(UpsertItem("con_hp_potion_1", "Bình Máu I",
                 "Thuốc hồi phục thảo mộc cơ bản, uống nhanh ngay trong giao tranh.",
@@ -117,6 +143,19 @@ namespace ThungLungVanMoc.EditorTools
                 ItemCategory.Consumable, EquipSlot.None, ConsumableGroup.Potion, true, ItemRarity.Uncommon,
                 true, 10, 60, 27, false, iconName: "con_ward_tonic",
                 buffDrPct: 15f, buffDuration: 30f, cooldownSeconds: 2.0f));
+
+            // === CHAPTER 2 STATUS-CURE & IMMUNITY POTIONS (2, allowQuickSlot = true) ===
+            db.items.Add(UpsertItem("con_antidote_sap", "Thuốc Giải Độc Nhựa Sống",
+                "Lập tức giải trừ làm chậm/độc, hồi 20% HP và ban Miễn Nhiễm Độc suốt 25 giây khi đi qua Bụi Gai Độc hay vũng bào tử.",
+                ItemCategory.Consumable, EquipSlot.None, ConsumableGroup.Potion, true, ItemRarity.Uncommon,
+                true, 15, 55, 24, false, iconName: "con_antidote_sap",
+                healHpPct: 20f, curesStatusEffects: true, buffPoisonImmunity: true, buffDuration: 25f, cooldownSeconds: 2.0f));
+
+            db.items.Add(UpsertItem("con_elemental_ward_elixir", "Linh Dược Kháng Độc & Lửa",
+                "Bí dược của Lão Du Thương Mộc Hiên: giải trạng thái bất lợi, +18% Giảm ST và Miễn Nhiễm cả Độc lẫn Lửa/Mạch Sương trong 35 giây!",
+                ItemCategory.Consumable, EquipSlot.None, ConsumableGroup.Potion, true, ItemRarity.Rare,
+                true, 10, 95, 42, false, iconName: "con_elemental_ward_elixir",
+                buffDrPct: 18f, curesStatusEffects: true, buffPoisonImmunity: true, buffFireImmunity: true, buffDuration: 35f, cooldownSeconds: 2.5f));
 
             // === CONSUMABLES — FOOD (2, allowQuickSlot = false) ===
             db.items.Add(UpsertItem("con_village_bread", "Bánh Mì Nóng",
@@ -176,6 +215,25 @@ namespace ThungLungVanMoc.EditorTools
                 ItemCategory.Equipment, EquipSlot.Accessory, ConsumableGroup.None, false, ItemRarity.Relic,
                 false, 1, 0, 0, true, iconName: "acc_guardian_pendant",
                 maxHp: 25, buffAtkPct: 10f, critRatePct: 6f));
+
+            // === CHAPTER 2 IMMUNITY ACCESSORIES (3) ===
+            db.items.Add(UpsertItem("acc_antidote_talisman", "Bùa Giải Độc Rừng Sâu",
+                "Mặt bùa ngọc nhựa sống chặn đứng độc tính từ Bụi Gai Độc và vũng bào tử trong Rừng Thì Thầm.",
+                ItemCategory.Equipment, EquipSlot.Accessory, ConsumableGroup.None, false, ItemRarity.Uncommon,
+                false, 1, 210, 95, false, iconName: "acc_antidote_talisman",
+                maxHp: 30, grantsPoisonImmunity: true));
+
+            db.items.Add(UpsertItem("acc_ember_ward_ring", "Nhẫn Kháng Hỏa & Sương",
+                "Chiếc nhẫn khắc cổ ấn lửa-ngọc giúp băng qua Mạch Sương Phun Trào và thiêu đốt mà không hề hấn.",
+                ItemCategory.Equipment, EquipSlot.Accessory, ConsumableGroup.None, false, ItemRarity.Rare,
+                false, 1, 260, 118, false, iconName: "acc_ember_ward_ring",
+                atk: 6, damageReductionPct: 6f, grantsFireImmunity: true));
+
+            db.items.Add(UpsertItem("acc_ancient_tree_amulet", "Hộ Phù Cổ Thụ",
+                "Di vật tối thượng Chương 2 rèn từ Trái Tim Cổ Thụ: tăng mạnh sinh lực, công kích và Miễn Nhiễm vĩnh viễn Độc & Lửa.",
+                ItemCategory.Equipment, EquipSlot.Accessory, ConsumableGroup.None, false, ItemRarity.Relic,
+                false, 1, 0, 0, true, iconName: "acc_ancient_tree_amulet",
+                maxHp: 55, buffAtkPct: 12f, damageReductionPct: 8f, grantsPoisonImmunity: true, grantsFireImmunity: true));
 
             // === LORE / READABLE RELICS (4, ItemCategory.Quest, unsellable) ===
             db.items.Add(UpsertItem("lore_valley_chronicle", "Biên Niên Thung Lũng",
@@ -252,6 +310,50 @@ namespace ThungLungVanMoc.EditorTools
                 },
                 "Di vật rèn duy nhất từ 1 × Lõi Cổ Điện."));
 
+            // === CHAPTER 2 FORGE RECIPES (Sword +3/+4 & Immunity Accessories) ===
+            db.recipes.Add(UpsertRecipe("recipe_sword_3", "Kiếm Cổ +2 → +3", true, 3, "", 260, 10,
+                new List<RecipeIngredient>
+                {
+                    new RecipeIngredient("mat_bramble_thorn", 4),
+                    new RecipeIngredient("mat_void_spore", 4),
+                    new RecipeIngredient("mat_living_amber", 2)
+                },
+                "Nâng cấp Kiếm Cổ bậc 3 (+10 ATK, tổng +28 ATK) bằng nguyên liệu Rừng Thì Thầm."));
+
+            db.recipes.Add(UpsertRecipe("recipe_sword_4", "Kiếm Cổ +3 → +4", true, 4, "", 380, 11,
+                new List<RecipeIngredient>
+                {
+                    new RecipeIngredient("mat_ancient_bark_shard", 2),
+                    new RecipeIngredient("mat_living_amber", 3),
+                    new RecipeIngredient("mat_void_spore", 5)
+                },
+                "Nâng cấp Kiếm Cổ bậc 4 (+11 ATK, tổng +39 ATK) thấm nhuần linh lực Đại Cổ Thụ!"));
+
+            db.recipes.Add(UpsertRecipe("recipe_acc_antidote_talisman", "Bùa Giải Độc Rừng Sâu", false, 0, "acc_antidote_talisman", 120, 0,
+                new List<RecipeIngredient>
+                {
+                    new RecipeIngredient("mat_bramble_thorn", 4),
+                    new RecipeIngredient("mat_living_amber", 1)
+                },
+                "Chế tác phụ kiện Miễn Nhiễm Độc & Làm Chậm khi băng qua Bụi Gai Độc."));
+
+            db.recipes.Add(UpsertRecipe("recipe_acc_ember_ward_ring", "Nhẫn Kháng Hỏa & Sương", false, 0, "acc_ember_ward_ring", 160, 0,
+                new List<RecipeIngredient>
+                {
+                    new RecipeIngredient("mat_void_spore", 4),
+                    new RecipeIngredient("mat_living_amber", 2)
+                },
+                "Chế tác nhẫn +6 ATK, +6% Giảm ST và Miễn Nhiễm Lửa / Mạch Sương Phun Trào."));
+
+            db.recipes.Add(UpsertRecipe("recipe_acc_ancient_tree_amulet", "Hộ Phù Cổ Thụ", false, 0, "acc_ancient_tree_amulet", 280, 0,
+                new List<RecipeIngredient>
+                {
+                    new RecipeIngredient("mat_ancient_tree_heart", 1),
+                    new RecipeIngredient("mat_ancient_bark_shard", 2),
+                    new RecipeIngredient("mat_living_amber", 2)
+                },
+                "Di vật tối thượng Chương 2 rèn từ Trái Tim Cổ Thụ — Miễn Nhiễm toàn diện Độc & Lửa!"));
+
             db.RebuildLookup();
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
@@ -272,7 +374,9 @@ namespace ThungLungVanMoc.EditorTools
             float buffAtkPct = 0f, float buffCritRatePct = 0f, float buffDrPct = 0f,
             float buffStaminaRegenPct = 0f, float buffGoldGainPct = 0f,
             float buffDuration = 0f, float cooldownSeconds = 2.0f, bool outOfCombatOnly = false,
-            string loreBodyText = "")
+            string loreBodyText = "",
+            bool grantsPoisonImmunity = false, bool grantsFireImmunity = false,
+            bool curesStatusEffects = false, bool buffPoisonImmunity = false, bool buffFireImmunity = false)
         {
             string path = $"{ItemFolder}/{id}.asset";
             ItemDefinitionSO so = AssetDatabase.LoadAssetAtPath<ItemDefinitionSO>(path);
@@ -305,6 +409,8 @@ namespace ThungLungVanMoc.EditorTools
             so.critRatePct = critRatePct;
             so.critDmgPct = critDmgPct;
             so.attackSpeedBonus = attackSpeedBonus;
+            so.grantsPoisonImmunity = grantsPoisonImmunity;
+            so.grantsFireImmunity = grantsFireImmunity;
 
             so.useCloakTint = useCloakTint;
             so.cloakTintColor = useCloakTint ? cloakTintColor : Color.white;
@@ -316,6 +422,9 @@ namespace ThungLungVanMoc.EditorTools
             so.buffDrPct = buffDrPct;
             so.buffStaminaRegenPct = buffStaminaRegenPct;
             so.buffGoldGainPct = buffGoldGainPct;
+            so.curesStatusEffects = curesStatusEffects;
+            so.buffPoisonImmunity = buffPoisonImmunity;
+            so.buffFireImmunity = buffFireImmunity;
             so.buffDuration = buffDuration;
             so.cooldownSeconds = cooldownSeconds;
             so.outOfCombatOnly = outOfCombatOnly;

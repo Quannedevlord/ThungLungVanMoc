@@ -38,12 +38,15 @@ namespace ThungLungVanMoc.EditorTools
         public const string Chapter2DArenaSheetPath = SpritesFolder + "/chapter2d_ancient_arena_64px.png";
         public const string BossMap2DSheetPath = "Assets/Sprites/Boss/Map2D/boss_ancient_tree_guardian_64px.png";
         public const string BossMap2DVfxSheetPath = "Assets/Sprites/Boss/Map2D/boss_ancient_tree_vfx_32px.png";
+        public const string BossMap2DAwakeningVfxPath = "Assets/Sprites/Boss/Map2D/vfx_root_seal_awakening_32px.png";
+        public const string AwakeningVfxLibPath = "Assets/Resources/Chapter2AwakeningVfxLibrary.asset";
         public const string BossMap2DPortraitPath = "Assets/Sprites/Boss/Map2D/boss_ancient_tree_portrait_card.png";
         public const string Chapter2HillSheetPath = SpritesFolder + "/chapter2_forest_hill_tiles_64px.png";
         public const string Chapter2TreesSheetPath = SpritesFolder + "/chapter2_whispering_trees_64px.png";
         public const string Chapter2VfxSheetPath = SpritesFolder + "/chapter2_enemy_vfx_32px.png";
         public const string EnemyBrambleSheetPath = CharSpritesFolder + "/ch2_enemy_bramble_stalker_64px.png";
         public const string EnemySporeSheetPath = CharSpritesFolder + "/ch2_enemy_spore_wraith_64px.png";
+        public const string WanderingMerchantSheetPath = CharSpritesFolder + "/ch2_wandering_merchant_64px.png";
 
         public const string VolumeProfilePath = MaterialsFolder + "/Profile_Chapter2_WhisperingWoods.asset";
         public const string PoisonThornPrefabPath = PrefabsFolder + "/PoisonThornHazard.prefab";
@@ -316,6 +319,27 @@ namespace ThungLungVanMoc.EditorTools
                 new SliceSpec("ch2d_vfx_sunbeam_shaft",     128, 128, 128, 128, SpriteAlignment.Custom, new Vector2(0.5f, 0.92f)),
                 new SliceSpec("ch2d_vfx_root_seal_burst",   256, 128, 128, 128, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
             });
+
+            // 13. Chapter 2 Wandering Merchant ("Lão Du Thương Mộc Hiên") & Supply Wagon (320x128 @ 64 PPU!)
+            SliceSheet(WanderingMerchantSheetPath, 128, 64f, 1024, new[]
+            {
+                new SliceSpec("ch2_npc_wandering_merchant_0",   0, 0,  64,  64, SpriteAlignment.Custom, new Vector2(0.5f, 0.08f)),
+                new SliceSpec("ch2_npc_wandering_merchant_1",  64, 0,  64,  64, SpriteAlignment.Custom, new Vector2(0.5f, 0.08f)),
+                new SliceSpec("ch2_prop_merchant_camp",       128, 0, 192, 128, SpriteAlignment.Custom, new Vector2(0.5f, 0.14f)),
+            });
+
+            // 14. Root Seal Awakening & End Glow Bespoke VFX Sheet (512x256 @ 32 PPU — ZERO plain circles!)
+            SliceSheet(BossMap2DAwakeningVfxPath, 256, 32f, 1024, new[]
+            {
+                new SliceSpec("ch2d_vfx_sacred_pillar",      0,   0, 128, 256, SpriteAlignment.Custom, new Vector2(0.5f, 0.04f)),
+                new SliceSpec("ch2d_vfx_botanical_mandala",128,   0, 192, 192, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("ch2d_vfx_starlight_flare",  320,   0, 128, 128, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("ch2d_vfx_spirit_leaf_a",    448,   0,  64,  64, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("ch2d_vfx_spirit_leaf_b",    448,  64,  64,  64, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("ch2d_vfx_energy_wisp",      320, 128, 128,  64, SpriteAlignment.Center, new Vector2(0.5f, 0.5f)),
+                new SliceSpec("ch2d_vfx_petal_crown",      128, 192, 192,  64, SpriteAlignment.Custom, new Vector2(0.5f, 0.08f)),
+            });
+            SyncAwakeningVfxLibraryAsset();
         }
 
         private static void SliceMonsterGrid(string path, string prefix, int w, int h, int cell)
@@ -431,6 +455,7 @@ namespace ThungLungVanMoc.EditorTools
             LoadSpritesFromAsset(Chapter2DArenaSheetPath, map);
             LoadSpritesFromAsset(BossMap2DSheetPath, map);
             LoadSpritesFromAsset(BossMap2DVfxSheetPath, map);
+            LoadSpritesFromAsset(BossMap2DAwakeningVfxPath, map);
             EnsureSingleUiSpriteImported(BossMap2DPortraitPath);
             LoadSingleSprite(BossMap2DPortraitPath, "treeguardian_portrait_card", map);
             LoadSpritesFromAsset(Chapter2HillSheetPath, map);
@@ -438,6 +463,7 @@ namespace ThungLungVanMoc.EditorTools
             LoadSpritesFromAsset(Chapter2VfxSheetPath, map);
             LoadSpritesFromAsset(EnemyBrambleSheetPath, map);
             LoadSpritesFromAsset(EnemySporeSheetPath, map);
+            LoadSpritesFromAsset(WanderingMerchantSheetPath, map);
 
             LoadSpritesFromAsset(Map1CNatureSheetPath, map);
             LoadSpritesFromAsset(Map1CLandmarksSheetPath, map);
@@ -1732,6 +1758,128 @@ namespace ThungLungVanMoc.EditorTools
             vel.radial = new ParticleSystem.MinMaxCurve(0f, 0f);
 
             return ps;
+        }
+
+        /// <summary>
+        /// Places Lão Du Thương Mộc Hiên (Chapter 2 Wandering Merchant) and his glowing covered supply wagon
+        /// cleanly beside a safe Campfire glade in Map 2A or Map 2C.
+        /// </summary>
+        public static GameObject PlaceWanderingMerchantOutpost(
+            Transform parent,
+            Vector3 merchantPos,
+            Vector3 wagonPos,
+            Dictionary<string, Sprite> sprites,
+            Material litMat,
+            bool isMap2CForwardOutpost)
+        {
+            GameObject root = new GameObject(isMap2CForwardOutpost ? "WanderingMerchant_Outpost_2C" : "WanderingMerchant_Camp_2A");
+            root.transform.SetParent(parent, false);
+            root.transform.position = Vector3.zero;
+
+            // 1. Cozy Covered Supply Wagon behind/beside Merchant
+            if (sprites != null && sprites.TryGetValue("ch2_prop_merchant_camp", out Sprite wagonSp) && wagonSp != null)
+            {
+                GameObject wagon = new GameObject("Merchant_SupplyWagon");
+                wagon.transform.SetParent(root.transform, false);
+                wagon.transform.position = wagonPos;
+                wagon.transform.localScale = new Vector3(1.05f, 1.05f, 1f);
+
+                SpriteRenderer wsr = wagon.AddComponent<SpriteRenderer>();
+                wsr.sprite = wagonSp;
+                wsr.color = Color.white;
+                wsr.sortingLayerName = "Y_Sorted";
+                wsr.sortingOrder = 0;
+                wsr.spriteSortPoint = SpriteSortPoint.Pivot;
+                if (litMat != null) wsr.sharedMaterial = litMat;
+
+                BoxCollider2D wcol = wagon.AddComponent<BoxCollider2D>();
+                wcol.isTrigger = false;
+                wcol.size = new Vector2(2.35f, 0.82f);
+                wcol.offset = new Vector2(0f, 0.42f);
+
+                // Warm amber-emerald lantern glow hanging off the wagon!
+                GameObject wLightGo = new GameObject("WagonLanternLight2D");
+                wLightGo.transform.SetParent(wagon.transform, false);
+                wLightGo.transform.localPosition = new Vector3(1.05f, 0.82f, 0f);
+                Light2D wLight = wLightGo.AddComponent<Light2D>();
+                wLight.lightType = Light2D.LightType.Point;
+                wLight.color = new Color(1.0f, 0.84f, 0.48f, 1f);
+                wLight.intensity = 0.88f;
+                wLight.pointLightInnerRadius = 0.45f;
+                wLight.pointLightOuterRadius = 4.6f;
+            }
+
+            // 2. Lão Du Thương Mộc Hiên NPC standing beside his wagon
+            GameObject npc = new GameObject("NPC_WanderingMerchant_MocHien");
+            npc.transform.SetParent(root.transform, false);
+            npc.transform.position = merchantPos;
+
+            GameObject vis = new GameObject("_Visual");
+            vis.transform.SetParent(npc.transform, false);
+            vis.transform.localPosition = Vector3.zero;
+            vis.transform.localScale = new Vector3(1.12f, 1.12f, 1f);
+
+            Sprite f0 = null;
+            Sprite f1 = null;
+            if (sprites != null)
+            {
+                sprites.TryGetValue("ch2_npc_wandering_merchant_0", out f0);
+                sprites.TryGetValue("ch2_npc_wandering_merchant_1", out f1);
+            }
+
+            SpriteRenderer sr = vis.AddComponent<SpriteRenderer>();
+            sr.sprite = f0;
+            sr.color = Color.white;
+            sr.sortingLayerName = "Y_Sorted";
+            sr.sortingOrder = 0;
+            sr.spriteSortPoint = SpriteSortPoint.Pivot;
+            if (litMat != null) sr.sharedMaterial = litMat;
+
+            BoxCollider2D footCol = npc.AddComponent<BoxCollider2D>();
+            footCol.isTrigger = false;
+            footCol.size = new Vector2(0.56f, 0.34f);
+            footCol.offset = new Vector2(0f, 0.16f);
+
+            GameObject mLightGo = new GameObject("MerchantStaffLight2D");
+            mLightGo.transform.SetParent(npc.transform, false);
+            mLightGo.transform.localPosition = new Vector3(0.32f, 0.72f, 0f);
+            Light2D mLight = mLightGo.AddComponent<Light2D>();
+            mLight.lightType = Light2D.LightType.Point;
+            mLight.color = new Color(0.76f, 1.0f, 0.74f, 1f);
+            mLight.intensity = 0.85f;
+            mLight.pointLightInnerRadius = 0.35f;
+            mLight.pointLightOuterRadius = 3.4f;
+
+            Chapter2WanderingMerchant comp = npc.AddComponent<Chapter2WanderingMerchant>();
+            comp.Configure(sr, f0, f1, mLight, isMap2CForwardOutpost);
+
+            return root;
+        }
+
+        public static void SyncAwakeningVfxLibraryAsset()
+        {
+            if (!File.Exists(BossMap2DAwakeningVfxPath)) return;
+            EnsureFolderPath("Assets/Resources");
+
+            Dictionary<string, Sprite> sub = new Dictionary<string, Sprite>(StringComparer.Ordinal);
+            LoadSpritesFromAsset(BossMap2DAwakeningVfxPath, sub);
+
+            Chapter2AwakeningVfxLibrary lib = AssetDatabase.LoadAssetAtPath<Chapter2AwakeningVfxLibrary>(AwakeningVfxLibPath);
+            if (lib == null)
+            {
+                lib = ScriptableObject.CreateInstance<Chapter2AwakeningVfxLibrary>();
+                AssetDatabase.CreateAsset(lib, AwakeningVfxLibPath);
+            }
+            sub.TryGetValue("ch2d_vfx_sacred_pillar", out lib.sacredPillar);
+            sub.TryGetValue("ch2d_vfx_botanical_mandala", out lib.botanicalMandala);
+            sub.TryGetValue("ch2d_vfx_starlight_flare", out lib.starlightFlare);
+            sub.TryGetValue("ch2d_vfx_spirit_leaf_a", out lib.spiritLeafEmerald);
+            sub.TryGetValue("ch2d_vfx_spirit_leaf_b", out lib.spiritLeafGold);
+            sub.TryGetValue("ch2d_vfx_energy_wisp", out lib.energyWisp);
+            sub.TryGetValue("ch2d_vfx_petal_crown", out lib.petalCrown);
+
+            EditorUtility.SetDirty(lib);
+            AssetDatabase.SaveAssets();
         }
 
         public static void EnsureSceneInBuildSettings(string scenePath)

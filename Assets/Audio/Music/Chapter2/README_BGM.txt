@@ -1,3 +1,5 @@
 Thư mục nhạc nền Chương 2 (Rừng Thì Thầm):
-- Đặt file .ogg (LoadType = Streaming) tại đây cho Map 2A / 2B / 2C / 2D và gán vào Assets/Resources/Chapter1AudioLibrary.asset.
-- Khi chưa có file riêng, GameAudioManager tự động fallback sang nhạc Cổng Đền Tha Hóa (Map 2A/2B/2C) và Boss Arena (Map 2D).
+- BGM_Map2B_DeepWhisperingWoods.wav (88 BPM, D Dorian/Minor — Rừng Sâu Thì Thầm, Streaming + Vorbis)
+- BGM_Map2C_RootSanctuaryApproach.wav (102 BPM, E Phrygian/Minor — Đường Vào Lõi Cổ Thụ, Streaming + Vorbis)
+- BGM_Map2D_AncientTreeArena.wav (156 BPM, D Minor — Đấu Trường Boss Hộ Vệ Cổ Thụ, Streaming + Vorbis)
+- Đã gắn trực tiếp vào Assets/Resources/Chapter1AudioLibrary.asset cho GameAudioManager.

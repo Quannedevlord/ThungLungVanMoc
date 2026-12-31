@@ -19,9 +19,9 @@ MonoBehaviour:
   bgmMap1CTempleGate: {fileID: 8300000, guid: 4ab5063bb0584b74e90f5f285483a7c4, type: 3}
   bgmMap1DBossArena: {fileID: 8300000, guid: f0be1ecd85db6a547b8007304563f3f3, type: 3}
   bgmMap2AWhisperingOutskirts: {fileID: 0}
-  bgmMap2BDeepWoods: {fileID: 0}
-  bgmMap2CRootSanctuary: {fileID: 0}
-  bgmMap2DAncientTreeBoss: {fileID: 0}
+  bgmMap2BDeepWoods: {fileID: 8300000, guid: b56d89cfe1ec7aa46a4d4766754f777f, type: 3}
+  bgmMap2CRootSanctuary: {fileID: 8300000, guid: 53df513f4904b30488c96bebaac1b54c, type: 3}
+  bgmMap2DAncientTreeBoss: {fileID: 8300000, guid: a642c6a6e3220e94f94a076ebb824562, type: 3}
   sfxSlash1: {fileID: 8300000, guid: b5ab2fefcc5f25e4c9b897bd7a5579c6, type: 3}
   sfxSlash2: {fileID: 8300000, guid: 60965faf5d8b8e840b3bf03d22a4f8dc, type: 3}
   sfxSlash3Heavy: {fileID: 8300000, guid: 6cbbd5e4bf78eda40ab565dec9e74361, type: 3}

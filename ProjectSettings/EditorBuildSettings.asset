@@ -35,6 +35,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Map2D_AncientTreeArena.unity
     guid: 635d5af745a3fb246b16b4df433bae32
+  - enabled: 1
+    path: Assets/Scenes/Map_SakuraSanctuary.unity
+    guid: 3c1e8c0fbd6801d44b8d7059f8f92cda
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -329,6 +329,7 @@ namespace ThungLungVanMoc.Systems
             _isMap1B = string.Equals(sceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase);
             _activeOnCurrentScene =
                 string.Equals(sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(sceneName, "Map_SakuraSanctuary", StringComparison.OrdinalIgnoreCase) ||
                 _isMap1B;
 
             if (!_activeOnCurrentScene)

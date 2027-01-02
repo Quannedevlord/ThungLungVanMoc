@@ -82,9 +82,13 @@ namespace ThungLungVanMoc.Systems
         private const string PrefSfxVol = "Audio_SfxVol";
 
         // Cached per-scene walkable surface zones (zero allocations during gameplay!)
-        private Tilemap _plazaStoneTilemap;
+        private readonly List<Tilemap> _woodTilemaps = new List<Tilemap>(4);
+        private readonly List<Tilemap> _stoneTilemaps = new List<Tilemap>(4);
+        private readonly List<Tilemap> _mixedDetailTilemaps = new List<Tilemap>(4);
+        private readonly HashSet<TileBase> _stoneTileAssets = new HashSet<TileBase>();
+        private readonly HashSet<TileBase> _woodTileAssets = new HashSet<TileBase>();
         private readonly List<Rect> _woodZones = new List<Rect>(8);
-        private readonly List<Rect> _stoneZones = new List<Rect>(12);
+        private readonly List<Rect> _stoneZones = new List<Rect>(16);
         private bool _defaultStoneScene;
 
         public Chapter1AudioLibrary Library => audioLibrary;
@@ -312,22 +316,85 @@ namespace ThungLungVanMoc.Systems
         }
 
         /// <summary>
-        /// Scans current scene once on load to cache exact Wood (bridges/piers/wood stairs) and
-        /// Stone (cobble plazas, stone bridges/stairs, shrine dais, temple courtyard, boss arena) footprints.
+        /// Scans current scene once on load to cache exact Wood (wooden bridges, piers, stairs, root bridges)
+        /// and Stone (cobble plazas, sandstone overlooks, pebble paths, stone bridges/stairs, ruin stonework,
+        /// shrine/waystone daises, boss arenas) footprints across ALL maps with zero per-step allocations.
         /// </summary>
         public void CacheSceneFootstepSurfaces(string sceneName)
         {
-            _plazaStoneTilemap = null;
+            _woodTilemaps.Clear();
+            _stoneTilemaps.Clear();
+            _mixedDetailTilemaps.Clear();
+            _stoneTileAssets.Clear();
+            _woodTileAssets.Clear();
             _woodZones.Clear();
             _stoneZones.Clear();
+
+            bool isSakuraMap = string.Equals(sceneName, "Map_SakuraSanctuary", StringComparison.OrdinalIgnoreCase);
             _defaultStoneScene = string.Equals(sceneName, "Map1D_BossArena", StringComparison.OrdinalIgnoreCase);
 
-            GameObject plazaObj = GameObject.Find("Tilemap_Plaza");
-            if (plazaObj != null)
+            // 1. Scan all active Tilemaps for Wood, Stone, and Mixed Detail floor layers
+            Tilemap[] allTilemaps = FindObjectsByType<Tilemap>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            for (int i = 0; i < allTilemaps.Length; i++)
             {
-                _plazaStoneTilemap = plazaObj.GetComponent<Tilemap>();
+                Tilemap tm = allTilemaps[i];
+                if (tm == null) continue;
+                string tmLower = tm.gameObject.name.ToLowerInvariant();
+
+                // Skip non-walkable / decorative barrier tilemaps
+                if (tmLower.Contains("cliff") || tmLower.Contains("water") || tmLower.Contains("chasm") ||
+                    tmLower.Contains("balustrade") || tmLower.Contains("collider") || tmLower.Contains("innercurve"))
+                    continue;
+
+                if (tmLower.Contains("rootbridge") || tmLower.Contains("woodbridge") ||
+                    tmLower.Contains("woodfloor") || tmLower.Contains("boardwalk"))
+                {
+                    _woodTilemaps.Add(tm);
+                    continue;
+                }
+
+                if (tmLower == "tilemap_plaza" || tmLower.Contains("overlookbalcony") ||
+                    tmLower.Contains("stonefloor") || tmLower.Contains("terrace") ||
+                    (isSakuraMap && tmLower == "tilemap_road"))
+                {
+                    _stoneTilemaps.Add(tm);
+                    continue;
+                }
+
+                if (tmLower == "tilemap_grounddetail" || tmLower == "tilemap_road")
+                {
+                    // Pre-classify unique TileBase assets in this detail tilemap once so runtime lookup is O(1) zero-alloc
+                    bool hasClassified = false;
+                    BoundsInt bounds = tm.cellBounds;
+                    TileBase[] allTiles = tm.GetTilesBlock(bounds);
+                    for (int t = 0; t < allTiles.Length; t++)
+                    {
+                        TileBase tb = allTiles[t];
+                        if (tb == null) continue;
+                        if (_stoneTileAssets.Contains(tb) || _woodTileAssets.Contains(tb))
+                        {
+                            hasClassified = true;
+                            continue;
+                        }
+                        string tn = tb.name.ToLowerInvariant();
+                        if (tn.Contains("wood") || tn.Contains("plank") || tn.Contains("root_bridge") || tn.Contains("boardwalk"))
+                        {
+                            _woodTileAssets.Add(tb);
+                            hasClassified = true;
+                        }
+                        else if (tn.Contains("ruin") || tn.Contains("cobble") || tn.Contains("stone") ||
+                                 tn.Contains("terrace") || tn.Contains("floor_mossy") || tn.Contains("floor_void") ||
+                                 tn.Contains("flagstone") || tn.Contains("brick") || tn.Contains("plaza"))
+                        {
+                            _stoneTileAssets.Add(tb);
+                            hasClassified = true;
+                        }
+                    }
+                    if (hasClassified) _mixedDetailTilemaps.Add(tm);
+                }
             }
 
+            // 2. Scan SpriteRenderers for walkable wooden bridges/piers/stairs and stone bridges/daises/courtyards
             SpriteRenderer[] srs = FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             for (int i = 0; i < srs.Length; i++)
             {
@@ -337,31 +404,51 @@ namespace ThungLungVanMoc.Systems
                 string spLower = sr.sprite.name.ToLowerInvariant();
                 if (goLower.StartsWith("_castshadow", StringComparison.Ordinal)) continue;
 
-                // Wood decks: wooden bridges, lakeside wooden pier, wooden stairs
+                // Wood pier on Map 1A Spirit Lake
                 if (goLower.Contains("pier_spiritlake") || spLower.Contains("wood_pier"))
                 {
-                    // Tightly match walkable wooden plank deck (excluding underwater pilings below & posts above)
                     Bounds b = sr.bounds;
                     _woodZones.Add(Rect.MinMaxRect(b.min.x + 0.16f, b.min.y + 0.50f, b.max.x - 0.10f, b.max.y - 0.60f));
                     continue;
                 }
-                if (spLower.Contains("bridge_wood") || spLower.Contains("stair_wood") ||
-                    goLower.Contains("bridge_wood") || goLower.Contains("stair_wood"))
+
+                // Sakura Sanctuary flat rustic wooden bridge: stone abutments on outer 0.72u ends, wooden planks in middle!
+                if (spLower.Contains("sakura_wood_bridge") || goLower.Contains("rusticwoodenbridge"))
+                {
+                    Bounds b = sr.bounds;
+                    float deckMinY = b.min.y + 0.52f;
+                    float deckMaxY = b.max.y - 0.42f;
+                    _woodZones.Add(Rect.MinMaxRect(b.min.x + 0.72f, deckMinY, b.max.x - 0.72f, deckMaxY));
+                    _stoneZones.Add(Rect.MinMaxRect(b.min.x, deckMinY, b.min.x + 0.72f, deckMaxY));
+                    _stoneZones.Add(Rect.MinMaxRect(b.max.x - 0.72f, deckMinY, b.max.x, deckMaxY));
+                    continue;
+                }
+
+                // General wooden bridges, wooden stairs, boardwalks
+                if (spLower.Contains("bridge_wood") || spLower.Contains("wood_bridge") ||
+                    spLower.Contains("stair_wood") || spLower.Contains("wood_stair") ||
+                    goLower.Contains("bridge_wood") || goLower.Contains("wood_bridge") ||
+                    goLower.Contains("woodenbridge") || goLower.Contains("stair_wood") ||
+                    goLower.Contains("boardwalk") || spLower.Contains("boardwalk"))
                 {
                     Bounds b = sr.bounds;
                     _woodZones.Add(Rect.MinMaxRect(b.min.x + 0.08f, b.min.y + 0.06f, b.max.x - 0.08f, b.max.y - 0.06f));
                     continue;
                 }
 
-                // Stone decks: stone bridges, stone stairs, Map 1B octagonal shrine dais, Map 1C temple courtyard & teleport dais
-                if (spLower.Contains("bridge_stone") || spLower.Contains("stair_stone") ||
-                    goLower.Contains("bridge_stone") || goLower.Contains("stair_stone") ||
-                    spLower.Contains("shrine_dais") || goLower.Contains("shrine_dais") ||
+                // Stone decks: stone bridges, stone stairs, shrine/waystone/portal daises, temple courtyards, boss floor seals
+                if (spLower.Contains("bridge_stone") || spLower.Contains("stone_bridge") ||
+                    spLower.Contains("stair_stone") || goLower.Contains("bridge_stone") ||
+                    goLower.Contains("stair_stone") || spLower.Contains("shrine_dais") ||
+                    goLower.Contains("shrine_dais") || goLower.Contains("blossomdais") ||
+                    goLower.Contains("waystonedais") || goLower.Contains("portaldais") ||
+                    spLower.Contains("waystone_portal") || spLower.Contains("portal_dais") ||
                     goLower.Contains("courtyard_plaza") || spLower.Contains("courtyard_plaza") ||
-                    spLower.Contains("teleport_dais") || spLower.Contains("dais_1c_teleport"))
+                    spLower.Contains("teleport_dais") || spLower.Contains("dais_1c_") ||
+                    spLower.Contains("dais_1d_") || goLower.Contains("arena_centralrootseal"))
                 {
                     Bounds b = sr.bounds;
-                    float inset = spLower.Contains("shrine_dais") ? 0.30f : 0.10f;
+                    float inset = (spLower.Contains("shrine_dais") || goLower.Contains("blossomdais") || goLower.Contains("waystonedais")) ? 0.28f : 0.10f;
                     _stoneZones.Add(Rect.MinMaxRect(b.min.x + inset, b.min.y + inset, b.max.x - inset, b.max.y - inset));
                 }
             }
@@ -371,29 +458,49 @@ namespace ThungLungVanMoc.Systems
         {
             if (_isIndoorsAudio)
                 return _indoorFootstepSurface;
+
+            Vector3 p3 = new Vector3(worldPos.x, worldPos.y, 0f);
+
             // 1. Wood bridges, wooden pier, wood stairs sit above ground/water -> highest priority
             for (int i = 0; i < _woodZones.Count; i++)
             {
                 if (_woodZones[i].Contains(worldPos))
                     return FootstepSurface.Wood;
             }
-
-            // 2. Cobble Plaza Tilemap (Central Plaza + East Market Plaza on Map 1A)
-            if (_plazaStoneTilemap != null)
+            for (int i = 0; i < _woodTilemaps.Count; i++)
             {
-                Vector3Int cell = _plazaStoneTilemap.WorldToCell(new Vector3(worldPos.x, worldPos.y, 0f));
-                if (_plazaStoneTilemap.HasTile(cell))
+                Tilemap tm = _woodTilemaps[i];
+                if (tm != null && tm.HasTile(tm.WorldToCell(p3)))
+                    return FootstepSurface.Wood;
+            }
+
+            // 2. Pure Stone Tilemaps (Cobble Plazas, Sandstone Overlook Balcony, Sakura Pebble Garden Paths)
+            for (int i = 0; i < _stoneTilemaps.Count; i++)
+            {
+                Tilemap tm = _stoneTilemaps[i];
+                if (tm != null && tm.HasTile(tm.WorldToCell(p3)))
                     return FootstepSurface.Stone;
             }
 
-            // 3. Stone bridges, stone stairs, shrine dais, temple courtyard
+            // 3. Stone bridges, stone stairs, shrine/waystone/portal daises, temple courtyards
             for (int i = 0; i < _stoneZones.Count; i++)
             {
                 if (_stoneZones[i].Contains(worldPos))
                     return FootstepSurface.Stone;
             }
 
-            // 4. Full-stone maps (Map 1D floating temple arena) vs grassy outdoor maps
+            // 4. Mixed ground-detail tilemaps (ruin stone patches in Chapter 2A/2B/2C/2D, stone paths, wood tiles)
+            for (int i = 0; i < _mixedDetailTilemaps.Count; i++)
+            {
+                Tilemap tm = _mixedDetailTilemaps[i];
+                if (tm == null) continue;
+                TileBase tb = tm.GetTile(tm.WorldToCell(p3));
+                if (tb == null) continue;
+                if (_woodTileAssets.Contains(tb)) return FootstepSurface.Wood;
+                if (_stoneTileAssets.Contains(tb)) return FootstepSurface.Stone;
+            }
+
+            // 5. Full-stone maps (Map 1D floating temple arena) vs grassy outdoor maps
             return _defaultStoneScene ? FootstepSurface.Stone : FootstepSurface.Grass;
         }
 
@@ -443,14 +550,29 @@ namespace ThungLungVanMoc.Systems
                 _bgmActive.volume = targetGain;
             }
 
-            // On Map 1A & Map 1B, dynamically sync Day vs Night BGM & Ambience with GameTimeOfDayManager!
+            // On Map 1A, Sakura Sanctuary & Map 1B, dynamically sync Day vs Night BGM & Ambience with GameTimeOfDayManager!
             if (GameTimeOfDayManager.Instance != null)
             {
                 bool isNight = GameTimeOfDayManager.Instance.CurrentPeriod == TimePeriod.Toi;
-                if (string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) && isNight != _lastMap1ANightState)
+                bool isSakuraScene = string.Equals(_activeSceneName, "Map_SakuraSanctuary", StringComparison.OrdinalIgnoreCase);
+                bool isPeacefulDayNightBgmScene =
+                    string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) ||
+                    isSakuraScene;
+                if (isPeacefulDayNightBgmScene && isNight != _lastMap1ANightState)
                 {
                     _lastMap1ANightState = isNight;
-                    AudioClip clip = isNight ? audioLibrary?.bgmMap1ANight : audioLibrary?.bgmMap1ADay;
+                    AudioClip clip;
+                    if (isSakuraScene)
+                    {
+                        clip = isNight
+                            ? (audioLibrary?.bgmSakuraSanctuaryNight != null ? audioLibrary.bgmSakuraSanctuaryNight : audioLibrary?.bgmSakuraSanctuaryDay)
+                            : audioLibrary?.bgmSakuraSanctuaryDay;
+                        if (clip == null) clip = isNight ? audioLibrary?.bgmMap1ANight : audioLibrary?.bgmMap1ADay;
+                    }
+                    else
+                    {
+                        clip = isNight ? audioLibrary?.bgmMap1ANight : audioLibrary?.bgmMap1ADay;
+                    }
                     if (clip != null) CrossfadeBgmTo(clip, dayNightCrossfadeSeconds);
                     SyncAmbienceForCurrentContext();
                 }
@@ -482,6 +604,11 @@ namespace ThungLungVanMoc.Systems
                 if (string.Equals(_activeIndoorRoomId, "Apothecary", StringComparison.OrdinalIgnoreCase))
                     return AmbienceId.CauldronSimmer;
                 return AmbienceId.FireplaceHearth;
+            }
+            if (string.Equals(_activeSceneName, "Map_SakuraSanctuary", StringComparison.OrdinalIgnoreCase))
+            {
+                // Keep Thảo Nguyên Anh Đào serene without village bird chirping ambience!
+                return AmbienceId.None;
             }
             if (string.Equals(_activeSceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(_activeSceneName, "Map1B_SwordGlade", StringComparison.OrdinalIgnoreCase))
@@ -570,6 +697,19 @@ namespace ThungLungVanMoc.Systems
 
             if (string.Equals(sceneName, "MainMenu", StringComparison.OrdinalIgnoreCase))
                 return audioLibrary.bgmMainMenu != null ? audioLibrary.bgmMainMenu : audioLibrary.bgmMap1ADay;
+            if (string.Equals(sceneName, "Map_SakuraSanctuary", StringComparison.OrdinalIgnoreCase))
+            {
+                bool isNight = GameTimeOfDayManager.Instance != null &&
+                               GameTimeOfDayManager.Instance.CurrentPeriod == TimePeriod.Toi;
+                _lastMap1ANightState = isNight;
+                AudioClip clip = isNight
+                    ? (audioLibrary.bgmSakuraSanctuaryNight != null ? audioLibrary.bgmSakuraSanctuaryNight : audioLibrary.bgmSakuraSanctuaryDay)
+                    : audioLibrary.bgmSakuraSanctuaryDay;
+                if (clip != null) return clip;
+                return isNight && audioLibrary.bgmMap1ANight != null
+                    ? audioLibrary.bgmMap1ANight
+                    : audioLibrary.bgmMap1ADay;
+            }
             if (string.Equals(sceneName, "Map1A_MocKhe", StringComparison.OrdinalIgnoreCase))
             {
                 bool isNight = GameTimeOfDayManager.Instance != null &&
@@ -649,15 +789,15 @@ namespace ThungLungVanMoc.Systems
             {
                 case FootstepSurface.Stone:
                     pool = isSprint ? audioLibrary.sfxStepStoneSprint : audioLibrary.sfxStepStoneWalk;
-                    vol = isSprint ? 0.62f : 0.46f;
+                    vol = isSprint ? 0.78f : 0.62f;
                     break;
                 case FootstepSurface.Wood:
                     pool = isSprint ? audioLibrary.sfxStepWoodSprint : audioLibrary.sfxStepWoodWalk;
-                    vol = isSprint ? 0.68f : 0.52f;
+                    vol = isSprint ? 0.86f : 0.70f;
                     break;
                 default:
                     pool = isSprint ? audioLibrary.sfxStepGrassSprint : audioLibrary.sfxStepGrassWalk;
-                    vol = isSprint ? 0.64f : 0.48f;
+                    vol = isSprint ? 0.64f : 0.50f;
                     break;
             }
 

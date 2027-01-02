@@ -39,6 +39,7 @@ namespace ThungLungVanMoc.Systems
         public const string OutskirtsCh2CheckpointId = "cp_map2a_outskirts";
         public const string DeepWoodsCh2CheckpointId = "cp_map2b_deepwoods";
         public const string PreBossCh2CheckpointId = "cp_map2c_preboss";
+        public const string SakuraSanctuaryCheckpointId = "cp_sakura_sanctuary";
 
         public static readonly CheckpointDefinition[] Definitions =
         {
@@ -107,6 +108,17 @@ namespace ThungLungVanMoc.Systems
                 spawnWorldPosition = new Vector3(31.2f, 5.38f, 0f),
                 unlockedByDefault = false,
                 isPreBossCheckpoint = true
+            },
+            new CheckpointDefinition
+            {
+                checkpointId = SakuraSanctuaryCheckpointId,
+                displayName = "Thảo Nguyên Anh Đào",
+                sceneName = "Map_SakuraSanctuary",
+                spawnMarkerName = "Spawn_Checkpoint_Sakura",
+                worldPosition = new Vector3(1.5f, -3.5f, 0f),
+                spawnWorldPosition = new Vector3(1.5f, -4.32f, 0f),
+                unlockedByDefault = false,
+                isPreBossCheckpoint = false
             }
         };
 

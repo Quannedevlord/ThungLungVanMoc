@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: fa04f7648354a8d43878f92bdb32d047
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8748487459366495666
+    second: sakura_trees_64px_0
+  - first:
+      213: 4418568720957992208
+    second: sakura_trees_64px_1
+  - first:
+      213: -6661323697706028545
+    second: sakura_trees_64px_2
+  - first:
+      213: -4008795089518462362
+    second: sakura_trees_64px_3
+  - first:
+      213: -2524062217267779689
+    second: sakura_trees_64px_4
+  - first:
+      213: -5420608180100135343
+    second: sakura_trees_64px_5
+  - first:
+      213: -7976528015735210800
+    second: sakura_trees_64px_6
+  - first:
+      213: -1903529518612503671
+    second: sakura_trees_64px_7
+  - first:
+      213: 339895814872600857
+    second: sakura_trees_64px_8
+  - first:
+      213: 2918663953206712867
+    second: sakura_trees_64px_9
+  - first:
+      213: -3027439408588985434
+    second: sakura_trees_64px_10
+  - first:
+      213: -5207305249184276029
+    second: sakura_trees_64px_11
+  - first:
+      213: 8757055711232035185
+    second: sakura_trees_64px_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sakura_tree_ancient_weeping
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8736269035d4d4c8346ce1e0d97610
+      internalID: -790711062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_blush_lg
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 192
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff6c22b5075a58342bc02b70018a862d
+      internalID: 1950645188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_yoshino_lg
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 192
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1985b2fd8bca7bb48807d6ccb65adf95
+      internalID: -1089487844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_emerald_meadow
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 192
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49e13028ebff5bb4885a14c01b51e4c4
+      internalID: -958670900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_deep_rose
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 256
+        width: 192
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6c7458ee5dc97440988044b479fac42
+      internalID: 1173204116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_young
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 128
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2aeb525a5760041b9ebc4ad5e88772
+      internalID: 1426392851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_willow_green
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.105}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6248e0737f14c243a65be1d94b65de1
+      internalID: -2092515200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_bush_bloom_a
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d7b739188b337348aa2142d400ee8c3
+      internalID: -485266063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_bush_bloom_b
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc275c85f254784abb3cc8b193918fe
+      internalID: -205467525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_wildflower_tall_a
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 160
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb9378e0050cc4499492622d18a9505
+      internalID: 1034416691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_wildflower_tall_b
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 160
+        width: 64
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.12}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2b586a6081702d4087f6e7639b10933
+      internalID: -1313478132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_mossy_boulder_lg
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.18}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91b30fdd697b4fc4ca9b950e33cfe784
+      internalID: 1490683928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_mossy_boulder_sm
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 160
+        width: 96
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adde0d5a53c82be4094701caa24e3a88
+      internalID: 275988685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6ff7fe92734c75a40a6b5c14c697a8ff
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      meadow_wildflower_tall_a: 1034416691
+      meadow_wildflower_tall_b: -1313478132
+      sakura_bush_bloom_a: -485266063
+      sakura_bush_bloom_b: -205467525
+      sakura_mossy_boulder_lg: 1490683928
+      sakura_mossy_boulder_sm: 275988685
+      sakura_tree_ancient_weeping: -790711062
+      sakura_tree_blush_lg: 1950645188
+      sakura_tree_deep_rose: 1173204116
+      sakura_tree_emerald_meadow: -958670900
+      sakura_tree_willow_green: -2092515200
+      sakura_tree_yoshino_lg: -1089487844
+      sakura_tree_young: 1426392851
+      sakura_trees_64px_0: 8748487459366495666
+      sakura_trees_64px_1: 4418568720957992208
+      sakura_trees_64px_10: -3027439408588985434
+      sakura_trees_64px_11: -5207305249184276029
+      sakura_trees_64px_12: 8757055711232035185
+      sakura_trees_64px_2: -6661323697706028545
+      sakura_trees_64px_3: -4008795089518462362
+      sakura_trees_64px_4: -2524062217267779689
+      sakura_trees_64px_5: -5420608180100135343
+      sakura_trees_64px_6: -7976528015735210800
+      sakura_trees_64px_7: -1903529518612503671
+      sakura_trees_64px_8: 339895814872600857
+      sakura_trees_64px_9: 2918663953206712867
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

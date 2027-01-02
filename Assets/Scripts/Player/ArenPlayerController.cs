@@ -297,7 +297,7 @@ namespace ThungLungVanMoc.Player
             }
 
             // Suppress all combat, rolling, movement & interact inputs while unified ESC menu, NPC dialogue, Save Slot menu or Cutscene is open
-            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
+            if (EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || ThungLungVanMoc.SakuraSanctuary.ScenicViewpointInteractable.IsViewing || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _moveInput = Vector2.zero;
                 _isSprinting = false;
@@ -467,7 +467,7 @@ namespace ThungLungVanMoc.Player
 
         private void FixedUpdate()
         {
-            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
+            if (_isDead || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ParchmentDiaryModalHud.IsOpen || ThungLungVanMoc.SakuraSanctuary.ScenicViewpointInteractable.IsViewing || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying)
             {
                 _smoothedVelocity = Vector2.zero;
                 _knockbackVelocity = Vector2.zero;
@@ -855,7 +855,14 @@ namespace ThungLungVanMoc.Player
 
         public void SetFacingFromDirection(Vector2 dir)
         {
-            if (dir.sqrMagnitude > 0.01f) UpdateFacingFromVector(dir, forceSnap: true);
+            if (dir.sqrMagnitude <= 0.01f) return;
+            UpdateFacingFromVector(dir, forceSnap: true);
+            if (_visuals == null || !_visuals.IsSmoothActive)
+            {
+                _equipment?.ApplyFrame(ResolveLegacyFrameIndex(), _flipX);
+            }
+            _visuals?.UpdateClassicCombatVisuals(0, 0, Vector2.zero, Vector2.zero, _facingDir, _flipX, false, 0.016f);
+            _visuals?.SnapClassicWeaponImmediate(_facingDir, _flipX);
         }
 
         // =========================================================================
@@ -1003,7 +1010,7 @@ namespace ThungLungVanMoc.Player
 
         public void TryTriggerActiveSkillSlot(int slotIndex)
         {
-            if (_isDead || ExternalAttackLocked || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
+            if (_isDead || ExternalAttackLocked || ExternalMovementAndRollLocked || EscMenuHud.IsMenuOpen || DialogueBoxHud.IsDialogueOpen || SaveSlotMenuHud.IsMenuOpen || ThungLungVanMoc.SakuraSanctuary.ScenicViewpointInteractable.IsViewing || SwordPullCutsceneController.IsPlaying || IntroCutsceneController.IsPlaying || ThungLungVanMoc.Systems.Boss.BossCutsceneHud.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeIntroCutscene.IsPlaying || ThungLungVanMoc.Chapter2.AncientTreeVictoryCutscene.IsPlaying || slotIndex < 0 || slotIndex >= 3) return;
             if (_skills != null)
             {
                 if (_skills.TryCastSlot(slotIndex))

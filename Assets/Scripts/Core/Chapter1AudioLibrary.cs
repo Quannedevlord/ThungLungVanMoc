@@ -71,6 +71,10 @@ namespace ThungLungVanMoc.Systems
         public AudioClip bgmMap2CRootSanctuary;
         public AudioClip bgmMap2DAncientTreeBoss;
 
+        [Header("Sakura Sanctuary BGM (Peaceful Day/Night)")]
+        public AudioClip bgmSakuraSanctuaryDay;
+        public AudioClip bgmSakuraSanctuaryNight;
+
         [Header("Combat SFX")]
         public AudioClip sfxSlash1;
         public AudioClip sfxSlash2;

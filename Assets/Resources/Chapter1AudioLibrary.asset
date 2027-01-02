@@ -22,6 +22,8 @@ MonoBehaviour:
   bgmMap2BDeepWoods: {fileID: 8300000, guid: b56d89cfe1ec7aa46a4d4766754f777f, type: 3}
   bgmMap2CRootSanctuary: {fileID: 8300000, guid: 53df513f4904b30488c96bebaac1b54c, type: 3}
   bgmMap2DAncientTreeBoss: {fileID: 8300000, guid: a642c6a6e3220e94f94a076ebb824562, type: 3}
+  bgmSakuraSanctuaryDay: {fileID: 8300000, guid: 589ccd83033dd3248a75853b0ed56b32, type: 3}
+  bgmSakuraSanctuaryNight: {fileID: 8300000, guid: a4de6cab10269f144937364b68dbc6d1, type: 3}
   sfxSlash1: {fileID: 8300000, guid: b5ab2fefcc5f25e4c9b897bd7a5579c6, type: 3}
   sfxSlash2: {fileID: 8300000, guid: 60965faf5d8b8e840b3bf03d22a4f8dc, type: 3}
   sfxSlash3Heavy: {fileID: 8300000, guid: 6cbbd5e4bf78eda40ab565dec9e74361, type: 3}

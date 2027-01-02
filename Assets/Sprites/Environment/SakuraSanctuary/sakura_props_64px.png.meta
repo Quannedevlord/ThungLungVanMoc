@@ -1,0 +1,451 @@
+fileFormatVersion: 2
+guid: 8b9d96f36c9cd2e44978db831c50ee1c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3332551088748890940
+    second: sakura_props_64px_0
+  - first:
+      213: -5502192386526743817
+    second: sakura_props_64px_1
+  - first:
+      213: 6522599835636136559
+    second: sakura_props_64px_2
+  - first:
+      213: -8917397514474895426
+    second: sakura_props_64px_3
+  - first:
+      213: 7578053310231790544
+    second: sakura_props_64px_4
+  - first:
+      213: 5766175602546403448
+    second: sakura_props_64px_5
+  - first:
+      213: -1366644781133313021
+    second: sakura_props_64px_6
+  - first:
+      213: -4396339589079616649
+    second: sakura_props_64px_7
+  - first:
+      213: 6688241731816475980
+    second: sakura_props_64px_8
+  - first:
+      213: 7423489241882644383
+    second: sakura_props_64px_9
+  - first:
+      213: -5227894827506517929
+    second: sakura_props_64px_10
+  - first:
+      213: -8821930654554870539
+    second: sakura_props_64px_11
+  - first:
+      213: -3276831871034719524
+    second: sakura_props_64px_12
+  - first:
+      213: 4656342503809266244
+    second: sakura_props_64px_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: sakura_torii_arch
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 949dd973677e59046ba1b37385ecb627
+      internalID: -1062472617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_bridge_arched_h
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 320
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43282910bb68c294daa099106bb644a3
+      internalID: 2085372460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_gazebo_pavilion
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0d46a3129d6da3459379e6e96ef39b0
+      internalID: -1715456373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_waystone_portal
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 320
+        width: 192
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.48}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6e174c471df5f8478077338e78625c3
+      internalID: 1623025309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_stone_lantern
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 623c3e2c7009b2044b904e77796976d5
+      internalID: 1230801294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_paper_lantern_post
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.095}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93ab0c48508ec01408bda4e10f0e7934
+      internalID: -280159271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_wind_chime_post
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.09}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ee53729c7d51a2408470e6f5cff2498
+      internalID: 1908145703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_bench_wood
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 562dc76a204e91c4eb3c97f931f2831b
+      internalID: 2145894151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_tree_swing
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 128
+        height: 192
+      alignment: 9
+      pivot: {x: 0.5, y: 0.165}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 707f115bf9fa5e34089ac335b407f71f
+      internalID: -1918596071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_picnic_blanket
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22052aae3c15a3e458d16e9d5cea917c
+      internalID: 172286896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_overlook_bench_n
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 160
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3be5dbc24bb70b844a52297fd4268f66
+      internalID: 975696416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sakura_lotus_lantern_float
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 64
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 770b813f8d463804587b33ea6a8d4ba9
+      internalID: 1696284539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0ea8cc65243b32489c4ed397153f6a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      sakura_bench_wood: 2145894151
+      sakura_bridge_arched_h: 2085372460
+      sakura_gazebo_pavilion: -1715456373
+      sakura_lotus_lantern_float: 1696284539
+      sakura_overlook_bench_n: 975696416
+      sakura_overlook_signpost: 346726974
+      sakura_paper_lantern_post: -280159271
+      sakura_picnic_blanket: 172286896
+      sakura_props_64px_0: -3332551088748890940
+      sakura_props_64px_1: -5502192386526743817
+      sakura_props_64px_10: -5227894827506517929
+      sakura_props_64px_11: -8821930654554870539
+      sakura_props_64px_12: -3276831871034719524
+      sakura_props_64px_13: 4656342503809266244
+      sakura_props_64px_2: 6522599835636136559
+      sakura_props_64px_3: -8917397514474895426
+      sakura_props_64px_4: 7578053310231790544
+      sakura_props_64px_5: 5766175602546403448
+      sakura_props_64px_6: -1366644781133313021
+      sakura_props_64px_7: -4396339589079616649
+      sakura_props_64px_8: 6688241731816475980
+      sakura_props_64px_9: 7423489241882644383
+      sakura_shrine_bell_stand: 8751540
+      sakura_stone_lantern: 1230801294
+      sakura_torii_arch: -1062472617
+      sakura_tree_swing: -1918596071
+      sakura_waystone_portal: 1623025309
+      sakura_wind_chime_post: 1908145703
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

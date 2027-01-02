@@ -47,6 +47,8 @@ namespace ThungLungVanMoc.EditorTools
             lib.bgmMap1BSwordGlade = LoadClip($"{MusicFolder}/BGM_Map1B_SwordGlade.ogg");
             lib.bgmMap1CTempleGate = LoadClip($"{MusicFolder}/BGM_Map1C_TempleGate.ogg");
             lib.bgmMap1DBossArena  = LoadClip($"{MusicFolder}/BGM_Map1D_BossArena.ogg");
+            lib.bgmSakuraSanctuaryDay   = LoadClip($"{MusicFolder}/SakuraSanctuary/BGM_SakuraSanctuary_Day.wav");
+            lib.bgmSakuraSanctuaryNight = LoadClip($"{MusicFolder}/SakuraSanctuary/BGM_SakuraSanctuary_Night.wav");
 
             // Combat SFX
             lib.sfxSlash1       = LoadClip($"{SfxFolder}/Combat/SFX_Aren_Slash_1.wav");
@@ -161,10 +163,11 @@ namespace ThungLungVanMoc.EditorTools
         private static void ConfigureMusicImporters()
         {
             if (!Directory.Exists(MusicFolder)) return;
-            string[] files = Directory.GetFiles(MusicFolder, "*.ogg", SearchOption.TopDirectoryOnly);
-            for (int i = 0; i < files.Length; i++)
+            var musicFiles = new System.Collections.Generic.List<string>(Directory.GetFiles(MusicFolder, "*.ogg", SearchOption.AllDirectories));
+            musicFiles.AddRange(Directory.GetFiles(MusicFolder, "*.wav", SearchOption.AllDirectories));
+            for (int i = 0; i < musicFiles.Count; i++)
             {
-                string path = files[i].Replace('\\', '/');
+                string path = musicFiles[i].Replace('\\', '/');
                 AudioImporter imp = AssetImporter.GetAtPath(path) as AudioImporter;
                 if (imp == null) continue;
 
@@ -173,7 +176,7 @@ namespace ThungLungVanMoc.EditorTools
                 if (imp.forceToMono) { imp.forceToMono = false; dirty = true; }
                 if (s.loadType != AudioClipLoadType.Streaming) { s.loadType = AudioClipLoadType.Streaming; dirty = true; }
                 if (s.compressionFormat != AudioCompressionFormat.Vorbis) { s.compressionFormat = AudioCompressionFormat.Vorbis; dirty = true; }
-                if (Mathf.Abs(s.quality - 0.70f) > 0.02f) { s.quality = 0.70f; dirty = true; }
+                if (Mathf.Abs(s.quality - 0.72f) > 0.03f) { s.quality = 0.72f; dirty = true; }
 
                 if (dirty)
                 {
